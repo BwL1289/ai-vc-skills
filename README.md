@@ -1,9 +1,13 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img alt="AI VC skills: exact equity math and skeptical reviews of your raise" src="assets/banner-light.svg" width="100%">
-  </picture>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img alt="AI VC skills: exact equity math and skeptical reviews of your raise" src="assets/banner-light.svg" width="100%"></picture></p>
+
+```
+# Any agent (Claude Code, Codex, Cursor and more): the 21 skills
+npx -y skills add BwL1289/ai-vc-skills
+# Claude Code: the calculator's MCP server, where every number comes from (needs uv; other clients: docs/install.md)
+claude mcp add equity_calculator -- uvx --python 3.12 --from "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator" equity_calculator_mcp
+# Or, in Claude Code, the plugin: the skills and the server together
+claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-vc-skills@ai-vc-skills
+```
 
 <p align="center">
   <a href="https://github.com/BwL1289/ai-vc-skills/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/BwL1289/ai-vc-skills/actions/workflows/ci.yml/badge.svg"></a>
@@ -64,7 +68,24 @@ Works with Claude Code (as a plugin), Claude Desktop, Cursor and any client that
 ```
 
 That adds every skill and the calculator's MCP server, which starts with [`uv`](https://docs.astral.sh/uv/)'s `uvx`
-(install uv first). Ask your first question in a new session.
+(install uv first). Ask your first question in a new session. From a terminal, the same two steps are
+`claude plugin marketplace add BwL1289/ai-vc-skills` and `claude plugin install ai-vc-skills@ai-vc-skills`.
+
+**Any agent, with the [skills](https://www.npmjs.com/package/skills) installer** (Claude Code, Codex, Cursor and more):
+
+```
+npx -y skills add BwL1289/ai-vc-skills
+```
+
+It asks which skills to install and for which agents: take every skill, since two of them read a file in another
+skill's folder (below). It installs the skill folders side by side, but not the calculator, so add its MCP server too;
+in Claude Code (install uv first):
+
+```
+claude mcp add equity_calculator -- uvx --python 3.12 --from "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator" equity_calculator_mcp
+```
+
+Other clients add the server as under "Claude Desktop, Cursor and other MCP clients" below.
 
 <details>
 <summary><b>Claude Desktop, Cursor and other MCP clients</b></summary>
@@ -351,8 +372,8 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/ai-vc-ski
 | [`equity_calculator/`](equity_calculator/) | The calculator: a Python package with the command, the workbook, the MCP server and tests.                                                                                                                                                                                             |
 | [`.claude-plugin/`](.claude-plugin/)       | `marketplace.json` and `plugin.json`: the Claude Code marketplace and its one plugin.                                                                                                                                                                                                  |
 | [`evals/`](evals/)                         | Test prompts per skill: the prompt, the expected tool call and the expected answer. Calculator calls and excerpts are pasted from real output and re-checked by the tests; each file's first paragraph says whether it also holds a recorded answer from a live run, with its verdict. |
-| [`template/`](template/)                   | The starting point for a new skill.                                                                                                                                                                                                                                                    |
-| [`scripts/`](scripts/)                     | `validate_skills.py`, which checks every skill in CI.                                                                                                                                                                                                                                  |
+| [`template/`](template/)                   | `SKILL.md.template`, the starting point for a new skill: copy it into the new folder as `SKILL.md`.                                                                                                                                                                                    |
+| [`scripts/`](scripts/)                     | `validate_skills.py`, which checks every skill in CI, and that no file outside `skills/` is named `SKILL.md`.                                                                                                                                                                          |
 | [`docs/`](docs/)                           | [Install guide per client](docs/install.md), [how to write a skill](docs/writing-a-skill.md) and the [website](https://bwl1289.github.io/ai-vc-skills/)'s one page, `index.html`.                                                                                                      |
 | [`AGENTS.md`](AGENTS.md)                   | Instructions for AI coding agents working on this repository.                                                                                                                                                                                                                          |
 

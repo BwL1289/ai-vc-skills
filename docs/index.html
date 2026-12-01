@@ -363,7 +363,8 @@
         color: var(--muted);
         font-size: 15px;
       }
-      .panel h3 + p {
+      .panel h3 + p,
+      .panel h3 + .code-label {
         margin-top: 4px;
       }
       .panel h3 {
@@ -820,11 +821,24 @@
                 starts with
                 <a href="https://docs.astral.sh/uv/"><code>uv</code></a
                 >'s <code>uvx</code>, so install uv first. Then ask your first
-                question in a new session.
+                question in a new session. From a terminal:
+                <code>claude plugin marketplace add BwL1289/ai-vc-skills</code>,
+                then
+                <code>claude plugin install ai-vc-skills@ai-vc-skills</code>.
               </p>
             </div>
             <div class="panel">
-              <h3>Claude Desktop, Cursor and other MCP clients</h3>
+              <h3>Other agents and MCP clients</h3>
+              <span class="code-label"
+                >The skills, for Codex, Cursor, Claude Code and other
+                agents:</span
+              >
+              <pre
+                tabindex="0"
+                role="region"
+                aria-label="Skills install command"
+              ><code>npx -y skills add BwL1289/ai-vc-skills</code></pre>
+              <span class="code-label">The calculator's MCP server:</span>
               <pre
                 tabindex="0"
                 role="region"
@@ -839,9 +853,9 @@
   }
 }</code></pre>
               <p>
-                Load every folder under <code>skills/</code> wherever your
-                client reads skills, side by side:
-                <code>vc-diligence-questions</code> reads
+                Take every skill the installer offers, or load every folder
+                under <code>skills/</code> by hand wherever your client reads
+                skills, side by side: <code>vc-diligence-questions</code> reads
                 <code>vc-partner-meeting</code>'s question bank and
                 <code>vc-prospective-investor-update</code> reads
                 <code>vc-current-investor-update</code>'s metric rules file.

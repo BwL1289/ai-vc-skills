@@ -6,6 +6,13 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Install commands in the README's first ten lines, where skill indexes look for them:
+  `npx -y skills add BwL1289/ai-vc-skills` for the skills in any agent, `claude mcp add` for the calculator's MCP server
+  in Claude Code, and the plugin's two terminal commands. The server line runs `uvx --python 3.12`: with no `--python`,
+  uv chose the server's Python by its usual discovery, and where that found 3.11 it stopped with "No solution found"
+  (the package needs 3.12). The README's Install section and docs/install.md (a section for the skills installer, the
+  plugin's terminal commands) give the same commands. The website's install panels add the skills installer's command
+  and the plugin's terminal commands; its server for other clients is still the pip install.
 - A live re-run of the `vc-deal-math` eval for Company DX on plugin 0.3.9 (Claude Code 2.1.331), recorded in its eval in
   place of the run on plugin 0.3.7, which the file now describes beside the 0.3.5 run: Pass, with shortfalls against the
   expected answer noted. Its session loaded `vc-deal-math` with its first tool call and never loaded the
@@ -16,6 +23,8 @@ All notable changes to this repository. Dates are UTC.
   summary or relay the flags in step 7's words, as step 7 asks, or say which assumptions are `unverified`, as the
   skill's "Answering" section asks, and it named no flag by its code; no skill text changed with this recording; the
   changes made after it are listed under Changed.
+- Plugin version 0.3.11 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the plugin's new server command, listed under Changed.
 - Plugin version 0.3.10 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the two skill fixes made after the 0.3.9 recording, listed under Changed: the `equity-calculator` skill's
   fallback for a flag's meaning and the `vc-deal-math` rule for a SAFE weighed against a priced round. The recording
@@ -322,6 +331,15 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The plugin starts the calculator's MCP server with `uvx --python 3.12`, as the README's `claude mcp add` line does.
+  With no `--python`, uv started it on the Python its usual discovery found, and where that was 3.11 the server did not
+  install ("No solution found ... the current Python version (3.11.15) does not satisfy Python>=3.12"); with the flag,
+  the plugin's command, run from a checkout, answered and listed its 15 tools.
+- The skill template is now `template/SKILL.md.template`. As `template/SKILL.md` it was taken for a skill:
+  `npx skills add BwL1289/ai-vc-skills` listed 22 skills, one of them `my-skill-name` from the template, and Skills
+  Directory was reported to list a Template skill. The installer now lists the 21 skills in `skills/`. CONTRIBUTING.md
+  copies the template into the new folder as `SKILL.md`, and the skill validator fails on any file named `SKILL.md`
+  outside `skills/<folder>/`.
 - `equity-calculator`'s fallback copy of step 7's rules, used only when `vc-deal-math` cannot be loaded, now says where
   a flag's meaning comes from in that case: as the report prints it beside the flag when the call ran as the
   command-line fallback, and otherwise the code with its meaning said to be unread, never a meaning of the agent's own.

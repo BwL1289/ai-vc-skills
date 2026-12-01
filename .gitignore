@@ -302,3 +302,9 @@ data/ben*
 # Graveyard
 graveyard*
 *graveyard
+
+# The skills installer's output when `npx skills add` runs inside a checkout: the installed skills, the links to them,
+# and its lock file. scripts/validate_skills.py skips .agents/ for the same reason.
+/.agents/
+/.claude/skills/
+/skills-lock.json
