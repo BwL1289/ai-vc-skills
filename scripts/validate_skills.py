@@ -7,12 +7,17 @@ many skills it checked. The rules:
 - ``name`` equals the folder, is at most 64 characters, and uses only lowercase letters, digits and single hyphens;
 - ``description`` is at most 1,024 characters, and neither field contains ``<`` or ``>``;
 - the root README links every skill folder, so the skills table never falls behind;
-- ``.claude-plugin/plugin.json`` points its ``skills`` field at the skills folder.
+- ``.claude-plugin/plugin.json`` points its ``skills`` field at the skills folder;
+- no file named ``SKILL.md`` sits anywhere but ``skills/<folder>/SKILL.md``: ``npx skills add`` listed the template as a
+  skill when it was ``template/SKILL.md``, and other installers and skill directories may search the same way, so the
+  template is ``template/SKILL.md.template``. Folders that never reach the published repository are skipped, among
+  them ``.agents/``, where ``npx skills add`` installs the skills when it runs inside a checkout (git ignores it).
 """
 
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -22,6 +27,25 @@ NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 NAME_MAX = 64
 DESCRIPTION_MAX = 1024
 FENCE = "---"
+SKILL_FILE = "SKILL.md"
+# Folders a clone may hold that never reach the published repository: git's own, virtual environments, caches, builds,
+# and `.agents`, where `npx skills add` installs the skills when it runs inside a checkout. Git never tracks `.git`,
+# and .gitignore lists every other one.
+LOCAL_ONLY_DIRS = {
+    ".git",
+    ".venv",
+    "venv",
+    "node_modules",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "htmlcov",
+    ".agents",
+}
+STRAY_SKILL_FILE = (
+    "only skills/<folder>/SKILL.md may be named SKILL.md: installers can list this file as a skill; "
+    "rename it, or, if it is an installed copy, git-ignore its folder and add it to LOCAL_ONLY_DIRS"
+)
 
 
 def frontmatter(text: str) -> dict[str, str] | None:
@@ -66,6 +90,20 @@ def check_skill(folder: Path) -> list[str]:
     return problems
 
 
+def stray_skill_files(root: Path) -> list[str]:
+    """Every file named SKILL.md (in any case) that is not ``skills/<folder>/SKILL.md``, as a path from ``root``."""
+    strays = []
+    for folder, dirs, files in os.walk(root):
+        dirs[:] = sorted(name for name in dirs if name not in LOCAL_ONLY_DIRS and not name.endswith(".egg-info"))
+        for name in sorted(files):
+            if name.lower() != SKILL_FILE.lower():
+                continue
+            path = (Path(folder) / name).relative_to(root)
+            if not (name == SKILL_FILE and len(path.parts) == 3 and path.parts[0] == "skills"):
+                strays.append(path.as_posix())
+    return strays
+
+
 def check_repository(root: Path) -> tuple[int, list[str]]:
     """How many skills there are and every problem across the skills, the README and the plugin manifest."""
     skills_dir = root / "skills"
@@ -82,6 +120,8 @@ def check_repository(root: Path) -> tuple[int, list[str]]:
         skills_field = json.loads(manifest.read_text(encoding="utf-8")).get("skills")
         if skills_field not in ("./skills", "./skills/"):
             problems.append(f".claude-plugin/plugin.json: skills is {skills_field!r}, not './skills'")
+    for path in stray_skill_files(root):
+        problems.append(f"{path}: {STRAY_SKILL_FILE}")
     return len(folders), problems
 
 

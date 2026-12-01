@@ -15,7 +15,10 @@ bug here.
 
 ## Adding a skill
 
-1. Copy the template: `cp -r template skills/<your-skill-name>`, then set `name:` in its `SKILL.md` to the folder name.
+1. Copy the template into a new folder as its `SKILL.md`:
+   `mkdir skills/<your-skill-name> && cp template/SKILL.md.template skills/<your-skill-name>/SKILL.md`, then set
+   `name:` to the folder name. The template is not named `SKILL.md`: as `template/SKILL.md`, `npx skills add` listed it
+   as a skill. The validator fails on any `SKILL.md` outside `skills/<folder>/`.
 2. Write the `SKILL.md`. [docs/writing-a-skill.md](docs/writing-a-skill.md) has the rules: the frontmatter, a
    description that says when to use the skill, steps that get every number from a tool, and the limits.
 3. Add a row to the skills table in the [README](README.md#skills) and a line under "Unreleased" in
