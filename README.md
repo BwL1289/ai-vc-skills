@@ -93,10 +93,10 @@ equity_calculator deal_check --pre-money 12000000 --investment 3000000 \
 ```
 
 It needs the `equity_calculator` command on your PATH. Either `pip install` line under [Install](#install) puts it
-there; a server started with `uvx`, as the plugin's is, does not. Then, in a clone of this repository,
-`sh examples/option-pool-shuffle.sh` prints the whole report, with each result's assumptions and their sources; add
-`--json` for the result as JSON or `--xlsx deal.xlsx` for the workbook. Through the MCP server, `equity_deal_check`
-takes the same inputs and returns what `--json` prints.
+there; a server started with `uvx`, as the plugin's and the `claude mcp add` line's are, does not. Then, in a clone of
+this repository, `sh examples/option-pool-shuffle.sh` prints the whole report, with each result's assumptions and their
+sources; add `--json` for the result as JSON or `--xlsx deal.xlsx` for the workbook. Through the MCP server,
+`equity_deal_check` takes the same inputs and returns what `--json` prints.
 
 The report also says where the $12M goes, in its "Pre-money pays for" rows: $10,058,823.53 for the existing holders'
 shares, $529,411.76 for the unissued pool already there, $970,588.24 for the new pool and $441,176.47 for the SAFE and
