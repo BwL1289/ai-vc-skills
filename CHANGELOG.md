@@ -29,6 +29,15 @@ All notable changes to this repository. Dates are UTC.
   picks up the two skill fixes made after the 0.3.9 recording, listed under Changed: the `equity-calculator` skill's
   fallback for a flag's meaning and the `vc-deal-math` rule for a SAFE weighed against a priced round. The recording
   keeps naming 0.3.9, the text its run loaded.
+- The README's "See it catch a trap" section: a recording, dark and light, of the equity calculator's `deal_check` on a
+  made-up seed round ($3M at a $12M pre-money, the option pool topped up to 10% in the pre-money, two post-money SAFEs
+  converting) whose deck says the round sells 20% and the founders keep 68%: the 20% is `consistent`, and the
+  calculator gives the founders 60.0000%, a difference of -8.0000%, with the verdict `mismatch` and the flags
+  `pool_in_pre_money_lowers_price` and `conversions_bought_by_pre_money`. The inputs are in
+  `examples/option-pool-shuffle.sh`; `examples/recording/trap_demo.py` records the session to `assets/demo-trap.cast`
+  and renders both GIFs from it. A new test checks that the example file runs the README's command, that every line the
+  README shows, and every figure it quotes to the cent or to four places, is in what it prints, and that the recorded
+  session shows the example file and the report rows as they are today.
 - Plugin version 0.3.9 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-deal-math` hand-off fix listed under Changed.
 - A live re-run of the `vc-deal-math` eval for Company DX on plugin 0.3.7 (Claude Code 2.1.331), recorded in its eval in
