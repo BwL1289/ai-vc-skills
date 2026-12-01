@@ -1,8 +1,9 @@
 """The root README's "See it catch a trap" recording: its inputs file, its command and every line it shows are real.
 
 The recording runs ``examples/option-pool-shuffle.sh``, so that file's command must be the one the README's details
-block gives, and every line the block shows after the command must appear in what that command prints today. Both
-recordings the section shows, dark and light, must be in ``assets/`` and stay small enough for a README.
+block gives, in a code block of its own so it copies cleanly, and every line the next block shows must appear in what
+that command prints today, as must every figure the section quotes to the cent or to four places. Both recordings the
+section shows, dark and light, must be in ``assets/`` and stay small enough for a README.
 """
 
 from __future__ import annotations
@@ -17,7 +18,8 @@ _ROOT = Path(__file__).resolve().parents[2]
 _README = _ROOT / "README.md"
 _EXAMPLE = _ROOT / "examples" / "option-pool-shuffle.sh"
 _SECTION = re.compile(r"^## See it catch a trap\n(.*?)^## ", re.MULTILINE | re.DOTALL)
-_FENCE = re.compile(r"^```\n(.*?)^```$", re.MULTILINE | re.DOTALL)
+_FENCE = re.compile(r"^```(\w*)\n(.*?)^```$", re.MULTILINE | re.DOTALL)
+_FIGURE = re.compile(r"-?\$[\d,]+\.\d\d\b|-?\d+\.\d{4}%")
 _RECORDINGS = ("assets/demo-trap-dark.gif", "assets/demo-trap-light.gif")
 _MAX_BYTES = 2_000_000
 
@@ -38,8 +40,17 @@ def _section() -> str:
 
 
 def _readme_example() -> tuple[str, list[str]]:
-    (body,) = _FENCE.findall(_section())
-    return _joined(body.splitlines())
+    """The details block's command and the report lines it shows: a ``sh`` block, then a ``text`` block."""
+    (command_lang, command_body), (shown_lang, shown_body) = _FENCE.findall(_section())
+    assert (command_lang, shown_lang) == ("sh", "text")
+    command, rest = _joined(command_body.splitlines())
+    assert rest == [], "the command's code block holds the command and nothing else, so it copies cleanly"
+    return command, shown_body.splitlines()
+
+
+async def _printed() -> list[str]:
+    command, _ = _readme_example()
+    return (await run(shlex.split(command)[1:])).splitlines()
 
 
 def test_the_example_file_runs_the_command_the_readme_gives() -> None:
@@ -51,11 +62,21 @@ def test_the_example_file_runs_the_command_the_readme_gives() -> None:
 
 
 async def test_the_readme_example_prints_every_line_it_shows() -> None:
-    command, shown = _readme_example()
-    printed = (await run(shlex.split(command)[1:])).splitlines()
+    _, shown = _readme_example()
+    printed = await _printed()
 
     assert shown
     missing = [line for line in shown if line not in printed]
+    assert missing == []
+
+
+async def test_every_exact_figure_the_section_quotes_is_printed() -> None:
+    prose = _FENCE.sub("", _section())
+    printed = "\n".join(await _printed())
+
+    quoted = set(_FIGURE.findall(prose))
+    assert {"$10,058,823.53", "60.0000%", "-8.0000%"} <= quoted
+    missing = sorted(figure for figure in quoted if figure not in printed)
     assert missing == []
 
 

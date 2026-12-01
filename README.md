@@ -69,25 +69,37 @@ Works with Claude Code (as a plugin), Claude Desktop, Cursor and any client that
   founders keep 68%; the calculator gives 60.0000%.</sub>
 </p>
 
-The headline holds: the new investors get 20.0000%. The founders' figure does not. The new pool and the SAFEs' shares
-are paid for out of the pre-money, so the effective pre-money, what the pre-round holders' shares are worth at the
-round price, is $10,058,823.53, below the $12M headline, and the founders keep 60.0000% of the company, not 68%: a
-difference of -8.0000%, eight percentage points the headline does not show.
+The headline holds: the new investors get 20.0000%. The founders' figure does not. The $12M pre-money buys more than
+the pre-round holders' shares: it also pays for the unissued pool already there, the new pool and the SAFEs' shares.
+So the effective pre-money, what the pre-round holders' shares are worth at the round price, is $10,058,823.53, below
+the $12M headline. The founders' 85% was already a share of a count that held the old pool, so what costs them is the
+new pool and the SAFEs' shares: they keep 60.0000% of the company, not 68%, a difference of -8.0000%, eight percentage
+points the headline does not show.
 
 <details>
 <summary>Run it yourself</summary>
 
-The inputs are in [`examples/option-pool-shuffle.sh`](examples/option-pool-shuffle.sh). With the calculator
-[installed](#install), `sh examples/option-pool-shuffle.sh` prints the whole report, with each result's assumptions and
-their sources; add `--json` for the result as JSON or `--xlsx deal.xlsx` for the workbook. Through the MCP server,
-`equity_deal_check` takes the same inputs and returns what `--json` prints. The recording keeps the rows below
-(`grep`) and cuts each one after its figure (`cut -c1-90`); the command prints them in full:
+The inputs are in [`examples/option-pool-shuffle.sh`](examples/option-pool-shuffle.sh), which runs this command:
 
-```
+```sh
 equity_calculator deal_check --pre-money 12000000 --investment 3000000 \
     --fully-diluted-shares 10000000 --unissued-pool-shares 500000 --target-pool-percent 10 \
     --safe "200000 valuation-cap=8000000" --safe "150000 valuation-cap=10000000" \
     --holder-percent 85 --stated-holder-percent 68
+```
+
+It needs the `equity_calculator` command on your PATH, which the `pip install` under [Install](#install) ("Command line
+and Python") gives you; the plugin and the MCP server routes do not. Then, in a clone of this repository,
+`sh examples/option-pool-shuffle.sh` prints the whole report, with each result's assumptions and their sources; add
+`--json` for the result as JSON or `--xlsx deal.xlsx` for the workbook. Through the MCP server, `equity_deal_check`
+takes the same inputs and returns what `--json` prints.
+
+The report also says where the $12M goes, in its "Pre-money pays for" rows: $10,058,823.53 for the existing holders'
+shares, $529,411.76 for the unissued pool already there, $970,588.24 for the new pool and $441,176.47 for the SAFE and
+note shares, $12,000,000.00 in all. The recording keeps the rows below (`grep`) and cuts each one after its figure
+(`cut -c1-90`); in full, they read:
+
+```text
   Effective pre-money                                                       $10,058,823.53  (FD - U)·p: the pre-round holders' shares at the round price
   After: existing holders                                                         67.0588%  (FD - U)/T
   After: holder group                                                             60.0000%  h·kept
