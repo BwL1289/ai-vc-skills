@@ -49,8 +49,10 @@ MCP server too. In Claude Code, with [uv](https://docs.astral.sh/uv/getting-star
 claude mcp add equity_calculator -- uvx --python 3.12 --from "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator" equity_calculator_mcp
 ```
 
-`--python 3.12` makes uv run the server on Python 3.12, downloading it if needed: uv starts a tool on the first Python
-it finds, and the package needs 3.12 or later. Other clients take the `mcpServers` entry below.
+`--python 3.12` asks uv for Python 3.12, which uv downloads when none is installed. Without it, uv runs a tool on the
+Python its usual discovery finds ([uv's tools guide](https://docs.astral.sh/uv/concepts/tools/)), and where that was
+Python 3.11 the server did not install: the package needs 3.12 or later. Other clients take the `mcpServers` entry
+below.
 
 ## Claude Desktop
 
