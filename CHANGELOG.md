@@ -22,6 +22,8 @@ All notable changes to this repository. Dates are UTC.
   summary or relay the flags in step 7's words, as step 7 asks, or say which assumptions are `unverified`, as the
   skill's "Answering" section asks, and it named no flag by its code; no skill text changed with this recording; the
   changes made after it are listed under Changed.
+- Plugin version 0.3.11 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the plugin's new server command, listed under Changed.
 - Plugin version 0.3.10 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the two skill fixes made after the 0.3.9 recording, listed under Changed: the `equity-calculator` skill's
   fallback for a flag's meaning and the `vc-deal-math` rule for a SAFE weighed against a priced round. The recording
@@ -328,6 +330,10 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The plugin starts the calculator's MCP server with `uvx --python 3.12`, as the README's `claude mcp add` line does.
+  With no `--python`, uv started it on the Python its usual discovery found, and where that was 3.11 the server did not
+  install ("No solution found ... the current Python version (3.11.15) does not satisfy Python>=3.12"); with the flag,
+  the plugin's command, run from a checkout, answered and listed its 15 tools.
 - The skill template is now `template/SKILL.md.template`. As `template/SKILL.md` it was taken for a skill:
   `npx skills add BwL1289/ai-vc-skills` listed 22 skills, one of them `my-skill-name` from the template, and Skills
   Directory was reported to list a Template skill. The installer now lists the 21 skills in `skills/`. CONTRIBUTING.md

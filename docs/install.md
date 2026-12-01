@@ -18,8 +18,9 @@ claude plugin install ai-vc-skills@ai-vc-skills
 ```
 
 The plugin adds every skill in `skills/` and the MCP server, which it starts with
-[`uvx`](https://docs.astral.sh/uv/getting-started/installation/); install uv first. Check it with `/mcp`: the server
-`equity_calculator` should be connected. Update later with `/plugin marketplace update ai-vc-skills`.
+[`uvx`](https://docs.astral.sh/uv/getting-started/installation/) on Python 3.12 (`--python 3.12`, as in
+[the skills installer's section](#any-agent-with-the-skills-installer)); install uv first. Check it with `/mcp`: the
+server `equity_calculator` should be connected. Update later with `/plugin marketplace update ai-vc-skills`.
 
 ## Skills that load in pairs
 
