@@ -21,7 +21,7 @@ its MCP server first, with its command as the fallback.
 | `.claude-plugin/`            | `marketplace.json` (the marketplace) and `plugin.json` (the one plugin).                                                                                                                    |
 | `scripts/validate_skills.py` | Checks every skill's frontmatter and that the README lists it.                                                                                                                              |
 | `docs/`                      | Install guide per client, how to write a skill, and the one-page website GitHub Pages serves (`index.html` and its assets; every file the page uses lives here).                            |
-| `examples/`                  | Inputs for the README's recording, as a command anyone can rerun (`sh examples/option-pool-shuffle.sh`).                                                                                    |
+| `examples/`                  | Inputs for the README's recording, as a command anyone can rerun (`sh examples/option-pool-shuffle.sh`), and `recording/trap_demo.py`, which records it.                                    |
 
 ## Rules
 

@@ -59,22 +59,22 @@ Works with Claude Code (as a plugin), Claude Desktop, Cursor and any client that
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/demo-trap-dark.gif">
-    <img src="assets/demo-trap-light.gif" alt="A terminal. Before: a made-up seed round's terms, $3M at a $12M pre-money with the option pool topped up to 10% in the pre-money and two post-money SAFEs converting, and the deck's claim that the founders keep 68%. After: the equity calculator's deal_check gives the founders 60.0000%, a difference of -8.0000%, the verdict mismatch, and two questions a VC is likely to ask: pool_in_pre_money_lowers_price and conversions_bought_by_pre_money" width="820">
+    <img src="assets/demo-trap-light.gif" alt="A terminal. Before: a made-up seed round's terms, $3M at a $12M pre-money with the option pool topped up to 10% in the pre-money and two post-money SAFEs converting, and the deck's claims that the round sells 20% and the founders keep 68%. After: the equity calculator's deal_check finds the investors' 20% consistent but gives the founders 60.0000%, a difference of -8.0000%, the verdict mismatch, and two questions a VC is likely to ask: pool_in_pre_money_lowers_price and conversions_bought_by_pre_money" width="820">
   </picture>
 </p>
 
 <p align="center">
   <sub>A made-up seed round: $3M at a $12M pre-money, the option pool topped up to 10% after the round but counted in
   the pre-money, and two post-money SAFEs ($200k at an $8M cap, $150k at a $10M cap) converting. The deck says the
-  founders keep 68%; the calculator gives 60.0000%.</sub>
+  round sells 20%, which checks out, and the founders keep 68%; the calculator gives 60.0000%.</sub>
 </p>
 
-The headline holds: the new investors get 20.0000%. The founders' figure does not. The $12M pre-money buys more than
-the pre-round holders' shares: it also pays for the unissued pool already there, the new pool and the SAFEs' shares.
-So the effective pre-money, what the pre-round holders' shares are worth at the round price, is $10,058,823.53, below
-the $12M headline. The founders' 85% was already a share of a count that held the old pool, so what costs them is the
-new pool and the SAFEs' shares: they keep 60.0000% of the company, not 68%, a difference of -8.0000%, eight percentage
-points the headline does not show.
+The headline holds: the new investors get 20.0000%, so the deck's 20% is `consistent`. The founders' figure is not. The
+$12M pre-money buys more than the pre-round holders' shares: it also pays for the unissued pool already there, the new
+pool and the SAFEs' shares. So the effective pre-money, what the pre-round holders' shares are worth at the round price,
+is $10,058,823.53, below the $12M headline. The founders' 85% was already a share of a count that held the old pool, so
+what costs them is the new pool and the SAFEs' shares: they keep 60.0000% of the company, not 68%, a
+difference of -8.0000%, eight percentage points the headline does not show.
 
 <details>
 <summary>Run it yourself</summary>
@@ -85,7 +85,7 @@ The inputs are in [`examples/option-pool-shuffle.sh`](examples/option-pool-shuff
 equity_calculator deal_check --pre-money 12000000 --investment 3000000 \
     --fully-diluted-shares 10000000 --unissued-pool-shares 500000 --target-pool-percent 10 \
     --safe "200000 valuation-cap=8000000" --safe "150000 valuation-cap=10000000" \
-    --holder-percent 85 --stated-holder-percent 68
+    --holder-percent 85 --stated-investor-percent 20 --stated-holder-percent 68
 ```
 
 It needs the `equity_calculator` command on your PATH, which the `pip install` under [Install](#install) ("Command line
@@ -107,6 +107,7 @@ note shares, $12,000,000.00 in all. The recording keeps the rows below (`grep`) 
   After: SAFE 2                                                                    1.1029%  shares/T
   After: option pool                                                              10.0000%  (U + P)/T
   After: investors                                                                20.0000%  N/T
+  Investors' percent: verdict                                                   consistent  within the tolerance, or rounding to the deck's, is consistent
   Holder group's percent after: the deck says                                     68.0000%  given
   Holder group's percent after: the calculator gives                              60.0000%  h·(share every pre-round share keeps)
   Holder group's percent after: difference                                        -8.0000%  computed - stated
@@ -419,7 +420,7 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/ai-vc-ski
 | [`template/`](template/)                   | The starting point for a new skill.                                                                                                                                                                                                                                                    |
 | [`scripts/`](scripts/)                     | `validate_skills.py`, which checks every skill in CI.                                                                                                                                                                                                                                  |
 | [`docs/`](docs/)                           | [Install guide per client](docs/install.md), [how to write a skill](docs/writing-a-skill.md) and the [website](https://bwl1289.github.io/ai-vc-skills/)'s one page, `index.html`.                                                                                                      |
-| [`examples/`](examples/)                   | Inputs for the README's recording, as a command anyone can rerun.                                                                                                                                                                                                                      |
+| [`examples/`](examples/)                   | Inputs for the README's recording, as a command anyone can rerun, and `recording/`, the script that records it.                                                                                                                                                                        |
 | [`AGENTS.md`](AGENTS.md)                   | Instructions for AI coding agents working on this repository.                                                                                                                                                                                                                          |
 
 ## Contributing

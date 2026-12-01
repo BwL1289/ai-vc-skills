@@ -3,11 +3,14 @@
 The recording runs ``examples/option-pool-shuffle.sh``, so that file's command must be the one the README's details
 block gives, in a code block of its own so it copies cleanly, and every line the next block shows must appear in what
 that command prints today, as must every figure the section quotes to the cent or to four places. Both recordings the
-section shows, dark and light, must be in ``assets/`` and stay small enough for a README.
+section shows, dark and light, must be in ``assets/`` and stay small enough for a README. They are rendered from
+``assets/demo-trap.cast`` (``examples/recording/trap_demo.py``), and that recorded session must show the example file
+as it is and, after the typed ``grep``, exactly the rows the command prints today, cut where the recording cuts them.
 """
 
 from __future__ import annotations
 
+import json
 import re
 import shlex
 from pathlib import Path
@@ -21,6 +24,9 @@ _SECTION = re.compile(r"^## See it catch a trap\n(.*?)^## ", re.MULTILINE | re.D
 _FENCE = re.compile(r"^```(\w*)\n(.*?)^```$", re.MULTILINE | re.DOTALL)
 _FIGURE = re.compile(r"-?\$[\d,]+\.\d\d\b|-?\d+\.\d{4}%")
 _RECORDINGS = ("assets/demo-trap-dark.gif", "assets/demo-trap-light.gif")
+_CAST = _ROOT / "assets" / "demo-trap.cast"
+_ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07|\x1b[()][A-Z0-9]|\x1b[=>78]")
+_FILTER = re.compile(r"^> grep -E '(?P<pattern>[^']+)' \| cut -c1-(?P<width>\d+)$")
 _MAX_BYTES = 2_000_000
 
 
@@ -87,3 +93,32 @@ def test_both_recordings_are_shown_and_stay_small() -> None:
         assert recording in section, recording
         size = (_ROOT / recording).stat().st_size
         assert 0 < size < _MAX_BYTES, (recording, size)
+
+
+def _recorded() -> list[str]:
+    """What the recorded session printed, escape codes removed, one entry per line."""
+    header, *events = _CAST.read_text(encoding="utf-8").splitlines()
+    assert json.loads(header)["version"] == 2
+    printed = _ANSI.sub("", "".join(json.loads(event)[2] for event in events))
+    return [line.strip("\r") for line in printed.replace("\r\n", "\n").split("\n")]
+
+
+def test_the_recording_shows_the_example_file_as_it_is() -> None:
+    recorded = _recorded()
+    start = recorded.index("$ cat examples/option-pool-shuffle.sh") + 1
+    expected = _EXAMPLE.read_text(encoding="utf-8").splitlines()
+
+    assert recorded[start : start + len(expected)] == expected
+
+
+async def test_the_recording_shows_the_rows_the_command_prints_today() -> None:
+    recorded = _recorded()
+    at, typed = next((i, match) for i, line in enumerate(recorded) if (match := _FILTER.match(line)))
+    keep, width = re.compile(typed["pattern"]), int(typed["width"])
+    expected = [line[:width] for line in await _printed() if keep.search(line)]
+    _, shown = _readme_example()
+
+    assert recorded[at - 1] == "$ sh examples/option-pool-shuffle.sh |"
+    assert recorded[at + 1 : at + 1 + len(expected)] == expected
+    assert recorded[at + 1 + len(expected)].startswith("$")
+    assert [line[:width] for line in shown] == expected, "the README shows, in full, the rows the recording keeps"

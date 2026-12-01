@@ -8,4 +8,4 @@
 equity_calculator deal_check --pre-money 12000000 --investment 3000000 \
     --fully-diluted-shares 10000000 --unissued-pool-shares 500000 --target-pool-percent 10 \
     --safe "200000 valuation-cap=8000000" --safe "150000 valuation-cap=10000000" \
-    --holder-percent 85 --stated-holder-percent 68 "$@"
+    --holder-percent 85 --stated-investor-percent 20 --stated-holder-percent 68 "$@"
