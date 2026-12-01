@@ -16,6 +16,10 @@ All notable changes to this repository. Dates are UTC.
   summary or relay the flags in step 7's words, as step 7 asks, or say which assumptions are `unverified`, as the
   skill's "Answering" section asks, and it named no flag by its code; no skill text changed with this recording; the
   changes made after it are listed under Changed.
+- Plugin version 0.3.10 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the two skill fixes made after the 0.3.9 recording, listed under Changed: the `equity-calculator` skill's
+  fallback for a flag's meaning and the `vc-deal-math` rule for a SAFE weighed against a priced round. The recording
+  keeps naming 0.3.9, the text its run loaded.
 - The README's "See it catch a trap" section: a recording, dark and light, of the equity calculator's `deal_check` on a
   made-up seed round ($3M at a $12M pre-money, the option pool topped up to 10% in the pre-money, two post-money SAFEs
   converting) whose deck says the round sells 20% and the founders keep 68%: the 20% is `consistent`, and the
@@ -25,10 +29,6 @@ All notable changes to this repository. Dates are UTC.
   and renders both GIFs from it. A new test checks that the example file runs the README's command, that every line the
   README shows, and every figure it quotes to the cent or to four places, is in what it prints, and that the recorded
   session shows the example file and the report rows as they are today.
-- Plugin version 0.3.10 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
-  picks up the two skill fixes made after the 0.3.9 recording, listed under Changed: the `equity-calculator` skill's
-  fallback for a flag's meaning and the `vc-deal-math` rule for a SAFE weighed against a priced round. The recording
-  keeps naming 0.3.9, the text its run loaded.
 - Plugin version 0.3.9 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-deal-math` hand-off fix listed under Changed.
 - A live re-run of the `vc-deal-math` eval for Company DX on plugin 0.3.7 (Claude Code 2.1.331), recorded in its eval in
