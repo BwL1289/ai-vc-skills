@@ -6,6 +6,12 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- The README's "See it catch a trap" section: a recording, dark and light, of the equity calculator's `deal_check` on a
+  made-up seed round ($3M at a $12M pre-money, the option pool topped up to 10% in the pre-money, two post-money SAFEs
+  converting) whose deck says the founders keep 68%: the calculator gives 60.0000%, a difference of -8.0000%, with the
+  verdict `mismatch` and the flags `pool_in_pre_money_lowers_price` and `conversions_bought_by_pre_money`. The inputs
+  are in `examples/option-pool-shuffle.sh`; a new test checks that file runs the README's command and that every line
+  the README shows is in what it prints.
 - A live re-run of the `vc-deal-math` eval for Company DX on plugin 0.3.9 (Claude Code 2.1.331), recorded in its eval in
   place of the run on plugin 0.3.7, which the file now describes beside the 0.3.5 run: Pass, with shortfalls against the
   expected answer noted. Its session loaded `vc-deal-math` with its first tool call and never loaded the

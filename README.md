@@ -54,6 +54,59 @@ the skills never screen deals and never speak as a named investor or firm.
 Works with Claude Code (as a plugin), Claude Desktop, Cursor and any client that speaks
 [MCP](https://modelcontextprotocol.io) or reads [Agent Skills](https://agentskills.io).
 
+## See it catch a trap
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/demo-trap-dark.gif">
+    <img src="assets/demo-trap-light.gif" alt="A terminal. Before: a made-up seed round's terms, $3M at a $12M pre-money with the option pool topped up to 10% in the pre-money and two post-money SAFEs converting, and the deck's claim that the founders keep 68%. After: the equity calculator's deal_check gives the founders 60.0000%, a difference of -8.0000%, the verdict mismatch, and two questions a VC is likely to ask: pool_in_pre_money_lowers_price and conversions_bought_by_pre_money" width="820">
+  </picture>
+</p>
+
+<p align="center">
+  <sub>A made-up seed round: $3M at a $12M pre-money, the option pool topped up to 10% after the round but counted in
+  the pre-money, and two post-money SAFEs ($200k at an $8M cap, $150k at a $10M cap) converting. The deck says the
+  founders keep 68%; the calculator gives 60.0000%.</sub>
+</p>
+
+The headline holds: the new investors get 20.0000%. The founders' figure does not. The new pool and the SAFEs' shares
+are paid for out of the pre-money, so the effective pre-money, what the pre-round holders' shares are worth at the
+round price, is $10,058,823.53, below the $12M headline, and the founders keep 60.0000% of the company, not 68%: a
+difference of -8.0000%, eight percentage points the headline does not show.
+
+<details>
+<summary>Run it yourself</summary>
+
+The inputs are in [`examples/option-pool-shuffle.sh`](examples/option-pool-shuffle.sh). With the calculator
+[installed](#install), `sh examples/option-pool-shuffle.sh` prints the whole report, with each result's assumptions and
+their sources; add `--json` for the result as JSON or `--xlsx deal.xlsx` for the workbook. Through the MCP server,
+`equity_deal_check` takes the same inputs and returns what `--json` prints. The recording keeps the rows below
+(`grep`) and cuts each one after its figure (`cut -c1-90`); the command prints them in full:
+
+```
+equity_calculator deal_check --pre-money 12000000 --investment 3000000 \
+    --fully-diluted-shares 10000000 --unissued-pool-shares 500000 --target-pool-percent 10 \
+    --safe "200000 valuation-cap=8000000" --safe "150000 valuation-cap=10000000" \
+    --holder-percent 85 --stated-holder-percent 68
+  Effective pre-money                                                       $10,058,823.53  (FD - U)·p: the pre-round holders' shares at the round price
+  After: existing holders                                                         67.0588%  (FD - U)/T
+  After: holder group                                                             60.0000%  h·kept
+  After: SAFE 1                                                                    1.8382%  shares/T
+  After: SAFE 2                                                                    1.1029%  shares/T
+  After: option pool                                                              10.0000%  (U + P)/T
+  After: investors                                                                20.0000%  N/T
+  Holder group's percent after: the deck says                                     68.0000%  given
+  Holder group's percent after: the calculator gives                              60.0000%  h·(share every pre-round share keeps)
+  Holder group's percent after: difference                                        -8.0000%  computed - stated
+  Holder group's percent after: rounds to the deck's "68"                               no  the computed figure, rounded half away from zero to the places the deck writes, is the deck's
+  Holder group's percent after: verdict                                           mismatch  within the tolerance, or rounding to the deck's, is consistent
+  A VC is likely to ask                                     pool_in_pre_money_lowers_price  The new pool is paid for out of the pre-money, so the effective pre-money and the price per share are below the headline; a VC prices it this way
+  A VC is likely to ask                                    conversions_bought_by_pre_money  SAFE and note shares come out of the pre-round holders, not the new investor, so their stake falls by more than the percent sold; a VC reads the cap table this way
+  Overall verdict                                                                 mismatch  mismatch if any check is; consistent if all are; not_checked with none
+```
+
+</details>
+
 ## Install
 
 **Claude Code** (recommended):
@@ -354,6 +407,7 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/ai-vc-ski
 | [`template/`](template/)                   | The starting point for a new skill.                                                                                                                                                                                                                                                    |
 | [`scripts/`](scripts/)                     | `validate_skills.py`, which checks every skill in CI.                                                                                                                                                                                                                                  |
 | [`docs/`](docs/)                           | [Install guide per client](docs/install.md), [how to write a skill](docs/writing-a-skill.md) and the [website](https://bwl1289.github.io/ai-vc-skills/)'s one page, `index.html`.                                                                                                      |
+| [`examples/`](examples/)                   | Inputs for the README's recording, as a command anyone can rerun.                                                                                                                                                                                                                      |
 | [`AGENTS.md`](AGENTS.md)                   | Instructions for AI coding agents working on this repository.                                                                                                                                                                                                                          |
 
 ## Contributing
