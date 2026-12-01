@@ -2,7 +2,8 @@
 
 A skill is a folder in `skills/` holding a `SKILL.md`: YAML frontmatter, then Markdown instructions the agent follows.
 Start from [`template/SKILL.md.template`](../template/SKILL.md.template), copied into the new folder as `SKILL.md`
-(CONTRIBUTING.md, "Adding a skill"); the template has its own name so installers never list it as a skill.
+(CONTRIBUTING.md, "Adding a skill"); the template has its own name because, as `template/SKILL.md`, the `npx skills add`
+installer listed it as a skill.
 
 ## Anatomy
 

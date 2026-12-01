@@ -29,8 +29,8 @@ its MCP server first, with its command as the fallback.
 - A skill never presents investment, legal or tax advice as fact, never speaks as a named investor or firm, and never
   sends a user's document anywhere.
 - Keep `SKILL.md` under 500 lines; move long reference material to files beside it and link them.
-- Name no file `SKILL.md` outside `skills/<name>/`: installers such as `npx skills add` and skill directories list every
-  such file as a skill (the validator checks).
+- Name no file `SKILL.md` outside `skills/<name>/`: `npx skills add` listed `template/SKILL.md` as a skill, and other
+  installers and skill directories may search the same way (the validator checks).
 - A new skill gets a row in the README's skills table (the validator checks) and a line in CHANGELOG.md.
 - A release bumps the plugin's, the marketplace's and the `equity_calculator` package's versions together
   (CONTRIBUTING.md, "Releasing"): where the plugin is loaded from one folder that is updated in place, uv serves its

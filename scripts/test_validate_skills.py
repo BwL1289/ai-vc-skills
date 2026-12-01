@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 import pytest
-from validate_skills import DESCRIPTION_MAX, ROOT, check_repository, main
+from validate_skills import DESCRIPTION_MAX, LOCAL_ONLY_DIRS, ROOT, check_repository, main
 
 _GOOD = "---\nname: {name}\ndescription: Does one thing. Use when asked.\n---\n\n# Body\n"
 
@@ -85,7 +85,8 @@ def test_a_skill_file_outside_a_skill_folder_is_named(tmp_path: Path, stray: str
     _, problems = check_repository(root)
 
     assert problems == [
-        f"{stray}: only skills/<folder>/SKILL.md may be named SKILL.md; installers list this as a skill"
+        f"{stray}: only skills/<folder>/SKILL.md may be named SKILL.md: installers can list this file as a skill; "
+        "rename it, or, if it is an installed copy, git-ignore its folder and add it to LOCAL_ONLY_DIRS"
     ]
 
 
@@ -95,7 +96,20 @@ def test_the_template_is_not_a_skill_file_and_local_folders_are_skipped(tmp_path
     (root / "template" / "SKILL.md.template").write_text(_GOOD.format(name="my-skill-name"), encoding="utf-8")
     (root / ".venv" / "lib" / "some-package").mkdir(parents=True)
     (root / ".venv" / "lib" / "some-package" / "SKILL.md").write_text(_GOOD.format(name="x"), encoding="utf-8")
+    # `npx skills add` run inside a checkout installs here.
+    (root / ".agents" / "skills" / "deal-math").mkdir(parents=True)
+    (root / ".agents" / "skills" / "deal-math" / "SKILL.md").write_text(
+        _GOOD.format(name="deal-math"), encoding="utf-8"
+    )
 
     assert check_repository(root) == (1, [])
     assert (ROOT / "template" / "SKILL.md.template").is_file()
     assert not (ROOT / "template" / "SKILL.md").exists()
+
+
+def test_the_installer_folder_the_validator_skips_is_git_ignored() -> None:
+    """Skipping .agents is only safe while git keeps it out of the repository, where the validator never looks."""
+    ignored = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+
+    assert ".agents" in LOCAL_ONLY_DIRS
+    assert "/.agents/" in ignored

@@ -10,8 +10,9 @@ All notable changes to this repository. Dates are UTC.
   `npx -y skills add BwL1289/ai-vc-skills` for the skills in any agent, `claude mcp add` for the calculator's MCP server
   in Claude Code, and the plugin's two terminal commands. The server line runs `uvx --python 3.12`: with no `--python`,
   uv chose the server's Python by its usual discovery, and where that found 3.11 it stopped with "No solution found"
-  (the package needs 3.12). The README's Install section, docs/install.md (a section for the skills installer, the
-  plugin's terminal commands) and the website's install panels give the same commands.
+  (the package needs 3.12). The README's Install section and docs/install.md (a section for the skills installer, the
+  plugin's terminal commands) give the same commands. The website's install panels add the skills installer's command
+  and the plugin's terminal commands; its server for other clients is still the pip install.
 - A live re-run of the `vc-deal-math` eval for Company DX on plugin 0.3.9 (Claude Code 2.1.331), recorded in its eval in
   place of the run on plugin 0.3.7, which the file now describes beside the 0.3.5 run: Pass, with shortfalls against the
   expected answer noted. Its session loaded `vc-deal-math` with its first tool call and never loaded the

@@ -8,9 +8,10 @@ many skills it checked. The rules:
 - ``description`` is at most 1,024 characters, and neither field contains ``<`` or ``>``;
 - the root README links every skill folder, so the skills table never falls behind;
 - ``.claude-plugin/plugin.json`` points its ``skills`` field at the skills folder;
-- no file named ``SKILL.md`` sits anywhere but ``skills/<folder>/SKILL.md``: installers such as ``npx skills add`` and
-  skill directories take every such file for a skill (the template once showed up as one), so the template is
-  ``template/SKILL.md.template``.
+- no file named ``SKILL.md`` sits anywhere but ``skills/<folder>/SKILL.md``: ``npx skills add`` listed the template as a
+  skill when it was ``template/SKILL.md``, and other installers and skill directories may search the same way, so the
+  template is ``template/SKILL.md.template``. Folders that never reach the published repository are skipped, among
+  them ``.agents/``, where ``npx skills add`` installs the skills when it runs inside a checkout (git ignores it).
 """
 
 from __future__ import annotations
@@ -27,8 +28,24 @@ NAME_MAX = 64
 DESCRIPTION_MAX = 1024
 FENCE = "---"
 SKILL_FILE = "SKILL.md"
-# Folders a clone may hold that never reach the published repository: git's own, virtual environments, caches, builds.
-LOCAL_ONLY_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", ".ruff_cache", "htmlcov"}
+# Folders a clone may hold that never reach the published repository: git's own, virtual environments, caches, builds,
+# and `.agents`, where `npx skills add` installs the skills when it runs inside a checkout. Git never tracks `.git`,
+# and .gitignore lists every other one.
+LOCAL_ONLY_DIRS = {
+    ".git",
+    ".venv",
+    "venv",
+    "node_modules",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "htmlcov",
+    ".agents",
+}
+STRAY_SKILL_FILE = (
+    "only skills/<folder>/SKILL.md may be named SKILL.md: installers can list this file as a skill; "
+    "rename it, or, if it is an installed copy, git-ignore its folder and add it to LOCAL_ONLY_DIRS"
+)
 
 
 def frontmatter(text: str) -> dict[str, str] | None:
@@ -104,7 +121,7 @@ def check_repository(root: Path) -> tuple[int, list[str]]:
         if skills_field not in ("./skills", "./skills/"):
             problems.append(f".claude-plugin/plugin.json: skills is {skills_field!r}, not './skills'")
     for path in stray_skill_files(root):
-        problems.append(f"{path}: only skills/<folder>/SKILL.md may be named SKILL.md; installers list this as a skill")
+        problems.append(f"{path}: {STRAY_SKILL_FILE}")
     return len(folders), problems
 
 
