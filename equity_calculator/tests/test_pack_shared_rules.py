@@ -795,7 +795,7 @@ def test_without_the_calculator_a_skill_gives_no_figure_in_its_place(name: str) 
 
 
 def test_the_template_carries_the_no_tool_sentence_and_puts_the_mcp_tool_first() -> None:
-    template = " ".join(line.strip() for line in (_ROOT / "template" / "SKILL.md").read_text().splitlines())
+    template = " ".join(line.strip() for line in (_ROOT / "template" / "SKILL.md.template").read_text().splitlines())
 
     assert _NO_TOOL in template
     assert "the MCP tool first, the command line only as the fallback" in template

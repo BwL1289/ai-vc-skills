@@ -10,6 +10,12 @@ The skills are Markdown instructions; the numbers come from the `equity_calculat
 ```
 
 On Claude Code 2.1.275 or later, one line does both: `/plugin install ai-vc-skills --marketplace BwL1289/ai-vc-skills`.
+From a terminal, the same two steps are:
+
+```
+claude plugin marketplace add BwL1289/ai-vc-skills
+claude plugin install ai-vc-skills@ai-vc-skills
+```
 
 The plugin adds every skill in `skills/` and the MCP server, which it starts with
 [`uvx`](https://docs.astral.sh/uv/getting-started/installation/); install uv first. Check it with `/mcp`: the server
@@ -17,13 +23,34 @@ The plugin adds every skill in `skills/` and the MCP server, which it starts wit
 
 ## Skills that load in pairs
 
-Every install below that uses the skills loads their folders by hand, so load every folder under `skills/`. Two skills
-read a file in another skill's folder, so the folders must sit side by side:
+Every install below that uses the skills loads their folders by hand or with the skills installer, so load every folder
+under `skills/`. Two skills read a file in another skill's folder, so the folders must sit side by side:
 
 - `vc-diligence-questions` reads `vc-partner-meeting`'s question bank, so load both folders.
 - `vc-prospective-investor-update` reads `vc-current-investor-update`'s metric rules file, so load both folders.
 
 When the other folder is missing, the skill says so in one line and names the folder to add.
+
+## Any agent, with the skills installer
+
+The [skills](https://www.npmjs.com/package/skills) installer (Node.js 22.20 or later) puts the skills in Claude Code,
+Codex, Cursor and many other agents:
+
+```
+npx -y skills add BwL1289/ai-vc-skills
+```
+
+It asks which skills to install and for which agents: take every skill, so both pairs above work. It installs into the
+current project, in `.agents/skills/` with links from the folders of agents that read their own, such as
+`.claude/skills/`; add `-g` to install for every project. It installs the skills only, not the calculator, so add the
+MCP server too. In Claude Code, with [uv](https://docs.astral.sh/uv/getting-started/installation/) installed:
+
+```
+claude mcp add equity_calculator -- uvx --python 3.12 --from "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator" equity_calculator_mcp
+```
+
+`--python 3.12` makes uv run the server on Python 3.12, downloading it if needed: uv starts a tool on the first Python
+it finds, and the package needs 3.12 or later. Other clients take the `mcpServers` entry below.
 
 ## Claude Desktop
 
@@ -53,9 +80,11 @@ When the other folder is missing, the skill says so in one line and names the fo
 
 Install the package as above, then add the same `mcpServers` entry to the client's MCP settings (Cursor:
 `~/.cursor/mcp.json`). Clients that read Agent Skills can load every folder under `skills/` from a copy of each folder
-in their skills directory, side by side, so each pair above works.
+in their skills directory, side by side, so each pair above works; the skills installer above makes those copies.
 
 ## Claude Code without the plugin
+
+The skills installer and `claude mcp add` above do this with uv. With pip instead:
 
 ```
 pip install "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"

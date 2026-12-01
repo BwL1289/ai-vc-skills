@@ -71,3 +71,31 @@ def test_no_skills_at_all_is_named(tmp_path: Path) -> None:
     (tmp_path / "README.md").write_text("", encoding="utf-8")
 
     assert check_repository(tmp_path) == (0, ["skills/: no skill folders"])
+
+
+@pytest.mark.parametrize(
+    "stray",
+    ["template/SKILL.md", "SKILL.md", "skills/deal-math/references/SKILL.md", "docs/examples/skill.md"],
+)
+def test_a_skill_file_outside_a_skill_folder_is_named(tmp_path: Path, stray: str) -> None:
+    root = _repo(tmp_path, {"deal-math": _GOOD.format(name="deal-math")})
+    (root / stray).parent.mkdir(parents=True, exist_ok=True)
+    (root / stray).write_text(_GOOD.format(name="my-skill-name"), encoding="utf-8")
+
+    _, problems = check_repository(root)
+
+    assert problems == [
+        f"{stray}: only skills/<folder>/SKILL.md may be named SKILL.md; installers list this as a skill"
+    ]
+
+
+def test_the_template_is_not_a_skill_file_and_local_folders_are_skipped(tmp_path: Path) -> None:
+    root = _repo(tmp_path, {"deal-math": _GOOD.format(name="deal-math")})
+    (root / "template").mkdir()
+    (root / "template" / "SKILL.md.template").write_text(_GOOD.format(name="my-skill-name"), encoding="utf-8")
+    (root / ".venv" / "lib" / "some-package").mkdir(parents=True)
+    (root / ".venv" / "lib" / "some-package" / "SKILL.md").write_text(_GOOD.format(name="x"), encoding="utf-8")
+
+    assert check_repository(root) == (1, [])
+    assert (ROOT / "template" / "SKILL.md.template").is_file()
+    assert not (ROOT / "template" / "SKILL.md").exists()
