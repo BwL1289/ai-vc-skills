@@ -6,6 +6,12 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.3.15 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the `vc-term-sheet-review` step 4 change for a capped class's baseline run, listed under Changed.
+- A sixth eval for `vc-term-sheet-review`, Company AV (made up, not yet run live): capped participation that stops at
+  its cap at a $70M exit and converts at $120M, an option pool topped up in the pre-money over granted options the
+  founder counts as exercised (so common comes from the `existing_holders` row and common's payout is not the
+  founders' alone), and a low exit between the preference and the post-money, with twelve calculator calls.
 - Plugin version 0.3.14 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the calculator's new `holder_groups` module, listed under Changed; no result it gives changes.
 - Plugin version 0.3.13 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
@@ -282,7 +288,7 @@ All notable changes to this repository. Dates are UTC.
   warrants) are quoted as not modelled. Lenses for the next round's lead, an acquirer, the team and control attack
   the sheet, a refute pass drops what the sheet answers, and the survivors become questions for the lawyer. It never
   says whether to sign and quotes no survey percentages. `vc-positioning`, `vc-deck-review` and `vc-deal-math` now
-  point to it. Five evals are in `evals/vc-term-sheet-review/`.
+  point to it. Six evals are in `evals/vc-term-sheet-review/`.
 - The `vc-current-investor-update` skill, in preview: a founder drafts or reviews the monthly or quarterly update to
   their current investors in one fixed shape (summary, the same metrics with the same definitions, highlights,
   lowlights, asks, cash and runway, next period, definitions). Every metric and every promise in the last update is tied
@@ -347,6 +353,8 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- `vc-term-sheet-review` step 4: the baseline run leaves `cap_multiple` out for a capped class, since the tool takes
+  a cap only with `capped`; read literally, "every other input the same" kept the cap, and the tool refused the call.
 - The calculator's cap-table helpers that `instrument_compare` kept private (round and exit terms with exact,
   fractional shares, the cap table by holder group, a round priced and settled, classes on a series' terms, one exit's
   exact payouts by group) now live in one shared module, `equity_calculator.holder_groups`, for the scenarios that
