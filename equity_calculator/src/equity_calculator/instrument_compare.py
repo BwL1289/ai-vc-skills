@@ -39,21 +39,30 @@ option, so each adds up to the exit. B - A is worked on the exact values and rou
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from decimal import Decimal
 from fractions import Fraction
 from typing import get_args
 
 from equity_calculator.assumptions_instrument_compare import instrument_compare_assumptions
-from equity_calculator.convertibles import Convertible, Priced, cap_price, convertibles, settle
-from equity_calculator.errors import RoundHasNoPrice
+from equity_calculator.convertibles import Convertible, Priced, cap_price, convertibles
 from equity_calculator.exact import ZERO, fraction, money_split, quantity
+from equity_calculator.holder_groups import (
+    HOLDER_GROUPS,
+    ExitShape,
+    GroupTable,
+    RoundShape,
+    SeriesClass,
+    converted_classes,
+    group_payouts,
+    series_class,
+    work_round,
+)
 from equity_calculator.interest import NoteInterest, note_interest
 from equity_calculator.round import conversion_row
-from equity_calculator.schemas.equity_common import EquityQuantity, PoolTiming
+from equity_calculator.schemas.equity_common import EquityQuantity
 from equity_calculator.schemas.equity_instrument_compare import (
-    STANDARD_MULTIPLE,
     CompareSummary,
     EarlyGroupPayout,
     ExitBeforeRoundComparison,
@@ -75,18 +84,13 @@ from equity_calculator.schemas.equity_instrument_compare import (
     NoteOwed,
     OwnershipSummary,
     PayoutSummary,
-    SeriesTerms,
     SummaryPoint,
     SummaryValue,
 )
-from equity_calculator.schemas.equity_round import ConversionRow, NoteTerms, SafeTerms
-from equity_calculator.schemas.equity_waterfall import Participation
-from equity_calculator.waterfall import conversion_profile, default_pass_limit, split_exit
+from equity_calculator.schemas.equity_round import NoteTerms, SafeTerms
 
 __all__ = ["NOTE_EXIT_REFUSALS", "compute_instrument_compare", "option_b_note"]
 
-_GROUPS: tuple[HolderGroup, ...] = get_args(HolderGroup)
-_STANDARD_RANK = 1
 _FIRST_INDEX = 1
 # The waterfall's search bound is one pass more than the classes (``waterfall.default_pass_limit``).
 _EXTRA_PASSES = 1
@@ -107,75 +111,6 @@ NOTE_EXIT_REFUSALS: dict[NoteExitRefusal, str] = {
     "no change-of-control term was given, and what it is paid at a sale before any priced round is in its own terms "
     "(for example a multiple of its principal), so give that term",
 }
-
-
-@dataclass(frozen=True)
-class RoundShape:
-    """One priced round's terms with exact share counts: what ``convertibles.RoundTerms`` reads."""
-
-    fully_diluted_shares: Fraction
-    unissued_pool_shares: Fraction
-    pre_money: Decimal
-    investment: Decimal
-    target_pool_percent: Decimal
-    pool_timing: PoolTiming
-    instruments: tuple[SafeTerms | NoteTerms, ...]
-
-
-@dataclass(frozen=True)
-class SeriesClass:
-    """One preferred class after a round, with exact shares: what ``waterfall.ClassTerms`` reads, and its group."""
-
-    group: HolderGroup
-    shares: Fraction
-    invested: Fraction
-    preference_multiple: Decimal
-    rank: int
-    participation: Participation
-    cap_multiple: Decimal | None
-
-
-@dataclass(frozen=True)
-class ExitShape:
-    """One exit of one option's cap table: what ``waterfall.ExitTerms`` reads (exact: what a note leaves of a sale)."""
-
-    exit_amount: Decimal | Fraction
-    common_shares: Fraction
-    classes: tuple[SeriesClass, ...]
-
-
-@dataclass(frozen=True)
-class _Table:
-    """One option's cap table at one point: the common holders' shares, the preferred classes and, with no next round,
-    option B's note converted into shares at its maturity or at a sale (``note_common``, the new money's)."""
-
-    founders: Fraction
-    team: Fraction
-    pool: Fraction
-    classes: tuple[SeriesClass, ...]
-    note_common: Fraction = ZERO
-
-    def shares(self) -> dict[HolderGroup, Fraction]:
-        by_group = dict.fromkeys(_GROUPS, ZERO)
-        by_group["founders"] = self.founders
-        by_group["team"] = self.team
-        by_group["option_pool"] = self.pool
-        by_group["new_money"] = self.note_common
-        for item in self.classes:
-            by_group[item.group] += item.shares
-        return by_group
-
-    def total(self) -> Fraction:
-        return sum(self.shares().values(), ZERO)
-
-
-@dataclass(frozen=True)
-class _Worked:
-    """One round priced and settled: its price and new shares, each instrument and the row it converted to."""
-
-    priced: Priced
-    items: tuple[Convertible, ...]
-    rows: tuple[ConversionRow, ...]
 
 
 def _months_to_conversion(inputs: InstrumentCompareInput) -> int:
@@ -211,45 +146,12 @@ def _older(item: SafeTerms | NoteTerms, months: int) -> SafeTerms | NoteTerms:
     return NoteTerms.model_validate({**item.model_dump(), "months_outstanding": item.months_outstanding + months})
 
 
-def _work(shape: RoundShape, label: str) -> _Worked:
-    """``shape`` priced and settled by the round code; a round with no price is refused naming ``label``."""
-    items = convertibles(shape)
-    try:
-        settled = settle(shape, items)
-    except RoundHasNoPrice as error:
-        raise RoundHasNoPrice(f"{label}: {error}") from None
-    fully_diluted = fraction(shape.fully_diluted_shares)
-    rows = tuple(
-        conversion_row(item, capped, settled.priced, fully_diluted)
-        for item, capped in zip(items, settled.on_cap, strict=True)
-    )
-    return _Worked(settled.priced, items, rows)
-
-
-def _series(group: HolderGroup, shares: Fraction, invested: Fraction, terms: SeriesTerms) -> SeriesClass:
-    """A class of ``shares`` on a new series' ``terms``, owed its multiple of ``invested``."""
-    rank = _STANDARD_RANK if terms.rank is None else terms.rank
-    if terms.standard:
-        return SeriesClass(group, shares, invested, STANDARD_MULTIPLE, rank, "none", None)
-    if terms.preference_multiple is None or terms.participation is None:
-        raise ValueError("a series gives standard, or preference_multiple and participation (SeriesTerms checks this)")
-
-    return SeriesClass(
-        group, shares, invested, terms.preference_multiple, rank, terms.participation, terms.cap_multiple
-    )
-
-
-def _converted(worked: _Worked, items: Iterable[int], group: HolderGroup, terms: SeriesTerms) -> list[SeriesClass]:
-    """The instruments at ``items`` (0-based) as classes on ``terms``, each owed its multiple of what converted."""
-    return [_series(group, worked.rows[index].shares.exact, worked.items[index].converting, terms) for index in items]
-
-
-def _stakes(priced: _Table, note: _Table) -> tuple[GroupStake, ...]:
+def _stakes(priced: GroupTable, note: GroupTable) -> tuple[GroupStake, ...]:
     """Each group either option gives shares to: its shares and ownership both ways, and the ownership B - A."""
     priced_shares, note_shares = priced.shares(), note.shares()
     priced_total, note_total = priced.total(), note.total()
     stakes = []
-    for group in _GROUPS:
+    for group in HOLDER_GROUPS:
         if priced_shares[group] == ZERO and note_shares[group] == ZERO:
             continue
         priced_part = priced_shares[group] / priced_total
@@ -267,28 +169,12 @@ def _stakes(priced: _Table, note: _Table) -> tuple[GroupStake, ...]:
     return tuple(stakes)
 
 
-def _payouts(
-    table: _Table, exit_amount: Decimal | Fraction, pool_takes_part: bool
-) -> tuple[dict[HolderGroup, Fraction], Fraction]:
-    """Each group's exact payout from the waterfall at ``exit_amount``, and the preferences paid in all."""
-    pool = table.pool if pool_takes_part else ZERO
-    shape = ExitShape(exit_amount, table.founders + table.team + pool + table.note_common, table.classes)
-    converts, _ = conversion_profile(shape, default_pass_limit(shape))
-    split = split_exit(shape, converts)
-    paid = dict.fromkeys(_GROUPS, ZERO)
-    paid["founders"] = table.founders * split.price
-    paid["team"] = table.team * split.price
-    paid["option_pool"] = pool * split.price
-    paid["new_money"] = table.note_common * split.price
-    for index, item in enumerate(table.classes):
-        paid[item.group] += split.payout(index)
-    return paid, sum(split.paid, ZERO)
-
-
-def _exit(priced: _Table, note: _Table, groups: Sequence[HolderGroup], amount: Decimal, pool: bool) -> ExitComparison:
+def _exit(
+    priced: GroupTable, note: GroupTable, groups: Sequence[HolderGroup], amount: Decimal, pool: bool
+) -> ExitComparison:
     """One exit both ways: each group's payout, cents by largest remainder within each option, and B - A."""
-    priced_paid, priced_preferences = _payouts(priced, amount, pool)
-    note_paid, note_preferences = _payouts(note, amount, pool)
+    priced_paid, priced_preferences = group_payouts(priced, amount, pool)
+    note_paid, note_preferences = group_payouts(note, amount, pool)
     priced_money = money_split([priced_paid[group] for group in groups])
     note_money = money_split([note_paid[group] for group in groups])
     payouts = tuple(
@@ -320,38 +206,38 @@ class _RoundPair:
 
     comparison: NextRoundComparison
     note_shape: RoundShape
-    priced_after: _Table
-    note_after: _Table
+    priced_after: GroupTable
+    note_after: GroupTable
 
 
 def _next_round(
-    inputs: InstrumentCompareInput, index: int, round_terms: NextRound, priced_now: _Table, fully_diluted: Fraction
+    inputs: InstrumentCompareInput, index: int, round_terms: NextRound, priced_now: GroupTable, fully_diluted: Fraction
 ) -> _RoundPair:
     """Next round ``index`` (from 1) both ways and its exits."""
     common = (round_terms.pre_money, round_terms.investment, round_terms.target_pool_percent, round_terms.pool_timing)
-    priced = _work(RoundShape(priced_now.total(), priced_now.pool, *common, ()), f"next round {index}, option A")
+    priced = work_round(RoundShape(priced_now.total(), priced_now.pool, *common, ()), f"next round {index}, option A")
     existing = tuple(_older(item, _months_to_conversion(inputs)) for item in inputs.existing_instruments)
     unissued = fraction(inputs.unissued_pool_shares)
     note_shape = RoundShape(fully_diluted, unissued, *common, (*existing, option_b_note(inputs)))
-    note = _work(note_shape, f"next round {index}, option B")
+    note = work_round(note_shape, f"next round {index}, option B")
     series = round_terms.preference
     raised = fraction(round_terms.investment)
-    priced_after = _Table(
+    priced_after = GroupTable(
         priced_now.founders,
         priced_now.team,
         priced_now.pool + priced.priced.new_pool,
-        (*priced_now.classes, _series("next_round_investors", priced.priced.investor_shares, raised, series)),
+        (*priced_now.classes, series_class("next_round_investors", priced.priced.investor_shares, raised, series)),
     )
     note_index = len(existing)
-    note_after = _Table(
+    note_after = GroupTable(
         priced_now.founders,
         priced_now.team,
         unissued + note.priced.new_pool,
         (
             *_existing_series(inputs),
-            *_converted(note, range(note_index), "existing_investors", series),
-            *_converted(note, (note_index,), "new_money", series),
-            _series("next_round_investors", note.priced.investor_shares, raised, series),
+            *converted_classes(note, range(note_index), "existing_investors", series),
+            *converted_classes(note, (note_index,), "new_money", series),
+            series_class("next_round_investors", note.priced.investor_shares, raised, series),
         ),
     )
     stakes = _stakes(priced_after, note_after)
@@ -438,7 +324,7 @@ def _maturity_price(inputs: InstrumentCompareInput, fully_diluted: Fraction) -> 
 
 
 def _maturity(
-    inputs: InstrumentCompareInput, priced_now: _Table, note_now: _Table, fully_diluted: Fraction
+    inputs: InstrumentCompareInput, priced_now: GroupTable, note_now: GroupTable, fully_diluted: Fraction
 ) -> tuple[MaturityOutcome | None, NoteInterest | None]:
     """The note at its maturity (``None`` with no maturity given), and its interest when it converts there."""
     months = inputs.note_maturity_months
@@ -512,20 +398,20 @@ def _sale_refusal(inputs: InstrumentCompareInput, sale: _NoteSale | None) -> Not
 
 
 def _sale_payouts(
-    note_now: _Table, amount: Decimal, pool: bool, sale: _NoteSale
+    note_now: GroupTable, amount: Decimal, pool: bool, sale: _NoteSale
 ) -> tuple[dict[HolderGroup, Fraction], Fraction]:
     """Option B at a sale: the note's common shares share it, or its claim is paid first and the rest is split."""
     if sale.rule == "converts_at_cap":
-        return _payouts(replace(note_now, note_common=sale.shares), amount, pool)
+        return group_payouts(replace(note_now, note_common=sale.shares), amount, pool)
 
     take = min(sale.claim, fraction(amount))
-    paid, preferences = _payouts(note_now, fraction(amount) - take, pool)
+    paid, preferences = group_payouts(note_now, fraction(amount) - take, pool)
     paid["new_money"] += take
     return paid, preferences
 
 
 def _exit_before_round(
-    tables: tuple[_Table, _Table],
+    tables: tuple[GroupTable, GroupTable],
     groups: Sequence[HolderGroup],
     amount: Decimal,
     pool: bool,
@@ -533,7 +419,7 @@ def _exit_before_round(
 ) -> ExitBeforeRoundComparison:
     """One sale before any priced round both ways (B only when ``sale`` is its term, not a refusal), and B - A."""
     priced_now, note_now = tables
-    priced_paid, priced_preferences = _payouts(priced_now, amount, pool)
+    priced_paid, priced_preferences = group_payouts(priced_now, amount, pool)
     priced_money = money_split([priced_paid[group] for group in groups])
     exit_amount = quantity("money", fraction(amount))
     if isinstance(sale, str):
@@ -626,7 +512,7 @@ def _summary(
 
 def _no_round(
     inputs: InstrumentCompareInput,
-    tables: tuple[_Table, _Table],
+    tables: tuple[GroupTable, GroupTable],
     groups: Sequence[HolderGroup],
     today_shape: RoundShape,
     priced: Priced,
@@ -734,19 +620,19 @@ def compute_instrument_compare(inputs: InstrumentCompareInput) -> InstrumentComp
         inputs.priced_pool_timing,
         inputs.existing_instruments,
     )
-    today = _work(today_shape, "option A's round today")
+    today = work_round(today_shape, "option A's round today")
     terms = inputs.priced_preference
-    priced_now = _Table(
+    priced_now = GroupTable(
         founders,
         team,
         unissued + today.priced.new_pool,
         (
             *series_now,
-            *_converted(today, range(len(today.items)), "existing_investors", terms),
-            _series("new_money", today.priced.investor_shares, fraction(inputs.investment), terms),
+            *converted_classes(today, range(len(today.items)), "existing_investors", terms),
+            series_class("new_money", today.priced.investor_shares, fraction(inputs.investment), terms),
         ),
     )
-    note_now = _Table(founders, team, unissued, series_now)
+    note_now = GroupTable(founders, team, unissued, series_now)
     stakes_now = _stakes(priced_now, note_now)
     # A note's cap price is its pre-money cap over today's FD (the round code's), the same in every next round and at a
     # sale.

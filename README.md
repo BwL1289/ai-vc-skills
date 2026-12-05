@@ -1,14 +1,5 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img alt="AI VC skills: exact equity math and skeptical reviews of your raise" src="assets/banner-light.svg" width="100%"></picture></p>
 
-```
-# Any agent (Claude Code, Codex, Cursor and more): the 21 skills
-npx -y skills add BwL1289/ai-vc-skills
-# Claude Code: the calculator's MCP server, where every number comes from (needs uv; other clients: docs/install.md)
-claude mcp add equity_calculator -- uvx --python 3.12 --from "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator" equity_calculator_mcp
-# Or, in Claude Code, the plugin: the skills and the server together
-claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-vc-skills@ai-vc-skills
-```
-
 <p align="center">
   <a href="https://github.com/BwL1289/ai-vc-skills/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/BwL1289/ai-vc-skills/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3fb950"></a>
@@ -126,32 +117,24 @@ note shares, $12,000,000.00 in all. The recording keeps the rows below (`grep`) 
 
 ## Install
 
-**Claude Code** (recommended):
-
 ```
-/plugin marketplace add BwL1289/ai-vc-skills
-/plugin install ai-vc-skills@ai-vc-skills
-```
-
-That adds every skill and the calculator's MCP server, which starts with [`uv`](https://docs.astral.sh/uv/)'s `uvx`
-(install uv first). Ask your first question in a new session. From a terminal, the same two steps are
-`claude plugin marketplace add BwL1289/ai-vc-skills` and `claude plugin install ai-vc-skills@ai-vc-skills`.
-
-**Any agent, with the [skills](https://www.npmjs.com/package/skills) installer** (Claude Code, Codex, Cursor and more):
-
-```
+# Pick one route: the first two commands, or the plugin line below them
+# Any agent (Claude Code, Codex, Cursor and more): every skill
 npx -y skills add BwL1289/ai-vc-skills
-```
-
-It asks which skills to install and for which agents: take every skill, since two of them read a file in another
-skill's folder (below). It installs the skill folders side by side, but not the calculator, so add its MCP server too;
-in Claude Code (install uv first):
-
-```
+# Claude Code: the calculator's MCP server, where every number comes from (needs uv; other clients: docs/install.md)
 claude mcp add equity_calculator -- uvx --python 3.12 --from "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator" equity_calculator_mcp
+# Or, in Claude Code (recommended), the plugin: the skills and the server together
+claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-vc-skills@ai-vc-skills
 ```
 
-Other clients add the server as under "Claude Desktop, Cursor and other MCP clients" below.
+- **The [skills](https://www.npmjs.com/package/skills) installer** asks which skills to install and for which agents:
+  take every skill, since two of them read a file in another skill's folder (below). It installs the skill folders
+  side by side, but not the calculator, so add its MCP server too: the `claude mcp add` line above in Claude Code
+  (install uv first), or as under "Claude Desktop, Cursor and other MCP clients" below in other clients.
+- **The plugin** (Claude Code, recommended) adds every skill and the calculator's MCP server, which starts with
+  [`uv`](https://docs.astral.sh/uv/)'s `uvx` (install uv first). Ask your first question in a new session. Inside a
+  session the same two steps are `/plugin marketplace add BwL1289/ai-vc-skills` and
+  `/plugin install ai-vc-skills@ai-vc-skills`.
 
 <details>
 <summary><b>Claude Desktop, Cursor and other MCP clients</b></summary>

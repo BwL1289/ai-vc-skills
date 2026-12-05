@@ -37,6 +37,9 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
   - ``market_sizing`` — a market built bottom-up: TAM, SAM and SOM per segment, a top-down cross-check, the checks,
     each sensitivity row and its exact break-even value;
   - ``assumptions_market_sizing`` — the market size's labelled assumptions (two YC pages quoted, the rest unverified);
+  - ``holder_groups`` — a cap table by holder group with exact, often fractional, shares: a round priced and settled
+    on it, preferred classes on a new series' terms, and each group's exact payout at an exit, through the round and
+    waterfall code;
   - ``instrument_compare`` — a priced round now beside a convertible note now: ownership after today and after each
     next round, and each exit's payouts, with B - A, worked through the round and waterfall code;
   - ``assumptions_instrument_compare`` — the comparison's labelled assumptions (the round's and the waterfall's rows
