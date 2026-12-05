@@ -208,7 +208,8 @@ the labels given in parentheses.
      where the investor converts).
    - When the sheet's preference differs from the baseline (a multiple above 1x, or any participation), run each exit
      a second time with the new series at `preference_multiple` 1 and `participation` `none`, every other input the
-     same, as the baseline column. Run no other what-if unless the founder asks.
+     same and `cap_multiple` left out (the tool takes a cap only with `capped`), as the baseline column. Run no other
+     what-if unless the founder asks.
    - Read each result: every row's `converts` (true: it converts; false: it stays), its `payout`, and
      `common_payout` ("Common stock's payout"). When the founders hold every common share that takes part, the
      common payout is the founders' payout; otherwise give the common payout and its per-share part and say "not

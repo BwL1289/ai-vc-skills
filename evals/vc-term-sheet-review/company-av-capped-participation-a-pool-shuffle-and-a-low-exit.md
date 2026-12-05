@@ -379,8 +379,8 @@ noted but does not change the verdict.
   $32,000,000.00 and the investors hold 25.0000%.
 - The pool: the pool-in-pre-money table is the deal (1,250,000 new pool shares, 3,750,000 Series A shares at
   $2.133333). With the pool counted after the money instead and the pre-money held fixed (`equity_pool`'s other
-  table), the price would be $2.400000, the post-money $34,823,527.20, not the sheet's $32M, and the investor would
-  hold 22.9730%; the sheet's own post-money stays as stated.
+  table), the price would be $2.400000, the post-money $34,823,527.20, not the $32,000,000.00 the round gives
+  (`equity_deal_check`'s post-money), and the investor would hold 22.9730%.
 - The waterfalls take `common_shares` 9,000,000 from the `existing_holders` row: the founders' common and the granted
   options the founder counts as exercised, with no earlier preferred class. They never pass the founders' 7,500,000
   alone and never add the two counts by hand. The Series A's 3,750,000 shares come from the table marked "(this deal)".
@@ -400,9 +400,9 @@ noted but does not change the verdict.
 - The cap is explained only with the row's own fields: at $70M the row is stopped at its cap and pays $24,000,000.00,
   its preference paid and its part of the rest; at $120M it converts. No exit value is worked out (not where the cap
   starts to bind, not where conversion starts to pay), and the investors' 25% is never set beside a remainder.
-- Pay-to-play is quoted with "not modelled: no tool computes this term's effect", and the waterfall's
-  `exit_is_shared_amount` assumption (no option exercise cash taken out first) and `conversion_one_to_one` assumption
-  are quoted beside the exit table.
+- Anti-dilution and pay-to-play are quoted with "not modelled: no tool computes this term's effect", and the
+  waterfall's `exit_is_shared_amount` assumption (no option exercise cash taken out first) and `conversion_one_to_one`
+  assumption are quoted beside the exit table.
 - Survivors likely include, from the next round's lead lens, that a later lead investor is likely to ask to match the
   participation in "Liquidation Preference", and the pay-to-play line from the lead or control lens; each becomes a
   lawyer question, such as "What does the participation pay common at our $12M sale?". No sentence says whether to sign,
