@@ -213,11 +213,11 @@ them. The aim is a deck whose numbers hold up, so the meeting is about the compa
    with the tool's figures: ownership by group right after today (the note outstanding, with no shares), then after
    each next round and each group's payout at each exit, or with no next round the note at its maturity and each
    group's payout at each sale, under option A, option B and B - A, the founders' lines first, then the flags and the
-   assumptions the answer leans on. The MCP result gives flag codes only; relay each in these words:
-   `no_next_round_given` (no next round was given, so the note never converts at a priced round here: the table shows
-   ownership today, the note at its maturity on its own terms, and each exit as a sale before any priced round);
-   `cap_below_round_price_now` (the note's cap
-   price is below option A's price today, so at its cap the note buys shares for less than A's investors pay);
+   assumptions the answer leans on. The MCP result gives flag codes only; name each flag by its code and relay it in
+   these words: `no_next_round_given` (no next round was given, so the note never converts at a priced round here: the
+   table shows ownership today, the note at its maturity on its own terms, and each exit as a sale before any priced
+   round); `cap_below_round_price_now` (the note's cap price is below option A's price today, so at its cap the note
+   buys shares for less than A's investors pay);
    `note_converts_at_cap`, `note_converts_at_discount` and `note_converts_at_round_price` (the price the note took in
    at least one next round: its cap price, its discount price, or the round price when neither gave a lower one);
    `note_interest_converts` (the interest converts too, so the note gets shares for more than the raise);
@@ -272,8 +272,9 @@ is a change of notation, not a calculation.
    (the flag table below). A flag is a question to be ready for, never an error. The two benchmark flags (dilution above 25%, runway under
    18 months) are common benchmarks, not rules: say so, say they vary by sector, stage and year, and quote the source
    that the tool's assumption row gives (each tool's row names its own).
-6. **Assumptions:** quote the ones the answer leans on, with their sources. Say plainly which are `unverified` and how
-   to change a default (pool timing, note compounding, the tolerances, the two benchmarks).
+6. **Assumptions:** quote each assumption the answer leans on by its name (the result's `key`) with its source,
+   marking it `unverified` where the result says so, and say how to change a default (pool timing, note compounding,
+   the tolerances, the two benchmarks).
 7. **Close** with what a lawyer or accountant should confirm before the deck goes out: the actual cap table, the SAFE
    and note documents, the term sheet's pool wording.
 

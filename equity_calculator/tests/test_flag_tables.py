@@ -192,6 +192,7 @@ def test_every_scenario_that_returns_flags_has_a_full_table_in_some_skill() -> N
 
     assert full == set(_FLAGS) - {"instrument_compare"}
     # instrument_compare's codes are explained in the deal-math skill's step 7, one by one in its own prose, where
-    # that skill's own test checks each.
+    # that skill's own test checks each; the calculator skill carries the same prose word for word, which the pack
+    # test keeps identical.
     step = (_SKILLS / "vc-deal-math" / "SKILL.md").read_text(encoding="utf-8")
     assert [code for code in sorted(_FLAGS["instrument_compare"]) if f"`{code}`" not in step] == []
