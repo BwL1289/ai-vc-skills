@@ -18,6 +18,14 @@ here each helper is checked on its own against Company HG, made up and worked by
   = $12M × 7/8 / 9M = 7/6, Company Capitalization 9M / (7/8) = 72M/7, the investors' shares $3M / (7/6) = 18M/7. The
   SAFE's cap price 8M / (72M/7) = 7/9 is under 7/6, so it converts on its cap: $1M / (7/9) = 9M/7 shares (1/8 of the
   capitalization).
+- The same round with two post-money SAFEs, $1M capped at $8M and $0.5M capped at $4M: sigma = 1/8 + 1/8 = 1/4, price
+  = $12M × 3/4 / 9M = 1, capitalization 9M / (3/4) = 12M. The first's cap price is 8M / 12M = 2/3 and the second's
+  4M / 12M = 1/3, both under 1, so each converts on its cap to 1.5M shares ($1M / (2/3) and $0.5M / (1/3)).
+- The table with a participating class (1x, full) at $10M: the class takes its $4M, and the $6M left is $0.60 a share
+  over all 10M shares: founders $3.6M, team and pool $600,000 each, the class $4M + $1.2M = $5.2M. Capped at 2x ($8M)
+  the class's $5.2M is under the cap, so the payouts are the same. Capped at 2x at $50M, participating would give it
+  $4M + $46M × 2M / 10M = $13.2M, over its $8M cap, and converting gives 2M × $50M / 10M = $10M, so it converts:
+  founders $30M, team and pool $5M each, the class $10M, no preference paid.
 - A round on FD 25M/3 (fractional) with no instruments: $10M pre-money gives a price of 10M / (25M/3) = 6/5, and $2.5M
   buys 25M/12 shares.
 """
@@ -44,6 +52,7 @@ from equity_calculator.holder_groups import (
 )
 from equity_calculator.schemas.equity_instrument_compare import HolderGroup, SeriesTerms
 from equity_calculator.schemas.equity_round import SafeTerms
+from equity_calculator.schemas.equity_waterfall import Participation
 
 _M = 1_000_000
 _STANDARD = SeriesTerms.model_validate({"standard": True})
@@ -104,7 +113,7 @@ def test_a_table_counts_each_group_and_adds_each_class_to_its_own() -> None:
     ],
 )
 def test_a_series_class_takes_its_terms_and_rank_one_when_none_is_given(
-    terms: dict[str, object], multiple: Decimal, rank: int, participation: str, cap: Decimal | None
+    terms: dict[str, object], multiple: Decimal, rank: int, participation: Participation, cap: Decimal | None
 ) -> None:
     item = series_class("next_round_investors", Fraction(7, 3), Fraction(11), SeriesTerms.model_validate(terms))
 
@@ -151,6 +160,30 @@ def test_a_capped_safe_converts_and_becomes_a_class_on_the_series_terms() -> Non
     ]
 
 
+def test_two_safes_become_classes_in_the_order_their_indexes_are_given() -> None:
+    first = SafeTerms.model_validate({"purchase_amount": "1000000", "valuation_cap": "8000000"})
+    second = SafeTerms.model_validate({"purchase_amount": "500000", "valuation_cap": "4000000"})
+    shape = RoundShape(
+        Fraction(9 * _M), _NO_SHARES, Decimal(12 * _M), Decimal(3 * _M), Decimal(0), "pre_money", (first, second)
+    )
+    terms = SeriesTerms.model_validate({"preference_multiple": "2", "participation": "capped", "cap_multiple": "3"})
+
+    worked = work_round(shape, "Company HG's round")
+
+    assert worked.priced.price == 1
+    assert worked.priced.capitalization == 12 * _M
+    assert worked.priced.investor_shares == 3 * _M
+    assert [(row.basis, row.conversion_price.exact, row.shares.exact) for row in worked.rows] == [
+        ("cap", Fraction(2, 3), Fraction(3 * _M, 2)),
+        ("cap", Fraction(1, 3), Fraction(3 * _M, 2)),
+    ]
+    assert converted_classes(worked, (1, 0), "new_money", terms) == [
+        SeriesClass("new_money", Fraction(3 * _M, 2), Fraction(_M, 2), Decimal(2), 1, "capped", Decimal(3)),
+        SeriesClass("new_money", Fraction(3 * _M, 2), Fraction(1 * _M), Decimal(2), 1, "capped", Decimal(3)),
+    ]
+    assert converted_classes(worked, (), "new_money", terms) == []
+
+
 def test_a_round_with_no_price_is_refused_naming_its_label() -> None:
     safe = SafeTerms.model_validate({"purchase_amount": "12000000", "discount_percent": "20"})
     shape = RoundShape(
@@ -189,6 +222,48 @@ def test_an_exit_pays_each_group_exactly_through_the_waterfall(
         "founders": founders,
         "team": team,
         "option_pool": pool,
+        "existing_investors": 0,
+        "new_money": class_paid,
+        "next_round_investors": 0,
+    }
+    assert preferences_paid == preferences
+    assert sum(paid.values()) == exit_amount
+
+
+@pytest.mark.parametrize(
+    ("terms", "exit_amount", "founders", "team_and_pool", "class_paid", "preferences"),
+    [
+        ({"preference_multiple": "1", "participation": "full"}, 10 * _M, 3_600_000, 600_000, 5_200_000, 4 * _M),
+        (
+            {"preference_multiple": "1", "participation": "capped", "cap_multiple": "2"},
+            10 * _M,
+            3_600_000,
+            600_000,
+            5_200_000,
+            4 * _M,
+        ),
+        (
+            {"preference_multiple": "1", "participation": "capped", "cap_multiple": "2"},
+            50 * _M,
+            30 * _M,
+            5 * _M,
+            10 * _M,
+            0,
+        ),
+    ],
+)
+def test_a_participating_class_takes_its_preference_and_its_share_of_the_rest(
+    terms: dict[str, object], exit_amount: int, founders: int, team_and_pool: int, class_paid: int, preferences: int
+) -> None:
+    money = series_class("new_money", Fraction(2 * _M), Fraction(4 * _M), SeriesTerms.model_validate(terms))
+    table = GroupTable(Fraction(6 * _M), Fraction(1 * _M), Fraction(1 * _M), (money,))
+
+    paid, preferences_paid = group_payouts(table, Decimal(exit_amount), True)
+
+    assert paid == {
+        "founders": founders,
+        "team": team_and_pool,
+        "option_pool": team_and_pool,
         "existing_investors": 0,
         "new_money": class_paid,
         "next_round_investors": 0,
