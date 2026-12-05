@@ -442,7 +442,7 @@ def test_a_founder_who_expects_no_next_round_is_asked_for_the_note_s_own_maturit
     # The later rewording of step 7 and Answering, made to land what the run missed, is named, and so is its being
     # untested: the record never says the step 7 the run read is today's.
     assert (
-        "Later changes, made after plugin 0.3.11, reword step 7 to name each flag by its code and relay it in its"
+        "Later changes, made after plugin 0.3.12, reword step 7 to name each flag by its code and relay it in its"
         ' words, and the "Answering" section to quote each assumption by its name (the result\'s `key`), marked'
         " `unverified` where the result says so"
     ) in verdict
