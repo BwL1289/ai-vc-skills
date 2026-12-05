@@ -118,22 +118,23 @@ note shares, $12,000,000.00 in all. The recording keeps the rows below (`grep`) 
 ## Install
 
 ```
+# Pick one route: the first two commands, or the plugin line below them
 # Any agent (Claude Code, Codex, Cursor and more): every skill
 npx -y skills add BwL1289/ai-vc-skills
 # Claude Code: the calculator's MCP server, where every number comes from (needs uv; other clients: docs/install.md)
 claude mcp add equity_calculator -- uvx --python 3.12 --from "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator" equity_calculator_mcp
-# Or, in Claude Code, the plugin: the skills and the server together
+# Or, in Claude Code (recommended), the plugin: the skills and the server together
 claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-vc-skills@ai-vc-skills
 ```
 
-- **The plugin** (Claude Code) adds every skill and the calculator's MCP server, which starts with
-  [`uv`](https://docs.astral.sh/uv/)'s `uvx` (install uv first). Ask your first question in a new session. Inside a
-  session the same two steps are `/plugin marketplace add BwL1289/ai-vc-skills` and
-  `/plugin install ai-vc-skills@ai-vc-skills`.
 - **The [skills](https://www.npmjs.com/package/skills) installer** asks which skills to install and for which agents:
   take every skill, since two of them read a file in another skill's folder (below). It installs the skill folders
   side by side, but not the calculator, so add its MCP server too: the `claude mcp add` line above in Claude Code
   (install uv first), or as under "Claude Desktop, Cursor and other MCP clients" below in other clients.
+- **The plugin** (Claude Code, recommended) adds every skill and the calculator's MCP server, which starts with
+  [`uv`](https://docs.astral.sh/uv/)'s `uvx` (install uv first). Ask your first question in a new session. Inside a
+  session the same two steps are `/plugin marketplace add BwL1289/ai-vc-skills` and
+  `/plugin install ai-vc-skills@ai-vc-skills`.
 
 <details>
 <summary><b>Claude Desktop, Cursor and other MCP clients</b></summary>
