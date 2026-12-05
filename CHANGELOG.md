@@ -6,6 +6,8 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.3.14 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the calculator's new `holder_groups` module, listed under Changed; no result it gives changes.
 - Plugin version 0.3.13 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-deal-math` step 7 and "Answering" rewording and the flag meanings the `equity-calculator` skill now
   carries, listed under Changed. The Company DX eval's record names 0.3.13 for them.
@@ -345,6 +347,10 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The calculator's cap-table helpers that `instrument_compare` kept private (round and exit terms with exact,
+  fractional shares, the cap table by holder group, a round priced and settled, classes on a series' terms, one exit's
+  exact payouts by group) now live in one shared module, `equity_calculator.holder_groups`, for the scenarios that
+  come next. No result changes: every `instrument_compare` output is byte-identical.
 - `vc-deal-math`'s step 7 now asks to name each `instrument_compare` flag by its code and relay it in step 7's words
   (it said "relay each in these words"), and its "Answering" section asks to quote each assumption the answer leans on
   by its name (the result's `key`) with its source, marked `unverified` where the result says so. These are the words
