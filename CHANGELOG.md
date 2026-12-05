@@ -6,6 +6,9 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.3.13 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the `vc-deal-math` step 7 and "Answering" rewording and the flag meanings the `equity-calculator` skill now
+  carries, listed under Changed. The Company DX eval's record names 0.3.13 for them.
 - Plugin version 0.3.12 (the plugin's, the marketplace's and the `equity_calculator` package's), for the README change
   listed under Changed; nothing an installed copy runs changed.
 - Install commands in the README's first ten lines, where skill indexes look for them:
@@ -342,10 +345,27 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- `vc-deal-math`'s step 7 now asks to name each `instrument_compare` flag by its code and relay it in step 7's words
+  (it said "relay each in these words"), and its "Answering" section asks to quote each assumption the answer leans on
+  by its name (the result's `key`) with its source, marked `unverified` where the result says so. These are the words
+  the `equity-calculator` skill's fallback copy of step 7's rules already used, so that copy is no longer stricter than
+  step 7. The Company DX run on plugin 0.3.9 named no flag by its code and marked no assumption `unverified`; no live
+  run has exercised the new wording.
+- `equity-calculator` carries `instrument_compare`'s flag meanings itself, in a new section ("What each
+  `instrument_compare` flag means"), copied word for word from `vc-deal-math`'s step 7 and read only when that skill
+  cannot be loaded. Installed on its own (the calculator README's "Agent skill" says how), the skill had only the codes
+  the MCP result gives, and with no command-line report it said each meaning was not read; its fallback now relays each
+  flag in those words, and a code missing from them is still said to be unread, never given a meaning of the agent's
+  own. The command-line report is no longer a source for a flag's meaning, as the earlier entry below had it: the skill
+  now carries every meaning, and the report's own short wording differs from step 7's, so the clause would have given
+  one flag two meanings. A new test fails when the two copies differ.
+- The Company DX eval's record no longer says step 7 and the "Answering" section are as its run had them: it names the
+  later rewording and the carried meanings as plugin 0.3.13's, and says no run has exercised them. Its verdict and
+  recorded answer are unchanged.
 - The README's install block moves from its first lines into its Install section, as the section's first item, and the
   Install section's longer copies of the same commands give way to two notes (the plugin, the skills installer). This
-  reverses the Added entry "Install commands in the README's first ten lines" above; skill indexes still find the
-  commands, in the section their install links point to. The block now opens with "Pick one route", marks the plugin
+  reverses the Added entry "Install commands in the README's first ten lines" above; the badges and nav links point to
+  `#install`, where the block now opens the section. The block now opens with "Pick one route", marks the plugin
   as recommended, and its comment says "every skill", with no count to keep in step.
 - The plugin starts the calculator's MCP server with `uvx --python 3.12`, as the README's `claude mcp add` line does.
   With no `--python`, uv started it on the Python its usual discovery found, and where that was 3.11 the server did not
@@ -362,7 +382,8 @@ All notable changes to this repository. Dates are UTC.
   It had asked only for step 7's words, which a copy of this skill installed by itself cannot read (the calculator
   README's "Agent skill" says how to install it so), and the MCP result gives the codes alone. Each assumption is quoted
   by its name, the result's `key`. Made after the 0.3.9 recording, whose session never loaded this skill, so no live run
-  has exercised it; its test pins the new sentences.
+  has exercised it; its test pins the new sentences. A later change, listed above, removes the command-line report as
+  that source, since the skill now carries every meaning itself.
 - `vc-deal-math`'s step 2 says a SAFE the founder weighs against a priced round now has no side-by-side tool:
   `equity_instrument_compare`'s option B is a note, with a note's interest, maturity and cap, so a SAFE is never passed
   to it as one; the SAFE is worked with `equity_round` on the next priced round the founder expects, or with none
