@@ -157,11 +157,12 @@ as a note, and the equity-calculator skill's fallback copy of step 7's rules, wh
 descriptions are as the run had them: the hand-off to this skill fired, and this skill's step 7, which asked to lead
 with the summary, to say what the mode shows in one line, to relay each flag in its words and to give the assumptions
 the answer leans on, and its "Answering" section, which asked to say plainly which are `unverified`, reached the run and
-were not followed on those points. Later changes, made after plugin 0.3.12, reword step 7 to name each flag by its code
-and relay it in its words, and the "Answering" section to quote each assumption by its name (the result's `key`), marked
+were not followed on those points. Later changes, in plugin 0.3.13, reword step 7 to name each flag by its code and
+relay it in its words, and the "Answering" section to quote each assumption by its name (the result's `key`), marked
 `unverified` where the result says so; the equity-calculator skill now carries step 7's flag meanings itself, copied
-word for word, so its fallback copy no longer says a meaning was not read. No run has exercised these changes, and
-whether they make step 7 land is open. The eval has not been run again.
+word for word, so its fallback copy relays each flag in those words and says a meaning was not read only for a code the
+copy does not hold. No run has exercised these changes, and whether they make step 7 land is open. The eval has not
+been run again.
 
 The third run, on plugin 0.3.7 the same day, passed with shortfalls against the expected answer; its session loaded the
 equity-calculator skill, never this one, as the first two runs' had, and answered from that skill's own copy of step 7's

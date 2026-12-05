@@ -442,10 +442,13 @@ def test_a_founder_who_expects_no_next_round_is_asked_for_the_note_s_own_maturit
     # The later rewording of step 7 and Answering, made to land what the run missed, is named, and so is its being
     # untested: the record never says the step 7 the run read is today's.
     assert (
-        "Later changes, made after plugin 0.3.12, reword step 7 to name each flag by its code and relay it in its"
+        "Later changes, in plugin 0.3.13, reword step 7 to name each flag by its code and relay it in its"
         ' words, and the "Answering" section to quote each assumption by its name (the result\'s `key`), marked'
         " `unverified` where the result says so"
     ) in verdict
+    # The calculator skill's fallback still says a meaning was not read, for a code its copy does not hold.
+    assert "says a meaning was not read only for a code the copy does not hold" in verdict
+    assert "no longer says a meaning was not read" not in verdict
     assert "No run has exercised these changes" in verdict
     assert 'this skill\'s step 7 and its "Answering" section are as the run had them' not in verdict
     assert "on plugin 0.3.7 the same day, passed with shortfalls against the expected answer" in third
