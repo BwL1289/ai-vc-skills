@@ -340,6 +340,10 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The README's install block moves from its first lines into its Install section, as the section's first item, and the
+  Install section's longer copies of the same commands give way to two notes (the plugin, the skills installer). This
+  reverses where the 0.3.11 entry under Added put the block; its first comment line now says "every skill", with no
+  count to keep in step. Plugin version 0.3.12 (the plugin's, the marketplace's and the `equity_calculator` package's).
 - The plugin starts the calculator's MCP server with `uvx --python 3.12`, as the README's `claude mcp add` line does.
   With no `--python`, uv started it on the Python its usual discovery found, and where that was 3.11 the server did not
   install ("No solution found ... the current Python version (3.11.15) does not satisfy Python>=3.12"); with the flag,
