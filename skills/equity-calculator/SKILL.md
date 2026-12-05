@@ -149,19 +149,19 @@ equity_calculator vesting --grant-shares 48000 --month 30 --strike-price 0.50 --
    change-of-control terms, which are asked for, never assumed (vc-deal-math's step 7). Lead with the result's
    `summary`, say in words which mode ran (with no next round, that the note never converts at a priced round here),
    show A, B and B - A as the tool gives them for every row that has them, ownership included, and never say which
-   option to take. Then give the flags and the assumptions the answer leans on: the MCP result gives flag codes only,
-   so name each flag by its code with its meaning in vc-deal-math step 7's words, or, when that skill cannot be read and
-   the call ran as the command-line fallback, as its report prints it beside the flag; with neither, give the code and
-   say its meaning was not read, never a meaning of your own. Quote each assumption by its name (the result's `key`)
-   with its source, marking it `unverified` where the result says so. For `pool_plan`, never assume one: the share
-   counts, the round, the requested pool, the next round's month and every hire's start month and grant are the
-   founder's own figures, so ask for them; with no hire the tool refuses (`no_hiring_plan_given`). Show the plan, the
-   requested pool and requested - plan as the tool gives them and never say which pool to accept. For `raise_pipeline`,
-   never assume one: the round, the lead's cheque, each commitment and whether it is soft or firm, the pro rata amounts,
-   each stage's investors and rate, the term sheets wanted, and the cash, burn and months to raise are the founder's own
-   figures, so ask for them; a stage with no rate or a commitment with no kind is refused (`stage_rate_missing`,
-   `commitment_kind_missing`), and a benchmark rate goes in only with the founder's source. The expected term sheets are
-   an expectation from the founder's rates, never a forecast.
+   option to take. Then give the flags and the assumptions the answer leans on: the MCP result gives flag codes only, so
+   name each flag by its code and relay it in vc-deal-math step 7's words, which this skill carries under "What each
+   `instrument_compare` flag means"; for a code not there, give the code and say its meaning was not read, never a
+   meaning of your own. Quote each assumption by its name (the result's `key`) with its source, marking it `unverified`
+   where the result says so. For `pool_plan`, never assume one: the share counts, the round, the requested pool, the
+   next round's month and every hire's start month and grant are the founder's own figures, so ask for them; with no
+   hire the tool refuses (`no_hiring_plan_given`). Show the plan, the requested pool and requested - plan as the tool
+   gives them and never say which pool to accept. For `raise_pipeline`, never assume one: the round, the lead's cheque,
+   each commitment and whether it is soft or firm, the pro rata amounts, each stage's investors and rate, the term
+   sheets wanted, and the cash, burn and months to raise are the founder's own figures, so ask for them; a stage with no
+   rate or a commitment with no kind is refused (`stage_rate_missing`, `commitment_kind_missing`), and a benchmark rate
+   goes in only with the founder's source. The expected term sheets are an expectation from the founder's rates, never a
+   forecast.
    For `cap_table_check`, never assume a figure: each class's kind and shares, each holder line, the authorised shares,
    the plan's reserve and every SAFE and note are the founder's own, and so is the basis the table's percents are on
    (`stated_percent_basis`): ask which it is rather than guess, as the tool refuses a stated percent without it. A
@@ -182,11 +182,46 @@ equity_calculator vesting --grant-shares 48000 --month 30 --strike-price 0.50 --
 5. A result's `flags` are codes. The command line's report prints each one's meaning beside it; the MCP result does
    not. Name each flag by its code with its meaning from the table of the skill built on that tool, loading that skill
    to read it: vc-deal-math for `deal_check`, vc-round-sizing for `runway_plan`, vc-metrics-readiness for
-   `metrics_check`, vc-market-sizing for `market_sizing`, vc-deal-math's step 7 for `instrument_compare`,
-   vc-option-pool-plan for `pool_plan`, vc-raise-plan for `raise_pipeline`, and vc-cap-table-check for
-   `cap_table_check`. A flag is a question to be ready for, never an error.
+   `metrics_check`, vc-market-sizing for `market_sizing`, vc-deal-math's step 7 for `instrument_compare` (its words
+   copied under "What each `instrument_compare` flag means", for when that skill cannot be loaded), vc-option-pool-plan
+   for `pool_plan`, vc-raise-plan for `raise_pipeline`, and vc-cap-table-check for `cap_table_check`. A flag is a
+   question to be ready for, never an error.
 6. The calculator works the arithmetic of the terms given. It does not read a term sheet or a cap table file, and it
    is not legal, tax or investment advice: say so when the question needs either.
+
+## What each `instrument_compare` flag means
+
+Read only when the vc-deal-math skill cannot be loaded (the opening line, and Answering, step 1). The MCP result gives
+`instrument_compare`'s flag codes only. These meanings are vc-deal-math step 7's, copied word for word, so a copy of
+this skill installed on its own still has them: name each flag by its code and relay it in these words:
+
+`no_next_round_given` (no next round was given, so the note never converts at a priced round here: the table shows
+ownership today, the note at its maturity on its own terms, and each exit as a sale before any priced round);
+`cap_below_round_price_now` (the note's cap price is below option A's price today, so at its cap the note buys shares
+for less than A's investors pay); `note_converts_at_cap`, `note_converts_at_discount` and `note_converts_at_round_price`
+(the price the note took in at least one next round: its cap price, its discount price, or the round price when neither
+gave a lower one); `note_interest_converts` (the interest converts too, so the note gets shares for more than the
+raise); `note_interest_paid_in_cash` (option B pays the note's interest in cash when it converts, so that cash is in no
+payout line, and option A pays none); `maturity_not_given` (no maturity was given: with a next round, what happens if it
+comes late is in the note's own terms, not modelled; with none, what the note owes at maturity and whether it is then
+repaid or converts are in its own terms, not shown); `converts_after_maturity` (the note matures before it converts, and
+what happens at maturity is in the note's own terms, not modelled); `next_round_below_priced_round_price` (a next round
+prices below option A's price today, a down round for A's investors, and any anti-dilution in their terms is not
+modelled); `priced_round_below_existing_series_price` (option A's price today is below what an existing series paid per
+share, a down round for that series, and any anti-dilution in its terms is not modelled; option B prices no round
+today); `existing_mfn_safe_beside_note` (with a next round, an existing MFN SAFE converts on the terms given for it
+under both options, and whether it may take option B's note's cap or discount is in the SAFE's own terms, not modelled);
+`discount_unused_without_round` (the note's discount comes off a priced round's price, so with no next round it changes
+no figure); `cap_unused_without_round` (the note's cap sets a price only where the note converts at it, a priced round
+or a sale on a converts-at-its-cap term, so with no next round and no such sale worked it changes no figure);
+`maturity_conversion_not_given` (a maturity but no conversion term: only what the note owes then is shown, and whether
+it converts is in its own terms); `change_of_control_not_given` (no term for a sale before any priced round, so option B
+is not worked at the sales); `existing_instruments_outstanding` (with no priced round the existing SAFEs and notes never
+convert under option B: they hold no shares there, and option B is not worked at a sale); `exit_after_maturity` (the
+sales come after the note matures: what happened at maturity is in its own terms, and option B's sale lines take the
+note as still outstanding); `note_paid_below_owed_at_sale` (at one sale or more the note, converted at its cap, is paid
+less than it owes then, any interest paid in cash counted, and whether the holder may be repaid instead is in the note's
+own terms, not modelled).
 
 ## The formulas and their sources
 

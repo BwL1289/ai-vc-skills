@@ -439,6 +439,15 @@ def test_a_founder_who_expects_no_next_round_is_asked_for_the_note_s_own_maturit
     # The skill text changed after the run (plugin 0.3.10) is named, and the text the run routed on is still as it was.
     assert "Since this run plugin 0.3.10 changed" in verdict
     assert "are as the run had them: the hand-off to this skill fired" in verdict
+    # The later rewording of step 7 and Answering, made to land what the run missed, is named, and so is its being
+    # untested: the record never says the step 7 the run read is today's.
+    assert (
+        "Later changes, made after plugin 0.3.11, reword step 7 to name each flag by its code and relay it in its"
+        ' words, and the "Answering" section to quote each assumption by its name (the result\'s `key`), marked'
+        " `unverified` where the result says so"
+    ) in verdict
+    assert "No run has exercised these changes" in verdict
+    assert 'this skill\'s step 7 and its "Answering" section are as the run had them' not in verdict
     assert "on plugin 0.3.7 the same day, passed with shortfalls against the expected answer" in third
     assert "its session loaded the equity-calculator skill, never this one" in third
     assert (
@@ -456,7 +465,7 @@ def test_the_comparison_step_carries_every_flag_s_meaning() -> None:
     """The MCP result gives the comparison's flag codes only, so step 7 says what each one means, in words."""
     step = _unwrapped(_TEXT.split(_COMPARE_STEP, 1)[1].split("\n## ", 1)[0])
 
-    assert "The MCP result gives flag codes only; relay each in these words" in step
+    assert "The MCP result gives flag codes only; name each flag by its code and relay it in these words:" in step
     for flag in get_args(InstrumentFlag):
         assert f"`{flag}`" in step, flag
     assert "the command line's report for `instrument_compare`" not in _TEXT

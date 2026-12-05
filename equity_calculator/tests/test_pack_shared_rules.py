@@ -37,7 +37,11 @@ These sentences are copied into several skills and must stay identical there:
   says it in one sentence, word for word, and the deal-math hub says it in its own words. Two live runs of that choice
   still loaded the calculator skill, never the deal-math one, so both skills' descriptions now name the hand-off near
   their front, the calculator skill opens with it in step 7's own words, and its fallback copy of step 7's rules asks
-  for each flag by its code and each assumption marked ``unverified``, as step 7 and the deal-math Answering do.
+  for each flag by its code and each assumption marked ``unverified``, as step 7 and the deal-math Answering do. Step 7
+  and that Answering now say so in the fallback's own words (each flag named by its code and relayed in step 7's
+  words, each assumption quoted by its key and marked ``unverified`` where the result says so), and the calculator
+  skill carries step 7's flag meanings itself, copied word for word: installed on its own, it had only the codes and
+  said each meaning was not read. The two copies of the meanings must stay identical.
 - A priced round on a phased plan. A real deck run's priced round had spend planned to rise after the raise:
   ``equity_deal_check``'s one flat burn called the deck's runway a mismatch that ``equity_runway_plan``, on the
   founder's phases, called consistent. Each skill that checks a runway claim says, right after the phases rule, that
@@ -87,9 +91,11 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from typing import get_args
 
 import pytest
 from equity_calculator.mcp_server import _SCENARIOS
+from equity_calculator.schemas.equity_instrument_compare import InstrumentFlag
 
 _ROOT = Path(__file__).resolve().parents[2]
 _SKILLS = _ROOT / "skills"
@@ -746,14 +752,45 @@ def test_both_skills_hand_a_priced_round_weighed_against_a_note_to_the_deal_math
     )
     assert "A priced round weighed against a convertible note goes to the vc-deal-math skill" in calculator
     assert opening.startswith(f"**{choice} goes to the vc-deal-math skill: load it and answer from its step 7")
-    # The fallback copy asks, in step 7's words, for each flag by its code and, in Answering's, for the unverified mark.
-    assert "The MCP result gives flag codes only; relay each in these words" in step_7
-    fallback_flags = (
-        "the MCP result gives flag codes only, so name each flag by its code with its meaning in vc-deal-math"
-    )
-    assert f"{fallback_flags} step 7's words" in calculator_text
-    assert "Say plainly which are `unverified`" in answering
-    assert "marking it `unverified` where the result says so" in calculator_text
+    # Step 7 and the fallback copy both ask for each flag by its code, relayed in step 7's words; the deal-math
+    # Answering and the fallback copy both ask for each assumption by its key, marked unverified where the result says.
+    assert "The MCP result gives flag codes only; name each flag by its code and relay it in these words:" in step_7
+    assert (
+        "the MCP result gives flag codes only, so name each flag by its code and relay it in vc-deal-math step 7's"
+        " words"
+    ) in calculator_text
+    assumptions = "by its name (the result's `key`) with its source, marking it `unverified` where the result says so"
+    assert f"6. **Assumptions:** quote each assumption the answer leans on {assumptions}" in answering
+    assert f"Quote each assumption {assumptions}." in calculator_text
+
+
+def _instrument_flag_meanings(name: str) -> str:
+    """The meanings of ``instrument_compare``'s flag codes as ``name`` gives them, its line breaks taken out: from the
+    instruction to relay them to the end of their paragraph."""
+    raw = (_SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+    # Each paragraph on one line, its wrapping taken out, and a paragraph break kept as a line break.
+    text = "\n".join(" ".join(paragraph.split()) for paragraph in re.split(r"\n\s*\n", raw))
+    instruction = "name each flag by its code and relay it in these words:"
+    assert text.count(instruction) == 1, name
+    meanings = text.split(instruction, 1)[1].lstrip(" \n").split("\n", 1)[0]
+    # In step 7 the meanings run on, in the same paragraph, into the rule that the answer never picks an option.
+    return meanings.split(" Never pick one", 1)[0] if name == "vc-deal-math" else meanings
+
+
+def test_the_calculator_skill_carries_step_7_s_flag_meanings_word_for_word() -> None:
+    """The MCP result gives ``instrument_compare``'s flag codes only. The calculator skill installed on its own, with no
+    vc-deal-math to read, had only the codes and said each meaning was not read; it now carries step 7's meanings,
+    copied word for word, and this fails when one copy changes without the other."""
+    step_7 = _instrument_flag_meanings("vc-deal-math")
+    copy = _instrument_flag_meanings("equity-calculator")
+    calculator = (_SKILLS / "equity-calculator" / "SKILL.md").read_text(encoding="utf-8")
+    section = calculator.split("\n## What each `instrument_compare` flag means\n", 1)[1].split("\n## ", 1)[0]
+
+    assert step_7.startswith("`no_next_round_given` (") and step_7.endswith(".")
+    assert copy == step_7, "the calculator skill's copy of vc-deal-math step 7's flag meanings differs from step 7"
+    # The copy sits in its own section, and every code the tool can return is in it.
+    assert "name each flag by its code and relay it in these words:" in section
+    assert [code for code in get_args(InstrumentFlag) if f"`{code}`" not in copy] == []
 
 
 @pytest.mark.parametrize("name", [name for name in _SAFE_RUNWAY_SKILLS if name != "vc-deal-math"])
