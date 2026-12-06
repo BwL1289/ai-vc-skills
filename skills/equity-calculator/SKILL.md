@@ -1,15 +1,18 @@
 ---
 name: equity-calculator
-description: Exact startup equity math with the equity_calculator MCP tools (command as fallback). A priced round weighed against a convertible note goes to the vc-deal-math skill (instrument_compare). Use when someone asks if a raise or a stake is worth it (Paul Graham's equity equation), how much equity to offer a hire, how big an option pool to add (the option-pool shuffle), how SAFEs or notes convert in a priced round (caps, discounts, MFN, interest), how a stake dilutes over rounds, how many shares have vested, or who gets what at an exit (liquidation preferences, participation, caps). deal_check checks a raise's valuation, percent sold, ownership and runway; runway_plan shows each raise's runway and the milestones reached; metrics_check checks traction metrics, LTV and the Rule of 40; market_sizing builds TAM, SAM and SOM bottom-up; pool_plan sizes a pool from a hiring plan; raise_pipeline works the room left in a round and a funnel's term sheets; cap_table_check ties out a cap table. Never do arithmetic by hand.
+description: Exact startup equity math with the equity_calculator MCP tools (command as fallback). A priced round weighed against a convertible note goes to the vc-deal-math skill (instrument_compare). Funding paths compared go to the vc-dilution-scenarios skill (dilution_paths), and two to four priced term sheets to the vc-term-sheet-compare skill (term_sheet_compare). Use when someone asks if a raise or a stake is worth it (Paul Graham's equity equation), how much equity to offer a hire, how big an option pool to add (the option-pool shuffle), how SAFEs or notes convert in a priced round (caps, discounts, MFN, interest), how a stake dilutes over rounds, how many shares have vested, or who gets what at an exit (liquidation preferences, participation, caps). deal_check, runway_plan, metrics_check, market_sizing, pool_plan, raise_pipeline, cap_table_check, dilution_paths and term_sheet_compare each answer one founder question (see the scenario table). Never do arithmetic by hand.
 ---
 
 # Equity calculator
 
 **A founder who has not chosen between a priced round now and a convertible note now goes to the vc-deal-math skill:
-load it and answer from its step 7, never from this skill.** Only if that skill cannot be loaded, answer here, by the
-rules for `instrument_compare` under Answering, step 1.
+load it and answer from its step 7, never from this skill. A founder comparing funding paths (a seed then an A, one
+bigger round, a SAFE now) round by round and at each exit goes to the vc-dilution-scenarios skill, and one setting two
+to four priced term sheets side by side goes to the vc-term-sheet-compare skill: load that skill and answer from it,
+never from this one.** Only if that skill cannot be loaded, answer here, by the rules for `instrument_compare`,
+`dilution_paths` or `term_sheet_compare` under Answering, step 1.
 
-The calculator works fifteen scenarios exactly (rational arithmetic, no floating point) and returns every value, the
+The calculator works seventeen scenarios exactly (rational arithmetic, no floating point) and returns every value, the
 exact fractions, and the assumptions each result rests on, each with its source. Use it for the numbers; do not
 work them out by hand, and do not round or re-derive what it returns.
 
@@ -32,16 +35,22 @@ work them out by hand, and do not round or re-derive what it returns.
 | What pool does our hiring plan to the next round need, beside the pool the term sheet asks for?                                                          | `pool_plan`          | `equity_pool_plan`          |
 | How much of the round is left, how many term sheets does our funnel give on our rates, when do we start?                                                 | `raise_pipeline`     | `equity_raise_pipeline`     |
 | Does our cap table add up: totals, each holder's percent, authorised shares, SAFEs outstanding, departed holders?                                        | `cap_table_check`    | `equity_cap_table_check`    |
+| Up to four funding paths side by side: my ownership after each round and my take-home at each exit?                                                      | `dilution_paths`     | `equity_dilution_paths`     |
+| What does each of our priced term sheets do, side by side: price, effective pre-money, who owns what, who gets what at each exit?                        | `term_sheet_compare` | `equity_term_sheet_compare` |
 
 A founder's question about a whole raise goes to the review built for it, which runs these tools and explains what
 they return: a deck's ask, ownership after the round and runway to the vc-deal-math skill; a priced round now weighed
 against a convertible note now, with a next round or none (`instrument_compare`), to the vc-deal-math skill's step 7;
 how much to raise on a phased plan to the vc-round-sizing skill; traction metrics to the vc-metrics-readiness skill; a
-market slide to the vc-market-sizing skill; a term sheet to the vc-term-sheet-review skill; an update to current
+market slide to the vc-market-sizing skill; one term sheet to the vc-term-sheet-review skill, and two to four priced
+term sheets set side by side to the vc-term-sheet-compare skill (preview); an update to current
 investors to the vc-current-investor-update skill; a hiring plan against a term sheet's pool ask to the
 vc-option-pool-plan skill; whom to pitch, in what order, and whether the pipeline fills the round to the vc-raise-plan
-skill; a cap table to tie out to the vc-cap-table-check skill (preview). For such a question, load that skill and answer
-from it, not from this one. This skill answers one scenario on its own.
+skill; a cap table to tie out to the vc-cap-table-check skill (preview); funding paths compared round by round and at
+each exit to the vc-dilution-scenarios skill (preview). One priced round now or one convertible note now, for the same
+money, followed through the same next rounds: `instrument_compare`; two to four paths that differ in their rounds,
+amounts, timing or SAFEs: `dilution_paths`. For such a question, load that skill and answer from it, not from this one.
+This skill answers one scenario on its own.
 
 ## Running it
 
@@ -71,6 +80,8 @@ argument, `inputs`, an object with that scenario's fields, and returns the same 
 | pool_plan          | **`fully_diluted_shares`**, **`unissued_pool_shares`** (`0` for none), `founder_shares` (the founders' own shares among them, for their ownership line), **`pre_money`**, **`investment`**, **`requested_pool_percent`** (the term sheet's pool after the round, created in the pre-money), **`next_round_month`** (1 to 120), **`hires`**: up to 40 `{"role", "start_month" (0 to 120), "grant_shares"` or `"grant_percent"}` (a percent of the post-round fully diluted shares; every hire the same way, never some of each)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | raise_pipeline     | **`round_size`**, `lead_cheque`, `commitments`: up to 40 `{"amount", "kind"}` (`soft` or `firm`, as the founder marks it; soft ones never counted), `pro_rata`: up to 20 amounts, `stages`: up to 8, in order, `{"name", "investors"` (today, each counted once at the furthest stage reached), `"rate_percent"` (the founder's own rate to the next stage; from the last, to a term sheet), `"rate_basis"` (`own` or `benchmark`), `"benchmark_source"}` (needed with `benchmark`), with `term_sheets_wanted`; `runway`: `{"cash_on_hand", "cash_floor", "phases"` (a list of `{"from_month", "gross_burn", "revenue"` or `"revenue_run_rate"}`, as runway_plan takes them), `"months_to_raise"}`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | cap_table_check    | **`classes`**: a list of up to 20 `{"kind"` (`common`, `preferred`, `options_granted`, `options_unissued` for the unissued pool, `warrants`), `"shares"` (left out to take its holder lines' sum), `"authorised_shares"` (common and preferred only), `"stated_percent"`, `"holder_lines"` (`complete` or `partial`: required for a class with both shares and holder lines, the founder's word on whether its lines are every holder of it, never assumed)`}`, numbered in order from 1; `holders`: a list of up to 100 `{"share_class"` (the class's number), `"shares", "stated_percent", "founder", "departed"}` (a line with both marks counts in the founders' share, the path and the departed holders' share), never in the unissued pool; `stated_fully_diluted_shares`; `stated_percent_basis` (`fully_diluted` or `outstanding`; required with any `stated_percent`, never assumed); `option_plan_reserve`; `instruments` (the same `{"kind": "safe", "purchase_amount", "valuation_cap", "discount_percent", "mfn"}` and `{"kind": "note", "principal", "interest_rate_percent", "months_outstanding"` or `"issue_date"` and `"conversion_date", "compounding", "stub_rule", "day_count", "valuation_cap", "discount_percent", "interest_paid_in_cash"}` objects as round, listed and never counted); `conversion_preview`: the founder's next round, `{"pre_money", "investment", "target_pool_percent", "pool_timing"}`, needs `instruments`; `planned_rounds`: dilution's `{"investor_percent"` or `"pre_money"` and `"investment", "pool_percent"}`, needs a `founder` line; with a `conversion_preview`, the rounds after it (never repeat it); `tolerance_points`                                                                                                                                                                                                                                                                                                                                                                                                      |
+| dilution_paths     | **`founder_shares`**, **`team_shares`** and **`unissued_pool_shares`** (`0` for none), `existing_series` and `existing_instruments` (the same `{"shares", "invested", "preference_multiple", "rank", "participation", "cap_multiple"}` objects as waterfall, each with its own `"preference_multiple"` and `"participation"`, and the same `{"kind": "safe", "purchase_amount", "valuation_cap", "discount_percent", "mfn"}` and `{"kind": "note", "principal", "interest_rate_percent", "months_outstanding", "compounding", "stub_rule", "valuation_cap", "discount_percent", "interest_paid_in_cash"}` objects as round; today's note gives `"months_outstanding"` as of today and its `"compounding"`, never `"issue_date"`, `"conversion_date"` or `"day_count"`), converting in each path's first round; **`paths`**: up to 4 `{"name", "rounds", "unconverted_instruments"}`, each round `{"pre_money"` or `"post_money"`, `"investment"`, `"pool_percent"` with `"pool_definition"` (`new_pool_share` or `unissued_pool_target`, never assumed), `"pool_timing"` (`pre_money`, `post_money`; left out: read as pre_money), `"preference"` (`{"standard": true}` only when the founder says standard, else `{"preference_multiple", "participation", "cap_multiple"}`, either with `"rank"`), `"instruments"` (the round's own SAFEs and notes, each note with `"compounding"`), `"months_after_today"`, `"pool_granted_before_round"}`, each unconverted one `{"kind": "safe"` or `"note"`, `"amount"`, `"valuation_cap"`, `"discount_percent"}`; **`exit_values`** (1 to 6, the founder's own); `pool_at_exit` (`as_common`, `left_out`)                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| term_sheet_compare | **`founder_shares`**, **`team_common_shares`**, **`granted_option_shares`** and **`unissued_pool_shares`** (each `0` for none), `existing_series` (the same `{"shares", "invested", "preference_multiple", "rank", "participation", "cap_multiple"}` objects as waterfall, each with its own `"preference_multiple"` and `"participation"`), `existing_instruments` (the same `{"kind": "safe", "purchase_amount", "valuation_cap", "discount_percent", "mfn"}` and `{"kind": "note", "principal", "interest_rate_percent", "months_outstanding"` or `"issue_date"` and `"conversion_date", "compounding", "stub_rule", "day_count", "valuation_cap", "discount_percent", "interest_paid_in_cash"}` objects as round; a note gives `"compounding"`), converting in every sheet's round; **`sheets`**: 1 to 4 `{"pre_money"` or `"post_money"`, `"investment"`, `"preference"` (`{"standard": true}` only when the sheet says 1x non-participating, else `{"preference_multiple", "participation", "cap_multiple"}`, either with `"rank"`), `"target_pool_percent"` with `"pool_timing"` (`pre_money` or `post_money`, never assumed) and, with granted options, `"target_pool_basis"` (`unissued` or `unissued_and_granted`), `"stated_price_per_share"` (text, as the sheet types it)`}`; **`exit_amounts`** (1 to 6); **`pool_at_exit`** (`as_common` or `left_out`, never assumed); `granted_options_at_exit` (`exercised` or `left_out`, needed with granted options); `reference_sheet`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 Send money, percents and multipliers as JSON strings (`"7"`, `"1.10"`, `"8000000"`): a JSON number with a decimal
 point arrives as a binary float and keeps only about 15 digits. Percents are percents (`"7"` is 7%). Share counts,
@@ -168,6 +179,17 @@ equity_calculator vesting --grant-shares 48000 --month 30 --strike-price 0.50 --
    conversion preview takes the next round the founder gives (its pre-money and raise), never an assumed price, and the
    founders' path takes the rounds the founder plans: with a preview it starts after it, so pass only the rounds after
    the preview. Never say whether a share was validly issued: the tool flags the questions for the company's lawyer.
+   For `dilution_paths`, never assume a term: each round's valuation, pool and pool definition, series terms and
+   seniority, each note's compounding, every exit value and `pool_at_exit` (whether the unissued pool left at a sale
+   counts as granted and exercised, or is left out) are the founder's own; ask for each pool's timing and for
+   `pool_at_exit`, and when the founder does not give one, say the result read it as pre_money or as_common (not
+   given). Show every path side by side as the
+   tool gives it, with its difference from path 1, and never say which path to take or weight an exit by a chance.
+   For `term_sheet_compare`, never rank or sort the sheets: keep the founder's order, show a difference only where the
+   tool printed one (against a reference sheet the founder named), and say `amounts_differ` beside the payouts of
+   sheets that raise different amounts. Each sheet's valuation and its label, its pool target and timing, its series
+   terms, `pool_at_exit` and, with granted options, `granted_options_at_exit` come from the founder, never assumed.
+   Never say which sheet to sign.
 2. Give the headline numbers as the tool prints them (the `rounded` value with its unit, or the exact fraction when
    precision matters). Do not round them again or recompute them, and add, subtract or divide none of them in your own
    text: a figure the result does not print (what is left of a sale, where two exits cross) is not given. A value
@@ -184,8 +206,9 @@ equity_calculator vesting --grant-shares 48000 --month 30 --strike-price 0.50 --
    to read it: vc-deal-math for `deal_check`, vc-round-sizing for `runway_plan`, vc-metrics-readiness for
    `metrics_check`, vc-market-sizing for `market_sizing`, vc-deal-math's step 7 for `instrument_compare` (its words
    copied under "What each `instrument_compare` flag means", for when that skill cannot be loaded), vc-option-pool-plan
-   for `pool_plan`, vc-raise-plan for `raise_pipeline`, and vc-cap-table-check for `cap_table_check`. A flag is a
-   question to be ready for, never an error.
+   for `pool_plan`, vc-raise-plan for `raise_pipeline`, vc-cap-table-check for `cap_table_check`,
+   vc-dilution-scenarios for `dilution_paths`, and vc-term-sheet-compare for `term_sheet_compare`. A flag is a question
+   to be ready for, never an error.
 6. The calculator works the arithmetic of the terms given. It does not read a term sheet or a cap table file, and it
    is not legal, tax or investment advice: say so when the question needs either.
 
@@ -359,6 +382,20 @@ page). Everything else is standard arithmetic, labelled `unverified` in the resu
   1 - n - p (the dilution scenario), from their share after the preview when one is given (its SAFEs and notes
   converted), else from their share of FD today, converting no SAFE or note. Flags raise questions, some for the
   company's lawyer, never a ruling on legal validity.
+- **Dilution paths (the round's and the waterfall's rules above; the paths' own conventions unverified).** Each path
+  follows today's cap table through its priced rounds in order, each priced by the round code on every share after
+  the round before (today's SAFEs and notes converting in the path's first round), and sells the result at each exit
+  value through the waterfall. A SAFE or note no priced round converts is not computed, set at the next priced round.
+  Every difference from path 1 is worked on the exact values and rounded once. The package README's "Dilution paths"
+  section gives every rule and its source.
+- **Priced term sheets compared (the round's and the waterfall's rules above; the comparison's own conventions
+  unverified).** Each sheet is the round code on the same cap table (V = post-money - I when the sheet states a
+  post-money, as in the YC user guide), with the target pool counting the unissued pool, or the unissued pool and the
+  granted options when the founder says so; the effective pre-money is (FD - U) × price, and each exit goes through
+  the waterfall with each converted SAFE or note owed its multiple of the amount converted. A stated price is
+  consistent when it is the computed price rounded half away from zero to its own places (at least two). Differences are worked only against a reference sheet, on
+  the exact values, rounded once, and payouts only between sheets that raise the same amount. The package README's
+  "Priced term sheets compared" section gives every rule and its source.
 
 ## Limits
 
@@ -370,7 +407,10 @@ period of 1 to 36 months; a market size takes at most 8 segments, 3 top-down fig
 up to 4 values each; a comparison takes at most 6 existing series, 4 existing SAFEs and notes, 4 next rounds and 6
 exits; a pool plan at most 40 hires, each starting within 120 months; a raise pipeline at most 40 commitments, 20 pro
 rata amounts and 8 stages of up to 10,000 investors each, and 100 term sheets wanted; a cap table check takes at most 20
-classes, 100 holder lines, 50 SAFEs and notes and 20 planned rounds. Anything past a limit is refused with a message
+classes, 100 holder lines, 50 SAFEs and notes and 20 planned rounds; dilution paths take at most 6 existing series,
+4 existing SAFEs and notes, 4 paths of up to 6 rounds (4 SAFEs and notes in each round and 4 unconverted after the
+last) and 6 exit values; a term sheet comparison at most 4 sheets, 6 existing series, 4 existing SAFEs and notes and 6
+exits. Anything past a limit is refused with a message
 naming the field.
 
 When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure in

@@ -6,6 +6,36 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.4.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the two new skills and the calculator's two new scenarios below.
+- `vc-term-sheet-compare` (preview) and the calculator's seventeenth scenario, `term_sheet_compare`: a founder holding
+  two to four priced term sheets sees them side by side on their own cap table, in their own order and never ranked:
+  the price per share, the effective pre-money after the option-pool shuffle and the SAFE and note conversions, who
+  owns what after the round and who gets what at each exit they name, every preference honoured. A difference column
+  appears only against a sheet the founder names as the reference, sheets that raise different amounts are flagged as
+  not like for like, and who is paid as common at a sale (the unissued pool, granted options) is asked, never assumed.
+  A sheet's stated price per share is checked at its own places. Control terms are quoted from each sheet, never
+  scored, and the skill ends with questions for the founder's lawyer and never says which sheet to sign. The
+  `equity_term_sheet_compare` MCP tool, the `term_sheet_compare` command with its `--sheet` flag, and its "Term sheets"
+  workbook sheet come with it; the `equity-calculator` skill sends two to four term sheets to the new skill from its
+  description and its first paragraph, and `vc-term-sheet-review`, `vc-option-pool-plan`, `vc-deal-math` and
+  `vc-dilution-scenarios` hand off to it, all but `vc-deal-math` from their descriptions as well. The new skill's
+  description sends whole funding paths (later rounds, SAFEs, timing) to `vc-dilution-scenarios`.
+- `vc-dilution-scenarios` (preview) and the calculator's sixteenth scenario, `dilution_paths`: a founder sets up to
+  four funding paths side by side from their own cap table (a seed then a Series A, one bigger round, a SAFE now that
+  converts at the A, a SAFE alone) and sees the cash each raises, their ownership after every priced round and every
+  holder's take-home at each exit through the preference waterfall, including a sale the preferences take whole. A
+  SAFE or note no priced round converts is "not computed: set at the next priced round", every exit is shown as if it
+  happens, and it never picks a path. The `equity_dilution_paths` MCP tool, the `dilution_paths` command and its
+  workbook sheet come with it; the `equity-calculator` skill routes funding paths to the new skill from its
+  description and its first paragraph, and six skills (`vc-round-sizing`, `vc-deal-math`, `vc-cap-table-check`,
+  `vc-term-sheet-review`, `vc-option-pool-plan`, `vc-term-sheet-compare`) hand off to it. Its description and
+  `vc-round-sizing`'s each send the other's question on: runway and raise now or wait to `vc-round-sizing`, ownership
+  and take-home across paths to each exit to the new skill. It also sends a priced round weighed against a convertible
+  note to `vc-deal-math`, whose description sends a SAFE weighed against a priced round here, and two to four sheets
+  for one round to `vc-term-sheet-compare`. A call that leaves `pool_at_exit` out is read as
+  `as_common` and the result says it was not given; a round's pool timing left out is read as pre_money and marked not
+  given, and a round with no pool says "no pool" there instead.
 - Plugin version 0.3.15 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-term-sheet-review` step 4 change for a capped class's baseline run, listed under Changed.
 - A sixth eval for `vc-term-sheet-review`, Company AV (made up, not yet run live): capped participation that stops at
@@ -353,6 +383,17 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The `equity-calculator` skill's description now names each founder-question scenario by its bare name and points to
+  its scenario table, which leaves room under the 1,024-character limit for the scenarios still to come; the routing
+  sentence that sends a priced round weighed against a note to `vc-deal-math` is kept. Its routing paragraph sends
+  funding paths to `vc-dilution-scenarios` and two to four priced term sheets to `vc-term-sheet-compare`, and says
+  where `instrument_compare` ends and `dilution_paths` begins.
+- `vc-deal-math` step 2 no longer says a SAFE weighed against a priced round now has no side-by-side tool: with the
+  next priced round given, it hands that choice to `vc-dilution-scenarios`, whose `dilution_paths` follows the SAFE
+  converting in that round beside the priced round now to that round and each exit. A SAFE is still never passed to
+  `instrument_compare`, whose option B is a note, and one SAFE on its own stays with `equity_round`. The skill's
+  description now weighs a priced round against a convertible note, drops "or a SAFE" from that clause and sends a
+  SAFE weighed against a priced round to `vc-dilution-scenarios`; its "When to use it" and "Limits" say the same.
 - `vc-term-sheet-review` step 4: the baseline run leaves `cap_multiple` out for a capped class, since the tool takes
   a cap only with `capped`; read literally, "every other input the same" kept the cap, and the tool refused the call.
 - The calculator's cap-table helpers that `instrument_compare` kept private (round and exit terms with exact,

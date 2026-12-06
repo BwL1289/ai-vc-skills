@@ -2,8 +2,9 @@
 
 ``sheet_for`` picks the scenario's sheet builder (``layout_pg``, ``layout_pool``, …, ``layout_deal_check``,
 ``layout_runway_plan``, ``layout_metrics_check``, ``layout_market_sizing``, ``layout_instrument_compare``,
-``layout_pool_plan``, ``layout_raise_pipeline``, ``layout_cap_table_check``); the parts a sheet is built from (``Line``,
-``Sheet``) live in ``sheet_parts`` and are re-exported here for callers that read a report.
+``layout_pool_plan``, ``layout_raise_pipeline``, ``layout_cap_table_check``, ``layout_dilution_paths``,
+``layout_term_sheet_compare``); the parts a sheet is built from (``Line``, ``Sheet``) live in ``sheet_parts`` and are
+re-exported here for callers that read a report.
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from typing import assert_never
 from equity_calculator.layout_cap_table_check import cap_table_check_sheet
 from equity_calculator.layout_deal_check import deal_check_sheet
 from equity_calculator.layout_dilution import dilution_sheet
+from equity_calculator.layout_dilution_paths import dilution_paths_sheet
 from equity_calculator.layout_instrument_compare import instrument_compare_sheet
 from equity_calculator.layout_market_sizing import market_sizing_sheet
 from equity_calculator.layout_metrics_check import metrics_check_sheet
@@ -22,11 +24,13 @@ from equity_calculator.layout_pool_plan import pool_plan_sheet
 from equity_calculator.layout_raise_pipeline import raise_pipeline_sheet
 from equity_calculator.layout_round import round_sheet
 from equity_calculator.layout_runway_plan import runway_plan_sheet
+from equity_calculator.layout_term_sheet_compare import term_sheet_compare_sheet
 from equity_calculator.layout_vesting import vesting_sheet
 from equity_calculator.layout_waterfall import waterfall_sheet
 from equity_calculator.schemas.equity import (
     CapTableCheckResult,
     DealCheckResult,
+    DilutionPathsResult,
     DilutionResult,
     EmployeeResult,
     InstrumentCompareResult,
@@ -39,6 +43,7 @@ from equity_calculator.schemas.equity import (
     RoundResult,
     RunwayPlanResult,
     ScenarioResult,
+    TermSheetCompareResult,
     VestingResult,
     WaterfallResult,
 )
@@ -80,5 +85,9 @@ def sheet_for(result: ScenarioResult) -> Sheet:
             return raise_pipeline_sheet(result)
         case CapTableCheckResult():
             return cap_table_check_sheet(result)
+        case DilutionPathsResult():
+            return dilution_paths_sheet(result)
+        case TermSheetCompareResult():
+            return term_sheet_compare_sheet(result)
         case _:
             assert_never(result)

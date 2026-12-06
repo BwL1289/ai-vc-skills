@@ -134,14 +134,18 @@ def test_the_frontmatter_names_the_skill_and_the_founders_questions() -> None:
 
 def test_the_description_names_weighing_one_way_to_raise_against_another_in_its_first_sentence() -> None:
     """Two live runs of a priced round against a note loaded the equity-calculator skill, never this one: the comparison
-    sat deep in this description's trigger list. It is now in the first sentence, with the tool that works it."""
+    sat deep in this description's trigger list. It is now in the first sentence, with the tool that works it. A SAFE
+    weighed against a priced round is not weighed here: the description sends it to vc-dilution-scenarios, as step 2
+    does, so a founder asking "SAFE now or a priced seed?" is not told there is no side-by-side."""
     description = _frontmatter()["description"]
     first_sentence = description.split(". ", 1)[0]
 
     assert (
-        "and weigh one way to raise against another (a priced round, a convertible note or a SAFE), with the equity"
-        " calculator's deal_check and instrument_compare tools"
+        "and weigh a priced round against a convertible note, with the equity calculator's deal_check and"
+        " instrument_compare tools"
     ) in first_sentence
+    assert "or a SAFE)" not in first_sentence
+    assert "A SAFE weighed against a priced round goes to vc-dilution-scenarios" in description
     assert description.index("should we raise a priced round or a note") < description.index("check my deck's numbers")
 
 
@@ -436,9 +440,24 @@ def test_a_founder_who_expects_no_next_round_is_asked_for_the_note_s_own_maturit
     assert "The session loaded this skill: its first tool call loaded vc-deal-math" in verdict
     assert "it never loaded the equity-calculator skill, so this skill's step 7 reached the run" in verdict
     assert "It names no flag by its code" in verdict and "marks none `unverified`" in verdict
-    # The skill text changed after the run (plugin 0.3.10) is named, and the text the run routed on is still as it was.
-    assert "Since this run plugin 0.3.10 changed" in verdict
-    assert "are as the run had them: the hand-off to this skill fired" in verdict
+    # The skill text changed after the run (plugin 0.3.10) is named, and so is plugin 0.4.0's change to both
+    # descriptions the run routed on: the record never says they are still as the run had them.
+    assert "Since this run plugin 0.3.10 changed this skill's step 2, which then said" in verdict
+    assert "were as the run had them until plugin 0.4.0: the hand-off to this skill fired" in verdict
+    assert "are as the run had them" not in verdict
+    assert (
+        "Plugin 0.4.0 then changed both descriptions: the equity-calculator skill's adds one routing sentence"
+        in verdict
+    )
+    assert (
+        'this skill\'s weighs a priced round against a convertible note, drops "or a SAFE" from that clause' in verdict
+    )
+    # A third description now matches this eval's prompt, and the record says so with the hand-off it carries.
+    assert (
+        "The same release added the vc-dilution-scenarios skill, whose description compares take-home at each exit"
+        " across funding paths and sends a priced round weighed against a convertible note to this skill."
+    ) in verdict
+    assert "No run has exercised these descriptions either" in verdict
     # The later rewording of step 7 and Answering, made to land what the run missed, is named, and so is its being
     # untested: the record never says the step 7 the run read is today's.
     assert (

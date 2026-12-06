@@ -7,8 +7,12 @@ The exceptions are ``equity_deal_check``, which reuses the round's instruments a
 two import only this module), ``equity_runway_plan``, which reuses the deal check's use-of-funds line, verdict words
 and defaults, ``equity_metrics_check``, which reuses the deal check's verdict words and default tolerances,
 ``equity_market_sizing``, which reuses its verdict words and default relative tolerance, ``equity_pool_plan``,
-which reuses the pool's cap table and the round's pool-size check, and ``equity_raise_pipeline``, which reuses the
-runway plan's phase and input models; there is still no cycle.
+which reuses the pool's cap table and the round's pool-size check, ``equity_raise_pipeline``, which reuses the
+runway plan's phase and input models, and ``equity_dilution_paths``, which reuses the round's instruments and checks,
+the waterfall's class and ``equity_instrument_compare``'s series terms, exit amount and pool-at-exit choice, and
+``equity_term_sheet_compare``, which reuses the round's instruments and checks, the waterfall's class,
+``equity_instrument_compare``'s series terms and exit rule, and ``equity_deal_check``'s pre-money line and verdict
+words; there is still no cycle.
 
 How the models read a decimal: text and ``Decimal`` values are kept digit for digit, never through a binary float.
 A Python ``float``, and a JSON number given to ``model_validate_json``, reach the model as the float's shortest

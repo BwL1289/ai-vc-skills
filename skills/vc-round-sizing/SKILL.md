@@ -1,6 +1,6 @@
 ---
 name: vc-round-sizing
-description: Helps a founder size their own raise before going out to VCs, on the founder's own plan. With the equity calculator's runway_plan tool it works how long each amount lasts on a phased burn plan, in a downside case and with no raise at all, which milestone month each amount's cash reaches with time left to raise the next round, the smallest raise that gets there, and raise now or wait side by side. Ownership comes from the deal_check, round and dilution tools. An adversarial review has a skeptic attack the round story (a milestone with no number, one plan only, no downside) and a refute pass keep only what the founder's material grounds. Use when a founder asks how much should we raise, raise now or wait, what milestone does this buy, how long will this last, what if we miss plan, or pastes a burn plan or use-of-funds slide. Every figure comes from the calculator or the founder; it invents no burn, growth or valuation and gives no recommendation. Not investment advice.
+description: Helps a founder size their own raise before going out to VCs, on the founder's own plan. With the equity calculator's runway_plan tool it works how long each amount lasts on a phased burn plan, in a downside case and with no raise at all, which milestone month each amount's cash reaches with time left to raise the next round, the smallest raise that gets there, and raise now or wait side by side. Ownership and take-home across funding paths to each exit go to vc-dilution-scenarios. An adversarial review has a skeptic attack the round story (a milestone with no number, one plan only, no downside) and a refute pass keep only what the founder's material grounds. Use when a founder asks how much should we raise, raise now or wait, what milestone does this buy, how long will this last, what if we miss plan, or pastes a burn plan or use-of-funds slide. Every figure comes from the calculator or the founder; it invents no burn, growth or valuation and gives no recommendation. Not investment advice.
 ---
 
 # VC round sizing
@@ -33,6 +33,8 @@ adds a figure the founder did not give: no burn, growth rate, haircut, valuation
     what is left of the round): the vc-raise-plan skill (preview).
   - The option pool the hiring plan needs, beside the pool a term sheet asks for: the vc-option-pool-plan skill
     (preview).
+  - Ownership and take-home across up to four funding paths, round by round and at each exit: the
+    vc-dilution-scenarios skill (preview).
 
 ## Inputs
 

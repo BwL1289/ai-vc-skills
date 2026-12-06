@@ -10,6 +10,7 @@ import errno
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -41,6 +42,8 @@ from tests.support import (
     raise_pipeline,
     runway_plan,
 )
+from tests.support_dilution_paths import DILUTION_PATHS_DP, DILUTION_PATHS_DP_COMMAND, dilution_paths
+from tests.support_term_sheets import TERM_SHEETS_TA, TERM_SHEETS_TA_ARGV, term_sheet_compare
 
 _INVESTOR = ["investor", "--equity-percent", "7", "--outcome-multiplier", "1.10"]
 # Company A's deck (tests.support.DEAL_A) as flags: a pool in the pre-money and a runway claim.
@@ -310,6 +313,8 @@ async def test_pool_report_has_both_timings_and_names_the_deal() -> None:
         (_POOL_PLAN_CP, pool_plan(**POOL_PLAN_CP).assumptions),
         (_RAISE_PIPELINE_RA, raise_pipeline(**RAISE_PIPELINE_RA).assumptions),
         (CAP_TABLE_CR_ARGV, cap_table_check(**CAP_TABLE_CR).assumptions),
+        (shlex.split(DILUTION_PATHS_DP_COMMAND)[1:], dilution_paths(**DILUTION_PATHS_DP).assumptions),
+        (["term_sheet_compare", *TERM_SHEETS_TA_ARGV], term_sheet_compare(**TERM_SHEETS_TA).assumptions),
     ],
     ids=[
         "investor",
@@ -323,6 +328,8 @@ async def test_pool_report_has_both_timings_and_names_the_deal() -> None:
         "pool_plan",
         "raise_pipeline",
         "cap_table_check",
+        "dilution_paths",
+        "term_sheet_compare",
     ],
 )
 async def test_every_assumption_prints_with_its_setting_statement_and_source(

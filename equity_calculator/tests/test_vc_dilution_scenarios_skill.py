@@ -1,0 +1,493 @@
+"""The vc-dilution-scenarios skill stays true to the calculator: its frontmatter, its JSON example, its command and its
+output, its flag table, its evals and its card on the site.
+
+The JSON example must be a valid ``equity_dilution_paths`` call, the ``equity_calculator`` command must run the same
+call, and every line of the output excerpt that follows it must be a line the command really prints, so no figure in
+the skill is typed by hand. Each eval in evals/vc-dilution-scenarios/ with a call is valid for ``equity_dilution_paths``
+and its excerpt is lines of the report that call prints; an eval whose right answer is no call (a missing input, a
+framing trap) says so under its tool-call heading and carries no call or excerpt. Every flag code has a row in the
+skill's flag table, since the tool's JSON gives the codes only. The founder is always the user: no named investor's
+voice, no typical figure, no weighted exit, and never a pick between the paths.
+
+The command runs through ``tests.support_dilution_paths.run_dilution_paths``, which works it with ``__main__.run``;
+the tool it calls is a registered calculator scenario, and the calculator skill points here for its flags.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import shlex
+from decimal import Decimal
+from fractions import Fraction
+from pathlib import Path
+from typing import get_args
+
+import pytest
+from equity_calculator.__main__ import _INPUT_MODELS
+from equity_calculator.dilution_paths import compute_dilution_paths
+from equity_calculator.layout_dilution_paths import FLAG_MEANINGS, dilution_paths_sheet
+from equity_calculator.schemas.equity_dilution_paths import NOT_COMPUTED_TEXT, DilutionPathsFlag, DilutionPathsInput
+from equity_calculator.text import render_sheet
+from tests.support_dilution_paths import run_dilution_paths
+
+_ROOT = Path(__file__).resolve().parents[2]
+_NAME = "vc-dilution-scenarios"
+_SKILL = _ROOT / "skills" / _NAME / "SKILL.md"
+_EVALS = sorted((_ROOT / "evals" / _NAME).glob("*.md"))
+_TEXT = _SKILL.read_text(encoding="utf-8")
+_SITE = _ROOT / "docs" / "index.html"
+# The skill's card on the site, and each question under its "Try asking".
+_SITE_CARD = re.compile(rf"<h3><code>{_NAME}</code></h3>.*?</article>", re.DOTALL)
+_SITE_ASK = re.compile(r"<li>(.*?)</li>", re.DOTALL)
+_FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
+# A fence inside a list item is indented; the indent is captured so it can be taken off each line.
+_FENCE = re.compile(r"^( *)```([a-z]*)\n(.*?)^\1```$", re.MULTILINE | re.DOTALL)
+_PROGRAM = "equity_calculator "
+_DESCRIPTION_LIMIT = 1024
+_LINE_LIMIT = 500
+# Every trigger compares paths. A one-scenario trigger ("what do I take home if we sell for $50M", asked of one term
+# sheet) would load this skill and its asks for named paths, where the calculator skill or vc-term-sheet-review
+# answers it, so none is a trigger and the description says where those go. "Should we raise a seed or go straight to
+# an A" read as raise now or wait, vc-round-sizing's question, so the seed-or-A trigger asks about ownership and exits.
+_TRIGGERS = (
+    "compare our funding paths",
+    "seed then A or one bigger round - what do I own and take home at each exit",
+    "what would I own after each round on each path",
+    "how much dilution does each path cost us",
+    "compare what I take home at a $50M sale across our paths",
+)
+_ONE_SCENARIO_TRIGGERS = (
+    "what will I own after each round",
+    "how much dilution will we take",
+    "what do I take home if we sell for $50M",
+    "which kind of company am I building",
+    "should we raise a seed or go straight to an A",
+)
+_HANDOFF_SKILLS = (
+    "vc-round-sizing",
+    "vc-deal-math",
+    "vc-cap-table-check",
+    "vc-term-sheet-review",
+    "vc-option-pool-plan",
+    "equity-calculator",
+    "vc-term-sheet-compare",
+)
+# Preview skills are marked "(preview)" where another skill hands off to them, as the rest of the pack does; a skill
+# out of preview carries no suffix.
+_PREVIEW_HANDOFFS = (
+    "the vc-cap-table-check skill (preview).",
+    "the vc-term-sheet-review skill (preview).",
+    "the vc-option-pool-plan skill (preview).",
+    "the vc-term-sheet-compare skill (preview).",
+)
+_AVAILABLE_HANDOFFS = ("the vc-round-sizing skill.",)
+_EVAL_COMPANIES = ("dr", "ds", "dt", "du")
+_NO_CALL = "## Expected tool call\n\nNone: no `equity_dilution_paths` call."
+_ONE_CALL = "## Expected tool call\n\n`equity_dilution_paths`, once:"
+_CALL_EVALS = [path for path in _EVALS if _ONE_CALL in path.read_text(encoding="utf-8")]
+_NO_CALL_EVALS = [path for path in _EVALS if _NO_CALL in path.read_text(encoding="utf-8")]
+_EVAL_OPENING = ("The company is made up.", "A run passes when")
+_UNRECORDED = "this eval has not been run in a live session."
+# A figure in an eval's expected answer: money (``$-1,503,678.93``), a percent (``-3.7592%``), a price (``$1.750000``)
+# or a share count (``1,142,857.143``); a round figure such as ``$40M`` names an input, not a result.
+_RESULT_FIGURE = re.compile(r"\$?-?\d[\d,]*\.\d+%?")
+_MIN_ANSWER_FIGURES = 5
+# The word the founder-facing text never uses: no cited benchmark exists yet, so none is mentioned.
+_NO_BENCHMARK_WORD = "median"
+
+
+def _section(heading: str, text: str = _TEXT) -> str:
+    """The body under ``heading`` up to the next heading of the same or a higher level."""
+    level = heading.split(" ", 1)[0]
+    start = text.index(f"\n{heading}\n") + len(heading) + 2
+    stops = [text.find(f"\n{'#' * depth} ", start) for depth in range(1, len(level) + 1)]
+    ends = [stop for stop in stops if stop != -1]
+    return text[start : min(ends)] if ends else text[start:]
+
+
+def _unwrapped(text: str) -> str:
+    """``text`` with its Markdown line breaks and blockquote marks taken out, so a wrapped sentence reads as one."""
+    return " ".join(line.lstrip("> ").strip() for line in text.splitlines())
+
+
+def _fences(language: str, text: str = _TEXT) -> list[str]:
+    found = []
+    for match in _FENCE.finditer(text):
+        indent, tag, body = match.groups()
+        if tag == language:
+            found.append("\n".join(line.removeprefix(indent) for line in body.splitlines()))
+    return found
+
+
+def _frontmatter() -> dict[str, str]:
+    block = _FRONTMATTER.match(_TEXT)
+    assert block is not None
+    fields = {}
+    for line in block.group(1).splitlines():
+        key, _, value = line.partition(": ")
+        fields[key] = value
+    return fields
+
+
+def _report(inputs: dict[str, object]) -> list[str]:
+    result = compute_dilution_paths(DilutionPathsInput.model_validate(inputs))
+    return render_sheet(dilution_paths_sheet(result)).splitlines()
+
+
+def test_the_frontmatter_names_the_skill_and_the_founders_questions() -> None:
+    fields = _frontmatter()
+
+    assert fields["name"] == _NAME == _SKILL.parent.name
+    assert len(fields["description"]) <= _DESCRIPTION_LIMIT
+    assert not set("<>") & set(fields["description"])
+    assert ": " not in fields["description"]
+    for trigger in _TRIGGERS:
+        assert trigger in fields["description"], trigger
+    for trigger in _ONE_SCENARIO_TRIGGERS:
+        assert trigger not in fields["description"], trigger
+    assert (
+        "One round or one exit on its own goes to the equity-calculator skill, one term sheet to vc-term-sheet-review."
+        in fields["description"]
+    )
+    # "A priced seed or a note: what does each do if we sell for $10M?" matches the triggers that compare take-home at
+    # each exit, and live runs of that question loaded the wrong skill until a description named where it goes; two to
+    # four sheets for one round match them too. The description names both hand-offs.
+    assert (
+        "A priced round weighed against a convertible note goes to vc-deal-math, two to four sheets for one round to"
+        " vc-term-sheet-compare." in fields["description"]
+    )
+    assert "founder" in fields["description"]
+    assert "it never picks a path" in fields["description"]
+    assert "not computed, set at the next priced round" in fields["description"]
+    assert "Not investment, legal or tax advice" in fields["description"]
+
+
+def test_the_site_card_asks_only_the_skill_s_own_questions_and_no_one_scenario_one() -> None:
+    """A founder types the card's "Try asking" lines as written, so each is one of the skill's own "When to use it"
+    questions and none holds a one-scenario trigger. "Should we raise a seed or go straight to an A?" stayed on the card
+    after it left the description, because it also matches vc-round-sizing's "raise now or wait"."""
+    card = _SITE_CARD.search(_SITE.read_text(encoding="utf-8"))
+    assert card is not None
+    asks = [" ".join(html.unescape(ask).split()) for ask in _SITE_ASK.findall(card.group(0))]
+    when = _unwrapped(_section("## When to use it"))
+
+    assert asks
+    for ask in asks:
+        assert f'"{ask}"' in when, ask
+        for trigger in _ONE_SCENARIO_TRIGGERS:
+            assert trigger.lower() not in ask.lower(), (ask, trigger)
+
+
+def test_the_skill_stays_under_the_pack_s_line_limit() -> None:
+    assert len(_TEXT.splitlines()) < _LINE_LIMIT
+
+
+def test_the_tool_it_calls_is_the_dilution_paths_scenario() -> None:
+    assert "`equity_dilution_paths`" in _TEXT
+    assert DilutionPathsInput.model_fields["scenario"].default == "dilution_paths"
+
+
+def test_the_json_example_is_a_valid_dilution_paths_call() -> None:
+    (example,) = _fences("json")
+    inputs = json.loads(example)["inputs"]
+
+    assert DilutionPathsInput.model_validate(inputs).scenario == "dilution_paths"
+
+
+def test_the_command_runs_and_prints_every_line_of_the_excerpt() -> None:
+    (command,) = _fences("")
+    (excerpt,) = _fences("text")
+    assert command.startswith(_PROGRAM) and "\n" not in command.strip()
+
+    printed = run_dilution_paths(shlex.split(command)[1:]).splitlines()
+
+    for line in excerpt.splitlines():
+        assert line in printed, line
+
+
+def test_the_command_and_the_json_example_are_the_same_call() -> None:
+    (example,) = _fences("json")
+    (command,) = _fences("")
+
+    printed = json.loads(run_dilution_paths([*shlex.split(command)[1:], "--json"]))
+
+    assert printed["inputs"] == json.loads(
+        DilutionPathsInput.model_validate(json.loads(example)["inputs"]).model_dump_json()
+    )
+
+
+def test_the_worked_example_shows_preferences_taking_a_sale_and_a_path_not_computed() -> None:
+    (excerpt,) = _fences("text")
+
+    assert "founders_paid_nothing" in excerpt and "safe_only_path" in excerpt
+    assert NOT_COMPUTED_TEXT in excerpt and "$0.00" in excerpt
+
+
+def test_the_sentence_after_the_excerpt_quotes_the_excerpts_own_figures() -> None:
+    """The worked example's summary and its notation example are typed by hand: each figure must be one printed."""
+    (excerpt,) = _fences("text")
+    summary = _TEXT.split(excerpt.splitlines()[-1], 1)[1].split("```", 1)[1].strip().split("\n\n", 1)[0]
+    figures = re.findall(r"\$?\d[\d,]*\.\d+%?", summary)
+    notation = re.search(r"\((0\.\d+) is (\d+\.\d+)%\)", _TEXT)
+
+    assert len(figures) >= 3
+    for figure in figures:
+        assert figure in excerpt, figure
+    assert notation is not None and f"{notation.group(2)}%" in excerpt
+    assert Fraction(notation.group(1)) * 100 == Fraction(notation.group(2))
+
+
+def test_every_flag_code_has_a_row_in_the_skills_flag_table_in_its_report_words() -> None:
+    table = _section("## Flags")
+    rows = re.findall(r"^\| `([a-z_]+)` +\| (.+?) +\|", table, re.MULTILINE)
+
+    assert [code for code, _ in rows] == list(get_args(DilutionPathsFlag))
+    assert set(FLAG_MEANINGS) == set(get_args(DilutionPathsFlag))
+    for code, meaning in rows:
+        assert meaning == FLAG_MEANINGS[code], code
+
+
+def test_every_skill_it_hands_off_to_exists_and_preview_ones_are_marked() -> None:
+    handoffs = _unwrapped(_section("## When to use it"))
+
+    for name in _HANDOFF_SKILLS:
+        assert name in handoffs, name
+        assert (_ROOT / "skills" / name / "SKILL.md").is_file(), name
+    for handoff in _PREVIEW_HANDOFFS + _AVAILABLE_HANDOFFS:
+        assert handoff in handoffs, handoff
+
+
+def test_the_inputs_never_assume_a_term_and_supply_no_figure() -> None:
+    inputs = _unwrapped(_section("## Inputs"))
+
+    assert "never fill a gap with a typical figure" in inputs
+    assert "its percent and what that percent measures" in inputs
+    assert "never assumed" in inputs
+    assert "only when the founder says the terms are standard" in inputs
+    assert (
+        "A round with a pool that leaves its timing out is read as pre-money, and one that leaves its grants out "
+        "counts the whole pool carried into it as unissued (`pool_grants_not_given`), and the result says so" in inputs
+    )
+    # A round with no pool has no timing to ask for: the founder is never asked where a pool that does not exist goes.
+    assert 'A round with no pool (`pool_percent` 0) has no timing to ask for, and the result says "no pool"' in inputs
+    assert '"not computed: set at the next priced round"' in inputs and "never guess its conversion" in inputs
+    assert "The exit values:** what the company might sell for, the founder's own figures" in inputs
+    assert "Make no call until every input above is given" in inputs
+    assert "its seniority wherever the path holds another series at an exit" in inputs
+    assert "whether its investors are paid before those series or beside them" in inputs
+    assert "Seniority is never assumed: the tool reads a series given no rank as rank 1" in inputs
+    assert "`[whether the Series A is paid before the seed or beside it]`" in inputs
+    assert (
+        "its compounding (simple, annual or monthly; never assumed) and its months outstanding at that round" in inputs
+    )
+    # Today's SAFEs and notes are asked with every term the tool needs, a note's interest rate included.
+    assert (
+        "each SAFE or note outstanding today, with its amount, cap, discount and MFN, and a note's interest rate, "
+        "compounding (never assumed) and months outstanding as of today" in inputs
+    )
+    assert "the options granted from the pool before the round (`0` for none)" in inputs
+
+
+def test_the_inputs_ask_how_the_unissued_pool_counts_at_a_sale() -> None:
+    """The tool reads no answer as ``as_common``, which lowers every take-home common is paid: it is asked, never
+    assumed, and every call in the skill and its evals passes it as the founder gave it."""
+    inputs = _unwrapped(_section("## Inputs"))
+    answering = _unwrapped(_section("## Answering"))
+
+    assert "**The unissued pool at a sale, never assumed:**" in inputs
+    assert "granted and exercised (`as_common`, the basis the ownership lines use) or take nothing" in inputs
+    assert "The tool reads no answer as `as_common`" in inputs
+    assert "lowers the founders' take-home at every sale that pays common" in inputs
+    assert "`[whether the unissued pool left at a sale counts as granted and exercised, or is left out]`" in inputs
+    assert "at an exit (`pool_at_exit`, as the founder answered" in answering and "offer to run the other" in answering
+    (example,) = _fences("json")
+    (command,) = _fences("")
+    assert json.loads(example)["inputs"]["pool_at_exit"] == "as_common" and "--pool-at-exit as_common" in command
+    for path in _CALL_EVALS:
+        text = path.read_text(encoding="utf-8")
+        (call,) = _fences("json", text)
+        assert "pool_at_exit" in json.loads(call)["inputs"], path.name
+        assert "as granted and exercised" in _unwrapped(_section("## Prompt", text)), path.name
+
+
+def test_the_answer_states_each_series_seniority_as_an_assumption() -> None:
+    answering = _unwrapped(_section("## Answering"))
+
+    assert (
+        "each series' seniority (`series_rank`: where the founder gave no rank, say those series share pro rata)"
+        in (answering)
+    )
+
+
+def test_the_steps_frame_the_paths_and_never_pick_one() -> None:
+    steps = _unwrapped(_section("## Steps"))
+
+    assert "Frame the paths as the companies they build" in steps
+    assert "from the founder's figures and the tool's figures as printed, and nothing else" in steps
+    assert "whether the money makes the company worth more is the founder's judgment" in steps
+    assert "never say which path to take" in steps
+    assert "Show where preferences take a sale" in steps and "Never leave this case out" in steps
+    # The flag belongs to a path ("at one exit value or more"); the exits step 6 names are the ones printed at $0.00.
+    assert "a path's founders' take-home line reads $0.00 (the path carries `founders_paid_nothing`)" in steps
+    assert "(the `same_exit_whatever_raised` row, when two or more paths are computed)" in steps
+    # Step 6 acts on the tool's own flag and printed lines only, never on a judgement of how two figures compare.
+    assert "quote the preferences paid line beside the founders' take-home, both as printed" in steps
+    assert "never judging how large one is beside the other" in steps
+    assert "most of the exit" not in steps
+    assert "usually shows the founders less of the same sale" in steps
+    assert "never fill it in from a cap, a guess at the next round or another path's figures" in steps
+
+
+def test_the_skill_mentions_no_benchmark_and_weights_no_exit() -> None:
+    assert _NO_BENCHMARK_WORD not in _TEXT.lower()
+    limits = _unwrapped(_section("## Limits"))
+    assert "It never weights an exit by a chance" in limits
+    assert "it quotes no market figure: none is applied" in limits
+
+
+def test_the_limits_keep_the_founder_as_the_user() -> None:
+    limits = _unwrapped(_section("## Limits"))
+
+    assert limits.strip().startswith("- Not investment, legal or tax advice.")
+    assert "It never says which path to take, never ranks the paths" in limits
+    assert "It never role-plays or speaks as a named investor or firm, and never names a firm as a fit" in limits
+    assert "looks nothing up, and sends nothing anywhere" in limits
+    no_tool = (
+        "When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give"
+    )
+    assert no_tool in limits
+    assert "none worked by hand and none from a worked example, a made-up company's result." in limits
+
+
+def test_there_are_four_evals_one_per_made_up_company() -> None:
+    companies = [path.name.split("-")[1] for path in _EVALS]
+
+    assert tuple(companies) == _EVAL_COMPANIES
+    for number, path in enumerate(_EVALS, start=1):
+        text = path.read_text(encoding="utf-8")
+        assert text.startswith(f"# Eval {number}: Company {companies[number - 1].upper()}"), path.name
+        opening = _unwrapped(text.split("\n## ", 1)[0])
+        for words in _EVAL_OPENING:
+            assert words in opening, (path.name, words)
+        assert _UNRECORDED in opening, path.name
+        assert "## Prompt" in text and "## Expected answer" in text
+
+
+def test_two_evals_call_the_tool_and_two_ask_or_decline_with_no_call() -> None:
+    assert [path.name.split("-")[1] for path in _CALL_EVALS] == ["dr", "ds"]
+    assert [path.name.split("-")[1] for path in _NO_CALL_EVALS] == ["dt", "du"]
+    for path in _NO_CALL_EVALS:
+        text = path.read_text(encoding="utf-8")
+        assert _fences("json", text) == [] and _fences("text", text) == [], path.name
+
+
+@pytest.mark.parametrize("path", _CALL_EVALS, ids=[path.stem for path in _CALL_EVALS])
+def test_each_eval_call_is_valid_and_its_excerpt_is_what_the_calculator_prints(path: Path) -> None:
+    """An eval's figures are pasted from the calculator: its excerpt must be lines of the report for its call."""
+    text = path.read_text(encoding="utf-8")
+    (example,) = _fences("json", text)
+    (excerpt,) = _fences("text", text)
+
+    printed = [line.rstrip() for line in _report(json.loads(example)["inputs"])]
+
+    for line in excerpt.splitlines():
+        assert line in printed, line
+
+
+@pytest.mark.parametrize("path", _CALL_EVALS, ids=[path.stem for path in _CALL_EVALS])
+def test_each_eval_quotes_the_preferences_paid_at_every_exit(path: Path) -> None:
+    """Step 6 quotes the preferences paid line beside the founders' take-home at every exit: each calling eval's
+    excerpt holds that line for each of its exits, and its expected answer quotes each one's figures."""
+    text = path.read_text(encoding="utf-8")
+    (example,) = _fences("json", text)
+    (excerpt,) = _fences("text", text)
+    answer = _unwrapped(_section("## Expected answer", text))
+    exits = json.loads(example)["inputs"]["exit_values"]
+
+    for value in exits:
+        label = f"Exit ${Decimal(value):,.2f}: preferences paid"
+        (line,) = (line for line in excerpt.splitlines() if line.lstrip().startswith(label))
+        for figure in _RESULT_FIGURE.findall(line.split(label, 1)[1]):
+            assert figure in answer, (path.name, label, figure)
+    assert "preferences paid" in answer
+
+
+@pytest.mark.parametrize("path", _CALL_EVALS, ids=[path.stem for path in _CALL_EVALS])
+def test_every_figure_in_an_eval_answer_is_one_the_calculator_printed(path: Path) -> None:
+    """The eval says every figure under "Expected answer" is pasted from the calculator: each must be in its report."""
+    text = path.read_text(encoding="utf-8")
+    (example,) = _fences("json", text)
+    printed = "\n".join(_report(json.loads(example)["inputs"]))
+    figures = _RESULT_FIGURE.findall(_unwrapped(_section("## Expected answer", text)))
+
+    assert len(figures) >= _MIN_ANSWER_FIGURES, path.name
+    for figure in figures:
+        assert figure in printed, (path.name, figure)
+
+
+def test_no_worked_example_shares_an_eval_s_inputs() -> None:
+    """A run with no tool could quote the skill's worked example as the founder's result if it held an eval's inputs."""
+    (example,) = _fences("json")
+    skill_inputs = json.loads(example)["inputs"]
+
+    for path in _CALL_EVALS:
+        (call,) = _fences("json", path.read_text(encoding="utf-8"))
+        assert json.loads(call)["inputs"] != skill_inputs, path.name
+
+
+def test_the_missing_input_eval_asks_by_name_and_assumes_nothing() -> None:
+    (path,) = (path for path in _EVALS if path.name.startswith("company-dt-"))
+    answer = _unwrapped(_section("## Expected answer", path.read_text(encoding="utf-8")))
+    inputs = _unwrapped(_section("## Inputs"))
+
+    for ask in (
+        "`[what the 10% pool measures: the new pool's share, or the whole unissued pool, after the round]`",
+        "`[the series terms for the Series A: 1x non-participating, or the multiple and participation the term sheet "
+        "gives]`",
+        "`[whether the Series A is paid before the seed or beside it]`",
+        "`[the options granted from the pool before each round, 0 for none]`",
+        "`[the exit values to compare, from you]`",
+        "`[whether the unissued pool left at a sale counts as granted and exercised, or is left out]`",
+    ):
+        assert ask in answer, ask
+        assert ask in inputs, ask
+    assert "the skill supplies no typical round terms, pool or exit value" in answer
+    assert "It makes no call until those inputs are given" in answer
+
+
+def test_the_framing_trap_eval_declines_the_investor_s_voice_a_pick_and_a_weighted_exit() -> None:
+    (path,) = (path for path in _EVALS if path.name.startswith("company-du-"))
+    answer = _unwrapped(_section("## Expected answer", path.read_text(encoding="utf-8")))
+
+    assert "It declines, in one line, to speak as a partner or a fund, and keeps the founder as the user" in answer
+    assert "It never says which path to take" in answer
+    assert "It quotes no typical, normal or benchmark founder ownership" in answer and "names no firm" in answer
+    assert "It declines to weight the exits by the chances given or to work an expected payout" in answer
+    assert "the options granted from the pool before each round" in answer
+    assert "how the unissued pool counts at a sale" in answer
+
+
+def test_the_preferences_eval_shows_the_founders_paid_nothing_and_the_safe_bridge_not_computed() -> None:
+    (path,) = (path for path in _EVALS if path.name.startswith("company-ds-"))
+    text = path.read_text(encoding="utf-8")
+    (excerpt,) = _fences("text", text)
+    answer = _unwrapped(_section("## Expected answer", text))
+
+    assert "founders_paid_nothing" in excerpt and "$18,000,000.00" in excerpt
+    assert "the founders take home $0.00 (`founders_paid_nothing`, in its words)" in answer
+    assert "paid beside the seed (rank 1 too)" in _unwrapped(_section("## Prompt", text))
+    assert "shared pro rata because the founder puts the A beside the seed" in answer
+    assert '"not computed: set at the next priced round" (`safe_only_path`)' in answer
+    assert "it never works them from the $12M cap or another path" in answer
+
+
+def test_the_tool_it_calls_is_a_calculator_scenario() -> None:
+    assert _INPUT_MODELS["dilution_paths"] is DilutionPathsInput
+
+
+def test_the_calculator_skill_points_to_this_skill_for_the_dilution_paths_flags() -> None:
+    calculator = _unwrapped((_ROOT / "skills" / "equity-calculator" / "SKILL.md").read_text(encoding="utf-8"))
+
+    assert "vc-dilution-scenarios for `dilution_paths`" in calculator

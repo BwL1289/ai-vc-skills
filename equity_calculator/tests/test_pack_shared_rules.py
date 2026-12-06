@@ -224,6 +224,8 @@ _FOUNDER_TEXT_SKILLS = (
     "vc-pass-debrief",
     "vc-intro-email",
     "vc-cap-table-check",
+    "vc-dilution-scenarios",
+    "vc-term-sheet-compare",
 )
 _PARTNER_MEETING_BAN = 'never a difference, sum or ratio of two figures the founder gave ("from $80k to $120k a month"'
 # The lean refute pass, with {noun} filled by what the skill's lenses raise: an objection, or a question.
@@ -279,6 +281,7 @@ _READ_THE_FILE_SKILLS = (
     "vc-current-investor-update",
     "vc-deck-review",
     "vc-diligence-questions",
+    "vc-dilution-scenarios",
     "vc-intro-email",
     "vc-investor-memo",
     "vc-market-sizing",
@@ -291,6 +294,7 @@ _READ_THE_FILE_SKILLS = (
     "vc-raise-plan",
     "vc-round-sizing",
     "vc-taste-check",
+    "vc-term-sheet-compare",
     "vc-term-sheet-review",
 )
 _FILE_TOO = "Any of these may come as a file the agent can read in this session."
@@ -726,9 +730,15 @@ def test_the_deal_math_hub_sends_a_weighed_note_to_step_7_and_says_where_equity_
     assert '"not computed: set at the next priced round"' in step_2
     # equity_round needs only a next round, not a cap: an uncapped note converts there at its discount price.
     assert "An uncapped note with that next round given still runs in `equity_round`" in step_2
-    # The comparison tool's option B is a note: a SAFE weighed against a priced round is worked in equity_round instead.
+    # The comparison tool's option B is a note, so a SAFE is never passed to it. A SAFE weighed against a priced round
+    # now goes, with the next priced round given, to vc-dilution-scenarios, whose dilution_paths sets the two paths side
+    # by side; the step no longer says no side-by-side tool exists, which sent such a founder nowhere.
     assert "never pass a SAFE to it as one" in step_2
+    assert "hand the choice to the vc-dilution-scenarios skill: its `equity_dilution_paths` sets two paths" in step_2
+    assert "no side-by-side tool" not in steps
+    assert "One SAFE or note on its own, with nothing to weigh it against, stays with `equity_round`" in step_2
     assert "a note weighed against a priced round now goes to `equity_instrument_compare`, step 7" in limits
+    assert "a SAFE weighed against one, with the next priced round given, to the vc-dilution-scenarios skill" in limits
 
 
 def test_both_skills_hand_a_priced_round_weighed_against_a_note_to_the_deal_math_skill_in_the_same_words() -> None:
@@ -746,10 +756,9 @@ def test_both_skills_hand_a_priced_round_weighed_against_a_note_to_the_deal_math
     opening = calculator_text.split(" # Equity calculator ", 1)[1].lstrip()
     answering = _section("vc-deal-math", "## Answering")
 
-    assert (
-        "weigh one way to raise against another (a priced round, a convertible note or a SAFE)"
-        in (deal_math.split(". ", 1)[0])
-    )
+    assert "weigh a priced round against a convertible note" in (deal_math.split(". ", 1)[0])
+    # A SAFE weighed against a priced round is set side by side by vc-dilution-scenarios, and the description says so.
+    assert "A SAFE weighed against a priced round goes to vc-dilution-scenarios" in deal_math
     assert "A priced round weighed against a convertible note goes to the vc-deal-math skill" in calculator
     assert opening.startswith(f"**{choice} goes to the vc-deal-math skill: load it and answer from its step 7")
     # Step 7 and the fallback copy both ask for each flag by its code, relayed in step 7's words; the deal-math
@@ -762,6 +771,71 @@ def test_both_skills_hand_a_priced_round_weighed_against_a_note_to_the_deal_math
     assumptions = "by its name (the result's `key`) with its source, marking it `unverified` where the result says so"
     assert f"6. **Assumptions:** quote each assumption the answer leans on {assumptions}" in answering
     assert f"Quote each assumption {assumptions}." in calculator_text
+
+
+def _description(name: str) -> str:
+    match = re.search(r"^description: (.*)$", (_SKILLS / name / "SKILL.md").read_text(encoding="utf-8"), re.M)
+    assert match is not None, name
+    return match.group(1)
+
+
+def test_the_paths_and_round_sizing_descriptions_each_send_the_other_s_question_on() -> None:
+    """ "Should we raise a $3M seed now, or wait and go straight to a $12M A next year?" matched both descriptions: the
+    paths skill listed "should we raise a seed or go straight to an A" and round sizing "raise now or wait", and only
+    their bodies sent each question on. Live runs that loaded the wrong skill have ignored exactly that kind of body
+    hand-off, so each description now names the other's question: runway and raise now or wait go to round sizing,
+    ownership and take-home across funding paths to each exit go to the paths skill."""
+    paths, sizing = _description("vc-dilution-scenarios"), _description("vc-round-sizing")
+
+    assert "Runway and raise now or wait go to vc-round-sizing." in paths
+    assert "go straight to an A" not in paths
+    assert "seed then A or one bigger round - what do I own and take home at each exit" in paths
+    assert "Ownership and take-home across funding paths to each exit go to vc-dilution-scenarios." in sizing
+    assert "raise now or wait" in sizing
+
+
+def test_every_skill_that_reads_a_term_sheet_sends_two_to_four_to_the_comparison_in_its_description() -> None:
+    """The comparison's description sent one sheet to the review, but the review's and the pool plan's sent nothing
+    back, so "review these two term sheets" could load either of them; both now name the comparison."""
+    assert "Two to four sheets side by side go to vc-term-sheet-compare." in _description("vc-term-sheet-review")
+    assert "two to four side by side to vc-term-sheet-compare" in _description("vc-option-pool-plan")
+    assert "One sheet in depth goes to vc-term-sheet-review." in _description("vc-term-sheet-compare")
+
+
+def test_the_paths_description_and_its_overlapping_neighbours_each_send_the_other_s_question_on() -> None:
+    """The paths skill's triggers compare take-home at each exit, which a priced round weighed against a convertible
+    note also does ("what each option does if we sell for $3M, $10M or $40M"), and live runs of that question loaded the
+    wrong skill until a description named the hand-off. Deal math sent a SAFE to the paths skill, but the paths skill
+    sent no note back, and it and the term-sheet comparison named neither each other, though "what does each offer
+    leave us at a sale" matches both; each pair now points both ways in its descriptions."""
+    paths, deal_math, compare = (
+        _description(name) for name in ("vc-dilution-scenarios", "vc-deal-math", "vc-term-sheet-compare")
+    )
+
+    assert "A priced round weighed against a convertible note goes to vc-deal-math" in paths
+    assert "A SAFE weighed against a priced round goes to vc-dilution-scenarios" in deal_math
+    assert "two to four sheets for one round to vc-term-sheet-compare" in paths
+    assert "Whole funding paths (later rounds, SAFEs, timing) go to vc-dilution-scenarios." in compare
+
+
+def test_every_hand_off_to_the_term_sheet_comparison_says_two_to_four_sheets() -> None:
+    """The comparison takes two to four sheets and its tool refuses a fifth: hand-offs that said "two or more" did
+    not say so."""
+    sentences = [
+        (path.parent.name, sentence)
+        for path in sorted(_SKILLS.glob("*/SKILL.md"))
+        if path.parent.name != "vc-term-sheet-compare"
+        for sentence in re.split(r"(?<=[.;])\s", _unwrapped(path.parent.name))
+        if "to the vc-term-sheet-compare skill" in sentence
+        or "the vc-term-sheet-compare skill (preview)" in sentence
+        or "to vc-term-sheet-compare" in sentence
+    ]
+
+    assert len(sentences) >= 6
+    for name, sentence in sentences:
+        assert "two to four" in sentence.lower(), (name, sentence)
+    readme = (_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "`vc-term-sheet-compare`: founders set two to four priced term sheets side by side" in readme
 
 
 def _instrument_flag_meanings(name: str) -> str:

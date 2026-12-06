@@ -136,8 +136,11 @@ def test_the_comparison_s_hand_off_opens_the_skill_and_its_description_and_keeps
     body = _TEXT[match.end() :]
     routing = (
         "**A founder who has not chosen between a priced round now and a convertible note now goes to the vc-deal-math"
-        " skill: load it and answer from its step 7, never from this skill.** Only if that skill cannot be loaded,"
-        " answer here, by the rules for `instrument_compare` under Answering, step 1."
+        " skill: load it and answer from its step 7, never from this skill. A founder comparing funding paths (a seed"
+        " then an A, one bigger round, a SAFE now) round by round and at each exit goes to the vc-dilution-scenarios"
+        " skill, and one setting two to four priced term sheets side by side goes to the vc-term-sheet-compare skill:"
+        " load that skill and answer from it, never from this one.** Only if that skill cannot be loaded, answer here,"
+        " by the rules for `instrument_compare`, `dilution_paths` or `term_sheet_compare` under Answering, step 1."
     )
     first_paragraph = " ".join(body.split("\n\n")[1].split())
 
@@ -160,12 +163,38 @@ def test_the_comparison_s_hand_off_opens_the_skill_and_its_description_and_keeps
         "pool_plan",
         "raise_pipeline",
         "cap_table_check",
+        "dilution_paths",
+        "term_sheet_compare",
         "Never do arithmetic by hand.",
     ):
         assert trigger in description, trigger
     assert body.startswith("\n# Equity calculator\n\n")
     assert first_paragraph == routing
     assert body.index("vc-deal-math") < body.index("## Which scenario answers which question")
+
+
+def test_funding_paths_and_term_sheets_hand_off_in_the_description_and_the_first_paragraph() -> None:
+    """The three live runs above show the layout that keeps a founder's question here: a hand-off only below the
+    scenario table, none in the description. Funding paths compared and two to four term sheets are founder questions
+    with a skill of their own (its asks, its control-terms table, its lawyer questions, its flag meanings), so both
+    hand-offs sit in the description before its triggers and in the body's first paragraph, above the table."""
+    match = _FRONTMATTER.match(_TEXT)
+    assert match is not None
+    description = dict(line.split(": ", 1) for line in match.group(1).splitlines())["description"]
+    body = _TEXT[match.end() :]
+    first_paragraph = " ".join(body.split("\n\n")[1].split())
+    table = body.index("## Which scenario answers which question")
+
+    handoff = (
+        "Funding paths compared go to the vc-dilution-scenarios skill (dilution_paths), and two to four priced term"
+        " sheets to the vc-term-sheet-compare skill (term_sheet_compare)."
+    )
+    assert handoff in description
+    assert description.index(handoff) < description.index("Use when")
+    for name in ("vc-dilution-scenarios", "vc-term-sheet-compare"):
+        assert f"goes to the {name} skill" in first_paragraph, name
+        assert body.index(name) < table, name
+        assert (_SKILL.parents[1] / name / "SKILL.md").is_file(), name
 
 
 def test_its_own_copy_of_step_7_s_rules_names_the_flag_codes_and_marks_the_unverified_assumptions() -> None:

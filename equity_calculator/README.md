@@ -9,16 +9,17 @@
 
 The first of the [AI VC skills](../README.md).
 
-Should we trade stock for this, and what does a round do to the cap table? Fifteen scenarios, worked with exact
+Should we trade stock for this, and what does a round do to the cap table? Seventeen scenarios, worked with exact
 arithmetic, printed as a report, as JSON, or as a formatted Excel workbook with live formulas. It comes three ways: a
 command, `equity_calculator`; an MCP server, `equity_calculator_mcp`, that gives an AI assistant one tool per
 scenario; and a Python package, `equity_calculator`. An agent skill in
 [`skills/equity-calculator/`](../skills/equity-calculator/SKILL.md), at the repository root, tells an assistant when and
-how to use it. The twenty founder skills in the root README's [skills table](../README.md#skills), eleven of them
-in preview, take every figure they work out from these scenarios; seven were built around one:
+how to use it. The twenty-two founder skills in the root README's [skills table](../README.md#skills), thirteen of them
+in preview, take every figure they work out from these scenarios; nine were built around one:
 `deal_check` for `vc-deal-math`, `runway_plan` for `vc-round-sizing`, `metrics_check` for `vc-metrics-readiness`,
-`market_sizing` for `vc-market-sizing`, `pool_plan` for `vc-option-pool-plan`, `raise_pipeline` for `vc-raise-plan`
-and `cap_table_check` for `vc-cap-table-check`.
+`market_sizing` for `vc-market-sizing`, `pool_plan` for `vc-option-pool-plan`, `raise_pipeline` for `vc-raise-plan`,
+`cap_table_check` for `vc-cap-table-check`, `dilution_paths` for `vc-dilution-scenarios` and `term_sheet_compare` for
+`vc-term-sheet-compare`.
 
 Built from the original `equity_equation` script this repository started with (it is in the git history, at
 [`src/equity_equation/` in commit 8748071](https://github.com/BwL1289/ai-vc-skills/tree/87480719db0871c6b467a16437919d1df84055ed/src/equity_equation))
@@ -43,6 +44,8 @@ and the option-pool shuffle.
 | `pool_plan`          | A term sheet asks for an option pool. How big a pool does the founder's hiring plan to the next round need, and what does each pool do to the price, the effective pre-money and who owns what, side by side, never a pick?                                                                                                  |
 | `raise_pipeline`     | A founder planning a raise: how much of the round is left after the lead, the firm commitments and pro rata, how many term sheets the funnel is expected to give on the founder's own rates, and when to start raising?                                                                                                      |
 | `cap_table_check`    | A founder's cap table as an investor's counsel will tie it out: do the classes add up to the fully diluted shares, does each stated percent match its shares, is any class past its authorised shares, which SAFEs and notes are still outstanding, and how much do departed holders hold? It never rules on legal validity. |
+| `dilution_paths`     | Up to four funding paths side by side from a founder's own cap table: the cash each raises, the founders' ownership after every priced round and every holder's take-home at each exit through the preference waterfall. A SAFE no priced round converts is not computed; it never picks a path.                             |
+| `term_sheet_compare` | One to four priced term sheets on one cap table: what does each do to the price per share, the effective pre-money, who owns what after the round and who gets what at each exit, side by side, in the founder's order and never ranked?                                                                                     |
 
 ## Install
 
@@ -110,10 +113,10 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000
 `equity_calculator_mcp` serves the calculator over MCP on stdio, so an AI assistant can work a scenario exactly
 instead of doing the arithmetic itself.
 
-| Tool                                                                                                                                                                                                                                                                                                                        | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `equity_investor`, `equity_employee`, `equity_pool`, `equity_round`, `equity_dilution`, `equity_vesting`, `equity_waterfall`, `equity_deal_check`, `equity_runway_plan`, `equity_metrics_check`, `equity_market_sizing`, `equity_instrument_compare`, `equity_pool_plan`, `equity_raise_pipeline`, `equity_cap_table_check` | One per scenario, read-only. It takes one argument, `inputs`, holding that scenario's fields (the names `--json` shows under `inputs`), and returns exactly the text `equity_calculator <scenario> --json` prints.                                                                                                                                                                                                                                                                                                                                                  |
-| `equity_workbook`                                                                                                                                                                                                                                                                                                           | Only when the server runs with `--output-dir DIR`. It works any scenario (`inputs` with its `scenario` tag) and writes the workbook as a new `.xlsx` file in DIR. `file_name` must be a bare name with no control, format or surrogate character; a name that would land outside DIR, an existing file and a link are refused, and so is an answer too large for a workbook cell (no file is made). While saving, the Excel library also writes and deletes a short-lived file in the system's temporary folder (`TMPDIR` if set), so that folder must be writable. |
+| Tool                                                                                                                                                                                                                                                                                                                                                                              | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `equity_investor`, `equity_employee`, `equity_pool`, `equity_round`, `equity_dilution`, `equity_vesting`, `equity_waterfall`, `equity_deal_check`, `equity_runway_plan`, `equity_metrics_check`, `equity_market_sizing`, `equity_instrument_compare`, `equity_pool_plan`, `equity_raise_pipeline`, `equity_cap_table_check`, `equity_dilution_paths`, `equity_term_sheet_compare` | One per scenario, read-only. It takes one argument, `inputs`, holding that scenario's fields (the names `--json` shows under `inputs`), and returns exactly the text `equity_calculator <scenario> --json` prints.                                                                                                                                                                                                                                                                                                                                                  |
+| `equity_workbook`                                                                                                                                                                                                                                                                                                                                                                 | Only when the server runs with `--output-dir DIR`. It works any scenario (`inputs` with its `scenario` tag) and writes the workbook as a new `.xlsx` file in DIR. `file_name` must be a bare name with no control, format or surrogate character; a name that would land outside DIR, an existing file and a link are refused, and so is an answer too large for a workbook cell (no file is made). While saving, the Excel library also writes and deletes a short-lived file in the system's temporary folder (`TMPDIR` if set), so that folder must be writable. |
 
 An input the model refuses, or a valid one with no answer (a round with no positive price, say), comes back as a tool
 error that says why. The SDK checks the arguments itself and passes the validation library's text through
@@ -906,6 +909,80 @@ lawyer, and the report says what to ask.
    with SAFEs or notes outstanding and no preview). Each one's words
    name the question, and the ones only a lawyer can settle say to ask the company's lawyer.
 
+### Dilution paths (the round's and the waterfall's rules; the paths' own unverified)
+
+Up to four funding paths, each followed from today's cap table (the founders, the team, the unissued pool and each
+existing series; today's SAFEs and notes hold no shares) through its own priced rounds, then sold at each of the same
+exit values. It never says which path to take.
+
+1. **Which round converts what.** Today's SAFEs and notes convert in each path's first priced round (a note
+   `months_after_today` older), before that round's own; a round's own SAFEs and notes convert in it. A SAFE or note
+   raised after a path's last priced round (`unconverted`) never converts here, so that path's final ownership and
+   every exit read "not computed: set at the next priced round": a number there would leave that SAFE out. A path with
+   no round and nothing outstanding is today's cap table at each exit.
+2. **Each round.** A round given by its post-money has pre-money V = post-money - I, exactly (the YC user guide); with
+   its pool in the post-money, the stated post-money is read as the value before the pool top-up, and flagged. The
+   round itself is the round scenario above (price, conversions, pool top-up), worked on every share after the round
+   before (exact, often fractional). The pool percent is either the new pool's share after the round
+   (`new_pool_share`: P/T = q) or the whole unissued pool's (`unissued_pool_target`: (U + P)/T = q), never assumed;
+   any `pool_granted_before_round` moves from the pool to the team before the round is priced.
+3. **The cap table after it.** The founders keep their shares; each converted SAFE or note becomes its own class on
+   the round's series terms, owed its multiple of the amount converted, and the round's investors a class owed their
+   multiple of I. Ownership is each group's shares over every share (Altman's fully diluted measure), SAFEs and notes
+   not yet converted left out. In round k the founders keep T(k-1)/T(k) of their share (PG's "the (100 - n)% you have
+   left"), which is the dilution scenario's 1 - n - p when nothing converts and the pool is a new pool in the
+   pre-money.
+4. **Each exit.** The waterfall scenario above on the path's classes after its last round; common is the founders,
+   the team and, with `pool_at_exit` `as_common`, the unissued pool. The founders' take-home is their payout, before
+   tax, fees, escrow or earn-outs. Each path's payouts are split to the cent by largest remainder, so they add up to
+   the exit.
+5. **Cash and differences.** A path's cash raised is every round's investment plus the SAFEs and notes the path
+   itself raises (today's are left out, and so is note interest). Every difference from path 1 (cash raised, final
+   ownership, take-home) is worked on the exact values and rounded once, and only between paths that are both
+   computed. Each exit value is applied to every path as given: a path that raises more is not assumed to sell for
+   more, so a difference usually favours the path that raised less. No exit is weighted by a chance.
+6. **Flags**, never a pick: `safe_only_path`, `existing_instruments_not_converted`, `instruments_after_last_round`,
+   `no_raise_path`, `pool_already_large_enough`, `pool_grants_not_given`, `pool_in_post_money_dilutes_investor`,
+   `post_money_read_before_pool`, `conversions_bought_by_pre_money`, `discount_beat_cap`, `note_interest_converts`,
+   `note_interest_approximate`, `mfn_safe_on_given_terms`, `down_round`, `below_existing_series_price`,
+   `participating_series` and `founders_paid_nothing`. The report prints each one's meaning beside it; the
+   vc-dilution-scenarios skill's flag table gives the same meanings for an MCP result.
+
+### Priced term sheets compared (the round's and the waterfall's rules; the comparison's own unverified)
+
+One to four priced term sheets, numbered in the founder's order and never reordered, each worked on its own on one cap
+table: the founders, the team's issued common and granted options (G), the unissued pool (U), any existing series, and
+the SAFEs and notes outstanding, which convert in every sheet's round, the same amount under every sheet (one closing).
+Nothing is ranked.
+
+1. **Each sheet's round.** V is the sheet's pre-money, or its post-money less the investment, exactly (the YC user
+   guide); the headline post-money is V + I. The price, the SAFE and note conversions and the pool top-up are the round
+   scenario above, with the target counting the unissued pool alone or, when the founder says the sheet counts them,
+   the unissued pool and the granted options (U + G + P over T). The new money's shares are N = I/p and every share
+   after is T = C + P + N.
+2. **What the pre-money buys.** The effective pre-money is (FD - U)·p, the pre-round holders' shares at the sheet's
+   price (the deal check's definition); with no top-up it is (FD - U)·V/FD, not V. The pre-money is split into what it
+   buys: the pre-round holders, the unissued pool, a new pool made in the pre-money, and the converted SAFE and note
+   shares, to the cent by largest remainder, adding up to V.
+3. **Ownership.** Each holder group's shares over T: founders, team, option pool, SAFE and note holders, existing
+   investors and the new money.
+4. **Each exit.** The waterfall scenario on the sheet's classes: each existing series as given, each converted SAFE or
+   note on the sheet's series terms owed its multiple of the amount converted (not of its shares at the sheet's
+   price), and the new money owed its multiple of I. Who is paid as common is the founder's answer, never a default:
+   the unissued pool only with `pool_at_exit` `as_common`, the granted options only with `granted_options_at_exit`
+   `exercised`. Each class's convert-or-stay choice is shown, and each sheet's payouts are split to the cent.
+5. **A stated price.** It is consistent when it is the computed price rounded half away from zero to the places it is
+   typed with, at least two; a price that is the computed one cut down instead is flagged. The pre-money shares the
+   stated price implies (V over it) are set beside the computed ones.
+6. **Differences.** Only against a reference sheet the founder names, sheet k less the reference, on the exact values
+   and rounded once; payouts are compared only between sheets that raise the same amount.
+7. **Flags**, never a ranking: `one_sheet_only`, `amounts_differ`, `different_pools_paid_at_exit`,
+   `pool_in_pre_money_lowers_price`, `pool_in_post_money_dilutes_investor`, `post_money_excludes_pool_top_up`,
+   `pool_already_large_enough`, `conversions_bought_by_pre_money`, `discount_beat_cap`, `note_interest_converts`,
+   `converted_below_sheet_price`, `price_below_existing_series_price`, `seniority_assumed_pari_passu`,
+   `stated_price_mismatch` and `stated_price_rounded_down`. Control terms (board seats, protective provisions, vetoes)
+   are no input; the vc-term-sheet-compare skill quotes them from each sheet.
+
 </details>
 
 ## Worked examples
@@ -1390,6 +1467,147 @@ both are questions for the company's lawyer, and the report never says whether a
 departed hire holds 2.4752%, and the SAFE is listed outstanding: no percent here counts it until a `--preview` round
 converts it.
 
+**Funding paths side by side (Company DP, made up).** 8,000,000 founder shares, 1,000,000 for the team and a
+1,000,000-share unissued pool. Path 1 raises a $2,000,000 seed at an $8,000,000 pre-money with a new 10% pool in the pre-money, then a
+$10,000,000 Series A at $30,000,000 pre; path 2 raises one $5,000,000 round at a $20,000,000 post-money that tops the
+whole unissued pool up to 10% in the pre-money. Every series is standard and rank 1, so the series are paid side by side, none before
+another; at a sale, whatever is left unissued in the pool counts as granted and exercised (`--pool-at-exit as_common`).
+The company sells for $20,000,000 or $100,000,000:
+
+```
+equity_calculator dilution_paths --founder-shares 8,000,000 --team-shares 1,000,000 --unissued-pool-shares 1,000,000 \
+    --pool-at-exit as_common --path "Seed then A" --path "One bigger round" \
+    --path-round "path=1 pre-money=8000000 investment=2000000 pool-percent=10 pool-definition=new_pool_share pool-timing=pre_money standard rank=1" \
+    --path-round "path=1 pre-money=30000000 investment=10000000 standard rank=1" \
+    --path-round "path=2 post-money=20000000 investment=5000000 pool-percent=10 pool-definition=unissued_pool_target pool-timing=pre_money standard rank=1" \
+    --exit 20,000,000 --exit 100,000,000
+  Summary: cash raised                                                        $12,000,000.00               $5,000,000.00  every round's investment + the path's own SAFEs and notes (today's left out)
+  Summary: cash raised, path - path 1                                                                     $-7,000,000.00  path - path 1 of the exact values, rounded once
+  Summary, today: founders                                                          80.0000%                    80.0000%  as the Today lines below
+  Summary, after round 1: founders                                                  56.0000%                    57.7778%  as that round's lines below
+  Summary, after round 2: founders                                                  42.0000%  no such round in this path  as that round's lines below
+  Summary, final: founders                                                          42.0000%                    57.7778%  after each path's last round (today's table with no round)
+  Summary, final: founders, path - path 1                                                                       15.7778%  path - path 1 of the exact values, rounded once
+  Summary, exit $20,000,000.00: founders' take-home                            $5,600,000.00              $11,555,555.56  as the exit's founders line below
+  Summary, exit $20,000,000.00: founders' take-home, path - path 1                                         $5,955,555.56  path - path 1 of the exact values, rounded once
+  Summary, exit $100,000,000.00: founders' take-home                          $42,000,000.00              $57,777,777.78  as the exit's founders line below
+  Summary, exit $100,000,000.00: founders' take-home, path - path 1                                       $15,777,777.78  path - path 1 of the exact values, rounded once
+  Round 1: valuation given as                                                      pre-money                  post-money  the figure the pre-money comes from
+  Round 1: pre-money (V)                                                       $8,000,000.00              $15,000,000.00  given, or the stated post-money - the investment
+  Round 1: price per share                                                         $0.700000                   $1.444444  the round code's: V buys every share before, each converted share and (pre-money) the new pool
+  Round 2: price per share                                                         $2.100000                              the round code's: V buys every share before, each converted share and (pre-money) the new pool
+  Exit $20,000,000.00: founders                                                $5,600,000.00              $11,555,555.56  the waterfall, every preference honoured; cents by largest remainder within the path
+  Exit $20,000,000.00: round 2 investors                                      $10,000,000.00                              the waterfall, every preference honoured; cents by largest remainder within the path
+  Exit $20,000,000.00: preferences paid                                       $12,000,000.00               $5,000,000.00  classes that stay
+  Flag                                                                                             pool_grants_not_given  A round's unissued-pool target counts the whole pool carried into it (today's, for round 1) as still unissued, as no grants before it were given: the top-up shown is the smallest it could be, and the founders' ownership after it the largest.
+```
+
+Path 1 raises $12,000,000 and leaves the founders 56.0000% after the seed and 42.0000% after the A; path 2 raises
+$5,000,000, read as a $15,000,000 pre-money ($20,000,000 - $5,000,000), and leaves them 57.7778%. At a $20,000,000 sale
+path 1 pays the seed's $2,000,000 and the A's $10,000,000 preferences side by side before common ($12,000,000.00 of
+preferences paid), and the founders take $5,600,000.00 against $11,555,555.56 in path 2, with the pool, counted as
+common, taking its share of what is left; at $100,000,000 every series converts and they take $42,000,000.00 against $57,777,777.78. Both paths are sold
+for the same amounts: the report does not assume that the path raising more sells for more, and never says which path
+to take. The pool flag says the top-up assumed no grants from today's pool before the round.
+
+**A SAFE that converts beside one that does not (Company DQ, made up).** 9,000,000 founder shares and a 1,000,000-share
+pool, which takes nothing at a sale. Path 1 raises a $1,000,000 SAFE at a $10,000,000 cap that converts in a
+$4,000,000 Series A at $16,000,000 pre a year from now, its pool topped up to 10% of every share in the pre-money; path 2 raises the SAFE
+alone:
+
+```
+equity_calculator dilution_paths --founder-shares 9,000,000 --team-shares 0 --unissued-pool-shares 1,000,000 \
+    --pool-at-exit left_out --path "SAFE now, A next year" --path "SAFE alone" \
+    --path-round "path=1 months-after-today=12 pre-money=16000000 investment=4000000 pool-percent=10 pool-definition=unissued_pool_target pool-timing=pre_money standard" \
+    --path-safe "1000000 path=1 round=1 valuation-cap=10000000" \
+    --path-safe "1000000 path=2 unconverted valuation-cap=10000000" --exit 10,000,000 --exit 50,000,000
+  Summary: cash raised                                                   $5,000,000.00                               $1,000,000.00  every round's investment + the path's own SAFEs and notes (today's left out)
+  Summary: cash raised, path - path 1                                                                               $-4,000,000.00  path - path 1 of the exact values, rounded once
+  Summary, today: founders                                                    90.0000%                                    90.0000%  as the Today lines below
+  Summary, after round 1: founders                                            62.3077%                  no such round in this path  as that round's lines below
+  Summary, final: founders                                                    62.3077%  not computed: set at the next priced round  after each path's last round (today's table with no round)
+  Summary, exit $10,000,000.00: founders' take-home                      $5,000,000.00  not computed: set at the next priced round  as the exit's founders line below
+  Summary, exit $50,000,000.00: founders' take-home                     $34,615,384.62  not computed: set at the next priced round  as the exit's founders line below
+  Status                                                                        worked  not computed: set at the next priced round  worked: every round and exit; raises nothing: today's cap table at each exit; otherwise a SAFE or note no priced round converts leaves the final ownership and the exits not computed
+  Round 1: SAFE or note 1: converts at                                       $0.900000                                              the lowest of its cap price, its discount price and the round price
+  Round 1: SAFE or note 1: price taken                                   its cap price                                              a tie takes the cap
+  After the last round: SAFE or note 1: converts into                                   not computed: set at the next priced round  no priced round in the path converts it
+  Exit $10,000,000.00: founders                                          $5,000,000.00  not computed: set at the next priced round  the waterfall, every preference honoured; cents by largest remainder within the path
+  Flag                                                                                                              safe_only_path  A path raises SAFEs or notes and no priced round: what they convert into is set at the next priced round, so that path's ownership after them and its exits are not computed.
+  Flag                                                           pool_grants_not_given                                              A round's unissued-pool target counts the whole pool carried into it (today's, for round 1) as still unissued, as no grants before it were given: the top-up shown is the smallest it could be, and the founders' ownership after it the largest.
+  Flag                                                 conversions_bought_by_pre_money                                              SAFEs or notes convert in a round: the pre-money valuation pays for their shares, so they dilute the holders before the round, not that round's new money.
+```
+
+In path 1 the SAFE converts at its cap price, $0.900000 against the A's $1.384615, and the founders hold 62.3077%
+after the A. Path 2's SAFE has no priced round to convert in, so what it buys, the founders' final share and both
+exits are "not computed: set at the next priced round", and no difference from path 1 is worked.
+
+**Two term sheets for the same raise (Company TA, made up).** 7,000,000 founder shares, 1,000,000 of the team's
+common and a 1,000,000-share unissued pool, which takes nothing at a sale. Sheet 1: $2,000,000 at a $10,500,000
+pre-money with a 20% pool made in the pre-money, standard terms, a stated $1.00 a share. Sheet 2: $2,000,000 at a
+$13,250,000 post-money, no pool, 1x participating, a stated $1.20. Sheet 1 is the reference:
+
+```
+equity_calculator term_sheet_compare --founder-shares 7,000,000 --team-common-shares 1,000,000 \
+    --granted-option-shares 0 --unissued-pool-shares 1,000,000 \
+    --sheet "pre-money=10,500,000 investment=2,000,000 target-pool-percent=20 pool-timing=pre_money standard stated-price-per-share=1.00" \
+    --sheet "post-money=13,250,000 investment=2,000,000 preference-multiple=1 participation=full stated-price-per-share=1.20" \
+    --exit 10,000,000 --exit 50,000,000 --pool-at-exit left_out --reference-sheet 1
+  Summary: price per share                                              $1.000000                                   $1.250000          $0.250000  as each sheet's price line below
+  Summary: effective pre-money                                      $8,000,000.00                              $10,000,000.00      $2,000,000.00  as each sheet's effective pre-money line below
+  Summary: founders' ownership                                           56.0000%                                    66.0377%           10.0377%  as each sheet's founders line below
+  Summary, exit $10,000,000.00: founders' payout                    $7,000,000.00                               $5,833,333.34     $-1,166,666.67  as that exit's founders line below
+  Summary, exit $50,000,000.00: founders' payout                   $35,000,000.00                              $35,000,000.00              $0.00  as that exit's founders line below
+  Pre-money valuation (V)                                          $10,500,000.00                              $11,250,000.00        $750,000.00  pre-money: V as given; post-money: V = post-money - investment, exactly
+  Price per share (p)                                                   $1.000000                                   $1.250000          $0.250000  the round code: p = V/(C + P) with the pool made in the pre-money, V/C after the money
+  New pool shares (P)                                                   1,500,000                                           0                     to the target
+  Effective pre-money                                               $8,000,000.00                              $10,000,000.00      $2,000,000.00  (FD - U)·p: the pre-round holders' shares at the sheet's price
+  Stated price: verdict                                                consistent                                    mismatch                     consistent when the computed price rounded half away from zero to those places is the stated one
+  Exit $10,000,000.00: founders                                     $7,000,000.00                               $5,833,333.34     $-1,166,666.67  the waterfall, every preference honoured; cents by largest remainder
+  Exit $10,000,000.00: new money                                    $2,000,000.00                               $3,333,333.33      $1,333,333.33  the waterfall, every preference honoured; cents by largest remainder
+  Exit $10,000,000.00: new money converts                                      no                                          no                     only when converting pays strictly more; a tie stays
+  Flag                                             pool_in_pre_money_lowers_price                                                                 Sheet 1: the new pool is made inside the pre-money, so the existing holders pay for it: the effective pre-money and the price are below the headline
+  Flag                                                      stated_price_mismatch                                                                 Sheet 2: the price the sheet states is not the computed one rounded to the places it is typed with (at least two). The sheet may count a different fully diluted total (SAFEs, the pool or granted options counted another way, or a pool percent on another basis); the implied pre-money shares line shows how many shares its price implies
+```
+
+Sheet 1's headline pre-money is lower and its pool is made inside it, so its price is $1.00 against sheet 2's $1.25,
+and the founders own 56.0000% against 66.0377%. Sheet 2's participation takes its $2,000,000 back and a share of the
+rest: at a $10,000,000 sale the founders get $5,833,333.34 under it against $7,000,000.00 under sheet 1, and at
+$50,000,000 the same $35,000,000.00 under both. Sheet 2's stated $1.20 is not the computed $1.25 at two places. The
+report sets the sheets side by side and never says which to sign.
+
+**Different raises, with a SAFE and an existing series (Company TB, made up).** 8,000,000 founder shares, 1,000,000 of
+the team's common, a 1,000,000-share pool paid as common at a sale, a seed series of 2,000,000 shares ($2,000,000 in,
+1x non-participating) and a $2,000,000 SAFE capped at $10,000,000. Sheet 1 raises $6,000,000 at $18,000,000 pre;
+sheet 2 raises $12,000,000 at a $37,500,000 post-money with a 12% pool in the pre-money and a stated $1.50. No
+reference sheet:
+
+```
+equity_calculator term_sheet_compare --founder-shares 8000000 --team-common-shares 1000000 \
+    --granted-option-shares 0 --unissued-pool-shares 1000000 \
+    --existing-series "shares=2000000 invested=2000000 preference-multiple=1 participation=none rank=1" \
+    --existing-safe "2000000 valuation-cap=10000000" --sheet "pre-money=18000000 investment=6000000 standard" \
+    --sheet "post-money=37500000 investment=12000000 target-pool-percent=12 pool-timing=pre_money standard stated-price-per-share=1.50" \
+    --exit 20000000 --exit 100000000 --pool-at-exit as_common
+  Summary: price per share                                                $1.200000                      $1.500000  as each sheet's price line below
+  Summary: effective pre-money                                       $13,200,000.00                 $16,500,000.00  as each sheet's effective pre-money line below
+  Summary: founders' ownership                                             40.0000%                       32.0000%  as each sheet's founders line below
+  Summary, exit $20,000,000.00: founders' payout                      $7,384,615.39                  $2,666,666.67  as that exit's founders line below
+  Summary, exit $100,000,000.00: founders' payout                    $40,000,000.00                 $32,000,000.00  as that exit's founders line below
+  SAFE 1: converts at                                                     $0.666667                      $0.666667  sheet 1: its cap price, sheet 2: its cap price
+  Exit $20,000,000.00: SAFE 1 converts                                          yes                             no  only when converting pays strictly more; a tie stays
+  Flag                                                               amounts_differ                                 The sheets raise different amounts, so a payout at one exit value is not like for like between them: the company that raised more holds more cash, and no exit value here counts it. Payout differences are shown only between sheets that raise the same amount
+  Flag                                                 different_pools_paid_at_exit                                 The sheets leave different unissued pools, and as_common pays every unissued share at an exit as if granted and exercised, so part of each payout difference is the larger pool being paid; with left_out the unissued pool takes nothing
+  Flag                                               pool_in_pre_money_lowers_price                                 Sheet 2: the new pool is made inside the pre-money, so the existing holders pay for it: the effective pre-money and the price are below the headline
+  Flag                                              conversions_bought_by_pre_money                                 Sheets 1 and 2: the SAFE and note shares come out of the pre-money, so the pre-round holders' stake falls by more than the share sold
+  Flag                                                  converted_below_sheet_price                                 Sheets 1 and 2: a SAFE or note converts below the sheet's price. Its preference here is its multiple of the amount converted, which is less than its shares' value at the sheet's price; a sheet whose series gives the converted shares a preference on that value owes them more at a low exit, and the other holders less. Which one the sheet means is a question for the lawyer
+  Flag                                                 seniority_assumed_pari_passu                                 Sheets 1 and 2: a rank was not given for the new series, and a series given no rank is taken as rank 1: paid first, side by side (pari passu) with every other rank-1 class and ahead of any class given a later rank. Another rank changes who is paid first at a low exit, and every payout there
+```
+
+The SAFE converts at its cap price under both sheets, out of the pre-money. The sheets raise different amounts, so no
+difference column is shown and the payouts are flagged as not like for like; neither sheet gave the new series a rank,
+and the report says each was taken as rank 1, beside the seed.
+
 ## Using it
 
 ```
@@ -1457,6 +1675,16 @@ equity_calculator raise_pipeline --round-size R [--lead-cheque L] [--commitment 
 equity_calculator cap_table_check --share-class "TERMS"... [--holder "TERMS"]... [--stated-fully-diluted-shares S]
     [--stated-percent-basis fully_diluted|outstanding] [--option-plan-reserve R]
     [--safe "TERMS" | --note "TERMS"]... [--preview "TERMS"] [--planned-round "TERMS"]... [--tolerance-points P]
+equity_calculator dilution_paths --founder-shares F --team-shares T --unissued-pool-shares U
+    [--existing-series "TERMS"]... [--existing-safe "TERMS" | --existing-note "TERMS"]...
+    (--path "NAME")... [--path-round "path=P TERMS"]...
+    [--path-safe "AMOUNT path=P (round=R TERMS | unconverted [LISTED TERMS])"]...
+    [--path-note "PRINCIPAL path=P (round=R TERMS | unconverted [LISTED TERMS])"]...
+    (--exit E)... [--pool-at-exit as_common|left_out]
+equity_calculator term_sheet_compare --founder-shares F --team-common-shares C --granted-option-shares G
+    --unissued-pool-shares U [--existing-series "TERMS"]... [--existing-safe "TERMS" | --existing-note "TERMS"]...
+    (--sheet "TERMS")... (--exit E)... --pool-at-exit as_common|left_out
+    [--granted-options-at-exit exercised|left_out] [--reference-sheet N]
 ```
 
 `deal_check` needs `--investment` and at least one of `--pre-money`, `--post-money` and `--stated-investor-percent`.
@@ -1553,6 +1781,25 @@ and preferred lines carry one. Give each stated percent with the places the tabl
 next round the founder gives, and needs at least one; `--planned-round` takes `dilution`'s `--round` terms and needs a
 `founder` line, and with a `--preview` gives only the rounds after it. `authorised-shares` is for common and preferred only; the plan's reserve is `--option-plan-reserve`.
 
+`dilution_paths` takes today's cap table as `instrument_compare` does (`--founder-shares`, `--team-shares` and
+`--unissued-pool-shares`, `0` for none; `--existing-series`; `--existing-safe` and `--existing-note`, a note with its
+`months-outstanding` as of today and its `compounding`), which converts in each path's first priced round. Each
+`--path "NAME"` is one path, in order (the first is path 1, at most 4); each `--path-round` names its path with
+`path=P`, and a path's rounds are numbered in the order given (at most 6). Each `--path-safe` or `--path-note` names its
+path and either `round=R`, the round it converts in, or `unconverted`, a SAFE or note raised after the path's last
+priced round, listed with its cap and discount and never converted. A round with a pool needs its `pool-definition`,
+never assumed; a `pool-timing` left out is read as `pre_money`, and the report says so. At least one `--exit` is
+needed, at most 6; a `--pool-at-exit` left out is read as `as_common`, and the report says so. Every term is the
+founder's own.
+
+`term_sheet_compare` takes today's cap table with the team split into its issued common (`--team-common-shares`) and
+its granted options (`--granted-option-shares`), each `0` for none, then `--existing-series`, `--existing-safe` and
+`--existing-note` (a note with its `compounding`), which convert in every sheet's round. Each `--sheet` is one priced
+term sheet, numbered in the order given (at most 4). `--pool-at-exit` is required, and with granted options so is
+`--granted-options-at-exit`: who is paid as common at a sale is never assumed. `--reference-sheet N` adds a difference
+column against sheet N; without it no difference is shown. Give a stated price with the places the sheet writes
+(`stated-price-per-share=1.20`).
+
 `round` needs at least one `--safe` or `--note`, `dilution` at least one `--round` and `waterfall` at least one
 `--class`. Each repeated flag is one instrument, round, class, phase, raise, segment, top-down figure, sensitivity
 row, hire, commitment or stage, given as one quoted string of `key=value` terms and bare flags in any order, after the
@@ -1578,6 +1825,10 @@ and a colon for a stage, which comes first:
 | `--share-class`       | `kind=common\|preferred\|options_granted\|options_unissued\|warrants [shares=S] [authorised-shares=A] [stated-percent=P] [holder-lines=complete\|partial]`                                                                                                                                        |
 | `--holder`            | `share-class=K shares=S [stated-percent=P] [founder] [departed]` (K is 1 for the first `--share-class`)                                                                                                                                                                                           |
 | `--preview`           | `pre-money=V investment=I [target-pool-percent=T] [pool-timing=pre_money\|post_money]`                                                                                                                                                                                                            |
+| `--path-round`        | `path=P (pre-money=V \| post-money=X) investment=I [pool-percent=T pool-definition=new_pool_share\|unissued_pool_target] [pool-timing=pre_money\|post_money] [months-after-today=M] [pool-granted-before-round=G]` and the series' terms as `--priced-preference` takes them                      |
+| `--path-safe`         | `AMOUNT path=P` then `round=R` and `--safe`'s terms, or `unconverted [valuation-cap=X] [discount-percent=D]`                                                                                                                                                                                      |
+| `--path-note`         | `PRINCIPAL path=P` then `round=R` and `--note`'s terms with `compounding` always given, or `unconverted [valuation-cap=X] [discount-percent=D]`                                                                                                                                                   |
+| `--sheet`             | `(pre-money=V \| post-money=P) investment=I [target-pool-percent=T pool-timing=pre_money\|post_money [target-pool-basis=unissued\|unissued_and_granted]] [stated-price-per-share=S]` and the series' terms as `--priced-preference` takes them                                                    |
 | `--planned-round`     | `--round`'s terms (with `--preview`, the rounds after it)                                                                                                                                                                                                                                         |
 
 A note that names no `compounding` compounds `annual`, and one that names no `stub-rule` uses `fractional_power`.
@@ -1615,8 +1866,9 @@ creates any folders on its path that do not exist yet; while saving, the Excel l
 short-lived file in the system's temporary folder (`TMPDIR` if set), so that folder must be writable.
 From Python, `equity_calculator.scenarios.compute(inputs)` takes any
 `equity_calculator.schemas.equity` input model and returns its result. On valid inputs with no answer it raises an
-`equity_calculator.errors.EquityComputeError` (a `ValueError`): `RoundHasNoPrice`, `ConversionDidNotSettle` or
-`NoConversionEquilibrium`. `equity_calculator.result_range.check_result_range(result)` raises `ResultOutOfRange`, another
+`equity_calculator.errors.EquityComputeError` (a `ValueError`): `RoundHasNoPrice`, `ConversionDidNotSettle`,
+`NoConversionEquilibrium` or, for a dilution path whose round grants more from the pool than it carries in,
+`PoolGrantsExceedPool`. `equity_calculator.result_range.check_result_range(result)` raises `ResultOutOfRange`, another
 `EquityComputeError`, when any value in a result is 1e300 or more in size.
 
 In JSON, every quantity is `{"unit", "exact", "rounded"}`. `exact` is the exact fraction as `"a/b"` (a whole number
@@ -1637,7 +1889,10 @@ figures and 6 sensitivity rows of 1 to 4 values each; a price covers at most 120
 note converts within 600 months, an existing note's months plus those included. A pool plan takes at most 40 hires,
 each starting within 120 months, and its next round comes within the same. A raise pipeline takes at most 40
 commitments, 20 pro rata amounts and 8 stages of at most 10,000 investors each, and at most 100 term sheets wanted;
-its runway takes the runway plan's limits.
+its runway takes the runway plan's limits. Dilution paths take at most 6 existing series, 4 existing SAFEs and notes,
+4 paths of at most 6 rounds each (4 SAFEs and notes in a round, 4 raised after the last), 6 exit values and 12
+preferred classes at a path's exits; a path's name is at most 40 characters. A term sheet comparison takes at most 4
+sheets, 6 existing series, 4 existing SAFEs and notes and 6 exits.
 A note runs at most 600 months, or at most 18,262 days (about 50 years) between its dates; a vesting schedule, its
 cliff and every month asked about are at most 600 months. These limits keep every exact step small: the largest
 inputs compute in well under a second, and a value like `1e999999999` is refused at once instead of tying up the
@@ -1655,7 +1910,7 @@ tools do not check it.
 
 There is one sheet per scenario (`Investor`, `Employee`, `Pool`, `Convertibles` for the round, `Dilution`, `Vesting`,
 `Waterfall`, `Deal check`, `Runway plan`, `Metrics check`, `Market sizing`, `Priced vs note`, `Pool plan`,
-`Raise pipeline` or `Cap table check`):
+`Raise pipeline`, `Cap table check`, `Dilution paths` or `Term sheets`):
 
 - Row 1 is a bold header, frozen in place: `Line`, one value column (two for the pool, one per timing) and
   `How it is computed`.
@@ -1957,6 +2212,55 @@ dilution's own rows that it does not already list:
 | `instruments_outside`    | SAFEs and notes are not in FD until they convert                | `--preview`                                   | unverified                                                  |
 | `founder_path`           | the founders' share, from the preview or today, times each kept | `--planned-round`, `--preview`                | unverified                                                  |
 | `legal_validity`         | not checked                                                     | fixed                                         | method                                                      |
+
+The `dilution_paths` scenario lists the round's rows when any path has a priced round (with SAFEs or notes, the
+round's SAFE rows too) and the waterfall's rows word for word, then these, each only when its input is used:
+
+| Key                                  | Default                                                                                         | How to change it                                  | Source                                                           |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------- |
+| `paths_side_by_side`                 | each path from today's cap table, the same exits                                                | fixed                                             | method                                                           |
+| `same_exit_whatever_raised`          | each exit value applied to every computed path as given                                         | fixed                                             | PG                                                               |
+| `cash_raised`                        | rounds' investments + the path's own SAFEs and notes                                            | fixed                                             | definition, no source needed                                     |
+| `rounds_in_order`                    | each round on the shares after the one before                                                   | fixed                                             | unverified (standard priced-round arithmetic)                    |
+| `pool_timing`                        | each round's timing; pre_money (marked not given) when left out; no pool when pool_percent is 0 | each `--path-round`'s `pool-timing=`              | unverified                                                       |
+| `pool_new_pool_share`                | pool_percent = the new pool's share after the round                                             | `pool-definition=`                                | unverified                                                       |
+| `pool_unissued_target`               | pool_percent = the whole unissued pool after the round                                          | `pool-definition=`                                | unverified (the option-pool shuffle)                             |
+| `pool_grants`                        | pool_granted_before_round, else none                                                            | `pool-granted-before-round=`                      | unverified                                                       |
+| `valuation_from_post_money`          | V = post_money - investment                                                                     | give `pre-money=` instead                         | YC user guide                                                    |
+| `existing_instruments_convert_first` | in each path's first priced round                                                               | fixed                                             | unverified                                                       |
+| `instruments_convert_in_their_round` | each round's SAFEs and notes convert in it                                                      | each `--path-safe`'s and `--path-note`'s `round=` | method                                                           |
+| `note_interest`                      | each note's own compounding; stub rule as given, else fractional_power                          | each note's `compounding=` and `stub-rule=`       | unverified                                                       |
+| `not_computed`                       | not computed: set at the next priced round                                                      | give the round that converts it                   | scope of this scenario                                           |
+| `series_terms`                       | converted shares take their round's series terms                                                | each round's series terms                         | unverified                                                       |
+| `series_rank`                        | rank 1 when not given                                                                           | `rank=`                                           | method                                                           |
+| `standard_preference`                | 1x, non-participating                                                                           | `preference-multiple=` and `participation=`       | unverified (the usual preferred-stock terms)                     |
+| `pool_at_exit`                       | the pool takes part as common                                                                   | `--pool-at-exit left_out`                         | method when given; unverified when not given (read as as_common) |
+| `ownership_basis`                    | a group's shares / every share                                                                  | fixed                                             | unverified; Altman's fully-diluted measure                       |
+| `dilution_rule`                      | founders keep T(k-1)/T(k) per round                                                             | fixed                                             | PG                                                               |
+| `no_probability`                     | every exit as if it happens                                                                     | fixed                                             | scope of this scenario                                           |
+| `take_home_before_tax`               | the founders' payout from the waterfall                                                         | fixed                                             | scope of this scenario                                           |
+| `money_split`                        | largest remainder within each path                                                              | fixed                                             | display convention                                               |
+| `difference_rounding`                | path - path 1 of the exact values, rounded once                                                 | fixed                                             | display convention                                               |
+
+The `term_sheet_compare` scenario lists the round's rows for the sheets' rounds and the waterfall's rows word for word,
+the deal check's `post_money_rule` and `effective_pre_money` rows, then these, each only when its input is used:
+
+| Key                       | Default                                                 | How to change it                            | Source                                        |
+| ------------------------- | ------------------------------------------------------- | ------------------------------------------- | --------------------------------------------- |
+| `pool_timing`             | each sheet's timing as given; no top-up with no target  | each `--sheet`'s `pool-timing=`             | unverified                                    |
+| `target_pool_basis`       | the unissued pool alone                                 | `target-pool-basis=unissued_and_granted`    | unverified (how sheets word the pool percent) |
+| `comparison_rule`         | each sheet on its own, in the founder's order           | fixed                                       | method                                        |
+| `same_closing`            | one closing for every sheet                             | fixed                                       | unverified                                    |
+| `series_terms`            | converted shares take the sheet's series terms          | each sheet's series terms                   | unverified                                    |
+| `series_rank`             | rank 1 when not given                                   | `rank=`                                     | method                                        |
+| `standard_preference`     | 1x, non-participating                                   | `preference-multiple=` and `participation=` | unverified (the usual preferred-stock terms)  |
+| `pool_at_exit`            | the founder's answer: `as_common` or `left_out`         | `--pool-at-exit`                            | the founder's answer                          |
+| `granted_options_at_exit` | the founder's answer: `exercised` or `left_out`         | `--granted-options-at-exit`                 | the founder's answer                          |
+| `control_terms`           | not inputs                                              | fixed                                       | method                                        |
+| `terms_not_modelled`      | not modelled                                            | fixed                                       | method                                        |
+| `stated_price_rule`       | rounded half away from zero to its places, at least two | the stated price's places                   | unverified (the shared rounding test)         |
+| `difference_rule`         | each sheet less the reference, exact, rounded once      | `--reference-sheet`                         | display convention                            |
+| `money_split`             | largest remainder within each sheet                     | fixed                                       | display convention                            |
 
 </details>
 

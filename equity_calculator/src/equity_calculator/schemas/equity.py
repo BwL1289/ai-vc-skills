@@ -30,6 +30,7 @@ from equity_calculator.schemas.equity_common import (
 )
 from equity_calculator.schemas.equity_deal_check import DealCheckInput, DealCheckResult
 from equity_calculator.schemas.equity_dilution import DilutionInput, DilutionResult
+from equity_calculator.schemas.equity_dilution_paths import DilutionPathsInput, DilutionPathsResult
 from equity_calculator.schemas.equity_instrument_compare import InstrumentCompareInput, InstrumentCompareResult
 from equity_calculator.schemas.equity_market_sizing import MarketSizingInput, MarketSizingResult
 from equity_calculator.schemas.equity_metrics_check import MetricsCheckInput, MetricsCheckResult
@@ -45,6 +46,7 @@ from equity_calculator.schemas.equity_pool_plan import PoolPlanInput, PoolPlanRe
 from equity_calculator.schemas.equity_raise_pipeline import RaisePipelineInput, RaisePipelineResult
 from equity_calculator.schemas.equity_round import RoundInput, RoundResult
 from equity_calculator.schemas.equity_runway_plan import RunwayPlanInput, RunwayPlanResult
+from equity_calculator.schemas.equity_term_sheet_compare import TermSheetCompareInput, TermSheetCompareResult
 from equity_calculator.schemas.equity_vesting import VestingInput, VestingResult
 from equity_calculator.schemas.equity_waterfall import WaterfallInput, WaterfallResult
 from pydantic import BaseModel, Field, model_validator
@@ -55,6 +57,8 @@ __all__ = [
     "DealCheckInput",
     "DealCheckResult",
     "DilutionInput",
+    "DilutionPathsInput",
+    "DilutionPathsResult",
     "DilutionResult",
     "EmployeeInput",
     "EmployeeResult",
@@ -94,6 +98,8 @@ __all__ = [
     "ScenarioInput",
     "ScenarioResult",
     "ShareRounding",
+    "TermSheetCompareInput",
+    "TermSheetCompareResult",
     "TradeVerdict",
     "VestingInput",
     "VestingResult",
@@ -257,6 +263,8 @@ ScenarioInput = (
     | PoolPlanInput
     | RaisePipelineInput
     | CapTableCheckInput
+    | DilutionPathsInput
+    | TermSheetCompareInput
 )
 ScenarioResult = (
     InvestorResult
@@ -274,6 +282,8 @@ ScenarioResult = (
     | PoolPlanResult
     | RaisePipelineResult
     | CapTableCheckResult
+    | DilutionPathsResult
+    | TermSheetCompareResult
 )
 
 EquityInput = Annotated[ScenarioInput, Field(discriminator="scenario")]
