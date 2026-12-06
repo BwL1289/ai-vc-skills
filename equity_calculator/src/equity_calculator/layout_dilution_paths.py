@@ -236,6 +236,8 @@ def _today_lines(result: DilutionPathsResult) -> list[Line]:
         for row in result.stakes_today
     ]
     pool_at_exit = inputs.pool_at_exit.replace("_", " ")
+    if not inputs.pool_at_exit_given():
+        pool_at_exit = f"{pool_at_exit} (not given: read as as common)"
     how = "as common: the unissued pool counted as granted and exercised; left out: it takes nothing"
     lines.append(_same("pool_at_exit", "Pool at an exit", pool_at_exit, count, how))
     return lines

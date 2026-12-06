@@ -175,7 +175,7 @@ _NO_EXIT = "exit_amounts is empty: give at least one exit, what the company sell
 _POOL_AT_EXIT_NEEDED = (
     "pool_at_exit is needed: as_common (every unissued pool share, each sheet's top-up included, is paid at an exit as "
     "if granted and exercised) or left_out (the unissued pool takes nothing), from the founder; it is never assumed, "
-    "because the sheets' pools differ and it moves every payout"
+    "because it moves every payout wherever an unissued pool is left"
 )
 _OPTIONS_AT_EXIT_NEEDED = (
     "granted_options_at_exit is needed with granted options: exercised (the team's granted options are paid at an exit "

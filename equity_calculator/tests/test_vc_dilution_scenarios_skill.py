@@ -42,12 +42,20 @@ _FENCE = re.compile(r"^( *)```([a-z]*)\n(.*?)^\1```$", re.MULTILINE | re.DOTALL)
 _PROGRAM = "equity_calculator "
 _DESCRIPTION_LIMIT = 1024
 _LINE_LIMIT = 500
+# Every trigger compares paths. A one-scenario trigger ("what do I take home if we sell for $50M", asked of one term
+# sheet) would load this skill and its asks for named paths, where the calculator skill or vc-term-sheet-review
+# answers it, so none is a trigger and the description says where those go.
 _TRIGGERS = (
+    "compare our funding paths",
+    "should we raise a seed or go straight to an A",
+    "what would I own after each round on each path",
+    "how much dilution does each path cost us",
+    "compare what I take home at a $50M sale across our paths",
+)
+_ONE_SCENARIO_TRIGGERS = (
     "what will I own after each round",
     "how much dilution will we take",
-    "should we raise a seed or go straight to an A",
     "what do I take home if we sell for $50M",
-    "compare our funding paths",
     "which kind of company am I building",
 )
 _HANDOFF_SKILLS = (
@@ -130,6 +138,12 @@ def test_the_frontmatter_names_the_skill_and_the_founders_questions() -> None:
     assert ": " not in fields["description"]
     for trigger in _TRIGGERS:
         assert trigger in fields["description"], trigger
+    for trigger in _ONE_SCENARIO_TRIGGERS:
+        assert trigger not in fields["description"], trigger
+    assert (
+        "One round or one exit on its own goes to the equity-calculator skill, one term sheet to vc-term-sheet-review."
+        in fields["description"]
+    )
     assert "founder" in fields["description"]
     assert "it never picks a path" in fields["description"]
     assert "not computed, set at the next priced round" in fields["description"]

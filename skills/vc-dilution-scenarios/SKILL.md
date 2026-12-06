@@ -1,6 +1,6 @@
 ---
 name: vc-dilution-scenarios
-description: Helps a founder see what they would own after each round and take home at an exit across the funding paths they might take, with the equity calculator's dilution_paths tool. Up to four paths side by side from the founder's own cap table (seed then a Series A, one bigger round, a SAFE now that converts at the A, a SAFE alone), each with the cash it raises, the founders' ownership after every priced round, and every holder's take-home at each exit value through the liquidation-preference waterfall, which shows when preferences take a sale and common gets little or nothing. A SAFE no priced round converts is not computed, set at the next priced round. Use when a founder says what will I own after each round, how much dilution will we take, should we raise a seed or go straight to an A, what do I take home if we sell for $50M, compare our funding paths, or which kind of company am I building. Every figure comes from the calculator or the founder, and it never picks a path. Not investment, legal or tax advice.
+description: Helps a founder compare the funding paths they might take, with the equity calculator's dilution_paths tool. Up to four paths side by side from the founder's own cap table (seed then an A, one bigger round, a SAFE that converts at the A, a SAFE alone), each with the cash it raises, the founders' ownership after every priced round, and every holder's take-home at each exit through the liquidation-preference waterfall, which shows when preferences take a sale. A SAFE no priced round converts is not computed, set at the next priced round. Use when a founder says compare our funding paths, should we raise a seed or go straight to an A, what would I own after each round on each path, how much dilution does each path cost us, or compare what I take home at a $50M sale across our paths. Every figure comes from the calculator or the founder, and it never picks a path. One round or one exit on its own goes to the equity-calculator skill, one term sheet to vc-term-sheet-review. Not investment, legal or tax advice.
 ---
 
 # VC dilution scenarios
@@ -16,8 +16,10 @@ founder answer is which kind of company they are building; it never says which p
 
 ## When to use it
 
-- "What will I own after each round?" "How much dilution will we take?" "Should we raise a seed or go straight to an
-  A?" "What do I take home if we sell for $50M?" "Compare our funding paths." "Which kind of company am I building?"
+- "Compare our funding paths." "Should we raise a seed or go straight to an A?" "What would I own after each round on
+  each path?" "How much dilution does each path cost us?" "Compare what I take home at a $50M sale across our paths."
+- One round or one exit on its own, with no second path to set beside it ("what do I take home if we sell for $50M?"
+  on today's cap table or one term sheet), is not this skill: hand it off as below.
 - The founder's cap table and the rounds, SAFEs and term sheets each path would bring, typed in or as files. Any of
   them may come as a file the agent can read in this session.
 - Hand off:

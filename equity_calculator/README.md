@@ -1786,7 +1786,8 @@ next round the founder gives, and needs at least one; `--planned-round` takes `d
 path and either `round=R`, the round it converts in, or `unconverted`, a SAFE or note raised after the path's last
 priced round, listed with its cap and discount and never converted. A round with a pool needs its `pool-definition`,
 never assumed; a `pool-timing` left out is read as `pre_money`, and the report says so. At least one `--exit` is
-needed, at most 6; `--pool-at-exit` is `as_common` unless given. Every term is the founder's own.
+needed, at most 6; a `--pool-at-exit` left out is read as `as_common`, and the report says so. Every term is the
+founder's own.
 
 `term_sheet_compare` takes today's cap table with the team split into its issued common (`--team-common-shares`) and
 its granted options (`--granted-option-shares`), each `0` for none, then `--existing-series`, `--existing-safe` and

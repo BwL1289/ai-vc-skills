@@ -1,13 +1,16 @@
 ---
 name: equity-calculator
-description: Exact startup equity math with the equity_calculator MCP tools (command as fallback). A priced round weighed against a convertible note goes to the vc-deal-math skill (instrument_compare). Use when someone asks if a raise or a stake is worth it (Paul Graham's equity equation), how much equity to offer a hire, how big an option pool to add (the option-pool shuffle), how SAFEs or notes convert in a priced round (caps, discounts, MFN, interest), how a stake dilutes over rounds, how many shares have vested, or who gets what at an exit (liquidation preferences, participation, caps). deal_check, runway_plan, metrics_check, market_sizing, pool_plan, raise_pipeline, cap_table_check, dilution_paths and term_sheet_compare each answer one founder question (see the scenario table). Never do arithmetic by hand.
+description: Exact startup equity math with the equity_calculator MCP tools (command as fallback). A priced round weighed against a convertible note goes to the vc-deal-math skill (instrument_compare). Funding paths compared go to the vc-dilution-scenarios skill (dilution_paths), and two to four priced term sheets to the vc-term-sheet-compare skill (term_sheet_compare). Use when someone asks if a raise or a stake is worth it (Paul Graham's equity equation), how much equity to offer a hire, how big an option pool to add (the option-pool shuffle), how SAFEs or notes convert in a priced round (caps, discounts, MFN, interest), how a stake dilutes over rounds, how many shares have vested, or who gets what at an exit (liquidation preferences, participation, caps). deal_check, runway_plan, metrics_check, market_sizing, pool_plan, raise_pipeline, cap_table_check, dilution_paths and term_sheet_compare each answer one founder question (see the scenario table). Never do arithmetic by hand.
 ---
 
 # Equity calculator
 
 **A founder who has not chosen between a priced round now and a convertible note now goes to the vc-deal-math skill:
-load it and answer from its step 7, never from this skill.** Only if that skill cannot be loaded, answer here, by the
-rules for `instrument_compare` under Answering, step 1.
+load it and answer from its step 7, never from this skill. A founder comparing funding paths (a seed then an A, one
+bigger round, a SAFE now) round by round and at each exit goes to the vc-dilution-scenarios skill, and one setting two
+to four priced term sheets side by side goes to the vc-term-sheet-compare skill: load that skill and answer from it,
+never from this one.** Only if that skill cannot be loaded, answer here, by the rules for `instrument_compare`,
+`dilution_paths` or `term_sheet_compare` under Answering, step 1.
 
 The calculator works seventeen scenarios exactly (rational arithmetic, no floating point) and returns every value, the
 exact fractions, and the assumptions each result rests on, each with its source. Use it for the numbers; do not
@@ -177,8 +180,10 @@ equity_calculator vesting --grant-shares 48000 --month 30 --strike-price 0.50 --
    founders' path takes the rounds the founder plans: with a preview it starts after it, so pass only the rounds after
    the preview. Never say whether a share was validly issued: the tool flags the questions for the company's lawyer.
    For `dilution_paths`, never assume a term: each round's valuation, pool and pool definition, series terms and
-   seniority, each note's compounding, and every exit value are the founder's own; ask for each pool's timing, and when
-   the founder does not give it, say the result read it as pre_money (not given). Show every path side by side as the
+   seniority, each note's compounding, every exit value and `pool_at_exit` (whether the unissued pool left at a sale
+   counts as granted and exercised, or is left out) are the founder's own; ask for each pool's timing and for
+   `pool_at_exit`, and when the founder does not give one, say the result read it as pre_money or as_common (not
+   given). Show every path side by side as the
    tool gives it, with its difference from path 1, and never say which path to take or weight an exit by a chance.
    For `term_sheet_compare`, never rank or sort the sheets: keep the founder's order, show a difference only where the
    tool printed one (against a reference sheet the founder named), and say `amounts_differ` beside the payouts of

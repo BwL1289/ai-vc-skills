@@ -160,7 +160,8 @@ def dilution_paths_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--pool-at-exit",
         choices=get_args(PoolAtExit),
-        help="as_common (default: the pool counted as exercised, as in the ownership lines) or left_out.",
+        help="as_common (the pool counted as exercised, as in the ownership lines; read when left out, and the report "
+        "says it was not given) or left_out.",
     )
 
 

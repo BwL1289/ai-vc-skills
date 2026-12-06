@@ -348,7 +348,7 @@ class DilutionPathsInput(BaseModel):
     Percent fields take percent points (``10`` is 10%). Today's SAFEs and notes (``existing_instruments``) convert in
     each path's first priced round, an existing note ``months_after_today`` older than today. ``pool_at_exit``
     ``as_common`` counts every share of the unissued pool after a path's last round as granted and exercised;
-    ``left_out`` gives that pool nothing.
+    ``left_out`` gives that pool nothing. Left out, it is read as ``as_common``, and the result says it was not given.
     """
 
     model_config = MODEL_CONFIG
@@ -364,6 +364,10 @@ class DilutionPathsInput(BaseModel):
     paths: tuple[FundingPath, ...] = Field(default=(), max_length=MAX_PATHS)
     exit_values: tuple[ExitAmount, ...] = Field(default=(), max_length=MAX_EXIT_VALUES)
     pool_at_exit: PoolAtExit = "as_common"
+
+    def pool_at_exit_given(self) -> bool:
+        """False when ``pool_at_exit`` was left out and read as ``as_common``: the result marks it not given."""
+        return "pool_at_exit" in self.model_fields_set
 
     def preferred_classes(self, path: FundingPath) -> int:
         """The classes ``path`` has at its exits: each existing series, today's SAFEs and notes when a round converts

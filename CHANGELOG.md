@@ -9,7 +9,7 @@ All notable changes to this repository. Dates are UTC.
 - Plugin version 0.4.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the two new skills and the calculator's two new scenarios below.
 - `vc-term-sheet-compare` (preview) and the calculator's seventeenth scenario, `term_sheet_compare`: a founder holding
-  one to four priced term sheets sees them side by side on their own cap table, in their own order and never ranked:
+  two to four priced term sheets sees them side by side on their own cap table, in their own order and never ranked:
   the price per share, the effective pre-money after the option-pool shuffle and the SAFE and note conversions, who
   owns what after the round and who gets what at each exit they name, every preference honoured. A difference column
   appears only against a sheet the founder names as the reference, sheets that raise different amounts are flagged as
@@ -17,17 +17,19 @@ All notable changes to this repository. Dates are UTC.
   A sheet's stated price per share is checked at its own places. Control terms are quoted from each sheet, never
   scored, and the skill ends with questions for the founder's lawyer and never says which sheet to sign. The
   `equity_term_sheet_compare` MCP tool, the `term_sheet_compare` command with its `--sheet` flag, and its "Term sheets"
-  workbook sheet come with it; the `equity-calculator` skill sends two or more term sheets to the new skill, and
-  `vc-term-sheet-review`, `vc-option-pool-plan` and `vc-deal-math` hand off to it.
+  workbook sheet come with it; the `equity-calculator` skill sends two to four term sheets to the new skill from its
+  description and its first paragraph, and `vc-term-sheet-review`, `vc-option-pool-plan`, `vc-deal-math` and
+  `vc-dilution-scenarios` hand off to it.
 - `vc-dilution-scenarios` (preview) and the calculator's sixteenth scenario, `dilution_paths`: a founder sets up to
   four funding paths side by side from their own cap table (a seed then a Series A, one bigger round, a SAFE now that
   converts at the A, a SAFE alone) and sees the cash each raises, their ownership after every priced round and every
   holder's take-home at each exit through the preference waterfall, including a sale the preferences take whole. A
   SAFE or note no priced round converts is "not computed: set at the next priced round", every exit is shown as if it
   happens, and it never picks a path. The `equity_dilution_paths` MCP tool, the `dilution_paths` command and its
-  workbook sheet come with it; the `equity-calculator` skill routes funding paths to the new skill, and five skills
-  (`vc-round-sizing`, `vc-deal-math`, `vc-cap-table-check`, `vc-term-sheet-review`, `vc-option-pool-plan`) hand off
-  to it.
+  workbook sheet come with it; the `equity-calculator` skill routes funding paths to the new skill from its
+  description and its first paragraph, and six skills (`vc-round-sizing`, `vc-deal-math`, `vc-cap-table-check`,
+  `vc-term-sheet-review`, `vc-option-pool-plan`, `vc-term-sheet-compare`) hand off to it. A call that leaves
+  `pool_at_exit` out is read as `as_common` and the result says it was not given.
 - Plugin version 0.3.15 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-term-sheet-review` step 4 change for a capped class's baseline run, listed under Changed.
 - A sixth eval for `vc-term-sheet-review`, Company AV (made up, not yet run live): capped participation that stops at

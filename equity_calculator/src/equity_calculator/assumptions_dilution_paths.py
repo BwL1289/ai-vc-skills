@@ -38,6 +38,7 @@ _REWORDED_ROUND_ROWS = frozenset({"pool_timing", "money_split", "note_interest"}
 _FIRST = 1
 _COMPUTED: frozenset[PathStatus] = frozenset({"worked", "no_raise"})
 _NOT_GIVEN_TIMING = "pre_money (not given: read as pre_money)"
+_NOT_GIVEN_POOL_AT_EXIT = "not given: read as as_common"
 # YC's Post-Money Safe User Guide on a post-money valuation, as ``assumptions_deal_check`` quotes it.
 _POST_MONEY_QUOTE = (
     '"$2 million at a $10 million pre-money valuation ... the same as saying ... $2 million at a $12 million '
@@ -274,6 +275,8 @@ def _series_rows(inputs: DilutionPathsInput) -> list[EquityAssumption]:
             )
         )
     setting = "the pool takes part as common" if inputs.pool_at_exit == "as_common" else "the pool is left out"
+    if not inputs.pool_at_exit_given():
+        setting = f"{setting} ({_NOT_GIVEN_POOL_AT_EXIT})"
     rows.append(
         _assumption(
             "pool_at_exit",
@@ -282,8 +285,9 @@ def _series_rows(inputs: DilutionPathsInput) -> list[EquityAssumption]:
             "same fully diluted basis as the ownership lines; left_out gives that pool nothing, as unexercised options "
             "take nothing. No grant between a path's last round and the sale is modelled: with left_out the founders' "
             "and the team's take-home are shown as if none of that pool is ever granted, with as_common as if all of "
-            "it is.",
-            "method",
+            "it is. Left out of the inputs, it is read as as_common, and its setting here says "
+            f'"{_NOT_GIVEN_POOL_AT_EXIT}".',
+            "method" if inputs.pool_at_exit_given() else UNVERIFIED,
         )
     )
     return rows

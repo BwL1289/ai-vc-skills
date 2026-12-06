@@ -361,7 +361,8 @@ _SCENARIOS: dict[str, tuple[type[ScenarioInput], str, str]] = {
         "preference_multiple and participation), its own instruments (each note with compounding), "
         "months_after_today and pool_granted_before_round. unconverted_instruments are {kind, amount, valuation_cap, "
         "discount_percent}, raised after the path's last priced round and never converted. Every path is sold at "
-        "each of exit_values through the liquidation-preference waterfall (pool_at_exit as_common or left_out): the "
+        "each of exit_values through the liquidation-preference waterfall (pool_at_exit as_common or left_out; left "
+        "out: read as as_common, and said so): the "
         "cash each path raises, the founders' ownership after every round and every group's take-home, each with "
         "its difference from path 1. A path whose final ownership hangs on a SAFE or note no priced round converts "
         'reads "not computed: set at the next priced round". No exit is weighted by a chance, and flags never pick '

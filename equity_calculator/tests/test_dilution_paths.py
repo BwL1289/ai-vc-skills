@@ -19,6 +19,7 @@ from fractions import Fraction
 from typing import get_args
 
 import pytest
+from equity_calculator.assumptions import UNVERIFIED
 from equity_calculator.dilution_paths import compute_dilution_paths
 from equity_calculator.errors import (
     ConversionDidNotSettle,
@@ -27,6 +28,7 @@ from equity_calculator.errors import (
     RoundHasNoPrice,
 )
 from equity_calculator.instrument_compare import compute_instrument_compare, option_b_note
+from equity_calculator.layout_dilution_paths import dilution_paths_sheet
 from equity_calculator.round import compute_round
 from equity_calculator.schemas.equity_dilution_paths import (
     NO_SUCH_ROUND_TEXT,
@@ -39,6 +41,7 @@ from equity_calculator.schemas.equity_dilution_paths import (
 from equity_calculator.schemas.equity_instrument_compare import InstrumentCompareInput
 from equity_calculator.schemas.equity_round import RoundInput
 from equity_calculator.schemas.equity_waterfall import WaterfallInput
+from equity_calculator.text import render_sheet
 from equity_calculator.waterfall import compute_waterfall
 from pydantic import ValidationError
 from tests.support_dilution_paths import DILUTION_PATHS_DP, DILUTION_PATHS_DQ, dilution_paths
@@ -257,6 +260,27 @@ def test_company_dq_exits_with_the_pool_left_out() -> None:
     assert contrast.exits[0].founders_payout.rounded == Decimal("4308510.64")
     assert contrast.exits[1].founders_payout.exact == Fraction(405_000_000, 13)
     assert contrast.exits[1].founders_payout.rounded == Decimal("31153846.15")
+
+
+def test_a_pool_at_exit_left_out_is_read_as_common_and_marked_not_given() -> None:
+    """A call without ``pool_at_exit`` counted the unissued pool as common at every exit and said nothing: the
+    assumption row read the same as when the founder chose ``as_common``. It now says it was not given, in the row and
+    in the report, and is marked unverified; the payouts are those of ``as_common``."""
+    assert "pool_at_exit" not in DILUTION_PATHS_DP
+    defaulted = dilution_paths(**DILUTION_PATHS_DP)
+    chosen = dilution_paths(**{**DILUTION_PATHS_DP, "pool_at_exit": "as_common"})
+    (left_out_row,) = (row for row in defaulted.assumptions if row.key == "pool_at_exit")
+    (given_row,) = (row for row in chosen.assumptions if row.key == "pool_at_exit")
+
+    assert not defaulted.inputs.pool_at_exit_given() and chosen.inputs.pool_at_exit_given()
+    assert left_out_row.setting == "the pool takes part as common (not given: read as as_common)"
+    assert left_out_row.source == UNVERIFIED
+    assert given_row.setting == "the pool takes part as common" and given_row.source == "method"
+    assert [exit_.founders_payout for exit_ in defaulted.paths[0].exits] == [
+        exit_.founders_payout for exit_ in chosen.paths[0].exits
+    ]
+    assert "as common (not given: read as as common)" in render_sheet(dilution_paths_sheet(defaulted))
+    assert "not given: read as as common" not in render_sheet(dilution_paths_sheet(chosen))
 
 
 def test_a_safe_only_path_returns_not_computed() -> None:

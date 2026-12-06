@@ -430,7 +430,7 @@ def test_one_sheet_is_worked_alone_with_nothing_set_beside_it() -> None:
             {"reference_sheet": None, "sheets": [TA_SHEET_1], "pool_at_exit": None},
             "pool_at_exit is needed: as_common (every unissued pool share, each sheet's top-up included, is paid at an "
             "exit as if granted and exercised) or left_out (the unissued pool takes nothing), from the founder; it is "
-            "never assumed, because the sheets' pools differ and it moves every payout",
+            "never assumed, because it moves every payout wherever an unissued pool is left",
         ),
         (
             {"team_common_shares": 0, "granted_option_shares": 1_000_000},
