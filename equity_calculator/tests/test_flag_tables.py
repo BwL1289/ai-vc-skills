@@ -23,6 +23,7 @@ import pytest
 from equity_calculator.schemas.equity_cap_table_check import CapTableFlag
 from equity_calculator.schemas.equity_deal_check import DealFlag
 from equity_calculator.schemas.equity_dilution_paths import DilutionPathsFlag
+from equity_calculator.schemas.equity_founder_split import FounderSplitFlag
 from equity_calculator.schemas.equity_instrument_compare import InstrumentFlag
 from equity_calculator.schemas.equity_market_sizing import MarketSizingFlag
 from equity_calculator.schemas.equity_metrics_check import MetricsFlag
@@ -38,6 +39,7 @@ _FLAGS: dict[str, frozenset[str]] = {
     "cap_table_check": frozenset(get_args(CapTableFlag)),
     "deal_check": frozenset(get_args(DealFlag)),
     "dilution_paths": frozenset(get_args(DilutionPathsFlag)),
+    "founder_split": frozenset(get_args(FounderSplitFlag)),
     "instrument_compare": frozenset(get_args(InstrumentFlag)),
     "market_sizing": frozenset(get_args(MarketSizingFlag)),
     "metrics_check": frozenset(get_args(MetricsFlag)),
@@ -95,6 +97,7 @@ _TABLES = (
     _Table("vc-diligence-questions/SKILL.md", "## Flags", "`equity_deal_check` flag", ("deal_check",)),
     _Table("vc-diligence-questions/SKILL.md", "## Flags", "`equity_runway_plan` flag", ("runway_plan",)),
     _Table("vc-dilution-scenarios/SKILL.md", "## Flags", "Flag", ("dilution_paths",)),
+    _Table("vc-founder-split/SKILL.md", "## Flags", "Flag", ("founder_split",)),
     _Table("vc-investor-memo/references/flags.md", "## Flags", "Flag", ("deal_check", "runway_plan")),
     _Table("vc-market-sizing/SKILL.md", "## Flags", "Flag", ("market_sizing",)),
     _Table("vc-metrics-readiness/SKILL.md", "## Flags", "Flag", ("metrics_check",)),

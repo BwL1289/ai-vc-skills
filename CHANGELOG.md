@@ -6,6 +6,19 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- `vc-founder-split` (preview) and the calculator's eighteenth scenario, `founder_split`: co-founders split their
+  founder stock from their own percents, points or share counts, and see each founder's whole shares (by largest
+  remainder, ties to the founder listed first), their share of the founder stock and of the fully diluted shares with
+  the option-pool reserve, vesting at a month on each founder's own terms (no term ever filled in), and what returns to
+  the company if one of them leaves, with the percents after it held and cancelled, neither called the result. The
+  equal split sits beside it as an arithmetic baseline, never a recommendation; no factor is scored and no split is
+  called fair, and Paul Graham's equity equation weighs a co-founder's stake through `equity_employee` on the founders'
+  own estimate. A departed founder's double trigger at or after a sale needs the founders' answer on whether that
+  departure counts, never assumed. The skill cites Paul Graham's "The Equity Equation" and Sam Altman's "Employee
+  Equity" under its Sources, and puts 83(b) timing and IP assignment to the founders' lawyer or accountant as
+  questions. The `equity_founder_split` MCP tool, the `founder_split` command with its `--founder` flag, and its
+  "Founder split" workbook sheet come with it; the `equity-calculator` skill routes a split of founder stock to the new
+  skill, and `vc-cap-table-check`, `vc-option-pool-plan`, `vc-deal-math` and `vc-term-sheet-review` hand off to it.
 - Plugin version 0.4.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the two new skills and the calculator's two new scenarios below.
 - `vc-term-sheet-compare` (preview) and the calculator's seventeenth scenario, `term_sheet_compare`: a founder holding

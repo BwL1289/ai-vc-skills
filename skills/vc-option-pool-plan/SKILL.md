@@ -32,6 +32,8 @@ the founder's answer. The skill never says which pool to accept.
     (preview).
   - Two to four term sheets, each with its own pool, set side by side on the cap table: the vc-term-sheet-compare skill
     (preview).
+  - How the founders split the founder stock, with the pool reserve counted beside it: the vc-founder-split skill
+    (preview).
 
 ## Inputs
 

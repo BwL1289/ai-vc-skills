@@ -33,6 +33,7 @@ them. The aim is a deck whose numbers hold up, so the meeting is about the compa
   a priced seed?") once the next priced round is given (step 2); one priced round now weighed against one note now
   stays here (step 7).
 - Hand off two to four priced term sheets set side by side to the vc-term-sheet-compare skill (preview).
+- Hand off how co-founders split their founder stock before any round to the vc-founder-split skill (preview).
 
 ## Steps
 

@@ -18,6 +18,7 @@ from equity_calculator.deal_check import compute_deal_check
 from equity_calculator.dilution import compute_dilution
 from equity_calculator.dilution_paths import compute_dilution_paths
 from equity_calculator.employee import compute_employee
+from equity_calculator.founder_split import compute_founder_split
 from equity_calculator.instrument_compare import compute_instrument_compare
 from equity_calculator.investor import compute_investor
 from equity_calculator.market_sizing import compute_market_sizing
@@ -38,6 +39,8 @@ from equity_calculator.schemas.equity import (
     DilutionResult,
     EmployeeInput,
     EmployeeResult,
+    FounderSplitInput,
+    FounderSplitResult,
     InstrumentCompareInput,
     InstrumentCompareResult,
     InvestorInput,
@@ -155,6 +158,11 @@ def compute(inputs: TermSheetCompareInput) -> TermSheetCompareResult:
     ...
 
 
+@overload
+def compute(inputs: FounderSplitInput) -> FounderSplitResult:
+    ...
+
+
 def compute(inputs: ScenarioInput) -> ScenarioResult:
     """The worked result of ``inputs``' scenario.
 
@@ -202,5 +210,7 @@ def compute(inputs: ScenarioInput) -> ScenarioResult:
             return compute_dilution_paths(inputs)
         case TermSheetCompareInput():
             return compute_term_sheet_compare(inputs)
+        case FounderSplitInput():
+            return compute_founder_split(inputs)
         case _:
             assert_never(inputs)

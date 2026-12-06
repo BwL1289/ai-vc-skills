@@ -28,6 +28,8 @@ rules on whether a share, a grant or a transfer is legally valid.
   to ask about the company to the vc-diligence-questions skill.
 - Hand off alternative funding paths compared side by side to each exit, from the tied-out table, to the
   vc-dilution-scenarios skill (preview).
+- Hand off a split of founder stock not yet issued (each founder's shares from the founders' own split, vesting, a
+  departure) to the vc-founder-split skill (preview), which works it with `equity_founder_split`.
 
 ## Steps
 

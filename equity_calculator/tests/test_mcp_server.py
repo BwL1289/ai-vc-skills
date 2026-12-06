@@ -44,6 +44,7 @@ from tests.support import (
     sliver_round,
 )
 from tests.support_dilution_paths import DILUTION_PATHS_DP
+from tests.support_founder_split import FOUNDER_SPLIT_FA, FOUNDER_SPLIT_FC
 from tests.support_term_sheets import TERM_SHEETS_TA
 
 anyio = pytest.importorskip("anyio")
@@ -143,6 +144,7 @@ _SAMPLES: dict[str, dict[str, object]] = {
     "cap_table_check": CAP_TABLE_CQ,
     "dilution_paths": DILUTION_PATHS_DP,
     "term_sheet_compare": TERM_SHEETS_TA,
+    "founder_split": FOUNDER_SPLIT_FA,
 }
 # $1M in at a $1M pre-money with a 25% pre-money pool target and a $250k SAFE at a 50% discount: the pooled price is
 # exactly zero, so the round has no price (the same case as test_round_pool.py).
@@ -189,7 +191,7 @@ async def test_one_read_only_tool_per_scenario_and_no_workbook_tool_without_a_fo
     tools = await _tools(mcp_server.build_server())
 
     assert sorted(tool.name for tool in tools) == sorted(f"equity_{scenario}" for scenario in _INPUT_MODELS)
-    assert len(tools) == len(_SAMPLES) == 17
+    assert len(tools) == len(_SAMPLES) == 18
     for tool in tools:
         assert tool.annotations.readOnlyHint is True
         assert tool.annotations.openWorldHint is False
@@ -253,6 +255,46 @@ async def test_the_cap_table_tool_schema_names_its_fields_and_a_percent_with_no_
     refused = await _call(mcp_server.build_server(), "equity_cap_table_check", {"inputs": without})
     assert refused.isError is True
     assert "stated_percent_basis" in _text(refused)
+
+
+async def test_the_founder_split_tool_schema_names_its_fields_and_a_trigger_answer_is_never_assumed() -> None:
+    """The tool's input schema carries the split's fields. A departed founder's double trigger at or after the change
+    of control needs the founders' answer: left out, the call is a tool error naming it, never read as no; sent as the
+    text "true", it is a tool error too, never read as yes (the field takes a JSON true or false only)."""
+    tools = await _tools(mcp_server.build_server())
+    tool = next(tool for tool in tools if tool.name == "equity_founder_split")
+    schema = json.dumps(tool.inputSchema)
+
+    fields = (
+        "founders",
+        "founder_shares",
+        "fully_diluted_shares",
+        "reserve_percent_of_fully_diluted",
+        "reserve_shares",
+        "as_of_month",
+        "change_of_control_month",
+        "departed_founder",
+        "departure_month",
+        "departure_counts_as_trigger",
+    )
+    for field in fields:
+        assert f'"{field}"' in schema, field
+    assert "never a pick" in (tool.title or "")
+    assert "departure_counts_as_trigger (true or false)" in (tool.description or "")
+    given = await _call(mcp_server.build_server(), "equity_founder_split", {"inputs": FOUNDER_SPLIT_FC})
+    assert given.isError is False
+    assert _text(given) == _expected("founder_split", FOUNDER_SPLIT_FC)
+    without = {key: value for key, value in FOUNDER_SPLIT_FC.items() if key != "departure_counts_as_trigger"}
+    missing = await _call(mcp_server.build_server(), "equity_founder_split", {"inputs": without})
+    assert missing.isError is True
+    assert "departure_trigger_missing" in _text(missing)
+    as_text = await _call(
+        mcp_server.build_server(),
+        "equity_founder_split",
+        {"inputs": {**FOUNDER_SPLIT_FC, "departure_counts_as_trigger": "true"}},
+    )
+    assert as_text.isError is True
+    assert "departure_counts_as_trigger" in _text(as_text)
 
 
 @pytest.mark.parametrize(("segment", "flagged"), [({}, True), ({"price_period_months": 12}, False)])
