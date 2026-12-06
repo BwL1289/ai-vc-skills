@@ -307,8 +307,16 @@ failed, with three clauses met only in part, because its session loaded the `equ
 again on plugin 0.3.7 after a fix to the `equity-calculator` skill, that `vc-deal-math` eval passed, with shortfalls
 noted, though its session again loaded the `equity-calculator` skill and answered from that skill's own copy of the
 comparison's rules. Run once more on plugin 0.3.9, after a fix to the hand-off between the two skills, it passed again,
-with shortfalls noted, and its session loaded `vc-deal-math` for the first time; its file records that run and
-describes the two before it. An eval file whose first paragraph says a live run is recorded holds an excerpt of it with
+with shortfalls noted, and its session loaded `vc-deal-math` for the first time; its file records that run and describes
+the two before it. On 2026-12-06, on plugin 0.3.14, three more live runs aimed at what no earlier run had reached, and
+all of them got there: the `vc-deal-math` eval Company HA, asked through the `equity-calculator` skill, passed, and its
+session loaded `vc-deal-math` by that skill's opening line; a comparison run with only the `equity-calculator` skill
+installed, kept in no eval file, passed in part: it named each flag by its code, but relayed only two of the four word
+for word in that skill's copy of the meanings and cut the other two down to the case at hand; and the `vc-deal-math`
+eval Company HC, a SAFE offer weighed against a priced round, failed: its session loaded `vc-deal-math` first and it
+passed no SAFE to the comparison tool as a note, but it worked out two tool inputs itself (the pool's 7.5% from the
+founder's 750,000 of 10,000,000 shares, and its own long decimal for a tool's exact 1/6) and put the 7.5% in a table of
+its own. An eval file whose first paragraph says a live run is recorded holds an excerpt of it with
 its verdict; every other eval states the expected behaviour only.
 
 The `equity-calculator` skill covers seventeen scenarios:

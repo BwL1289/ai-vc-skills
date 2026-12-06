@@ -116,7 +116,9 @@ plugin 0.3.2, is not recorded. The answer is shown whole.
 loaded this skill: its first tool call loaded vc-deal-math, before it searched for the calculator's tool, and it never
 loaded the equity-calculator skill, so this skill's step 7 reached the run, the first of the four runs where it did. The
 equity-calculator skill was never loaded, so no live run has yet exercised its new opening line or its fallback copy of
-step 7's rules. It made the one `equity_instrument_compare` call, its input the same as the expected call, with no
+step 7's rules. Later live runs did, both as worded in plugin 0.3.14: the Company HA eval's run on 2026-12-06 (Eval 9)
+exercised the opening line, and a run with only the equity-calculator skill installed, kept in no eval file, exercised
+the fallback copy. It made the one `equity_instrument_compare` call, its input the same as the expected call, with no
 `next_rounds` and no `note_months_to_conversion`, and the tool ran its no-next-round mode. Its first paragraph says in
 words that the comparison runs with no next round: "you said this is the only round, so nothing here assumes a later
 priced round", a line about the whole comparison; its discount line adds that "with no next round it changes none of

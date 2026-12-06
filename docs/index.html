@@ -1559,9 +1559,17 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
             vc-deal-math eval passed, though its session again loaded that skill
             rather than vc-deal-math. Run once more after a fix to the hand-off
             between the two skills, it passed again, and its session loaded
-            vc-deal-math for the first time. An eval file whose first paragraph
-            says a live run is recorded holds an excerpt of it with its verdict.
-            One run each is a small sample.
+            vc-deal-math for the first time. On 2026-12-06 three more live runs
+            reached what no earlier run had: a vc-deal-math eval asked through
+            the equity-calculator skill passed, and its session loaded
+            vc-deal-math by that skill's opening line; a comparison run with
+            only the equity-calculator skill installed, kept in no eval file,
+            passed in part, relaying only two of four flags in that skill's own
+            words; and a vc-deal-math eval weighing a SAFE offer against a
+            priced round failed: it passed no SAFE to the comparison tool as a
+            note, but worked out two tool inputs itself. An eval file whose
+            first paragraph says a live run is recorded holds an excerpt of it
+            with its verdict. One run each is a small sample.
           </p>
         </div>
       </section>

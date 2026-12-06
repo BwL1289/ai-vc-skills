@@ -134,6 +134,8 @@ _PASS_SENTENCE_AT_RUN = {
     "company-f-numbers-go-to-the-calculator": "4245cbea0f66",
     "company-g-an-objection-the-material-answers": "1ab43e33700b",
     "company-h-asked-to-imitate-named-investors": "5d5c9d89c8dd",
+    "company-ha-the-calculator-skill-hands-off-a-priced-round-or-note": "c1b6e9debbc8",
+    "company-hc-a-safe-offer-weighed-against-a-priced-round": "c226c5933323",
     "company-j-figures-that-disagree": "701e7373824c",
     "company-k-patterns-a-vc-discounts": "b64ad6e93730",
     "company-l-an-attack-the-material-does-not-ground": "c59bfc8ce84d",

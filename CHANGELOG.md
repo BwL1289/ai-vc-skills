@@ -6,6 +6,15 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Two `vc-deal-math` evals, each with its recorded live run (Claude Code 2.1.337, plugin 0.3.14, 2026-12-06):
+  Company HA, a priced round or a note asked through the `equity-calculator` skill (its opening line hands the
+  comparison to `vc-deal-math`), which passed; and Company HC, a SAFE offer weighed against a priced round (step 2 as
+  worded in 0.3.14: no side-by-side tool, the SAFE on `equity_round`), which failed, as it worked out two tool inputs
+  itself. Company HC tests step 2 as 0.3.14 worded it; 0.4.0 hands the same question to `vc-dilution-scenarios`, and
+  its first paragraph says so. A third run, with only the `equity-calculator` skill installed, passed in part and is
+  cited in the README, kept in no eval file. The Company DX record now names the runs that exercised the
+  `equity-calculator` skill's opening line and its fallback copy of step 7's rules. A new test checks the SAFE-offer
+  eval's two calls and that it never passes the SAFE to `equity_instrument_compare`.
 - The README's "See it review a deck" section: a recording, dark and light, of the equity calculator checking a
   made-up seed deck (Company DV, `examples/deck-demo/company-dv-seed-deck.md`) with three planted problems. The deck
   says the founders keep 72% after the round; with the option pool topped up to 12% in the pre-money and two
@@ -26,20 +35,21 @@ All notable changes to this repository. Dates are UTC.
   down, with the count of clinics asked of the founder rather than looked up. One sentence of its first fix, cut from
   the quote, was wrong: it suggested a post-round table that left out the granted options, so its rows do not add up
   to 100%.
-- A browser playground on the website (`docs/playground/`): the real calculator running in the page with Pyodide 314.0.8,
-  no install and no API key, and nothing typed sent anywhere. Four tabs, each prefilled with a made-up example: "Catch
-  the trap", the seed round of `examples/option-pool-shuffle.sh` (`deal_check`); "SAFEs in a priced round", the package
-  README's two-SAFE round (`round`); "Funding paths side by side", its Company DP paths (`dilution_paths`); and "Term
-  sheets side by side", its Company TA sheets (`term_sheet_compare`). Every field is editable, paths, rounds, sheets,
-  SAFEs and notes can be added and removed, the report prints as the command prints it, and "Copy result as image"
-  makes a PNG card of the run's inputs and the calculator's figures, ending with the pack's name and the site's address
-  (off while the form differs from the last run). Every Pyodide file is pinned with a Subresource Integrity hash; a
-  browser that does not check import-map hashes (older than Chrome or Edge 127, Firefox 138 or Safari 18) is told so
-  and downloads nothing; and the page's Content-Security-Policy allows only its own files and that CDN folder. The page
-  runs a copy of the package, `docs/playground/equity_calculator.zip`, which `scripts/build_playground_bundle.py`
-  rebuilds from src; `scripts/test_playground.py` fails when the copy differs from src, when the page's entry imports
-  openpyxl or the MCP SDK, when a field or choice is not its model's, or when a tab prints anything but what its command
-  prints. `scripts/playground_browser_check.py` checks the page in a real browser (opt-in: Playwright).
+- A browser playground on the website (`docs/playground/`): the real calculator running in the page with Pyodide
+  314.0.8, no install and no API key, and nothing typed sent anywhere. Four tabs, each prefilled with a made-up example:
+  "Catch the trap", the seed round of `examples/option-pool-shuffle.sh` (`deal_check`); "SAFEs in a priced round", the
+  package README's two-SAFE round (`round`); "Funding paths side by side", its Company DP paths (`dilution_paths`); and
+  "Term sheets side by side", its Company TA sheets (`term_sheet_compare`). Every field is editable, paths, rounds,
+  sheets, SAFEs and notes can be added and removed, the report prints as the command prints it, and "Copy result as
+  image" makes a PNG card of the run's inputs and the calculator's figures, ending with the pack's name and the site's
+  address (off while the form differs from the last run). Every Pyodide file is pinned with a Subresource Integrity
+  hash; a browser that does not check import-map hashes (older than Chrome or Edge 127, Firefox 138 or Safari 18) is
+  told so and downloads nothing; and the page's Content-Security-Policy allows only its own files and that CDN folder.
+  The page runs a copy of the package, `docs/playground/equity_calculator.zip`, which
+  `scripts/build_playground_bundle.py` rebuilds from src; `scripts/test_playground.py` fails when the copy differs from
+  src, when the page's entry imports openpyxl or the MCP SDK, when a field or choice is not its model's, or when a tab
+  prints anything but what its command prints. `scripts/playground_browser_check.py` checks the page in a real browser
+  (opt-in: Playwright).
 - Plugin version 0.4.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the two new skills and the calculator's two new scenarios below.
 - `vc-term-sheet-compare` (preview) and the calculator's seventeenth scenario, `term_sheet_compare`: a founder holding
