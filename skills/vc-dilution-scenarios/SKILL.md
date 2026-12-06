@@ -195,13 +195,16 @@ The paths hold exactly the founder's rounds: no round, valuation, pool or exit i
    pool shares, both pool shares, conversions, stakes, `founders_after`, `founders_kept`), `unconverted_instruments`,
    `exits` (every group's take-home and `preferences_paid`), every code in `flags`, and `assumptions`. A refusal or a
    tool error is the answer for those inputs: relay its reason and what to change (a pool with no definition, a
-   valuation given both ways, a path with more than 12 preferred classes at its exits).
+   valuation given both ways, a path with more than 12 preferred classes at its exits). A client may save a long result
+   to a file instead of showing it: read that whole file with the client's own file reader, and run no command on it.
 5. **Frame the paths as the companies they build**, one line per path from the founder's figures and the tool's figures
    as printed, and nothing else: the cash it raises, the founders' ownership after its last round, and their take-home
    at each exit. Every path is sold at the same exit values whatever it raised (the `same_exit_whatever_raised` row,
    when two or more paths are computed), so a path that raises more usually shows the founders less of the same sale;
    whether the money makes the company worth more is the founder's judgment, not the tool's. Say so plainly, and never
-   say which path to take.
+   say which path to take. Beyond a flag's own meaning, never say what causes the gap between two paths (a pool, a
+   price, a cap) or which cause is the larger: the tool splits no gap by cause. When the founder asks, run it again with
+   that one term changed and quote both results.
 6. **Show where preferences take a sale.** At every exit, quote the preferences paid line beside the founders'
    take-home, both as printed, never judging how large one is beside the other. For each exit where a path's founders'
    take-home line reads $0.00 (the path carries `founders_paid_nothing`), say that the preferences take the whole sale
@@ -253,7 +256,9 @@ prints. That is a change of notation, not a calculation.
    difference from path 1 comes from the tool's difference line, never worked by hand.
 2. **The paths as companies:** the step 5 lines.
 3. **Where preferences take a sale:** the step 6 lines.
-4. **Flags,** one line per code in `flags`, with its meaning from the table above and the paths it holds for.
+4. **Flags,** a section of their own: one line per code in `flags`, the code named, with its meaning from the table
+   above, in the table's words, and the paths it holds for. Leave none out, and never fold one into another line in its
+   place.
 5. **Assumptions** the answer leans on, quoted from the result with their sources: every path sold at the same exits
    (`same_exit_whatever_raised`), each pool's definition and timing (`pool_timing`, `pool_new_pool_share`,
    `pool_unissued_target`), grants (`pool_grants`), the series terms (`series_terms`, `standard_preference`), each

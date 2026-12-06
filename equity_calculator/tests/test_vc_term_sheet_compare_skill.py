@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import re
 import shlex
+from decimal import Decimal
 from pathlib import Path
 from typing import get_args
 
@@ -74,10 +75,12 @@ _ONE_CALL = "## Expected tool call\n\n`equity_term_sheet_compare`, once:"
 _CALL_EVALS = [path for path in _EVALS if _ONE_CALL in path.read_text(encoding="utf-8")]
 _NO_CALL_EVALS = [path for path in _EVALS if _NO_CALL in path.read_text(encoding="utf-8")]
 _EVAL_OPENING = ("The company is made up.", "A run passes when")
+# An eval with no recorded run says it has not been run; one with a recorded run says so and holds the run's excerpt
+# after the expected answer, opening with its verdict.
 _UNRECORDED = "this eval has not been run in a live session."
-# Evals run in a live session whose run is not yet graded or recorded here: each says no run is recorded in it.
-_RUN_NOT_RECORDED = ("tc",)
-_NOT_RECORDED = "no live run is recorded in this file."
+_RECORDED = "## Recorded answer"
+_RECORDED_OPENING = '"Recorded answer" is an excerpt of a recorded run'
+_VERDICT_LINE = re.compile(r"\*\*(?:Pass|Partial|Fail)\b[^*]*\*\*")
 
 
 def _section(heading: str, text: str = _TEXT) -> str:
@@ -324,10 +327,14 @@ def test_there_are_four_evals_one_per_made_up_company() -> None:
         opening = _unwrapped(text.split("\n## ", 1)[0])
         for words in _EVAL_OPENING:
             assert words in opening, (path.name, words)
-        run = companies[number - 1] in _RUN_NOT_RECORDED
-        assert (_NOT_RECORDED if run else _UNRECORDED) in opening, path.name
-        assert (_UNRECORDED if run else _NOT_RECORDED) not in opening, path.name
         assert "## Prompt" in text and "## Expected answer" in text
+        recorded = f"\n{_RECORDED}\n" in text
+        assert (_UNRECORDED in opening) is not recorded and (_RECORDED_OPENING in opening) is recorded, path.name
+        if recorded:
+            section = _section(_RECORDED, text)
+            assert text.index(f"\n{_RECORDED}\n") > text.index("\n## Expected answer\n"), path.name
+            assert _VERDICT_LINE.match(section.strip("\n").split("\n\n")[1]), path.name
+            assert "Since this run" in _unwrapped(section), path.name
 
 
 def test_two_evals_call_the_tool_and_two_ask_or_decline_with_no_call() -> None:
@@ -358,6 +365,30 @@ def test_the_worked_example_uses_no_evals_inputs() -> None:
     for path in _CALL_EVALS:
         (call,) = _fences("json", path.read_text(encoding="utf-8"))
         assert json.loads(call)["inputs"] != worked, path.name
+
+
+def test_the_company_tc_run_is_recorded_as_a_pass_and_its_cause_is_one_a_second_call_shows() -> None:
+    """The run put the founders' higher $40M payout under sheet 2 down to the unissued pool being paid nothing, with no
+    call behind it. The record says that holds and quotes the call with the pool paid as common: its figures must be
+    that call's, and the skill now says to run the tool again rather than name a cause."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-tc-"))
+    text = path.read_text(encoding="utf-8")
+    recorded = _unwrapped(_section(_RECORDED, text)).strip()
+    (example,) = _fences("json", text)
+    inputs = {**json.loads(example)["inputs"], "pool_at_exit": "as_common"}
+    result = compute_term_sheet_compare(TermSheetCompareInput.model_validate(inputs))
+    first, second = (Decimal(sheet.founders_payouts[-1].payout.rounded) for sheet in result.summary.sheets)
+
+    assert recorded.startswith("Recorded with Claude Code 2.1.337 on 2026-12-06, with plugin 0.4.0")
+    assert "**Pass, with shortfalls against the expected answer.**" in recorded
+    assert "The board terms are quoted, not weighed; no figure above reflects them." in recorded
+    assert f"${first:,.2f} under sheet 1 and ${second:,.2f} under sheet 2" in recorded and second < first
+    answering = _unwrapped(_section("## Answering"))
+    assert (
+        "Beyond a flag's own meaning, never say what causes the gap between two sheets (a pool, a price, a preference)"
+        " or which cause is the larger: the tool splits no gap by cause." in answering
+    )
+    assert "run it again with that one term changed and quote both results" in answering
 
 
 def test_the_different_raises_eval_names_no_reference_and_says_not_like_for_like() -> None:

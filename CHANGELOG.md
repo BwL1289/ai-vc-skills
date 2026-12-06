@@ -7,7 +7,8 @@ All notable changes to this repository. Dates are UTC.
 ### Added
 
 - Plugin version 0.6.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
-  picks up the new skill and the calculator's new scenario below.
+  picks up the new skill and the calculator's new scenario below, and the skill fixes from the 2026-12-06 live runs
+  listed under Changed.
 - `vc-acquisition-loi-review` (preview) and the calculator's nineteenth scenario, `acquisition_proceeds`: a founder
   reads an acquisition LOI term by term in plain words and sees what each holder group takes home (the founders, the
   other common, each preferred series and each option line) at close, with the escrow released, at the founder's own
@@ -24,6 +25,13 @@ All notable changes to this repository. Dates are UTC.
   acquisition LOI to the new skill, and `vc-term-sheet-review`, `vc-cap-table-check`, `vc-deal-math` and
   `vc-option-pool-plan` hand off to it, and it hands a customer's letter of intent to `vc-claims-check`. The
   repository's scope widens from getting a raise ready to reading an offer to buy the company.
+- Live runs of the first eval of four newer skills (Claude Code 2.1.337, 2026-12-06), each recorded whole in its eval:
+  `vc-dilution-scenarios` (Company DR, plugin 0.4.0) Partial, and read strictly a Fail; `vc-term-sheet-compare` (Company
+  TC, plugin 0.4.0), `vc-founder-split` (Company FD, plugin 0.5.0; read strictly, a Partial) and
+  `vc-term-sheet-negotiation` (Company NG, plugin 0.5.0) Pass, each with shortfalls noted. Every session loaded its
+  skill with its first tool call and made the one expected call, and every figure in the four answers is the tool's or
+  the founder's. Company DR named neither flag, left one flag's meaning out, and put the gap between the paths down
+  mainly to the seed's pool, which the calculator does not bear out. The skill changes are listed under Changed.
 - `glama.json` at the repository root, which names the repository's owner as its maintainer, so the owner can claim
   the calculator's MCP server on Glama's directory of MCP servers. A test checks that it parses and names the owner.
 - Plugin version 0.5.1 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
@@ -492,6 +500,15 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- Skill fixes from the 2026-12-06 live runs of the four newer skills, each pinned by a test. `vc-dilution-scenarios` and
+  `vc-term-sheet-compare` never name the cause of a gap between two paths or sheets beyond a flag's own meaning, and run
+  the tool again with that one term changed when the founder asks. `vc-dilution-scenarios` and `vc-founder-split` give
+  the flags a section of their own, every code named in the table's words and none left out; `vc-founder-split` gives
+  the assumptions one too. `vc-dilution-scenarios` reads a result the client saved to a file with the file reader and
+  runs no command on it. `vc-founder-split`'s draft note labels the equal split "arithmetic baseline, not a
+  recommendation", and the skill offers Paul Graham's equation for any founder's stake, singling out none, when nobody's
+  is in question. `vc-term-sheet-negotiation` quotes a draft line the lens attacked as the lens read it and says when
+  the draft has changed it since, and sends every question the lens raises to the open asks.
 - The guide to writing a skill is now a section of CONTRIBUTING.md, "Writing the SKILL.md" at the end of "Adding a
   skill", instead of a page of its own, `docs/writing-a-skill.md`: Skills Directory was reported to list that page as
   a skill named Docs. Every rule it stated is kept. CONTRIBUTING.md's step 2, the README's Contributing section and

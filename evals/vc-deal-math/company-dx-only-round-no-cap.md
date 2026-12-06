@@ -176,15 +176,16 @@ sends a priced round weighed against a note to this skill; this skill's weighs a
 note, drops "or a SAFE" from that clause and sends a SAFE weighed against a priced round to the vc-dilution-scenarios
 skill, as step 2 now does once the next priced round is given, a SAFE still never passed to `equity_instrument_compare`.
 The same release added the vc-dilution-scenarios skill, whose description compares take-home at each exit across funding
-paths and sends a priced round weighed against a convertible note to this skill. No run recorded in an eval has
-exercised these descriptions. Two later runs on 2026-12-06, on plugin 0.4.0, from prompts that named no skill, loaded
-the vc-dilution-scenarios and vc-term-sheet-compare skills as their first calls (the Company DR and Company TC evals);
-neither is graded or recorded yet. Plugin 0.5.0 changed this skill's description and the equity-calculator skill's
-again: this skill's description also sends two to four term sheets to the vc-term-sheet-compare skill and a counter to
-the vc-term-sheet-negotiation skill, is trimmed to stay under the 1,024-character limit and no longer lists the
-one-scenario examples beside its hand-off to the equity-calculator skill, and that skill's adds `founder_split` to its
-bare scenario names; the sentences that send a priced round weighed against a note to this skill are unchanged. The eval
-has not been run again.
+paths and sends a priced round weighed against a convertible note to this skill. Two later runs on 2026-12-06, on plugin
+0.4.0, from prompts that named no skill, loaded the vc-dilution-scenarios and vc-term-sheet-compare skills as their
+first calls (the Company DR and Company TC evals); each is recorded in its eval, Company DR as a Partial and Company TC
+as a Pass, and neither weighed a priced round against a note. Plugin 0.5.0 changed this skill's description and the
+equity-calculator skill's again: this skill's description also sends two to four term sheets to the
+vc-term-sheet-compare skill and a counter to the vc-term-sheet-negotiation skill, is trimmed to stay under the
+1,024-character limit and no longer lists the one-scenario examples beside its hand-off to the equity-calculator skill,
+and that skill's adds `founder_split` to its bare scenario names; the sentences that send a priced round weighed against
+a note to this skill are unchanged. Plugin 0.6.0 adds `acquisition_proceeds` to those scenario names and changes nothing
+else in either description. The eval has not been run again.
 
 The third run, on plugin 0.3.7 the same day, passed with shortfalls against the expected answer; its session loaded the
 equity-calculator skill, never this one, as the first two runs' had, and answered from that skill's own copy of step 7's

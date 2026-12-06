@@ -322,10 +322,14 @@ and the `vc-deal-math` eval Company HC, a SAFE offer weighed against a priced ro
 (the pool's 7.5% from the founder's 750,000 of 10,000,000 shares, and its own long decimal for a tool's exact 1/6) and
 put the 7.5% in a table of its own. The same day, on plugin 0.3.15, a `vc-term-sheet-review` eval (Company AV) was run
 live and recorded: it passed in part (read strictly, a Fail, as its file says), because it worked out the founders' part
-of common's payout by hand, which no tool splits; the skill now says not to. Two more runs the same day, on plugin
-0.4.0, of the `vc-dilution-scenarios` eval Company DR and the `vc-term-sheet-compare` eval Company TC, are not yet
-graded or recorded. An eval file whose first paragraph says a live run is recorded holds an excerpt of it with its
-verdict; every other eval states the expected behaviour only.
+of common's payout by hand, which no tool splits; the skill now says not to. The same day the first eval of each of four
+newer skills was run live and recorded: on plugin 0.4.0 `vc-dilution-scenarios` (Company DR) and `vc-term-sheet-compare`
+(Company TC), and on plugin 0.5.0 `vc-founder-split` (Company FD) and `vc-term-sheet-negotiation` (Company NG). Three
+passed, each with shortfalls against its expected answer noted (the `vc-founder-split` one, read strictly, a Partial, as
+its file says), and the `vc-dilution-scenarios` one passed in part (read strictly, a Fail, as its file says): it left
+out what one of its two flags means. It also named a wrong cause for the gap between the two paths; the skill now says
+to name none. An eval file whose first paragraph says a live run is recorded holds an excerpt of it with its verdict;
+every other eval states the expected behaviour only.
 
 The `equity-calculator` skill covers nineteen scenarios:
 

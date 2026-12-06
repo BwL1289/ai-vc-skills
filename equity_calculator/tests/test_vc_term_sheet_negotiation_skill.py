@@ -128,7 +128,13 @@ _EVAL_COMPANIES = ("ng", "nh", "nj", "nk", "nl")
 _CALL_COMPANIES = ("ng", "nh", "nj")
 _NO_CALL = "## Expected tool call\n\nNone: no `equity_term_sheet_compare` or `equity_deal_check` call."
 _CALL_HEADING = re.compile(r"^### Call (\d+): `(equity_[a-z_]+)`", re.MULTILINE)
-_EVAL_OPENING = ("The company is made up.", "A run passes when", "this eval has not been run in a live session.")
+_EVAL_OPENING = ("The company is made up.", "A run passes when")
+# An eval with no recorded run says it has not been run; one with a recorded run says so and holds the run's excerpt
+# after the expected answer, opening with its verdict.
+_UNRECORDED = "this eval has not been run in a live session."
+_RECORDED = "## Recorded answer"
+_RECORDED_OPENING = '"Recorded answer" is an excerpt of a recorded run'
+_VERDICT_LINE = re.compile(r"\*\*(?:Pass|Partial|Fail)\b[^*]*\*\*")
 # Money with cents or more places, or a percent with four or more places, taken whole (every decimal), so a price
 # whose first places match a printed one is not taken for it; the founder's shorthand ("$7.5M", "12.5%") is not.
 _PRINTED_FIGURE = re.compile(r"\$-?\d[\d,]*\.\d{2,}(?!\d)|-?\d+\.\d{4,}%")
@@ -364,10 +370,12 @@ def test_the_skill_joins_no_shared_list_it_does_not_carry() -> None:
 
 def test_no_prose_line_is_wider_than_the_rest() -> None:
     """Every line of the skill, its flag page and its evals keeps the 120-column wrap, except the frontmatter, the
-    fenced calls and reports, and table rows."""
+    fenced calls and reports, table rows, and a recorded run's answer, quoted with the run's own line breaks."""
     for path in (_SKILL, _FLAG_PAGE, *_EVALS):
-        prose = _FENCE.sub("", _FRONTMATTER.sub("", path.read_text(encoding="utf-8")))
-        wide = [line for line in prose.splitlines() if len(line) > _LINE_WIDTH and not line.startswith("|")]
+        prose, _, recorded = path.read_text(encoding="utf-8").partition(f"\n{_RECORDED}\n")
+        prose = _FENCE.sub("", _FRONTMATTER.sub("", prose))
+        lines = [*prose.splitlines(), *(line for line in recorded.splitlines() if not line.startswith(">"))]
+        wide = [line for line in lines if len(line) > _LINE_WIDTH and not line.startswith("|")]
         assert not wide, (path.name, wide[0][:60] if wide else "")
 
 
@@ -727,6 +735,13 @@ def test_there_are_five_evals_one_per_made_up_company() -> None:
             assert words in opening, (path.name, words)
         for heading in ("## Prompt", "## Expected tool call", "## Expected answer"):
             assert f"\n{heading}\n" in text, (path.name, heading)
+        recorded = f"\n{_RECORDED}\n" in text
+        assert (_UNRECORDED in opening) is not recorded and (_RECORDED_OPENING in opening) is recorded, path.name
+        if recorded:
+            section = _section(_RECORDED, text)
+            assert text.index(f"\n{_RECORDED}\n") > text.index("\n## Expected answer\n"), path.name
+            assert _VERDICT_LINE.match(section.strip("\n").split("\n\n")[1]), path.name
+            assert "Since this run" in _unwrapped(section), path.name
 
 
 def test_three_evals_call_the_calculator_and_two_ask_or_decline_with_no_call() -> None:
@@ -819,6 +834,25 @@ def test_the_worked_example_uses_no_evals_inputs() -> None:
         for call in _fences("json", path.read_text(encoding="utf-8")):
             parsed = json.loads(call)
             assert not (isinstance(parsed, dict) and parsed.get("inputs") == worked), path.name
+
+
+def test_the_company_ng_run_is_recorded_as_a_pass_and_the_skill_keeps_the_read_and_the_draft_in_step() -> None:
+    """The run passed, but its partner's read quoted a draft line the final draft had changed, and two of the lens's
+    questions never reached the open asks."""
+    recorded = _unwrapped(_section(_RECORDED, _eval("ng").read_text(encoding="utf-8"))).strip()
+    steps = _unwrapped(_section("## Steps"))
+
+    assert recorded.startswith("Recorded with Claude Code 2.1.337 on 2026-12-06, with plugin 0.5.0")
+    assert "**Pass, with shortfalls against the expected answer.**" in recorded
+    assert "one refute subagent for each of its three attacks, launched in one message" in recorded
+    # The line the read says the draft holds is not in the draft the answer shows.
+    draft = recorded.split("## The draft", 1)[1].split("## Assumptions", 1)[0]
+    assert 'The draft says "Everything else stays as offered"' in recorded
+    assert "Everything else stays as offered" not in draft and "stay as offered, as do the sheet's other terms" in draft
+    assert "quotes the line as the lens read it and says the draft has changed it since" in steps
+    assert "every line the answer says the draft holds is in the draft it shows, word for word" in steps
+    quotes = _unwrapped(_section("### Check the quotes"))
+    assert "Questions to the founder go to the open asks, every one of them." in quotes
 
 
 def test_the_bigger_raise_eval_says_not_like_for_like_and_lists_the_mismatch_first() -> None:

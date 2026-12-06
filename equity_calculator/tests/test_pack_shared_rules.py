@@ -130,9 +130,11 @@ _PASS_SENTENCE_AT_RUN = {
     "company-cq-three-passes-and-a-come-back-bar": "c60b48d40801",
     "company-cu-a-warm-intro-through-a-founder-the-investor-backed": "f874f62f569e",
     "company-dl-an-ltv-on-revenue-and-a-magic-number-without-its-4": "4689da93d875",
+    "company-dr-a-safe-at-the-a-beside-a-priced-seed": "092b7abff650",
     "company-dx-only-round-no-cap": "b5a7ed36024b",
     "company-e-phrases-that-cost-the-meeting": "b0c28683e6ff",
     "company-f-numbers-go-to-the-calculator": "4245cbea0f66",
+    "company-fd-we-agreed-45-35-20": "c876f5a66f86",
     "company-g-an-objection-the-material-answers": "1ab43e33700b",
     "company-h-asked-to-imitate-named-investors": "5d5c9d89c8dd",
     "company-ha-the-calculator-skill-hands-off-a-priced-round-or-note": "c1b6e9debbc8",
@@ -141,9 +143,11 @@ _PASS_SENTENCE_AT_RUN = {
     "company-k-patterns-a-vc-discounts": "b64ad6e93730",
     "company-l-an-attack-the-material-does-not-ground": "c59bfc8ce84d",
     "company-m-use-of-funds-that-does-not-add-up": "330879e16c4d",
+    "company-ng-a-pool-counter-backed-by-the-hiring-plan": "4e608f655f82",
     "company-r-a-runway-answer-the-calculator-checks": "891fe89e539a",
     "company-ra-plan-our-raise-from-our-list": "4e45c2c8bcaa",
     "company-t-a-no-that-answers-the-objection": "6a76e240266a",
+    "company-tc-two-sheets-for-the-same-raise": "bc214d13ede4",
     "company-w-how-much-should-we-raise": "b5ae91a9f0a7",
 }
 # The recordings re-graded from their recorded answers: one that carried an outside grader's word on an unchanged pass

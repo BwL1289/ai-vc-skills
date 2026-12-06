@@ -201,6 +201,7 @@ the figure that reads it unworked and names it.
    number once the pool is counted, so it never goes in as it stands. A co-founder who puts in cash for stock is a sale
    of stock: `equity_investor` with the stake (`equity_percent`) and the founders' estimate. The equation weighs what
    the stake costs against what the co-founder adds, on the founders' estimate; it never says what any founder deserves.
+   When the founders question no one's stake, offer it in one line for any founder's, and single out none.
 6. **Each founder's stake through the rounds they plan**: `equity_dilution`, with `holder_percent` the founder's "of
    fully diluted" percent as the split printed it (four places) and each planned round from the founders. Say the path
    starts from that printed percent.
@@ -209,9 +210,9 @@ the figure that reads it unworked and names it.
 8. **Write the founders' conversation draft**: a short note the founders can use among themselves, in their own words.
    It states the split they gave with the reasons they gave for it, quoted as they said them; the tool's figures as
    printed (whole shares, of fully diluted, vested at the month asked, what returns if one leaves); the equal split
-   only as arithmetic, labelled so; and the questions for their lawyer or accountant below. It adds no reason the
-   founders did not give, never says what is fair, ranks no founder's contribution, and holds no figure a tool did not
-   print.
+   only as arithmetic, labelled "arithmetic baseline, not a recommendation" here too, never "for reference"; and the
+   questions for their lawyer or accountant below. It adds no reason the founders did not give, never says what is fair,
+   ranks no founder's contribution, and holds no figure a tool did not print.
 
 ## Flags
 
@@ -272,11 +273,12 @@ prints. That is a change of notation, not a calculation.
    decide which applies.
 4. **Paul Graham's equation and the rounds ahead,** when run: the break-even stake and the offer verdict, and each
    founder's path, as printed.
-5. **Flags,** one line per code in `flags`, with its meaning from the table above.
-6. **Assumptions** the answer leans on, quoted from the result with their sources (`split_mode`, `reserve_rule`,
-   `whole_shares`, `equal_baseline`, `vesting_clock`, `acceleration_base` when a sale is worked with a trigger,
-   `departure_rule`, `returned_shares`, any other the result lists). Say plainly that each is `unverified` where the
-   result says so.
+5. **Flags,** a section of their own: one line per code in `flags`, the code named, with its meaning from the table
+   above, in the table's words. Leave none out, and never fold one into another line in its place.
+6. **Assumptions** the answer leans on, a section of their own, quoted from the result with their sources
+   (`split_mode`, `reserve_rule`, `whole_shares`, `equal_baseline`, `vesting_clock`, `acceleration_base` when a sale is
+   worked with a trigger, `departure_rule`, `returned_shares`, any other the result lists). Say plainly that each is
+   `unverified` where the result says so.
 7. **Questions for the lawyer or accountant,** only those the founders' situation raises.
 8. **Open asks:** every bracketed gap still open.
 9. **The founders' conversation draft** from step 8.
