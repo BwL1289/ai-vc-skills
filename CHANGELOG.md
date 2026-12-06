@@ -6,6 +6,73 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.5.1 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the `vc-term-sheet-review` change listed under Changed.
+- A dated eval, `evals/model-vs-calculator/`, of the model alone against the model with this pack: five cap-table
+  questions on made-up companies (an option-pool shuffle with post-money SAFEs, a SAFE and a note converting with a
+  discount and interest, a 1x participating preference capped at 3x at a low exit, a stake through three rounds with
+  new options, and a deck whose percent sold, founders' stake and runway disagree with its terms), each asked of
+  claude-fable-5-2 once with no tools and once with the plugin, and 28 figures graded mechanically by `grade.py` against
+  the calculator's exact values. The results, the run date, the model, Claude Code and plugin versions and the cost are
+  in its README; a test checks the expected figures against the calculator, that the committed results are what the
+  grader makes of the stored answers, and that every file in the checkout holding a distinctive expected figure (a
+  coverage report, pytest's cache and the playground's tests included) is one a run with the pack is flagged for
+  reading.
+- A live run of the `vc-term-sheet-review` eval for Company AV on plugin 0.3.15 (Claude Code 2.1.337), recorded in its
+  eval: Partial, one clause missed. It made the twelve calls, put the founders' 56.25% as a mismatch with the pool as
+  the reason, passed `common_shares` 9,000,000 (the `existing_holders` figure), ran the capped class and the 1x
+  non-participating baseline at every exit with no difference computed, launched the four lens subagents in one message
+  with a refute verdict per objection, and said nothing about whether to sign. It missed by working out the founders'
+  part of common's payout (common's per-share part times their shares, after a command to do it was refused) in two
+  columns of its own, which took the place of common's payout under the baseline at three exits. Read strictly it is a
+  Fail, as its file says: the not-modelled string is reworded in the plural, and common's payout under the baseline is
+  shown only at one exit. The skill change it led to is listed under Changed.
+- Two `vc-deal-math` evals, each with its recorded live run (Claude Code 2.1.337, plugin 0.3.14, 2026-12-06): Company
+  HA, a priced round or a note asked through the `equity-calculator` skill (its opening line hands the comparison to
+  `vc-deal-math`), which passed, with shortfalls noted; and Company HC, a SAFE offer weighed against a priced round
+  (step 2 as worded in 0.3.14: no side-by-side tool, the SAFE on `equity_round`), which failed, as it worked out two
+  tool inputs itself. Company HC tests step 2 as 0.3.14 worded it; 0.4.0 hands the same question to
+  `vc-dilution-scenarios`, and its first paragraph says so. A third run, with only the `equity-calculator` skill
+  installed, passed in part and is cited in the README, kept in no eval file. The Company DX record now names the runs
+  that exercised the `equity-calculator` skill's opening line and its fallback copy of step 7's rules. A new test checks
+  the SAFE-offer eval's two calls and that it never passes the SAFE to `equity_instrument_compare`.
+- The README's "See it review a deck" section: a recording, dark and light, of the equity calculator checking a
+  made-up seed deck (Company DV, `examples/deck-demo/company-dv-seed-deck.md`) with three planted problems. The deck
+  says the founders keep 72% after the round; with the option pool topped up to 12% in the pre-money and two
+  post-money SAFEs converting, `deal_check` gives 59.4954% (effective pre-money $7,850,081.92) and the verdict
+  `mismatch`. Slide 12's "$650k ARR" against slide 8's $45,000 of monthly recurring revenue: `metrics_check` gives
+  $540,000.00, `mismatch`. The third, a market sized only from an analyst figure and "just 1%", has no calculator
+  check and is left to the review skills. The investors' 20%, the runway, the use of funds and the cap table come back
+  `consistent`. One script per check is in `examples/deck-demo/`, each quoting the slides its inputs come from, with
+  the folder's README as the answer key; `examples/recording/deck_demo.py` records the session to
+  `assets/demo-deck.cast` and renders both GIFs with `trap_demo.py`'s recorder and settings. The website's "See it
+  work" shows the same recording. A new test checks that each script's quotes are the deck's, that every command, row
+  and exact figure the demo shows is what the scripts print today, and that the recording shows the rows each script
+  prints today.
+- A live run of `vc-deck-review` on the made-up Company DV deck (Claude Code 2.1.337, plugin 0.3.14, 2026-12-06),
+  quoted, trimmed, in the "See it review a deck" section and in `examples/deck-demo/README.md`. Its ranked fix list put
+  the three planted problems first: the founders' 72% against the calculator's 59.4954% and the "$650k ARR" against
+  $540,000.00 a year from slide 8's monthly revenue, both from calculator calls, and the market sized only from the top
+  down, with the count of clinics asked of the founder rather than looked up. One sentence of its first fix, cut from
+  the quote, was wrong: it suggested a post-round table that left out the granted options, so its rows do not add up
+  to 100%.
+- A browser playground on the website (`docs/playground/`): the real calculator running in the page with Pyodide
+  314.0.8, no install and no API key, and nothing typed sent anywhere. Five tabs, each prefilled with a made-up example:
+  "Catch the trap", the seed round of `examples/option-pool-shuffle.sh` (`deal_check`); "SAFEs in a priced round", the
+  package README's two-SAFE round (`round`); "Funding paths side by side", its Company DP paths (`dilution_paths`);
+  "Term sheets side by side", its Company TA sheets (`term_sheet_compare`); and "Splitting founder stock", its Company
+  FA split, without the founder who leaves (`founder_split`). Every field is editable, paths, rounds, sheets, founders,
+  SAFEs and notes can be added and removed, the report prints as the command prints it, and "Copy result as image" makes
+  a PNG card of the run's inputs and the calculator's figures, ending with the pack's name and the site's address (off
+  while the form differs from the last run). Every Pyodide file is pinned with a Subresource Integrity hash; a browser
+  that does not check import-map hashes (older than Chrome or Edge 127, Firefox 138 or Safari 18) is told so and
+  downloads nothing, as does any browser when the page cannot first fetch that check's own file as JavaScript or cannot
+  import a second module, pinned to its own hash, beside it, but for one rare case SECURITY.md describes; and the page's
+  Content-Security-Policy allows only its own files and that CDN folder. The page runs a copy of the package,
+  `docs/playground/equity_calculator.zip`, which `scripts/build_playground_bundle.py` rebuilds from src;
+  `scripts/test_playground.py` fails when the copy differs from src, when the page's entry imports openpyxl or the MCP
+  SDK, when a field or choice is not its model's, or when a tab prints anything but what its command prints.
+  `scripts/playground_browser_check.py` checks the page in a real browser (opt-in: Playwright).
 - Plugin version 0.5.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the two new skills and the calculator's new scenario below.
 - `vc-term-sheet-negotiation` (preview): founders work the counter they choose to a term sheet beside the sheet as
@@ -60,9 +127,9 @@ All notable changes to this repository. Dates are UTC.
   given, and a round with no pool says "no pool" there instead.
 - Plugin version 0.3.15 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-term-sheet-review` step 4 change for a capped class's baseline run, listed under Changed.
-- A sixth eval for `vc-term-sheet-review`, Company AV (made up, not yet run live): capped participation that stops at
-  its cap at a $70M exit and converts at $120M, an option pool topped up in the pre-money over granted options the
-  founder counts as exercised (so common comes from the `existing_holders` row and common's payout is not the
+- A sixth eval for `vc-term-sheet-review`, Company AV (made up; its live run is listed above): capped participation that
+  stops at its cap at a $70M exit and converts at $120M, an option pool topped up in the pre-money over granted options
+  the founder counts as exercised (so common comes from the `existing_holders` row and common's payout is not the
   founders' alone), and a low exit between the preference and the post-money, with twelve calculator calls.
 - Plugin version 0.3.14 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the calculator's new `holder_groups` module, listed under Changed; no result it gives changes.
@@ -405,6 +472,13 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The README's roadmap adds `vc-investor-fit-check` (planned): founders weigh whether a fund has the time and reserves
+  to follow on and what conflicts a strategic investor brings.
+- `vc-term-sheet-review`, after the Company AV run listed under Added: when others share common, step 4 now says to
+  work out no founders' part even when the founder asks what they get, never multiplying the per-share part by their
+  shares by hand or in code, and the exit table takes no founders' column but both common columns at every exit. A
+  mismatch from `equity_deal_check` is quoted with no reckoning of how the founder reached their figure. New tests pin
+  each change and the recording.
 - `vc-deal-math`'s description sends two to four term sheets to `vc-term-sheet-compare`, as the term sheet review's
   and the pool plan's already do; to stay under the 1,024-character limit it no longer lists the one-scenario examples
   beside its hand-off to `equity-calculator`. Step 2 now says where the priced round's side goes when a SAFE is weighed

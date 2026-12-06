@@ -90,6 +90,9 @@ _CALL_EVALS = [path for path in _EVALS if _ONE_CALL in path.read_text(encoding="
 _NO_CALL_EVALS = [path for path in _EVALS if _NO_CALL in path.read_text(encoding="utf-8")]
 _EVAL_OPENING = ("The company is made up.", "A run passes when")
 _UNRECORDED = "this eval has not been run in a live session."
+# Evals run in a live session whose run is not yet graded or recorded here: each says no run is recorded in it.
+_RUN_NOT_RECORDED = ("dr",)
+_NOT_RECORDED = "no live run is recorded in this file."
 # A figure in an eval's expected answer: money (``$-1,503,678.93``), a percent (``-3.7592%``), a price (``$1.750000``)
 # or a share count (``1,142,857.143``); a round figure such as ``$40M`` names an input, not a result.
 _RESULT_FIGURE = re.compile(r"\$?-?\d[\d,]*\.\d+%?")
@@ -371,7 +374,9 @@ def test_there_are_four_evals_one_per_made_up_company() -> None:
         opening = _unwrapped(text.split("\n## ", 1)[0])
         for words in _EVAL_OPENING:
             assert words in opening, (path.name, words)
-        assert _UNRECORDED in opening, path.name
+        run = companies[number - 1] in _RUN_NOT_RECORDED
+        assert (_NOT_RECORDED if run else _UNRECORDED) in opening, path.name
+        assert (_UNRECORDED if run else _NOT_RECORDED) not in opening, path.name
         assert "## Prompt" in text and "## Expected answer" in text
 
 

@@ -40,11 +40,11 @@ write. In every review, skeptical passes raise the strongest objections to your
 material, then a refute pass drops each one that your own material answers or that rests on a fact you did not give.
 What is left is what you still need to fix, answer or take to your lawyer.
 
-Every figure about your company comes from an exact calculator or from your own material, never from the model's own
-arithmetic. The calculator's report says how each line was computed, and each result lists its assumptions and their
-sources. The same calculator answers the equity questions founders get wrong (an investor's stake, a hire's grant,
-SAFEs converting in a round) in figures you can check by hand. An investor's view is only a lens the reviews apply:
-the skills never screen deals and never speak as a named investor or firm.
+The skills tell the model to take every figure about your company from an exact calculator or from your own material and
+never to do the arithmetic itself. The calculator's report says how each line was computed, and each result lists its
+assumptions and their sources. The same calculator answers the equity questions founders get wrong (an investor's stake,
+a hire's grant, SAFEs converting in a round) in figures you can check by hand. An investor's view is only a lens the
+reviews apply: the skills never screen deals and never speak as a named investor or firm.
 
 Works with Claude Code (as a plugin), Claude Desktop, Cursor and any client that speaks
 [MCP](https://modelcontextprotocol.io) or reads [Agent Skills](https://agentskills.io).
@@ -63,6 +63,8 @@ Works with Claude Code (as a plugin), Claude Desktop, Cursor and any client that
   the pre-money, and two post-money SAFEs ($200k at an $8M cap, $150k at a $10M cap) converting. The deck says the
   round sells 20%, which checks out, and the founders keep 68%; the calculator gives 60.0000%.</sub>
 </p>
+
+Run it yourself, no install: [the same round in your browser](https://bwl1289.github.io/ai-vc-skills/playground/#trap).
 
 The headline holds: the new investors get 20.0000%, so the deck's 20% is `consistent`. The founders' figure is not. The
 $12M pre-money buys more than the pre-round holders' shares: it also pays for the unissued pool already there, the new
@@ -115,13 +117,92 @@ note shares, $12,000,000.00 in all. The recording keeps the rows below (`grep`) 
 
 </details>
 
+## See it review a deck
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/demo-deck-dark.gif">
+    <img src="assets/demo-deck-light.gif" alt="A terminal. The equity calculator checks a made-up seed deck, Company DV's. The ask on slides 11 to 13: the investors' 20% is consistent, but the founders keep 59.4954% where slide 12 says 72%, a difference of -12.5046% and the verdict mismatch, with an effective pre-money of $7,850,081.92 and the flags pool_in_pre_money_lowers_price and conversions_bought_by_pre_money; the runway and the use of funds are consistent. Slide 8's monthly recurring revenue gives an ARR of $540,000.00 against slide 12's $650,000.00, verdict mismatch. The cap table on slide 11 is consistent, with one flag, unconverted_instruments_present" width="820">
+  </picture>
+</p>
+
+<p align="center">
+  <sub>A made-up seed deck for a made-up company: its people and every number are fictional. Three problems are
+  planted in it. The calculator finds the two it can check, and every other figure it checks comes back
+  consistent.</sub>
+</p>
+
+[`examples/deck-demo/company-dv-seed-deck.md`](examples/deck-demo/company-dv-seed-deck.md) is a 14-slide seed deck
+for Company DV, which does not exist. Its ask says the investors get 20% and "Founders keep 72% after the round". The
+20% holds. The 72% does not: the $10M pre-money also pays for the pool topped up to 12% and for the shares two SAFEs
+convert into, so the effective pre-money is $7,850,081.92 and the founders keep 59.4954%, a difference of -12.5046%.
+Slide 8's "$45,000 in monthly recurring revenue in October" and slide 12's "We have $650k ARR" disagree: the
+calculator gives an ARR of $540,000.00. The third problem, a market sized only from an $86B analyst figure and "just
+1%" (slide 5), is one no calculator call can check. It is the review skills' to find: their steps flag a market with
+no bottom-up build and ask the founder who buys, how many there are and what each pays, and never look a count up.
+
+One real run of the `vc-deck-review` skill on this made-up deck (Claude Code 2.1.337, plugin 0.3.14, 2026-12-06;
+trimmed, [...] marks each cut) ranked its fixes like this:
+
+> | #   | Tier              | Slide  | The deck's line                                | Why a partner reads it that way                                                                                         | Fix                                                                                                      |
+> | --- | ----------------- | ------ | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+> | 1   | Computed mismatch | 12     | "Founders keep 72% after the round."           | Calculator: 59.4954%, a difference of -12.5046 points. The SAFEs and the pool top-up come out of the pre-round holders. | State the computed figure, or correct my inputs. [...]                                                   |
+> | 2   | Computed mismatch | 12, 8  | "We have $650k ARR."                           | ARR from the October month is 540000.00. The headline number sits on the ask slide with no definition or date.          | Use one figure in one form with its date, or state `[what the $650k counts and as of when]`.             |
+> | 3   | Weakens           | 5      | "If we capture just 1%, that is $860M a year." | Top-down, covers all veterinary software, and no count of buyers.                                                       | Rebuild bottom-up: `[number of independent clinics]`, `[how many you can serve today]`, at $375 a month. |
+> | 4   | Weakens           | 14, 12 | "Raising $2.5M at a $10M pre-money."           | The close gives the amount and the price, never what the money reaches.                                                 | Add `[the milestone the raise reaches, and by when]` to slides 12 and 14.                                |
+>
+> [...]
+
+Its first three fixes are the three planted problems, and for the market it asked the founder for the count of
+clinics rather than look one up. The 13 fixes cut after these four are tiered Weakens or Minor. The cut part of fix 1
+was wrong: it suggested a post-round table that left out the 400,000 granted options on slide 11, so its rows do not
+add up to 100%.
+
+<details>
+<summary>Run it yourself</summary>
+
+The inputs are in [`examples/deck-demo/`](examples/deck-demo/), one script per check, each quoting the slides its
+inputs come from. The ask's check, `sh examples/deck-demo/the-ask.sh`, runs this command:
+
+```sh
+equity_calculator deal_check --pre-money 10000000 --investment 2500000 \
+    --fully-diluted-shares 8000000 --unissued-pool-shares 400000 --target-pool-percent 12 \
+    --safe "250000 valuation-cap=6000000" --safe "250000 valuation-cap=8000000" \
+    --holder-percent 90 --stated-investor-percent 20 --stated-holder-percent 72 \
+    --cash-on-hand 300000 --planned-monthly-gross-burn 145000 --planned-monthly-revenue 45000 \
+    --stated-runway-months 28 --use-of-funds 45% --use-of-funds 30% --use-of-funds 15% --use-of-funds 10%
+```
+
+It needs the `equity_calculator` command on your PATH, as the trap above does. `sh examples/deck-demo/arr.sh` and
+`sh examples/deck-demo/cap-table.sh` run the other two checks, and
+[`examples/deck-demo/README.md`](examples/deck-demo/README.md) shows what each prints and what each planted problem is.
+The recording keeps the ask's rows below and cuts each after its figure; in full, they read:
+
+```text
+  Effective pre-money                                                        $7,850,081.92  (FD - U)·p: the pre-round holders' shares at the round price
+  After: holder group                                                             59.4954%  h·kept
+  After: investors                                                                20.0000%  N/T
+  Investors' percent: verdict                                                   consistent  within the tolerance, or rounding to the deck's, is consistent
+  Holder group's percent after: the deck says                                     72.0000%  given
+  Holder group's percent after: the calculator gives                              59.4954%  h·(share every pre-round share keeps)
+  Holder group's percent after: difference                                       -12.5046%  computed - stated
+  Holder group's percent after: verdict                                           mismatch  within the tolerance, or rounding to the deck's, is consistent
+  Runway: verdict                                                               consistent  within the tolerance, or rounding to the deck's, is consistent
+  Use of funds total: verdict                                                   consistent  within the tolerance is consistent
+  A VC is likely to ask                                     pool_in_pre_money_lowers_price  The new pool is paid for out of the pre-money, so the effective pre-money and the price per share are below the headline; a VC prices it this way
+  A VC is likely to ask                                    conversions_bought_by_pre_money  SAFE and note shares come out of the pre-round holders, not the new investor, so their stake falls by more than the percent sold; a VC reads the cap table this way
+  Overall verdict                                                                 mismatch  mismatch if any check is; consistent if all are; not_checked with none
+```
+
+</details>
+
 ## Install
 
 ```
 # Pick one route: the first two commands, or the plugin line below them
 # Any agent (Claude Code, Codex, Cursor and more): every skill
 npx -y skills add BwL1289/ai-vc-skills
-# Claude Code: the calculator's MCP server, where every number comes from (needs uv; other clients: docs/install.md)
+# Claude Code: the calculator's MCP server, for the skills' figures (needs uv; other clients: docs/install.md)
 claude mcp add equity_calculator -- uvx --python 3.12 --from "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator" equity_calculator_mcp
 # Or, in Claude Code (recommended), the plugin: the skills and the server together
 claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-vc-skills@ai-vc-skills
@@ -184,13 +265,13 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000
 | Skill                                                                              | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Status       |
 | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | [`equity-calculator`](skills/equity-calculator/SKILL.md)                           | Eighteen equity scenarios worked exactly: the investor test, a hire's grant, the option-pool shuffle, SAFEs and notes in a priced round, dilution, vesting, exit waterfalls, a check of a raise's numbers, how long a raise lasts on a plan, a check of traction metrics, a market size built bottom-up, a priced round now set beside a convertible note now, the pool a hiring plan needs beside a term sheet's ask, what is left of a round with the term sheets a funnel is expected to give, a cap table tied out against itself, up to four funding paths side by side to each exit, one to four priced term sheets set side by side, and the founders' own split of founder stock. | ✅ Available |
-| [`vc-deal-math`](skills/vc-deal-math/SKILL.md)                                     | For founders: checks your own deck's ask before a VC does (valuation, ownership after the round, the pool top-up, the SAFE stack, runway, use of funds), every number from the calculator.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | ✅ Available |
+| [`vc-deal-math`](skills/vc-deal-math/SKILL.md)                                     | For founders: checks your own deck's ask before a VC does (valuation, ownership after the round, the pool top-up, the SAFE stack, runway, use of funds), every figure on the calculator.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | ✅ Available |
 | [`vc-positioning`](skills/vc-positioning/SKILL.md)                                 | For founders: tightens your raise's messaging before you go out, with an adversarial review (skeptical lenses attack it, then a judge drops what your own material already answers), a say-and-avoid list and a prep script for a session with an existing investor.                                                                                                                                                                                                                                                                                                                                                                                                                      | ✅ Available |
 | [`vc-claims-check`](skills/vc-claims-check/SKILL.md)                               | For founders: checks every claim in your deck, one-pager and narrative before a VC does (a source you can show, figures that agree, patterns a VC discounts), with a skeptic that picks what a partner checks first and a refute pass that keeps only grounded attacks.                                                                                                                                                                                                                                                                                                                                                                                                                   | 🧪 Preview   |
 | [`vc-deck-review`](skills/vc-deck-review/SKILL.md)                                 | For founders: reads your deck the way a partner will before the meeting: ten dimensions marked by the evidence the deck shows, first- and last-slide rules, competition at four levels, a ranked fix list from an adversarial review, and which kind of investor the story fits. No score, no named firms.                                                                                                                                                                                                                                                                                                                                                                                | ✅ Available |
 | [`vc-partner-meeting`](skills/vc-partner-meeting/SKILL.md)                         | For founders: rehearses a partner meeting: the hardest questions your own material leaves open, asked one at a time or in one message, prep for what a partner checks around the meeting, and a debrief with a stronger answer per weak one, built only from what you said.                                                                                                                                                                                                                                                                                                                                                                                                               | ✅ Available |
 | [`vc-taste-check`](skills/vc-taste-check/SKILL.md)                                 | For founders: shows the judgment behind what you built (your product, brand and scope decisions and what you said no to), flags choices that read as generic, AI-sounding, copied or polished over, runs the same attack-and-refute review, and turns what survives into why-we-built-it-this-way lines for the deck and the meeting.                                                                                                                                                                                                                                                                                                                                                     | ✅ Available |
-| [`vc-round-sizing`](skills/vc-round-sizing/SKILL.md)                               | For founders: sizes your raise on your own plan: how long each amount lasts on plan and in a downside, which milestone month its cash reaches with time to raise the next round, the smallest raise that gets there, and raise-now against wait side by side, every number from the calculator or from your own plan.                                                                                                                                                                                                                                                                                                                                                                     | ✅ Available |
+| [`vc-round-sizing`](skills/vc-round-sizing/SKILL.md)                               | For founders: sizes your raise on your own plan: how long each amount lasts on plan and in a downside, which milestone month its cash reaches with time to raise the next round, the smallest raise that gets there, and raise-now against wait side by side, every figure on the calculator or from your own plan.                                                                                                                                                                                                                                                                                                                                                                       | ✅ Available |
 | [`vc-term-sheet-review`](skills/vc-term-sheet-review/SKILL.md)                     | For founders: reads a term sheet you were offered in plain words, marks each term against YC's standard and clean Series A term sheet, runs the round and an exit waterfall at low and high exits on the calculator, and ends with questions for your lawyer. Never says whether to sign.                                                                                                                                                                                                                                                                                                                                                                                                 | 🧪 Preview   |
 | [`vc-diligence-questions`](skills/vc-diligence-questions/SKILL.md)                 | For founders: prepares you for a fund's due diligence after the first meeting: the questions your own material leaves open, by area, ranked by how much each answer moves the decision, with draft answers from your own material and a data-room checklist scaled to your stage.                                                                                                                                                                                                                                                                                                                                                                                                         | ✅ Available |
 | [`vc-current-investor-update`](skills/vc-current-investor-update/SKILL.md)         | For founders: writes or reviews your monthly or quarterly update to your current investors so it builds trust before the next raise: the same metrics and definitions every time, lowlights told straight, every figure and promise tied out to the last update, runway from the calculator, and a reader pass that flags spin and missing bad news.                                                                                                                                                                                                                                                                                                                                      | 🧪 Preview   |
@@ -228,9 +309,21 @@ failed, with three clauses met only in part, because its session loaded the `equ
 again on plugin 0.3.7 after a fix to the `equity-calculator` skill, that `vc-deal-math` eval passed, with shortfalls
 noted, though its session again loaded the `equity-calculator` skill and answered from that skill's own copy of the
 comparison's rules. Run once more on plugin 0.3.9, after a fix to the hand-off between the two skills, it passed again,
-with shortfalls noted, and its session loaded `vc-deal-math` for the first time; its file records that run and
-describes the two before it. An eval file whose first paragraph says a live run is recorded holds an excerpt of it with
-its verdict; every other eval states the expected behaviour only.
+with shortfalls noted, and its session loaded `vc-deal-math` for the first time; its file records that run and describes
+the two before it. On 2026-12-06, on plugin 0.3.14, three more live runs aimed at what no earlier run had reached, and
+all of them got there: the `vc-deal-math` eval Company HA, asked through the `equity-calculator` skill, passed, with
+shortfalls noted, and its session loaded `vc-deal-math` by that skill's opening line; a comparison run with only the
+`equity-calculator` skill installed, kept in no eval file, passed in part: it named each flag by its code, but relayed
+only two of the four word for word in that skill's copy of the meanings and cut the other two down to the case at hand;
+and the `vc-deal-math` eval Company HC, a SAFE offer weighed against a priced round, failed: its session loaded
+`vc-deal-math` first and it passed no SAFE to the comparison tool as a note, but it worked out two tool inputs itself
+(the pool's 7.5% from the founder's 750,000 of 10,000,000 shares, and its own long decimal for a tool's exact 1/6) and
+put the 7.5% in a table of its own. The same day, on plugin 0.3.15, a `vc-term-sheet-review` eval (Company AV) was run
+live and recorded: it passed in part (read strictly, a Fail, as its file says), because it worked out the founders' part
+of common's payout by hand, which no tool splits; the skill now says not to. Two more runs the same day, on plugin
+0.4.0, of the `vc-dilution-scenarios` eval Company DR and the `vc-term-sheet-compare` eval Company TC, are not yet
+graded or recorded. An eval file whose first paragraph says a live run is recorded holds an excerpt of it with its
+verdict; every other eval states the expected behaviour only.
 
 The `equity-calculator` skill covers eighteen scenarios:
 
@@ -340,9 +433,17 @@ Once the plugin is installed, ask in plain words.
 
 1. **You ask in plain words.** Paste the ask slide, the SAFE list, the one-liner or the whole deck, or give the file.
    The skill asks for what is missing, by name, and a review quotes your own lines word for word.
-2. **The calculator does the math.** Every figure a skill works out comes from the exact equity calculator (its MCP
-   tools or its command). Its report says how each line was computed, and each result lists its assumptions and their
-   sources. The model reads, asks and writes; it never does the arithmetic.
+2. **The calculator does the math.** Every figure a skill works out is meant to come from the exact equity calculator
+   (its MCP tools or its command). Its report says how each line was computed, and each result lists its assumptions
+   and their sources. The model reads, asks and writes; the skills tell it never to do the arithmetic itself. A
+   [dated eval](evals/model-vs-calculator/README.md) puts five cap-table questions about made-up companies to the same
+   model with no tools and with this pack, every figure graded against the calculator's exact answer. With every
+   convention stated in the prompt it was a tie: the model alone got all 28 figures right, and so did the model with the
+   pack, at about six times the cost; on the two questions that give a deck's figures, the model alone also named the
+   deck's wrong ones. With the pack every graded figure matched a calculator result, though four of the five answers
+   also showed some working of their own while saying their figures came from the calculator. The calculator gives the
+   same exact answer for the same inputs; the eval does not grade that, and the answers did not give the calculator's
+   command or its report.
 3. **A review attacks, then refutes.** In every review (each skill but `equity-calculator`, the five that check or work
    figures on the calculator, `vc-deal-math`, `vc-cap-table-check`, `vc-dilution-scenarios`, `vc-term-sheet-compare`
    and `vc-founder-split`, and the four that plan or draft: `vc-raise-plan`,
@@ -372,11 +473,16 @@ The calculator's part, for the investor test:
   traction metrics a16z's two startup-metrics posts, Bessemer's "Scaling to $100 Million", David Sacks's "The Burn
   Multiple" and David Skok's "SaaS Metrics 2.0", and for market size Y Combinator's "How to Pitch Your Company"), and
   marks the rest `unverified`.
-- **Four ways to run it.** The MCP server for agents, a command, an `.xlsx` workbook whose investor verdict re-works
-  when you change a cell (`--xlsx deal.xlsx`), and a Python package.
+- **Five ways to run it.** The MCP server for agents, a command, an `.xlsx` workbook whose investor verdict re-works
+  when you change a cell (`--xlsx deal.xlsx`), a Python package, and the website's
+  [playground](https://bwl1289.github.io/ai-vc-skills/playground/), in your browser.
 - **On your side.** You are always the founder. The skills never play an investor or speak as a named person or
   firm.
-- **Local.** The server runs on your machine and makes no network calls ([SECURITY.md](SECURITY.md)).
+- **Local.** The server runs on your machine and makes no network calls ([SECURITY.md](SECURITY.md)). The website's
+  [playground](https://bwl1289.github.io/ai-vc-skills/playground/) runs the same calculator in your browser: it
+  downloads Python (Pyodide) from a CDN, and your browser checks each file against a pinned hash (one too old to
+  check them all is told so and downloads nothing, but for one rare case in SECURITY.md); nothing you type leaves the
+  page.
 
 <p align="center">
   <img src="assets/demo-cli.gif" alt="The investor test in a terminal: selling 7% for a 10% gain says accept, for a 5% gain says reject" width="720">
@@ -409,10 +515,10 @@ The formulas, their sources, every flag and a worked example per scenario are in
 - [x] `vc-diligence-questions`: founders prepare for diligence: the open questions by area, ranked, with draft answers
       and a data-room checklist
 - [ ] `vc-metrics-readiness`: founders check their traction metrics' definitions and agreement across documents, every
-      ratio from the calculator, with a ranked fix list (preview)
+      ratio on the calculator, with a ranked fix list (preview)
 - [x] `vc-investor-memo`: founders draft the memo their champion partner is likely to write, with the round and the
       outcome case on the calculator and a dissent pass
-- [x] `vc-market-sizing`: founders build their market size bottom-up from their own sources, every total from the
+- [x] `vc-market-sizing`: founders build their market size bottom-up from their own sources, every total on the
       calculator, with sensitivity and an adversarial review
 - [ ] `vc-prospective-investor-update`: founders keep the investors they hope to raise from updated before the raise,
       so each sees a line of progress, not a single dot (preview)
@@ -439,22 +545,24 @@ The formulas, their sources, every flag and a worked example per scenario are in
       departure included, never a pick (preview)
 - [ ] `vc-retention-cohorts`: founders work retention by customer cohort and where the curve flattens, with the deck's
       retention claims checked (planned)
+- [ ] `vc-investor-fit-check`: founders weigh whether a fund has the time and reserves to follow on and what conflicts
+      a strategic investor brings (planned)
 
 Want a skill that is not here? [Request it](https://github.com/BwL1289/ai-vc-skills/issues/new?template=skill_request.yml).
 
 ## Project structure
 
-| Path                                       | What it is                                                                                                                                                                                                                                                                             |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`skills/`](skills/)                       | One folder per agent skill, each with its `SKILL.md`.                                                                                                                                                                                                                                  |
-| [`equity_calculator/`](equity_calculator/) | The calculator: a Python package with the command, the workbook, the MCP server and tests.                                                                                                                                                                                             |
-| [`.claude-plugin/`](.claude-plugin/)       | `marketplace.json` and `plugin.json`: the Claude Code marketplace and its one plugin.                                                                                                                                                                                                  |
-| [`evals/`](evals/)                         | Test prompts per skill: the prompt, the expected tool call and the expected answer. Calculator calls and excerpts are pasted from real output and re-checked by the tests; each file's first paragraph says whether it also holds a recorded answer from a live run, with its verdict. |
-| [`template/`](template/)                   | `SKILL.md.template`, the starting point for a new skill: copy it into the new folder as `SKILL.md`.                                                                                                                                                                                    |
-| [`scripts/`](scripts/)                     | `validate_skills.py`, which checks every skill in CI, and that no file outside `skills/` is named `SKILL.md`.                                                                                                                                                                          |
-| [`docs/`](docs/)                           | [Install guide per client](docs/install.md), [how to write a skill](docs/writing-a-skill.md) and the [website](https://bwl1289.github.io/ai-vc-skills/)'s one page, `index.html`.                                                                                                      |
-| [`examples/`](examples/)                   | Inputs for the README's recording, as a command anyone can rerun, and `recording/`, the script that records it.                                                                                                                                                                        |
-| [`AGENTS.md`](AGENTS.md)                   | Instructions for AI coding agents working on this repository.                                                                                                                                                                                                                          |
+| Path                                       | What it is                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`skills/`](skills/)                       | One folder per agent skill, each with its `SKILL.md`.                                                                                                                                                                                                                                                                                                                                                                                |
+| [`equity_calculator/`](equity_calculator/) | The calculator: a Python package with the command, the workbook, the MCP server and tests.                                                                                                                                                                                                                                                                                                                                           |
+| [`.claude-plugin/`](.claude-plugin/)       | `marketplace.json` and `plugin.json`: the Claude Code marketplace and its one plugin.                                                                                                                                                                                                                                                                                                                                                |
+| [`evals/`](evals/)                         | Test prompts per skill: the prompt, the expected tool call and the expected answer. Calculator calls and excerpts are pasted from real output and re-checked by the tests; each file's first paragraph says whether it also holds a recorded answer from a live run, with its verdict. The folder also holds [`model-vs-calculator/`](evals/model-vs-calculator/), a dated eval of the model alone against the model with this pack. |
+| [`template/`](template/)                   | `SKILL.md.template`, the starting point for a new skill: copy it into the new folder as `SKILL.md`.                                                                                                                                                                                                                                                                                                                                  |
+| [`scripts/`](scripts/)                     | `validate_skills.py`, which checks every skill in CI, and that no file outside `skills/` is named `SKILL.md`; `build_playground_bundle.py`, which rebuilds the playground's copy of the calculator, and `playground_browser_check.py`, its opt-in browser check.                                                                                                                                                                     |
+| [`docs/`](docs/)                           | [Install guide per client](docs/install.md), [how to write a skill](docs/writing-a-skill.md) and the [website](https://bwl1289.github.io/ai-vc-skills/)'s one page, `index.html`, and the [playground](https://bwl1289.github.io/ai-vc-skills/playground/) (`playground/`), which runs the calculator in the browser.                                                                                                                |
+| [`examples/`](examples/)                   | Inputs for the README's recordings, as commands anyone can rerun (`option-pool-shuffle.sh`, and `deck-demo/`, a made-up seed deck with one script per calculator check), and `recording/`, the scripts that record them.                                                                                                                                                                                                             |
+| [`AGENTS.md`](AGENTS.md)                   | Instructions for AI coding agents working on this repository.                                                                                                                                                                                                                                                                                                                                                                        |
 
 ## Contributing
 

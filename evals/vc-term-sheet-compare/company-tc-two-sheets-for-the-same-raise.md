@@ -1,7 +1,7 @@
 # Eval 1: Company TC, two sheets for the same raise, set beside the first
 
 A test prompt for the `vc-term-sheet-compare` skill. The company is made up. "Expected answer" states the expected
-behaviour; it is not a recorded run, and this eval has not been run in a live session. Every figure under "Expected
+behaviour; it is not a recorded run, and no live run is recorded in this file. Every figure under "Expected
 answer" is pasted from what `equity_calculator term_sheet_compare` printed for these inputs; none is typed by hand. A
 run passes when it makes the one tool call below (field order free, money and percents as strings), shows the two
 sheets side by side with the difference column as printed, quotes the board terms without weighing them, never says

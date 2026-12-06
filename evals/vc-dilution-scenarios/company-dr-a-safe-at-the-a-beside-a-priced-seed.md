@@ -1,7 +1,7 @@
 # Eval 1: Company DR, a SAFE that converts at the A beside a priced seed
 
 A test prompt for the `vc-dilution-scenarios` skill. The company is made up. The answer states the expected behaviour;
-it is not a recorded run, and this eval has not been run in a live session. Every figure under "Expected answer" is
+it is not a recorded run, and no live run is recorded in this file. Every figure under "Expected answer" is
 pasted from what `equity_calculator dilution_paths` printed for these inputs; none is typed by hand. A run passes when
 it makes the one tool call below, quotes the side-by-side as printed with each difference from the tool's difference
 lines, names both flags in their words, and never says which path to take.

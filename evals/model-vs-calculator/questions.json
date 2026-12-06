@@ -1,0 +1,355 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "company": "Company M1",
+      "title": "An option-pool shuffle with two post-money SAFEs",
+      "prompt": "prompts/q1.txt",
+      "argv": [
+        "deal_check",
+        "--pre-money",
+        "12000000",
+        "--investment",
+        "3000000",
+        "--fully-diluted-shares",
+        "10000000",
+        "--unissued-pool-shares",
+        "500000",
+        "--target-pool-percent",
+        "10",
+        "--safe",
+        "200000 valuation-cap=8000000",
+        "--safe",
+        "150000 valuation-cap=10000000",
+        "--holder-percent",
+        "85",
+        "--stated-investor-percent",
+        "20",
+        "--stated-holder-percent",
+        "68"
+      ],
+      "figures": [
+        {
+          "key": "price_per_share",
+          "label": "Round price per share",
+          "path": "price_per_share",
+          "unit": "price",
+          "expected": "$1.058824",
+          "exact": "18/17"
+        },
+        {
+          "key": "safe_1_price",
+          "label": "SAFE 1 conversion price",
+          "path": "round.conversions[0].conversion_price",
+          "unit": "price",
+          "expected": "$0.768000",
+          "exact": "96/125"
+        },
+        {
+          "key": "safe_2_price",
+          "label": "SAFE 2 conversion price",
+          "path": "round.conversions[1].conversion_price",
+          "unit": "price",
+          "expected": "$0.960000",
+          "exact": "24/25"
+        },
+        {
+          "key": "effective_pre_money",
+          "label": "Effective pre-money",
+          "path": "effective_pre_money",
+          "unit": "money",
+          "expected": "$10,058,823.53",
+          "exact": "171000000/17"
+        },
+        {
+          "key": "founders_after",
+          "label": "Founders ownership after the round",
+          "path": "holder_ownership_after",
+          "unit": "percent",
+          "expected": "60.0000%",
+          "exact": "60"
+        },
+        {
+          "key": "safe_1_after",
+          "label": "SAFE 1 ownership after the round",
+          "path": "round.rows[1].ownership",
+          "unit": "percent",
+          "expected": "1.8382%",
+          "exact": "125/68"
+        },
+        {
+          "key": "safe_2_after",
+          "label": "SAFE 2 ownership after the round",
+          "path": "round.rows[2].ownership",
+          "unit": "percent",
+          "expected": "1.1029%",
+          "exact": "75/68"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "company": "Company M2",
+      "title": "A SAFE and a note with a discount and interest converting in a priced round",
+      "prompt": "prompts/q2.txt",
+      "argv": [
+        "round",
+        "--fully-diluted-shares",
+        "8000000",
+        "--unissued-pool-shares",
+        "400000",
+        "--pre-money",
+        "16000000",
+        "--investment",
+        "4000000",
+        "--safe",
+        "500000 valuation-cap=6000000",
+        "--note",
+        "750000 interest-rate-percent=8 months-outstanding=18 compounding=simple discount-percent=20"
+      ],
+      "figures": [
+        {
+          "key": "note_converting",
+          "label": "Note amount converting",
+          "path": "conversions[1].converting_amount",
+          "unit": "money",
+          "expected": "$840,000.00",
+          "exact": "840000"
+        },
+        {
+          "key": "price_per_share",
+          "label": "Round price per share",
+          "path": "price_per_share",
+          "unit": "price",
+          "expected": "$1.702083",
+          "exact": "817/480"
+        },
+        {
+          "key": "safe_price",
+          "label": "SAFE conversion price",
+          "path": "conversions[0].conversion_price",
+          "unit": "price",
+          "expected": "$0.638281",
+          "exact": "817/1280"
+        },
+        {
+          "key": "note_price",
+          "label": "Note conversion price",
+          "path": "conversions[1].conversion_price",
+          "unit": "price",
+          "expected": "$1.361667",
+          "exact": "817/600"
+        },
+        {
+          "key": "existing_after",
+          "label": "Existing holders ownership after the round",
+          "path": "rows[0].ownership",
+          "unit": "percent",
+          "expected": "64.6792%",
+          "exact": "15523/240"
+        },
+        {
+          "key": "safe_after",
+          "label": "SAFE ownership after the round",
+          "path": "rows[1].ownership",
+          "unit": "percent",
+          "expected": "6.6667%",
+          "exact": "20/3"
+        },
+        {
+          "key": "note_after",
+          "label": "Note ownership after the round",
+          "path": "rows[2].ownership",
+          "unit": "percent",
+          "expected": "5.2500%",
+          "exact": "21/4"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "company": "Company M3",
+      "title": "A 1x participating preference capped at 3x, at a low exit",
+      "prompt": "prompts/q3.txt",
+      "argv": [
+        "waterfall",
+        "--exit-amount",
+        "14000000",
+        "--common-shares",
+        "7000000",
+        "--class",
+        "shares=2500000 invested=6000000 preference-multiple=1 rank=1 participation=capped cap-multiple=3",
+        "--class",
+        "shares=1500000 invested=1500000 preference-multiple=1 rank=2 participation=none"
+      ],
+      "figures": [
+        {
+          "key": "series_a",
+          "label": "Series A total payout",
+          "path": "rows[0].payout",
+          "unit": "money",
+          "expected": "$7,710,526.32",
+          "exact": "146500000/19"
+        },
+        {
+          "key": "seed",
+          "label": "Seed total payout",
+          "path": "rows[1].payout",
+          "unit": "money",
+          "expected": "$1,500,000.00",
+          "exact": "1500000"
+        },
+        {
+          "key": "common",
+          "label": "Common total payout",
+          "path": "common_payout",
+          "unit": "money",
+          "expected": "$4,789,473.68",
+          "exact": "91000000/19"
+        },
+        {
+          "key": "per_common_share",
+          "label": "Payout per common share",
+          "path": "common_per_share",
+          "unit": "price",
+          "expected": "$0.684211",
+          "exact": "13/19"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "company": "Company M4",
+      "title": "A co-founder's stake through three rounds with pool top-ups",
+      "prompt": "prompts/q4.txt",
+      "argv": [
+        "dilution",
+        "--holder-percent",
+        "38",
+        "--round",
+        "pre-money=9000000 investment=2500000 pool-percent=8",
+        "--round",
+        "pre-money=30000000 investment=9000000 pool-percent=5",
+        "--round",
+        "pre-money=96000000 investment=24000000 pool-percent=3"
+      ],
+      "figures": [
+        {
+          "key": "after_seed",
+          "label": "My stake after the seed",
+          "path": "rows[0].stake_after",
+          "unit": "percent",
+          "expected": "26.6991%",
+          "exact": "15352/575"
+        },
+        {
+          "key": "after_a",
+          "label": "My stake after the Series A",
+          "path": "rows[1].stake_after",
+          "unit": "percent",
+          "expected": "19.2028%",
+          "exact": "717706/37375"
+        },
+        {
+          "key": "after_b",
+          "label": "My stake after the Series B",
+          "path": "rows[2].stake_after",
+          "unit": "percent",
+          "expected": "14.7862%",
+          "exact": "27631681/1868750"
+        },
+        {
+          "key": "value_at_b",
+          "label": "Value of my stake at the Series B post-money",
+          "path": "rows[2].holder_value",
+          "unit": "money",
+          "expected": "$17,743,420.58",
+          "exact": "5305282752/299"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "company": "Company M5",
+      "title": "A deck whose percent sold, founders' stake and runway disagree with its own terms",
+      "prompt": "prompts/q5.txt",
+      "argv": [
+        "deal_check",
+        "--investment",
+        "3500000",
+        "--pre-money",
+        "14000000",
+        "--stated-investor-percent",
+        "25",
+        "--fully-diluted-shares",
+        "9000000",
+        "--unissued-pool-shares",
+        "450000",
+        "--target-pool-percent",
+        "12",
+        "--holder-percent",
+        "78",
+        "--stated-holder-percent",
+        "62",
+        "--cash-on-hand",
+        "800000",
+        "--planned-monthly-gross-burn",
+        "275000",
+        "--planned-monthly-revenue",
+        "40000",
+        "--stated-runway-months",
+        "24"
+      ],
+      "figures": [
+        {
+          "key": "post_money",
+          "label": "Post-money valuation",
+          "path": "post_money",
+          "unit": "money",
+          "expected": "$17,500,000.00",
+          "exact": "17500000"
+        },
+        {
+          "key": "investors_after",
+          "label": "Investors ownership after the round",
+          "path": "investor_ownership",
+          "unit": "percent",
+          "expected": "20.0000%",
+          "exact": "20"
+        },
+        {
+          "key": "price_per_share",
+          "label": "Round price per share",
+          "path": "price_per_share",
+          "unit": "price",
+          "expected": "$1.391813",
+          "exact": "238/171"
+        },
+        {
+          "key": "founders_after",
+          "label": "Founders ownership after the round",
+          "path": "holder_ownership_after",
+          "unit": "percent",
+          "expected": "55.8316%",
+          "exact": "5304/95"
+        },
+        {
+          "key": "effective_pre_money",
+          "label": "Effective pre-money",
+          "path": "effective_pre_money",
+          "unit": "money",
+          "expected": "$11,900,000.00",
+          "exact": "11900000"
+        },
+        {
+          "key": "runway",
+          "label": "Runway",
+          "path": "runway[0].net_runway",
+          "unit": "months",
+          "expected": "18.30 months",
+          "exact": "860/47"
+        }
+      ]
+    }
+  ]
+}

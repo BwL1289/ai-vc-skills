@@ -32,7 +32,9 @@ The plugin picks up every folder in `skills/` by itself; there is nothing to reg
 The math lives in [`equity_calculator/`](equity_calculator/). Every formula comes with its source in the package
 README's [The formulas](equity_calculator/README.md#the-formulas); a change to a formula needs the source that justifies
 it, a test with a worked example, and an update to that section. Numbers are exact fractions: never introduce floating
-point into a result.
+point into a result. The website's playground runs a copy of the package: rebuild it with
+`python scripts/build_playground_bundle.py` and commit `docs/playground/equity_calculator.zip` (a test fails until you
+do).
 
 ## Checks
 

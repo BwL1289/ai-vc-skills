@@ -1,0 +1,1111 @@
+{
+  "items": {
+    "safe": {
+      "tag": "safe",
+      "label": "SAFE",
+      "fields": [
+        {
+          "name": "purchase_amount",
+          "kind": "money",
+          "label": "Purchase amount"
+        },
+        {
+          "name": "valuation_cap",
+          "kind": "money",
+          "label": "Post-money valuation cap",
+          "help": "Leave empty for no cap."
+        },
+        {
+          "name": "discount_percent",
+          "kind": "percent",
+          "label": "Discount, percent",
+          "help": "Leave empty for no discount."
+        },
+        {
+          "name": "mfn",
+          "kind": "flag",
+          "label": "MFN: takes a later instrument's terms"
+        }
+      ]
+    },
+    "note": {
+      "tag": "note",
+      "label": "Convertible note",
+      "fields": [
+        {
+          "name": "principal",
+          "kind": "money",
+          "label": "Principal"
+        },
+        {
+          "name": "interest_rate_percent",
+          "kind": "percent",
+          "label": "Interest rate a year, percent"
+        },
+        {
+          "name": "months_outstanding",
+          "kind": "months",
+          "label": "Months outstanding at the round"
+        },
+        {
+          "name": "valuation_cap",
+          "kind": "money",
+          "label": "Pre-money valuation cap",
+          "help": "Leave empty for no cap."
+        },
+        {
+          "name": "discount_percent",
+          "kind": "percent",
+          "label": "Discount, percent",
+          "help": "Leave empty for no discount."
+        },
+        {
+          "name": "compounding",
+          "kind": "choice",
+          "label": "Interest compounds",
+          "choices": [
+            ["annual", "yearly"],
+            ["simple", "never (simple interest)"],
+            ["monthly", "monthly"]
+          ]
+        },
+        {
+          "name": "interest_paid_in_cash",
+          "kind": "flag",
+          "label": "Interest paid in cash (only the principal converts)"
+        }
+      ]
+    },
+    "funds_line": {
+      "tag": null,
+      "label": "Use-of-funds line",
+      "fields": [
+        {
+          "name": "amount",
+          "kind": "money",
+          "label": "Amount",
+          "help": "An amount or a percent of the raise, not both."
+        },
+        {
+          "name": "percent",
+          "kind": "percent",
+          "label": "Percent of the raise"
+        }
+      ]
+    },
+    "series": {
+      "tag": null,
+      "label": "Preferred series",
+      "fields": [
+        {
+          "name": "shares",
+          "kind": "shares",
+          "label": "Shares"
+        },
+        {
+          "name": "invested",
+          "kind": "money",
+          "label": "Invested"
+        },
+        {
+          "name": "preference_multiple",
+          "kind": "decimal",
+          "label": "Preference multiple",
+          "help": "Empty: 1."
+        },
+        {
+          "name": "participation",
+          "kind": "choice",
+          "label": "Participation",
+          "choices": [
+            ["none", "non-participating"],
+            ["full", "participating"],
+            ["capped", "participating, capped"]
+          ]
+        },
+        {
+          "name": "cap_multiple",
+          "kind": "decimal",
+          "label": "Cap multiple (capped only)"
+        },
+        {
+          "name": "rank",
+          "kind": "count",
+          "label": "Rank",
+          "help": "1 is paid first. Empty: 1, side by side."
+        }
+      ]
+    },
+    "path": {
+      "tag": null,
+      "label": "Funding path",
+      "fields": [
+        {
+          "name": "name",
+          "kind": "text",
+          "label": "Name",
+          "help": "A few words, no names of people or firms."
+        },
+        {
+          "name": "rounds",
+          "kind": "list",
+          "label": "Priced rounds, in order",
+          "items": ["path_round"]
+        },
+        {
+          "name": "unconverted_instruments",
+          "kind": "list",
+          "label": "SAFEs and notes after the last priced round (listed, never converted)",
+          "items": ["unconverted_safe", "unconverted_note"]
+        }
+      ]
+    },
+    "path_round": {
+      "tag": null,
+      "label": "Priced round",
+      "fields": [
+        {
+          "name": "pre_money",
+          "kind": "money",
+          "label": "Pre-money valuation",
+          "help": "Or the post-money, not both."
+        },
+        {
+          "name": "post_money",
+          "kind": "money",
+          "label": "Post-money valuation"
+        },
+        {
+          "name": "investment",
+          "kind": "money",
+          "label": "Investment"
+        },
+        {
+          "name": "pool_percent",
+          "kind": "percent",
+          "label": "Pool, percent",
+          "help": "Empty: no pool top-up."
+        },
+        {
+          "name": "pool_definition",
+          "kind": "choice",
+          "label": "The pool percent is",
+          "choices": [
+            ["", "not given"],
+            ["new_pool_share", "the new pool this round makes"],
+            ["unissued_pool_target", "the whole unissued pool after it"]
+          ]
+        },
+        {
+          "name": "pool_timing",
+          "kind": "choice",
+          "label": "Pool counted in the",
+          "choices": [
+            ["", "not given"],
+            ["pre_money", "pre-money (the option-pool shuffle)"],
+            ["post_money", "post-money"]
+          ]
+        },
+        {
+          "name": "preference",
+          "kind": "object",
+          "label": "Liquidation preference",
+          "fields": [
+            {
+              "name": "standard",
+              "kind": "flag",
+              "label": "Standard: 1x, non-participating"
+            },
+            {
+              "name": "preference_multiple",
+              "kind": "decimal",
+              "label": "Preference multiple",
+              "help": "Instead of standard: give it with participation, and leave standard unticked."
+            },
+            {
+              "name": "participation",
+              "kind": "choice",
+              "label": "Participation",
+              "choices": [
+                ["", "not given"],
+                ["none", "non-participating"],
+                ["full", "participating"],
+                ["capped", "participating, capped"]
+              ]
+            },
+            {
+              "name": "cap_multiple",
+              "kind": "decimal",
+              "label": "Cap multiple (capped only)"
+            },
+            {
+              "name": "rank",
+              "kind": "count",
+              "label": "Rank",
+              "help": "1 is paid first. Empty: 1, side by side."
+            }
+          ]
+        },
+        {
+          "name": "instruments",
+          "kind": "list",
+          "label": "SAFEs and notes converting in this round",
+          "items": ["safe", "note"]
+        },
+        {
+          "name": "months_after_today",
+          "kind": "months",
+          "label": "Months after today",
+          "help": "Ages a note to this round.",
+          "more": true
+        },
+        {
+          "name": "pool_granted_before_round",
+          "kind": "shares",
+          "label": "Pool granted since the round before, shares",
+          "more": true
+        }
+      ]
+    },
+    "unconverted_safe": {
+      "tag": "safe",
+      "label": "Unconverted SAFE",
+      "fields": [
+        {
+          "name": "amount",
+          "kind": "money",
+          "label": "Amount"
+        },
+        {
+          "name": "valuation_cap",
+          "kind": "money",
+          "label": "Valuation cap",
+          "help": "Leave empty for no cap."
+        },
+        {
+          "name": "discount_percent",
+          "kind": "percent",
+          "label": "Discount, percent",
+          "help": "Leave empty for no discount."
+        }
+      ]
+    },
+    "unconverted_note": {
+      "tag": "note",
+      "label": "Unconverted note",
+      "fields": [
+        {
+          "name": "amount",
+          "kind": "money",
+          "label": "Amount"
+        },
+        {
+          "name": "valuation_cap",
+          "kind": "money",
+          "label": "Valuation cap",
+          "help": "Leave empty for no cap."
+        },
+        {
+          "name": "discount_percent",
+          "kind": "percent",
+          "label": "Discount, percent",
+          "help": "Leave empty for no discount."
+        }
+      ]
+    },
+    "sheet": {
+      "tag": null,
+      "label": "Term sheet",
+      "fields": [
+        {
+          "name": "pre_money",
+          "kind": "money",
+          "label": "Pre-money valuation",
+          "help": "Or the post-money, not both."
+        },
+        {
+          "name": "post_money",
+          "kind": "money",
+          "label": "Post-money valuation"
+        },
+        {
+          "name": "investment",
+          "kind": "money",
+          "label": "Investment"
+        },
+        {
+          "name": "target_pool_percent",
+          "kind": "percent",
+          "label": "Pool target after the round, percent",
+          "help": "Empty: no pool target."
+        },
+        {
+          "name": "pool_timing",
+          "kind": "choice",
+          "label": "Pool made in the",
+          "choices": [
+            ["", "not given"],
+            ["pre_money", "pre-money (the option-pool shuffle)"],
+            ["post_money", "post-money"]
+          ]
+        },
+        {
+          "name": "preference",
+          "kind": "object",
+          "label": "Liquidation preference",
+          "fields": [
+            {
+              "name": "standard",
+              "kind": "flag",
+              "label": "Standard: 1x, non-participating"
+            },
+            {
+              "name": "preference_multiple",
+              "kind": "decimal",
+              "label": "Preference multiple",
+              "help": "Instead of standard: give it with participation, and leave standard unticked."
+            },
+            {
+              "name": "participation",
+              "kind": "choice",
+              "label": "Participation",
+              "choices": [
+                ["", "not given"],
+                ["none", "non-participating"],
+                ["full", "participating"],
+                ["capped", "participating, capped"]
+              ]
+            },
+            {
+              "name": "cap_multiple",
+              "kind": "decimal",
+              "label": "Cap multiple (capped only)"
+            },
+            {
+              "name": "rank",
+              "kind": "count",
+              "label": "Rank",
+              "help": "1 is paid first. Empty: 1, side by side."
+            }
+          ]
+        },
+        {
+          "name": "stated_price_per_share",
+          "kind": "decimal",
+          "label": "Price per share the sheet states",
+          "help": "As the sheet writes it: checked at its own places."
+        },
+        {
+          "name": "target_pool_basis",
+          "kind": "choice",
+          "label": "The pool target counts",
+          "choices": [
+            ["", "not given"],
+            ["unissued", "the unissued pool"],
+            ["unissued_and_granted", "the unissued pool and granted options"]
+          ],
+          "more": true
+        }
+      ]
+    },
+    "founder": {
+      "tag": null,
+      "label": "Founder",
+      "fields": [
+        {
+          "name": "role",
+          "kind": "text",
+          "label": "Role",
+          "help": "Optional: a label such as CEO, never a name."
+        },
+        {
+          "name": "percent",
+          "kind": "percent",
+          "label": "Percent of the founder stock",
+          "help": "Or points, or a share count: one of the three, given the same way for every founder."
+        },
+        {
+          "name": "weight",
+          "kind": "decimal",
+          "label": "Points (instead of a percent)"
+        },
+        {
+          "name": "shares",
+          "kind": "shares",
+          "label": "Share count (instead of a percent)"
+        },
+        {
+          "name": "vesting_months",
+          "kind": "months",
+          "label": "Vesting, months"
+        },
+        {
+          "name": "cliff_months",
+          "kind": "months",
+          "label": "Cliff, months"
+        },
+        {
+          "name": "start_offset_months",
+          "kind": "months",
+          "label": "Vesting start, months from the split",
+          "help": "Negative when vesting began before the split. A missing vesting term is flagged, never filled in."
+        },
+        {
+          "name": "acceleration",
+          "kind": "choice",
+          "label": "Acceleration",
+          "choices": [
+            ["", "not given"],
+            ["none", "none"],
+            ["single_trigger", "single trigger"],
+            ["double_trigger", "double trigger"]
+          ]
+        },
+        {
+          "name": "acceleration_percent",
+          "kind": "percent",
+          "label": "Acceleration, percent of the unvested",
+          "help": "With a trigger: a percent of the shares still unvested when it fires."
+        },
+        {
+          "name": "fully_vested",
+          "kind": "flag",
+          "label": "Fully vested at issue, no schedule"
+        }
+      ]
+    }
+  },
+  "tabs": [
+    {
+      "id": "trap",
+      "title": "Catch the trap",
+      "scenario": "deal_check",
+      "intro": "A made-up seed round, checked against the deck that pitches it. 10,000,000 fully diluted shares: the founders hold 85% and 500,000 are the unissued pool. Two post-money SAFEs from the pre-seed: $200k at an $8M cap and $150k at a $10M cap. The round: $3M at a $12M pre-money, with the option pool topped up to 10% after the round, counted in the pre-money (the option-pool shuffle). The deck says the investors get 20% and the founders keep 68%.",
+      "source": "examples/option-pool-shuffle.sh",
+      "command": "equity_calculator deal_check --pre-money 12000000 --investment 3000000 --fully-diluted-shares 10000000 --unissued-pool-shares 500000 --target-pool-percent 10 --safe \"200000 valuation-cap=8000000\" --safe \"150000 valuation-cap=10000000\" --holder-percent 85 --stated-investor-percent 20 --stated-holder-percent 68",
+      "verdict": "Overall verdict",
+      "card_note": "In the figures, the holder group is the founders.",
+      "card": [
+        {
+          "label": "Price per share (p)"
+        },
+        {
+          "label": "Effective pre-money"
+        },
+        {
+          "label": "After: holder group"
+        },
+        {
+          "label": "Holder group's percent after: the deck says"
+        },
+        {
+          "label": "Holder group's percent after: the calculator gives"
+        },
+        {
+          "label": "Holder group's percent after: difference"
+        },
+        {
+          "label": "Overall verdict"
+        }
+      ],
+      "fields": [
+        {
+          "name": "investment",
+          "kind": "money",
+          "label": "Raise",
+          "help": "The new money, in dollars."
+        },
+        {
+          "name": "pre_money",
+          "kind": "money",
+          "label": "Pre-money valuation"
+        },
+        {
+          "name": "fully_diluted_shares",
+          "kind": "shares",
+          "label": "Fully diluted shares before the round",
+          "help": "Every share before the round, the unissued pool included; SAFEs and notes not."
+        },
+        {
+          "name": "unissued_pool_shares",
+          "kind": "shares",
+          "label": "Unissued pool before the round, shares"
+        },
+        {
+          "name": "target_pool_percent",
+          "kind": "percent",
+          "label": "Pool target after the round, percent"
+        },
+        {
+          "name": "pool_timing",
+          "kind": "choice",
+          "label": "New pool counted in the",
+          "choices": [
+            ["pre_money", "pre-money (the option-pool shuffle)"],
+            ["post_money", "post-money"]
+          ]
+        },
+        {
+          "name": "instruments",
+          "kind": "list",
+          "label": "SAFEs and notes",
+          "items": ["safe", "note"]
+        },
+        {
+          "name": "holder_percent",
+          "kind": "percent",
+          "label": "Founders' percent before the round",
+          "help": "The report calls them the holder group."
+        },
+        {
+          "name": "stated_investor_percent",
+          "kind": "percent",
+          "label": "The deck says: investors' percent"
+        },
+        {
+          "name": "stated_holder_percent",
+          "kind": "percent",
+          "label": "The deck says: founders' percent after"
+        },
+        {
+          "name": "post_money",
+          "kind": "money",
+          "label": "Post-money valuation as the deck states it",
+          "more": true
+        },
+        {
+          "name": "unissued_pool_percent",
+          "kind": "percent",
+          "label": "Unissued pool before, percent (instead of shares)",
+          "more": true
+        },
+        {
+          "name": "holder_shares",
+          "kind": "shares",
+          "label": "Founders' shares before (instead of the percent)",
+          "more": true
+        },
+        {
+          "name": "cash_on_hand",
+          "kind": "money",
+          "label": "Cash on hand before the raise",
+          "more": true
+        },
+        {
+          "name": "planned_monthly_gross_burn",
+          "kind": "money",
+          "label": "Planned monthly gross burn",
+          "more": true
+        },
+        {
+          "name": "planned_monthly_revenue",
+          "kind": "money",
+          "label": "Planned monthly revenue",
+          "more": true
+        },
+        {
+          "name": "current_monthly_gross_burn",
+          "kind": "money",
+          "label": "Monthly gross burn today",
+          "more": true
+        },
+        {
+          "name": "current_monthly_revenue",
+          "kind": "money",
+          "label": "Monthly revenue today",
+          "more": true
+        },
+        {
+          "name": "stated_runway_months",
+          "kind": "decimal",
+          "label": "The deck says: runway, months",
+          "more": true
+        },
+        {
+          "name": "use_of_funds",
+          "kind": "list",
+          "label": "Use of funds",
+          "items": ["funds_line"],
+          "more": true
+        },
+        {
+          "name": "tolerance_points",
+          "kind": "percent",
+          "label": "Tolerance for a percent, points",
+          "help": "Empty: the calculator's default, 0.5.",
+          "more": true
+        },
+        {
+          "name": "tolerance_percent",
+          "kind": "percent",
+          "label": "Tolerance for money or months, percent",
+          "help": "Empty: the calculator's default, 2.",
+          "more": true
+        },
+        {
+          "name": "dilution_band_percent",
+          "kind": "percent",
+          "label": "Dilution benchmark, percent",
+          "help": "Empty: the calculator's default, 25.",
+          "more": true
+        },
+        {
+          "name": "runway_band_months",
+          "kind": "decimal",
+          "label": "Runway benchmark, months",
+          "help": "Empty: the calculator's default, 18.",
+          "more": true
+        }
+      ],
+      "example": {
+        "investment": "3000000",
+        "pre_money": "12000000",
+        "fully_diluted_shares": "10000000",
+        "unissued_pool_shares": "500000",
+        "target_pool_percent": "10",
+        "pool_timing": "pre_money",
+        "instruments": [
+          {
+            "kind": "safe",
+            "purchase_amount": "200000",
+            "valuation_cap": "8000000"
+          },
+          {
+            "kind": "safe",
+            "purchase_amount": "150000",
+            "valuation_cap": "10000000"
+          }
+        ],
+        "holder_percent": "85",
+        "stated_investor_percent": "20",
+        "stated_holder_percent": "68"
+      }
+    },
+    {
+      "id": "safes",
+      "title": "SAFEs in a priced round",
+      "scenario": "round",
+      "intro": "How SAFEs convert when the priced round comes, and who owns what after. A made-up round: 10,000,000 fully diluted shares (500,000 of them the unissued pool), $4M at a $16M pre-money with the pool topped up to 10% inside the pre-money, and two post-money SAFEs: $500k at a $5M cap and $1M at a $10M cap.",
+      "source": "equity_calculator/README.md, \"Two SAFEs in a priced round\"",
+      "command": "equity_calculator round --fully-diluted-shares 10000000 --unissued-pool-shares 500000 --pre-money 16000000 --investment 4000000 --target-pool-percent 10 --safe \"500000 valuation-cap=5000000\" --safe \"1000000 valuation-cap=10000000\"",
+      "verdict": null,
+      "card": [
+        {
+          "label": "Price per share (p)"
+        },
+        {
+          "starts": "Ownership: "
+        }
+      ],
+      "fields": [
+        {
+          "name": "fully_diluted_shares",
+          "kind": "shares",
+          "label": "Fully diluted shares before the round",
+          "help": "Every share before the round, the unissued pool included; SAFEs and notes not."
+        },
+        {
+          "name": "unissued_pool_shares",
+          "kind": "shares",
+          "label": "Unissued pool before the round, shares"
+        },
+        {
+          "name": "pre_money",
+          "kind": "money",
+          "label": "Pre-money valuation"
+        },
+        {
+          "name": "investment",
+          "kind": "money",
+          "label": "Investment",
+          "help": "The new money, in dollars."
+        },
+        {
+          "name": "target_pool_percent",
+          "kind": "percent",
+          "label": "Pool target after the round, percent"
+        },
+        {
+          "name": "pool_timing",
+          "kind": "choice",
+          "label": "New pool counted in the",
+          "choices": [
+            ["pre_money", "pre-money (the option-pool shuffle)"],
+            ["post_money", "post-money"]
+          ]
+        },
+        {
+          "name": "instruments",
+          "kind": "list",
+          "label": "SAFEs and notes",
+          "items": ["safe", "note"]
+        }
+      ],
+      "example": {
+        "fully_diluted_shares": "10000000",
+        "unissued_pool_shares": "500000",
+        "pre_money": "16000000",
+        "investment": "4000000",
+        "target_pool_percent": "10",
+        "pool_timing": "pre_money",
+        "instruments": [
+          {
+            "kind": "safe",
+            "purchase_amount": "500000",
+            "valuation_cap": "5000000"
+          },
+          {
+            "kind": "safe",
+            "purchase_amount": "1000000",
+            "valuation_cap": "10000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "paths",
+      "title": "Funding paths side by side",
+      "scenario": "dilution_paths",
+      "intro": "Two made-up funding paths from one cap table: 8,000,000 founder shares, 1,000,000 for the team and a 1,000,000-share unissued pool. Path 1 raises a $2M seed at an $8M pre-money with a new 10% pool in the pre-money, then a $10M Series A at a $30M pre-money; path 2 raises one $5M round at a $20M post-money that tops the whole unissued pool up to 10% in the pre-money. Every series is standard (1x, non-participating) and rank 1. The company sells for $20M or $100M, and whatever is left unissued in the pool is paid as common. The report sets the paths side by side and never picks one.",
+      "source": "equity_calculator/README.md, \"Funding paths side by side\"",
+      "command": "equity_calculator dilution_paths --founder-shares 8,000,000 --team-shares 1,000,000 --unissued-pool-shares 1,000,000 --pool-at-exit as_common --path \"Seed then A\" --path \"One bigger round\" --path-round \"path=1 pre-money=8000000 investment=2000000 pool-percent=10 pool-definition=new_pool_share pool-timing=pre_money standard rank=1\" --path-round \"path=1 pre-money=30000000 investment=10000000 standard rank=1\" --path-round \"path=2 post-money=20000000 investment=5000000 pool-percent=10 pool-definition=unissued_pool_target pool-timing=pre_money standard rank=1\" --exit 20,000,000 --exit 100,000,000",
+      "verdict": null,
+      "card": [
+        {
+          "starts": "Summary"
+        }
+      ],
+      "fields": [
+        {
+          "name": "founder_shares",
+          "kind": "shares",
+          "label": "Founders' shares today"
+        },
+        {
+          "name": "team_shares",
+          "kind": "shares",
+          "label": "Team's shares and options today"
+        },
+        {
+          "name": "unissued_pool_shares",
+          "kind": "shares",
+          "label": "Unissued pool today, shares"
+        },
+        {
+          "name": "paths",
+          "kind": "list",
+          "label": "Funding paths (up to four), in order",
+          "items": ["path"]
+        },
+        {
+          "name": "exit_values",
+          "kind": "values",
+          "of": "money",
+          "label": "Sale prices",
+          "item_label": "sale price"
+        },
+        {
+          "name": "pool_at_exit",
+          "kind": "choice",
+          "label": "The unissued pool at a sale",
+          "choices": [
+            ["", "not given (paid as common)"],
+            ["as_common", "paid as common, as if granted and exercised"],
+            ["left_out", "takes nothing"]
+          ]
+        },
+        {
+          "name": "existing_series",
+          "kind": "list",
+          "label": "Preferred series outstanding today",
+          "items": ["series"],
+          "more": true
+        },
+        {
+          "name": "existing_instruments",
+          "kind": "list",
+          "label": "SAFEs and notes outstanding today (a note's months counted to today)",
+          "items": ["safe", "note"],
+          "more": true
+        }
+      ],
+      "example": {
+        "founder_shares": "8000000",
+        "team_shares": "1000000",
+        "unissued_pool_shares": "1000000",
+        "paths": [
+          {
+            "kind": "path",
+            "name": "Seed then A",
+            "rounds": [
+              {
+                "kind": "path_round",
+                "pre_money": "8000000",
+                "investment": "2000000",
+                "pool_percent": "10",
+                "pool_definition": "new_pool_share",
+                "pool_timing": "pre_money",
+                "preference": {
+                  "standard": true,
+                  "rank": "1"
+                }
+              },
+              {
+                "kind": "path_round",
+                "pre_money": "30000000",
+                "investment": "10000000",
+                "preference": {
+                  "standard": true,
+                  "rank": "1"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "path",
+            "name": "One bigger round",
+            "rounds": [
+              {
+                "kind": "path_round",
+                "post_money": "20000000",
+                "investment": "5000000",
+                "pool_percent": "10",
+                "pool_definition": "unissued_pool_target",
+                "pool_timing": "pre_money",
+                "preference": {
+                  "standard": true,
+                  "rank": "1"
+                }
+              }
+            ]
+          }
+        ],
+        "exit_values": ["20000000", "100000000"],
+        "pool_at_exit": "as_common"
+      }
+    },
+    {
+      "id": "sheets",
+      "title": "Term sheets side by side",
+      "scenario": "term_sheet_compare",
+      "intro": "Two made-up term sheets for the same $2M raise, on one cap table: 7,000,000 founder shares, 1,000,000 of the team's common and a 1,000,000-share unissued pool, which takes nothing at a sale. Sheet 1: a $10.5M pre-money with a 20% pool made in the pre-money, standard terms, a stated $1.00 a share. Sheet 2: a $13.25M post-money, no pool, 1x participating, a stated $1.20. Sheet 1 is the reference the other is set beside. The report sets the sheets side by side and never says which to sign.",
+      "source": "equity_calculator/README.md, \"Two term sheets for the same raise\"",
+      "command": "equity_calculator term_sheet_compare --founder-shares 7,000,000 --team-common-shares 1,000,000 --granted-option-shares 0 --unissued-pool-shares 1,000,000 --sheet \"pre-money=10,500,000 investment=2,000,000 target-pool-percent=20 pool-timing=pre_money standard stated-price-per-share=1.00\" --sheet \"post-money=13,250,000 investment=2,000,000 preference-multiple=1 participation=full stated-price-per-share=1.20\" --exit 10,000,000 --exit 50,000,000 --pool-at-exit left_out --reference-sheet 1",
+      "verdict": null,
+      "card": [
+        {
+          "starts": "Summary"
+        }
+      ],
+      "fields": [
+        {
+          "name": "founder_shares",
+          "kind": "shares",
+          "label": "Founders' shares today"
+        },
+        {
+          "name": "team_common_shares",
+          "kind": "shares",
+          "label": "Team's issued common today"
+        },
+        {
+          "name": "granted_option_shares",
+          "kind": "shares",
+          "label": "Team's granted options today"
+        },
+        {
+          "name": "unissued_pool_shares",
+          "kind": "shares",
+          "label": "Unissued pool today, shares"
+        },
+        {
+          "name": "sheets",
+          "kind": "list",
+          "label": "Term sheets (up to four), in order",
+          "items": ["sheet"]
+        },
+        {
+          "name": "exit_amounts",
+          "kind": "values",
+          "of": "money",
+          "label": "Sale prices",
+          "item_label": "sale price"
+        },
+        {
+          "name": "pool_at_exit",
+          "kind": "choice",
+          "label": "The unissued pool at a sale",
+          "help": "Always needed: never assumed.",
+          "choices": [
+            ["", "choose one"],
+            ["as_common", "paid as common, as if granted and exercised"],
+            ["left_out", "takes nothing"]
+          ]
+        },
+        {
+          "name": "granted_options_at_exit",
+          "kind": "choice",
+          "label": "Granted options at a sale",
+          "help": "Needed when the team holds granted options.",
+          "choices": [
+            ["", "not given"],
+            ["exercised", "paid as common (exercised)"],
+            ["left_out", "take nothing"]
+          ]
+        },
+        {
+          "name": "reference_sheet",
+          "kind": "count",
+          "label": "Reference sheet",
+          "help": "The sheet the others are set beside, by number (1 for the first). Empty: no differences."
+        },
+        {
+          "name": "existing_series",
+          "kind": "list",
+          "label": "Preferred series outstanding today",
+          "items": ["series"],
+          "more": true
+        },
+        {
+          "name": "existing_instruments",
+          "kind": "list",
+          "label": "SAFEs and notes outstanding (they convert in every sheet's round)",
+          "items": ["safe", "note"],
+          "more": true
+        }
+      ],
+      "example": {
+        "founder_shares": "7000000",
+        "team_common_shares": "1000000",
+        "granted_option_shares": "0",
+        "unissued_pool_shares": "1000000",
+        "sheets": [
+          {
+            "kind": "sheet",
+            "pre_money": "10500000",
+            "investment": "2000000",
+            "target_pool_percent": "20",
+            "pool_timing": "pre_money",
+            "preference": {
+              "standard": true
+            },
+            "stated_price_per_share": "1.00"
+          },
+          {
+            "kind": "sheet",
+            "post_money": "13250000",
+            "investment": "2000000",
+            "preference": {
+              "preference_multiple": "1",
+              "participation": "full"
+            },
+            "stated_price_per_share": "1.20"
+          }
+        ],
+        "exit_amounts": ["10000000", "50000000"],
+        "pool_at_exit": "left_out",
+        "reference_sheet": "1"
+      }
+    },
+    {
+      "id": "founders",
+      "title": "Splitting founder stock",
+      "scenario": "founder_split",
+      "intro": "Three made-up co-founders agree 50, 30 and 20 percent of the founder stock inside 10,000,000 fully diluted shares, with a 10% option-pool reserve. Each vests over 48 months with a 12-month cliff from the split (month 0) and no acceleration, and vesting is asked about at month 18. The report gives each founder's whole shares, their percent of the fully diluted shares and their vesting at that month, with the equal split beside them as arithmetic, not a recommendation. It never says which split is fair.",
+      "source": "equity_calculator/README.md, \"A split inside a fully diluted target, with a departure\", without its departure",
+      "command": "equity_calculator founder_split --fully-diluted-shares 10,000,000 --reserve-percent-of-fully-diluted 10 --founder \"CEO: percent=50 vesting-months=48 cliff-months=12 start-offset-months=0 acceleration=none\" --founder \"CTO: percent=30 vesting-months=48 cliff-months=12 start-offset-months=0 acceleration=none\" --founder \"percent=20 vesting-months=48 cliff-months=12 start-offset-months=0 acceleration=none\" --as-of-month 18",
+      "verdict": null,
+      "card": [
+        {
+          "pattern": "^Founder \\d+( \\(.+\\))?: (whole shares|of fully diluted)$"
+        },
+        {
+          "label": "Founder stock (N)"
+        },
+        {
+          "label": "Reserve (R)"
+        },
+        {
+          "label": "Fully diluted shares (FD)"
+        }
+      ],
+      "fields": [
+        {
+          "name": "founders",
+          "kind": "list",
+          "label": "Founders (up to ten), in order",
+          "items": ["founder"]
+        },
+        {
+          "name": "fully_diluted_shares",
+          "kind": "shares",
+          "label": "Fully diluted target (FD)",
+          "help": "The founder stock plus the reserve, with percents or points. Or give the founder stock."
+        },
+        {
+          "name": "founder_shares",
+          "kind": "shares",
+          "label": "Founder stock to issue (N)",
+          "help": "With percents or points, instead of the target; never with share counts."
+        },
+        {
+          "name": "reserve_percent_of_fully_diluted",
+          "kind": "percent",
+          "label": "Option-pool reserve, percent of FD",
+          "help": "A percent of the fully diluted shares, never of the founder stock."
+        },
+        {
+          "name": "reserve_shares",
+          "kind": "shares",
+          "label": "Option-pool reserve, shares (instead of the percent)"
+        },
+        {
+          "name": "as_of_month",
+          "kind": "months",
+          "label": "Month asked about",
+          "help": "Months from the split (month 0)."
+        },
+        {
+          "name": "change_of_control_month",
+          "kind": "months",
+          "label": "Month of a sale (change of control)",
+          "help": "Empty: no sale. One sale for every founder, in months from the split.",
+          "more": true
+        }
+      ],
+      "example": {
+        "founders": [
+          {
+            "kind": "founder",
+            "role": "CEO",
+            "percent": "50",
+            "vesting_months": "48",
+            "cliff_months": "12",
+            "start_offset_months": "0",
+            "acceleration": "none"
+          },
+          {
+            "kind": "founder",
+            "role": "CTO",
+            "percent": "30",
+            "vesting_months": "48",
+            "cliff_months": "12",
+            "start_offset_months": "0",
+            "acceleration": "none"
+          },
+          {
+            "kind": "founder",
+            "percent": "20",
+            "vesting_months": "48",
+            "cliff_months": "12",
+            "start_offset_months": "0",
+            "acceleration": "none"
+          }
+        ],
+        "fully_diluted_shares": "10000000",
+        "reserve_percent_of_fully_diluted": "10",
+        "as_of_month": "18"
+      }
+    }
+  ]
+}

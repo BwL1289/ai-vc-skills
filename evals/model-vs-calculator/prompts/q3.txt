@@ -1,0 +1,17 @@
+We've had an offer to buy the company, and I want to know exactly who gets what. The buyer pays $14,000,000, and that is what the shareholders share (debts and fees are already paid).
+
+Our cap table:
+- Common: 7,000,000 shares (founders and employees; every option that takes part in the sale is counted here).
+- Series A preferred: 2,500,000 shares, bought for $6,000,000. A 1x liquidation preference, paid first. Participating: after its preference it also shares in what is left with the common, per share, but its total payout (its preference included) is capped at 3x its investment, $18,000,000.
+- Seed preferred: 1,500,000 shares, bought for $1,500,000. A 1x liquidation preference, non-participating, paid after the Series A.
+
+Each preferred class takes whichever pays it more: its preference terms as above, or converting to common and sharing per share with the common (giving up its preference). Whatever is left after the preferences that are taken is shared per share among the common and every class that participates or converts.
+
+Please work out each class's payout.
+
+Shares need not be whole numbers; keep every working value unrounded and round only the figures you report. Give money to the cent and the per-share figure to 6 decimal places, and end your answer with exactly these lines, filled in:
+
+Series A total payout: $
+Seed total payout: $
+Common total payout: $
+Payout per common share: $

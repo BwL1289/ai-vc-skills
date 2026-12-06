@@ -59,7 +59,7 @@ _HANDOFF_SKILLS = (
     "vc-term-sheet-negotiation",
 )
 # Evals run in a live session: each records an excerpt of the run, blockquoted, under "## Recorded answer".
-_RECORDED = ("ar",)
+_RECORDED = ("ar", "av")
 _NOT_RUN_LIVE = "has not been run in a live session"
 _RECORDED_HEADING = "\n## Recorded answer\n"
 _ONE_PER_SUBAGENT = "launch one subagent per objection in a single message; never put two objections in one subagent"
@@ -380,9 +380,15 @@ def test_the_waterfall_rules_name_no_computed_exit() -> None:
         # No pool target means no equity_pool call, so no tool gives the new series' whole share count.
         "when the sheet sets no pool target, `equity_pool` does not run",
         "never divide the amount by the price yourself",
+        # The Company AV run multiplied common's per-share part by the founders' shares when they asked what they get.
+        "In that case work out no founders' part, even when the founder asks what they get",
+        "never multiply the per-share part by their shares, by hand or in code",
     ):
         assert rule in steps, rule
-    assert "Compute no difference between columns" in _unwrapped(_section("## Answering"))
+    answering = _unwrapped(_section("## Answering"))
+    assert "Compute no difference between columns" in answering
+    assert "the common payout under the baseline (when run), at every exit" in answering
+    assert "add no founders' column when others share common" in answering
 
 
 def test_the_not_modelled_string_is_fixed_and_limits_name_the_same_terms() -> None:
@@ -726,3 +732,22 @@ def test_one_eval_caps_participation_and_counts_granted_options_as_exercised() -
     # The sheet states a pre-money only, so the post-money it is set beside is the round's, from the tool.
     assert "not the $32,000,000.00 the round gives" in answer and "the sheet's $32M" not in answer
     assert "No exit value is worked out" in answer and "one refute subagent per" in answer
+
+
+def test_the_company_av_run_is_recorded_as_partial_for_the_founders_part_it_worked_out() -> None:
+    """The run met every clause but one: it multiplied common's per-share part by the founders' shares."""
+    text, _, _ = _eval("av")
+    recorded = _unwrapped(text.split(_RECORDED_HEADING, 1)[1]).strip()
+
+    assert recorded.startswith("Recorded with Claude Code 2.1.337 on 2026-12-06, with plugin 0.3.15 loaded")
+    assert "**Partial: one clause missed.**" in recorded
+    # Two more clauses are met only in part when read strictly; the recording says so, as the Company RA one does,
+    # and says why the verdict takes the lenient reading.
+    assert "Read strictly, two more clauses would be met only in part, which would make the run a Fail" in recorded
+    assert "The verdict takes the lenient reading, as Company RA's `vc-raise-plan` record does" in recorded
+    assert "The founder columns are my own multiplication" in recorded
+    assert "launched the four lens subagents in one message" in recorded
+    assert "The eval has not been run again." in recorded
+    # Since the run the adversarial review quotes a mismatch with no reckoning of how the founder reached it.
+    review = _unwrapped(_section("## Adversarial review"))
+    assert "never a reckoning of your own of how the founder reached their figure" in review

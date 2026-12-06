@@ -8,7 +8,9 @@ note, with a next round or, for a founder who hopes today's raise is the only on
 of the report that call prints. An eval whose right answer is no ``equity_deal_check``
 call (a raise on a SAFE) says so under its tool-call heading and carries no call or excerpt to check, and so do the two
 evals whose runway call waits for a planned spend's start month or its monthly spend (no ``equity_runway_plan`` call
-yet). Every flag code has a row in the skill's flag table, since the tool's JSON gives the codes only. The fully
+yet). The SAFE-offer eval (a SAFE weighed against a priced round) makes two calls, the SAFE on ``equity_round`` and the
+priced seed on ``equity_dilution``, and never passes the SAFE to ``equity_instrument_compare``; both excerpts are
+checked. Every flag code has a row in the skill's flag table, since the tool's JSON gives the codes only. The fully
 diluted count the tool takes leaves SAFEs and notes out, so step 2 asks which way the founder's total counts them;
 runway with no raise, or on a SAFE or note raise, goes to ``equity_runway_plan``, whose flags the skill explains in
 words too.
@@ -42,7 +44,7 @@ def _headings(path: Path) -> set[str]:
     return {opening for opening in (_NO_CALL, _HELD_FOR_MONTH, _HELD_FOR_SPEND) if opening in text}
 
 
-_EVAL_COUNT = 8
+_EVAL_COUNT = 10
 _RECORDED = "## Recorded answer"
 # A recorded run's verdict line, in the shape the repository's recorded evals use.
 _VERDICT_LINE = re.compile(r"\*\*(?:Pass|Partial|Fail)\b[^*]*\*\*")
@@ -56,7 +58,8 @@ _WAITING_FOR_MONTH = '"not checked: waiting for [the month the planned spend sta
 _WAITING_FOR_SPEND = '"not checked: waiting for [the planned monthly spend from that month]"'
 # The tool an eval's call goes to, named first under its tool-call heading ("`equity_deal_check`, once:").
 _CALLED_TOOL = re.compile(r"^## Expected tool call\n\n`equity_([a-z_]+)`, once:$", re.MULTILINE)
-_CALL_EVALS = [path for path in _EVALS if not _headings(path)]
+_MULTI_CALL = "\n## Expected tool calls\n"
+_CALL_EVALS = [path for path in _EVALS if not _headings(path) and _MULTI_CALL not in path.read_text(encoding="utf-8")]
 _NO_CALL_EVALS = [path for path in _EVALS if _NO_CALL in _headings(path)]
 _HELD_FOR_MONTH_EVALS = [path for path in _EVALS if _HELD_FOR_MONTH in _headings(path)]
 _HELD_FOR_SPEND_EVALS = [path for path in _EVALS if _HELD_FOR_SPEND in _headings(path)]
@@ -351,13 +354,14 @@ def test_figures_outside_the_deal_terms_go_to_the_skills_built_for_them() -> Non
     assert "(a growth rate, a market size, unit economics)" not in limits
 
 
-def test_one_eval_calls_the_comparison_tool_and_the_rest_deal_check() -> None:
+def test_three_evals_call_the_comparison_tool_and_three_deal_check() -> None:
     tools = [_CALLED_TOOL.search(path.read_text(encoding="utf-8")) for path in _CALL_EVALS]
 
     assert sorted(match.group(1) for match in tools if match is not None) == [
         "deal_check",
         "deal_check",
         "deal_check",
+        "instrument_compare",
         "instrument_compare",
         "instrument_compare",
     ]
@@ -383,7 +387,7 @@ def test_a_founder_choosing_between_a_priced_round_and_a_note_goes_to_the_compar
     assert "It does not call `equity_deal_check`" in answer
 
 
-@pytest.mark.parametrize("prefix", ["company-bu-", "company-dx-"])
+@pytest.mark.parametrize("prefix", ["company-bu-", "company-dx-", "company-ha-"])
 def test_each_comparison_eval_leads_with_the_summary_the_report_prints_first(prefix: str) -> None:
     """The skill leads a comparison's answer with the result's summary, yet neither comparison eval showed or expected
     it: each excerpt now opens with the report's summary lines, and each answer leads with them."""
@@ -457,9 +461,18 @@ def test_a_founder_who_expects_no_next_round_is_asked_for_the_note_s_own_maturit
         "The same release added the vc-dilution-scenarios skill, whose description compares take-home at each exit"
         " across funding paths and sends a priced round weighed against a convertible note to this skill."
     ) in verdict
-    assert "No run has exercised these descriptions either" in verdict
-    # The later rewording of step 7 and Answering, made to land what the run missed, is named, and so is its being
-    # untested: the record never says the step 7 the run read is today's.
+    # The record claims only the runs an eval records, and names the two later 0.4.0 runs, ungraded and recorded
+    # nowhere, that loaded the skills these descriptions send their questions to: it never says no run exercised them.
+    assert "No run recorded in an eval has exercised these descriptions." in verdict
+    assert (
+        "Two later runs on 2026-12-06, on plugin 0.4.0, from prompts that named no skill, loaded the"
+        " vc-dilution-scenarios and vc-term-sheet-compare skills as their first calls (the Company DR and Company TC"
+        " evals); neither is graded or recorded yet."
+    ) in verdict
+    assert "No run has exercised these descriptions" not in verdict
+    assert "No recorded run has exercised these descriptions" not in verdict
+    # The later rewording of step 7 and Answering, made to land what the run missed, is named, and so are the later
+    # runs that exercised it: the record never says the step 7 the run read is today's.
     assert (
         "Later changes, in plugin 0.3.13, reword step 7 to name each flag by its code and relay it in its"
         ' words, and the "Answering" section to quote each assumption by its name (the result\'s `key`), marked'
@@ -468,7 +481,12 @@ def test_a_founder_who_expects_no_next_round_is_asked_for_the_note_s_own_maturit
     # The calculator skill's fallback still says a meaning was not read, for a code its copy does not hold.
     assert "says a meaning was not read only for a code the copy does not hold" in verdict
     assert "no longer says a meaning was not read" not in verdict
-    assert "No run has exercised these changes" in verdict
+    assert "No run had exercised these changes when this run was recorded." in verdict
+    assert (
+        "The 2026-12-06 runs named above, Company HA's eval and the one with only the equity-calculator skill"
+        " installed, exercised them as worded in plugin 0.3.14, and each followed them only in part"
+    ) in verdict
+    assert "No run has exercised these changes" not in verdict
     assert 'this skill\'s step 7 and its "Answering" section are as the run had them' not in verdict
     assert "on plugin 0.3.7 the same day, passed with shortfalls against the expected answer" in third
     assert "its session loaded the equity-calculator skill, never this one" in third
@@ -500,3 +518,24 @@ def test_an_instrument_comparison_leads_with_the_tools_summary() -> None:
     assert "Call `equity_instrument_compare` and lead the answer with the result's `summary`, before any other" in steps
     assert "over MCP the key after `scenario`, read first, since the full result is long" in steps
     assert steps.index("result's `summary`, before any other row") < steps.index("Then show the side-by-side table")
+
+
+def test_the_safe_offer_eval_works_the_safe_on_equity_round_and_never_on_the_comparison_tool() -> None:
+    """A SAFE is never passed to the comparison tool as a note: the eval's SAFE goes to equity_round on the founder's
+    next round, the priced side to equity_dilution, and each excerpt is lines the calculator prints."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-hc-"))
+    text = path.read_text(encoding="utf-8")
+    calls = [json.loads(block)["inputs"] for block in _fences("json", text)]
+    excerpts = _fences("text", text)
+
+    assert len(calls) == len(excerpts) == 2
+    for scenario, inputs, excerpt in zip(("round", "dilution"), calls, excerpts, strict=True):
+        report = render_sheet(sheet_for(compute(_INPUT_MODELS[scenario].model_validate(inputs))))
+        printed = [line.rstrip() for line in report.splitlines()]
+        assert all(line in printed for line in excerpt.splitlines())
+    assert [instrument["kind"] for instrument in calls[0]["instruments"]] == ["safe"]
+    answer = _unwrapped(_section("## Expected answer", text))
+    assert "It makes no `equity_instrument_compare` call" in answer
+    assert "has no side-by-side tool" in _unwrapped(text.split("\n## ", 1)[0])
+    # The step-2 rule the eval targets, in words plugin 0.3.14 and 0.4.0 both keep.
+    assert "never pass a SAFE to it as one" in _unwrapped(_section("## Steps"))

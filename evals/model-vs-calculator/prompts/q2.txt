@@ -1,0 +1,22 @@
+We're closing a priced round and I need to know exactly how our SAFE and our convertible note convert.
+
+Before the round we have 8,000,000 fully diluted shares: 7,600,000 issued shares (founders and early employees) and a 400,000-share unissued option pool. There is no pool top-up in this round.
+
+- A post-money SAFE (Y Combinator's standard form): $500,000 with a $6,000,000 post-money valuation cap, no discount.
+- A convertible note: $750,000 of principal at 8% simple interest a year, outstanding for exactly 18 months at the round. Principal and interest both convert, at a 20% discount to the round's price per share. No cap.
+
+The round is $4,000,000 of new money at a $16,000,000 pre-money valuation. The pre-money covers the shares the SAFE and the note convert into, so the new investors get exactly $4,000,000 divided by the $20,000,000 post-money.
+
+The SAFE converts at its cap divided by the company capitalization: every share outstanding before the round (the unissued pool included) plus the shares the SAFE and the note convert into. The note converts at 80% of the round's price per share.
+
+Please work out the amount of the note that converts, the round's price per share, each instrument's conversion price, and who owns what right after the round, as a percent of all shares (the option pool counted). The existing holders are the 7,600,000 issued shares; the unissued option pool is not part of their stake.
+
+Shares need not be whole numbers; keep every working value unrounded and round only the figures you report. Give money to the cent, prices per share to 6 decimal places and percents to 4 decimal places, and end your answer with exactly these lines, filled in:
+
+Note amount converting: $
+Round price per share: $
+SAFE conversion price: $
+Note conversion price: $
+Existing holders ownership after the round: %
+SAFE ownership after the round: %
+Note ownership after the round: %
