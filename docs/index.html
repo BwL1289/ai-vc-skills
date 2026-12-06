@@ -828,9 +828,9 @@
         <div class="wrap">
           <h2 id="install-title">Install</h2>
           <p class="section-intro">
-            The skills are plain instructions; every number comes from the
-            <code>equity_calculator</code> MCP server, which runs on your own
-            machine and makes no network calls.
+            The skills are plain instructions; they tell the model to take every
+            number from the <code>equity_calculator</code> MCP server, which
+            runs on your own machine and makes no network calls.
           </p>
           <div class="install-grid">
             <div class="panel">
@@ -1841,8 +1841,9 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
         <div class="wrap">
           <h2 id="how-title">How it works</h2>
           <p class="section-intro">
-            The model reads, asks and writes. It never does the arithmetic, and
-            it never argues against you with facts you did not give it.
+            The model reads, asks and writes. The skills tell it never to do the
+            arithmetic itself, and it never argues against you with facts you
+            did not give it.
           </p>
           <ol class="steps">
             <li>
@@ -1856,10 +1857,11 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
             <li>
               <h3>The calculator does the math</h3>
               <p>
-                Every number comes from the exact calculator, worked in
-                fractions and rounded once for display (the one marked exception
-                is a note's interest over part of a period). Each line shows its
-                formula; each result lists its assumptions and their sources.
+                Every number is meant to come from the exact calculator, worked
+                in fractions and rounded once for display (the one marked
+                exception is a note's interest over part of a period). Each line
+                shows its formula; each result lists its assumptions and their
+                sources.
               </p>
             </li>
             <li>

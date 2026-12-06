@@ -175,8 +175,8 @@ round weighed against a note to this skill; this skill's weighs a priced round a
 SAFE" from that clause and sends a SAFE weighed against a priced round to the vc-dilution-scenarios skill, as step 2 now
 does once the next priced round is given, a SAFE still never passed to `equity_instrument_compare`. The same release
 added the vc-dilution-scenarios skill, whose description compares take-home at each exit across funding paths and sends
-a priced round weighed against a convertible note to this skill. No run has exercised these descriptions either. The
-eval has not been run again.
+a priced round weighed against a convertible note to this skill. No recorded run has exercised these descriptions
+either. The eval has not been run again.
 
 The third run, on plugin 0.3.7 the same day, passed with shortfalls against the expected answer; its session loaded the
 equity-calculator skill, never this one, as the first two runs' had, and answered from that skill's own copy of step 7's

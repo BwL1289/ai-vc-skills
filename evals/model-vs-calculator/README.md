@@ -130,7 +130,7 @@ when all ten runs are complete and ran as designed:
   its calculator server did not fail, at least one calculator call returned a result, no call to any other tool returned
   anything but Claude Code's refusal (an error counts, as a command can print a file and then fail), the session read no
   file that holds an expected figure (anything under `evals/`, `assets/`, `docs/`, `examples/`,
-  `equity_calculator/tests/` or `htmlcov/`, anything in a `.pytest_cache/` folder, the playground's
+  `equity_calculator/tests/` or `htmlcov/`, anything in a `.pytest_cache/` or `__pycache__/` folder, the playground's
   `scripts/test_playground.py` and `scripts/playground_browser_check.py`, or the `README.md` or `CHANGELOG.md` at the
   top of the repository) and it read no file outside the pack and its own folder, and every subagent it started left a
   transcript in the run's folder (the file check sees only the session's own transcript and those, and only the files a
@@ -142,8 +142,9 @@ when all ten runs are complete and ran as designed:
 the checkout, which git ignores. A test found one in the checkout the pack loaded from, written before the runs and
 holding a copy of `grade.py`, whose comments hold expected figures. pytest's `.pytest_cache/` folders, which git ignores
 as well and whose test names can carry a figure, joined it later, with the browser playground's two scripts, which were
-added to the repository after the runs and pin question 1's round. No pack run read any file, so none of these changes
-moves a result.
+added to the repository after the runs and pin question 1's round, and Python's `__pycache__/` folders, since the
+bytecode of those two scripts holds the same figures. No pack run read any file, so none of these changes moves a
+result.
 
 Otherwise the results name each run that did not and why; the table still shows every figure a complete run gave, and
 marks each figure of a run that did not run as designed "run not as designed". Only runs that are complete and ran as

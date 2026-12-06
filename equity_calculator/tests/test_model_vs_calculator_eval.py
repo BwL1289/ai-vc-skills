@@ -816,11 +816,15 @@ def test_render_counts_the_earlier_attempts_whose_cost_is_not_recorded() -> None
         ("htmlcov/z_95f173e07dd8b5a5_grade_py.html", True),
         (".pytest_cache/v/cache/nodeids", True),
         ("equity_calculator/.pytest_cache/v/cache/lastfailed", True),
+        ("scripts/__pycache__/test_playground.cpython-312-pytest-9.2.0.pyc", True),
+        ("scripts/__pycache__/playground_browser_check.cpython-312.pyc", True),
+        ("equity_calculator/src/equity_calculator/__pycache__/round.cpython-312.pyc", True),
         ("scripts/test_playground.py", True),
         ("scripts/playground_browser_check.py", True),
         ("scripts", True),
         ("scripts/validate_skills.py", False),
         ("skills/.pytest_cache_notes.md", False),
+        ("skills/__pycache__notes.md", False),
         ("skills/vc-deal-math/SKILL.md", False),
         ("equity_calculator/src/equity_calculator/round.py", False),
         ("equity_calculator/README.md", False),
@@ -840,12 +844,8 @@ def test_every_file_holding_a_distinctive_expected_figure_is_answer_key() -> Non
     # No distinctive expected figure is in the skills or the calculator's code, which a pack run reads unflagged; every
     # file that holds one is a file a pack run is flagged for reading.
     # Every file in the checkout the pack loads from, hidden ones and git-ignored ones (a coverage report, pytest's
-    # cache) included: only git's own folder and Python's bytecode caches are skipped.
-    files = [
-        path
-        for path in _ROOT.rglob("*")
-        if path.is_file() and not any(part in (".git", "__pycache__") for part in path.relative_to(_ROOT).parts)
-    ]
+    # cache, Python's bytecode caches) included: only git's own folder is skipped.
+    files = [path for path in _ROOT.rglob("*") if path.is_file() and ".git" not in path.relative_to(_ROOT).parts]
     texts = {path.relative_to(_ROOT).as_posix(): path.read_bytes() for path in files}
     unflagged = [name for name in texts if name.startswith(("skills/", "equity_calculator/src/"))]
     expected = {figure.expected for question in _QUESTIONS for figure in question.figures}

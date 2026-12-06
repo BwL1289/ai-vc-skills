@@ -40,11 +40,11 @@ write. In every review, skeptical passes raise the strongest objections to your
 material, then a refute pass drops each one that your own material answers or that rests on a fact you did not give.
 What is left is what you still need to fix, answer or take to your lawyer.
 
-Every figure about your company comes from an exact calculator or from your own material, never from the model's own
-arithmetic. The calculator's report says how each line was computed, and each result lists its assumptions and their
-sources. The same calculator answers the equity questions founders get wrong (an investor's stake, a hire's grant,
-SAFEs converting in a round) in figures you can check by hand. An investor's view is only a lens the reviews apply:
-the skills never screen deals and never speak as a named investor or firm.
+The skills tell the model to take every figure about your company from an exact calculator or from your own material and
+never to do the arithmetic itself. The calculator's report says how each line was computed, and each result lists its
+assumptions and their sources. The same calculator answers the equity questions founders get wrong (an investor's stake,
+a hire's grant, SAFEs converting in a round) in figures you can check by hand. An investor's view is only a lens the
+reviews apply: the skills never screen deals and never speak as a named investor or firm.
 
 Works with Claude Code (as a plugin), Claude Desktop, Cursor and any client that speaks
 [MCP](https://modelcontextprotocol.io) or reads [Agent Skills](https://agentskills.io).

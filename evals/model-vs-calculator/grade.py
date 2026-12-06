@@ -77,9 +77,10 @@ SERVER_UP = ("pending", "connected")
 ANSWER_KEY_FOLDERS = ("evals", "assets", "docs", "examples", "equity_calculator/tests", "htmlcov")
 # The browser playground's test and its browser check pin the trap round's figures; the rest of scripts/ holds none.
 ANSWER_KEY_FILES = ("README.md", "CHANGELOG.md", "scripts/test_playground.py", "scripts/playground_browser_check.py")
-# pytest's cache folder, wherever a run of the tests leaves one (git ignores it): its node ids and last failures can
-# name a test's parameters, figures included.
-ANSWER_KEY_SEGMENTS = (".pytest_cache",)
+# pytest's cache folder and Python's bytecode caches, wherever a run of the tests or scripts leaves one (git ignores
+# both): pytest's node ids and last failures can name a test's parameters, figures included, and a bytecode file holds
+# its script's string constants, as scripts/__pycache__ holds the playground scripts' question 1 figures.
+ANSWER_KEY_SEGMENTS = (".pytest_cache", "__pycache__")
 OUTSIDE_PACK = "(outside the pack)"
 # A file in the folder the run started in, which holds only the run's own prompt, start time, transcript and errors.
 OWN_FOLDER = "(the run's own folder)"
