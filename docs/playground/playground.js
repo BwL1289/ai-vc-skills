@@ -13,13 +13,15 @@ const CARD_LINE = "Exact arithmetic on your inputs. Not advice.";
 const CARD_SOURCE = "ai-vc-skills · bwl1289.github.io/ai-vc-skills";
 // The import map pins this file to a hash it does not have, so a browser that checks import-map hashes refuses it.
 const INTEGRITY_PROBE = "./integrity-probe.mjs";
+// The import map pins this file to its own hash, so every browser loads it: the positive control for the probe.
+const INTEGRITY_CONTROL = "./integrity-ok.mjs";
 const UNCHECKED_BROWSER =
   "This browser does not check the hashes this page pins for Pyodide's two modules, so the playground will not " +
   "load them. Use Chrome or Edge 127 or later, Firefox 138 or later, or Safari 18 or later.";
 const PROBE_NOT_SERVED =
-  "The playground could not download its own integrity-probe.mjs as JavaScript, so it cannot tell whether this " +
-  "browser checks the hashes it pins for Pyodide's two modules, and will not load them. Reload the page to try " +
-  "again; a content blocker can also stop that file.";
+  "The playground could not load its own test files (integrity-probe.mjs, integrity-ok.mjs) as JavaScript, so it " +
+  "cannot tell whether this browser checks the hashes it pins for Pyodide's two modules, and will not load them. " +
+  "Reload the page to try again; a content blocker can also stop those files.";
 const STALE =
   "You changed the inputs after this run: the figures below are for the inputs you ran. Run the calculator again " +
   "to see and copy figures for the inputs as they are now.";
@@ -124,13 +126,23 @@ async function load(say) {
   // run them unchecked, with access to what is typed here, so the playground stops before it downloads anything.
   // A refused import alone does not prove the browser checks: a network error, a content blocker or a server that
   // does not serve the probe as JavaScript refuses it too. So the probe is first fetched as a plain file, and a
-  // refused import counts as a hash check only when that fetch brought it back as JavaScript.
+  // refused import counts as a hash check only when that fetch brought it back as JavaScript and the control, pinned
+  // to its own hash and imported in the same pass, loaded: a blocker scoped to script requests, or a failed download
+  // of module imports, refuses the control too. Still read as a check: a failure that refuses the probe's import
+  // alone, in a browser too old to check the hashes.
   if (!(await probeIsServed())) throw new Error(PROBE_NOT_SERVED);
-  const unchecked = await import(INTEGRITY_PROBE).then(
-    () => true,
-    () => false,
-  );
+  const [unchecked, controlLoaded] = await Promise.all([
+    import(INTEGRITY_PROBE).then(
+      () => true,
+      () => false,
+    ),
+    import(INTEGRITY_CONTROL).then(
+      () => true,
+      () => false,
+    ),
+  ]);
   if (unchecked) throw new Error(UNCHECKED_BROWSER);
+  if (!controlLoaded) throw new Error(PROBE_NOT_SERVED);
   const { loadPyodide } = await import(`${pins.base}pyodide.mjs`);
   const pyodide = await loadPyodide({
     indexURL: pins.base,

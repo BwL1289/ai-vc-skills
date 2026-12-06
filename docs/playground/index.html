@@ -10,7 +10,7 @@
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ 'wasm-unsafe-eval' 'sha256-SxFEnlH3Glfq5Cnaw6/YGpvk6DUuP0W6ca0vBmQc4SY='; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ 'wasm-unsafe-eval' 'sha256-HaDN9aCLliBKYMed+DNZyivs4eCmhe0tFuGjOctRQw4='; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'"
     />
     <title>
       Playground: the equity calculator in your browser · AI VC skills
@@ -42,14 +42,17 @@
         echo "sha384-$(openssl dgst -sha384 -binary FILE | openssl base64 -A)"
       Browsers check import-map hashes from Chrome and Edge 127, Firefox 138 and Safari 18; older ones load the
       modules unchecked. So the map also pins integrity-probe.mjs to the hash of an empty file, which it is not:
-      playground.js imports it first, and a browser that loads it is told so and downloads nothing.
+      playground.js imports it first, and a browser that loads it is told so and downloads nothing. The map pins
+      integrity-ok.mjs to its own hash, and playground.js imports it beside the probe: a refused probe counts as a
+      hash check only when that file loaded, since a blocker or a failed download can refuse a module in any browser.
     -->
     <script type="importmap">
       {
         "integrity": {
           "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs": "sha384-VR+eYp8LZKGhhQ7Nql3TONJIMizM0VRxz87k6V7IyuQHElicjy7ULmkOuB2LFR3b",
           "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.asm.mjs": "sha384-zZV4ZBUhsbFzcmaHqwfipWI/BS8YH7Duesu1Rrtyx1HRqFAyz+Mt/HRiMtNyWdwU",
-          "./integrity-probe.mjs": "sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb"
+          "./integrity-probe.mjs": "sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb",
+          "./integrity-ok.mjs": "sha384-wVpWiwwfF9i0LV1G+Q8xd5dEnmFR62mqvg54JH0flEbt90OTG0TGzfMvzgkY9fSa"
         }
       }
     </script>

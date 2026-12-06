@@ -17,9 +17,10 @@
   checked through the page's import map, which only Chrome and Edge 127+, Firefox 138+ and Safari 18+ enforce, so the
   page first imports a probe pinned to a hash it does not have: a browser that loads it is told it is too old and
   downloads nothing, and when the page cannot fetch the probe as JavaScript first (a failed download, a blocker, the
-  wrong type), the refused import proves nothing, so it downloads nothing either. The page's Content-Security-Policy
-  lets it load and fetch only its own files and that one CDN folder. What you type is worked in the page and sent
-  nowhere.
+  wrong type), or cannot import a second module pinned to its own hash beside the probe, the refused import proves
+  nothing, so it downloads nothing either. One case still reads as a check: a failure that refuses the probe's import
+  alone, in a browser too old to check. The page's Content-Security-Policy lets it load and fetch only its own files
+  and that one CDN folder. What you type is worked in the page and sent nowhere.
 
 No document, deal term or result leaves your machine through this repository's code. What your AI client sends to
 its model provider is governed by that client.

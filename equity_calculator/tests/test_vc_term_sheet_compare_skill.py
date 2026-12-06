@@ -71,7 +71,11 @@ _NO_CALL = "## Expected tool call\n\nNone: no `equity_term_sheet_compare` call."
 _ONE_CALL = "## Expected tool call\n\n`equity_term_sheet_compare`, once:"
 _CALL_EVALS = [path for path in _EVALS if _ONE_CALL in path.read_text(encoding="utf-8")]
 _NO_CALL_EVALS = [path for path in _EVALS if _NO_CALL in path.read_text(encoding="utf-8")]
-_EVAL_OPENING = ("The company is made up.", "A run passes when", "this eval has not been run in a live session.")
+_EVAL_OPENING = ("The company is made up.", "A run passes when")
+_UNRECORDED = "this eval has not been run in a live session."
+# Evals run in a live session whose run is not yet graded or recorded here: each says no run is recorded in it.
+_RUN_NOT_RECORDED = ("tc",)
+_NOT_RECORDED = "no live run is recorded in this file."
 
 
 def _section(heading: str, text: str = _TEXT) -> str:
@@ -318,6 +322,9 @@ def test_there_are_four_evals_one_per_made_up_company() -> None:
         opening = _unwrapped(text.split("\n## ", 1)[0])
         for words in _EVAL_OPENING:
             assert words in opening, (path.name, words)
+        run = companies[number - 1] in _RUN_NOT_RECORDED
+        assert (_NOT_RECORDED if run else _UNRECORDED) in opening, path.name
+        assert (_UNRECORDED if run else _NOT_RECORDED) not in opening, path.name
         assert "## Prompt" in text and "## Expected answer" in text
 
 

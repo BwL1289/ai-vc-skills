@@ -8,8 +8,8 @@ must print for each tab's made-up example exactly what that tab's command prints
 ``examples/option-pool-shuffle.sh``'s. Every field the page shows must be a field of its scenario's model, read by the
 same reader as its flag, and every row the result card shows must be a row of the report. The page loads Pyodide
 from one pinned CDN folder only, with a Subresource Integrity hash for each file, refuses a browser that would not
-check the import map's hashes (``integrity-probe.mjs``), allows exactly the sources its policy lists, and uses the
-site's colours.
+check the import map's hashes (``integrity-probe.mjs``, beside ``integrity-ok.mjs``, pinned to its own hash), allows
+exactly the sources its policy lists, and uses the site's colours.
 
 The browser itself is checked by ``scripts/playground_browser_check.py`` (opt-in: it needs Playwright and a browser).
 """
@@ -77,6 +77,9 @@ _PINNED_MODULES = ("pyodide.mjs", "pyodide.asm.mjs")
 # browser that ignores import-map hashes.
 _PROBE = _PLAYGROUND / "integrity-probe.mjs"
 _PROBE_KEY = "./integrity-probe.mjs"
+# The probe's positive control: pinned to its own hash, so it loads in every browser.
+_CONTROL = _PLAYGROUND / "integrity-ok.mjs"
+_CONTROL_KEY = "./integrity-ok.mjs"
 _EMPTY_SHA384 = "sha384-" + base64.b64encode(hashlib.sha384(b"").digest()).decode("ascii")
 _SHA384 = re.compile(r"^sha384-[A-Za-z0-9+/]{64}$")
 _IMPORT_MAP = re.compile(r'<script type="importmap">(.*?)</script>', re.DOTALL)
@@ -500,6 +503,9 @@ def test_the_page_pins_every_pyodide_file_with_an_integrity_hash() -> None:
     fetched = json.loads(pins.group(1))
     assert fetched["base"] == _CDN
     assert modules.pop(_PROBE_KEY) == _EMPTY_SHA384
+    assert modules.pop(_CONTROL_KEY) == "sha384-" + base64.b64encode(
+        hashlib.sha384(_CONTROL.read_bytes()).digest()
+    ).decode("ascii")
     assert set(modules) == {_CDN + name for name in _PINNED_MODULES}
     assert set(fetched["files"]) == set(_PINNED_FETCHES)
     for digest in (*modules.values(), *fetched["files"].values()):
@@ -514,7 +520,14 @@ def test_the_integrity_probe_is_pinned_to_a_hash_it_does_not_have() -> None:
     assert probe.strip(), "an empty probe would match its pin and load in every browser"
     assert "sha384-" + base64.b64encode(hashlib.sha384(probe).digest()).decode("ascii") != _EMPTY_SHA384
     assert f'const INTEGRITY_PROBE = "{_PROBE_KEY}";' in script
-    assert script.index("await import(INTEGRITY_PROBE)") < script.index("await import(`${pins.base}pyodide.mjs`)")
+    assert f'const INTEGRITY_CONTROL = "{_CONTROL_KEY}";' in script
+    assert _CONTROL.read_bytes().strip()
+    pyodide = script.index("await import(`${pins.base}pyodide.mjs`)")
+    assert script.index("import(INTEGRITY_PROBE)") < pyodide
+    # A refused probe counts as a hash check only when the control, imported in the same pass, loaded: a blocker or a
+    # failed download that refuses module imports refuses the control too.
+    assert script.index("import(INTEGRITY_CONTROL)") < pyodide
+    assert script.index("if (!controlLoaded) throw new Error(PROBE_NOT_SERVED);") < pyodide
     # Fail closed: a refused import counts as a hash check only once a plain fetch got the probe back as JavaScript,
     # since a network error, a blocker or a wrong type refuses the import in a browser that checks nothing.
     served = script[script.index("async function probeIsServed()") :]
@@ -522,7 +535,7 @@ def test_the_integrity_probe_is_pinned_to_a_hash_it_does_not_have() -> None:
     assert "await fetch(INTEGRITY_PROBE" in served and "response.ok &&" in served and "javascript" in served
     assert "return false;" in served.split("catch")[-1]
     assert script.index("if (!(await probeIsServed())) throw new Error(PROBE_NOT_SERVED);") < script.index(
-        "await import(INTEGRITY_PROBE)"
+        "import(INTEGRITY_PROBE)"
     )
 
 

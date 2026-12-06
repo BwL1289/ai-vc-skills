@@ -16,7 +16,9 @@ It serves ``docs/`` from a local static server, opens ``/playground/`` and check
   CDN file whose bytes do not match its pinned hash is refused (``pyodide.asm.wasm`` through fetch, ``pyodide.mjs``
   through the import map), a browser that ignores import-map hashes is refused before anything is downloaded
   (simulated by serving ``integrity-probe.mjs`` empty, which matches its pin), and so is any browser when the probe
-  does not arrive as JavaScript (a 404, the wrong type, a failed download), which would otherwise read as a check;
+  does not arrive as JavaScript (a 404, the wrong type, a failed download) or when its plain fetch arrives but the
+  module imports fail (a blocker scoped to script requests, which refuses ``integrity-ok.mjs`` too), either of which
+  would otherwise read as a check;
 - the page fits a 375px-wide screen, follows dark mode, and copies the result card as a PNG image.
 
     python scripts/playground_browser_check.py [--cli-python PYTHON] [--shots DIR] [--chromium BINARY]
@@ -56,6 +58,7 @@ EDITED_HOLDER_PERCENT = "60"
 EXAMPLE_RAISE = "3000000"
 EDITED_RAISE = "5000000"
 PROBE = "integrity-probe.mjs"
+CONTROL = "integrity-ok.mjs"
 TAMPERED = ("pyodide.asm.wasm", "pyodide.mjs")
 # Every string the result card's canvas draws, recorded for the card checks.
 RECORD_CANVAS = """
@@ -279,11 +282,17 @@ def _main_page_checks(
     print(f"      CDN files loaded: {', '.join(cdn_files)}")
     urls = [request.url for request in requests]
     probe = next((index for index, url in enumerate(urls) if url.endswith(f"/playground/{PROBE}")), None)
+    control = next((index for index, url in enumerate(urls) if url.endswith(f"/playground/{CONTROL}")), None)
     module = next((index for index, url in enumerate(urls) if url == f"{CDN}pyodide.mjs"), None)
     checks.check(
         "the page imported the integrity probe before Pyodide, and this browser refused it (it checks import-map hashes)",
         probe is not None and module is not None and probe < module,
         f"probe request {probe}, pyodide.mjs request {module}",
+    )
+    checks.check(
+        "the page imported its control, pinned to its own hash, before Pyodide",
+        control is not None and module is not None and control < module,
+        f"control request {control}, pyodide.mjs request {module}",
     )
     # The probe is refused by design: its own integrity error is the check above, not a violation.
     violations = [
@@ -345,13 +354,15 @@ def _unchecked_browser_check(browser: Any, base: str, checks: _Checks) -> None:
     context.close()
 
 
-def _probe_not_served_check(browser: Any, base: str, checks: _Checks, how: str, serve: Callable[[Any], None]) -> None:
+def _probe_not_served_check(
+    browser: Any, base: str, checks: _Checks, how: str, files: str, serve: Callable[[Any], None]
+) -> None:
     """A probe the page cannot get as JavaScript proves nothing about the browser: the page must download nothing."""
     context = browser.new_context()
     page = context.new_page()
     requests: list[str] = []
     page.on("request", lambda request: requests.append(request.url))
-    page.route(f"**/playground/{PROBE}", serve)
+    page.route(f"**/playground/{files}", serve)
     page.goto(f"{base}/playground/")
     page.get_by_role("button", name="Run the calculator").first.click()
     errors = page.locator("#panel-trap .errors")
@@ -363,17 +374,34 @@ def _probe_not_served_check(browser: Any, base: str, checks: _Checks, how: str, 
     downloaded = [url for url in requests if url.startswith(CDN)]
     checks.check(
         f"a probe {how} stops the load before anything is downloaded from the CDN",
-        "could not download its own integrity-probe.mjs" in message and not downloaded,
+        "could not load its own test files" in message and not downloaded,
         ", ".join(downloaded) or message[:160],
     )
     context.close()
 
 
-# Ways the probe can fail to arrive as JavaScript, in a browser that checks the hashes or one that does not.
-PROBE_NOT_SERVED: tuple[tuple[str, Callable[[Any], None]], ...] = (
-    ("answered with a 404", lambda route: route.fulfill(status=404, content_type="text/plain", body="not found")),
-    ("served as text/plain", lambda route: route.fulfill(status=200, content_type="text/plain", body="")),
-    ("whose download fails", lambda route: route.abort()),
+def _imports_blocked(route: Any) -> None:
+    """A blocker scoped to script requests: the probe's plain fetch arrives, empty as it would load unchecked, and the
+    imports of the probe and the control both fail."""
+    if route.request.resource_type == "script":
+        route.abort()
+    elif route.request.url.endswith(f"/{PROBE}"):
+        route.fulfill(status=200, content_type="text/javascript", body="")
+    else:
+        route.continue_()
+
+
+# Ways the probe can fail to arrive as JavaScript, in a browser that checks the hashes or one that does not: how, the
+# files routed, and what they are answered with.
+PROBE_NOT_SERVED: tuple[tuple[str, str, Callable[[Any], None]], ...] = (
+    (
+        "answered with a 404",
+        PROBE,
+        lambda route: route.fulfill(status=404, content_type="text/plain", body="not found"),
+    ),
+    ("served as text/plain", PROBE, lambda route: route.fulfill(status=200, content_type="text/plain", body="")),
+    ("whose download fails", PROBE, lambda route: route.abort()),
+    ("fetched as JavaScript whose module imports fail", "integrity-*.mjs", _imports_blocked),
 )
 
 
@@ -423,8 +451,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             for name in TAMPERED:
                 _tamper_check(browser, base, checks, name)
             _unchecked_browser_check(browser, base, checks)
-            for how, serve in PROBE_NOT_SERVED:
-                _probe_not_served_check(browser, base, checks, how, serve)
+            for how, files, serve in PROBE_NOT_SERVED:
+                _probe_not_served_check(browser, base, checks, how, files, serve)
             _mobile_and_dark_checks(browser, base, checks, args.shots)
             browser.close()
     finally:
