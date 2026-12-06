@@ -28,6 +28,8 @@ founder answer is which kind of company they are building; it never says which p
     skill (preview).
   - A term sheet's terms against a standard one, and the questions for the lawyer: the vc-term-sheet-review skill
     (preview).
+  - Two to four priced term sheets for the same round, set side by side on today's cap table: the
+    vc-term-sheet-compare skill (preview).
   - The option pool a hiring plan needs until the next round: the vc-option-pool-plan skill (preview).
   - One scenario on its own (one round with SAFEs converting, one exit waterfall, one holder through rounds): the
     equity-calculator skill (`equity_round`, `equity_waterfall`, `equity_dilution`).

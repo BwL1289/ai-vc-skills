@@ -57,6 +57,7 @@ _HANDOFF_SKILLS = (
     "vc-term-sheet-review",
     "vc-option-pool-plan",
     "equity-calculator",
+    "vc-term-sheet-compare",
 )
 # Preview skills are marked "(preview)" where another skill hands off to them, as the rest of the pack does; a skill
 # out of preview carries no suffix.
@@ -64,6 +65,7 @@ _PREVIEW_HANDOFFS = (
     "the vc-cap-table-check skill (preview).",
     "the vc-term-sheet-review skill (preview).",
     "the vc-option-pool-plan skill (preview).",
+    "the vc-term-sheet-compare skill (preview).",
 )
 _AVAILABLE_HANDOFFS = ("the vc-round-sizing skill.",)
 _EVAL_COMPANIES = ("dr", "ds", "dt", "du")

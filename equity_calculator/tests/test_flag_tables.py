@@ -29,6 +29,7 @@ from equity_calculator.schemas.equity_metrics_check import MetricsFlag
 from equity_calculator.schemas.equity_pool_plan import PoolPlanFlag
 from equity_calculator.schemas.equity_raise_pipeline import RaisePipelineFlag
 from equity_calculator.schemas.equity_runway_plan import RunwayPlanFlag
+from equity_calculator.schemas.equity_term_sheet_compare import TermSheetFlag
 
 _ROOT = Path(__file__).resolve().parents[2]
 _SKILLS = _ROOT / "skills"
@@ -43,6 +44,7 @@ _FLAGS: dict[str, frozenset[str]] = {
     "pool_plan": frozenset(get_args(PoolPlanFlag)),
     "raise_pipeline": frozenset(get_args(RaisePipelineFlag)),
     "runway_plan": frozenset(get_args(RunwayPlanFlag)),
+    "term_sheet_compare": frozenset(get_args(TermSheetFlag)),
 }
 _ALL_CODES = frozenset().union(*_FLAGS.values())
 _ROW_CODE = re.compile(r"^\| `([a-z0-9_]+)` +\|")
@@ -122,6 +124,7 @@ _TABLES = (
     _Table("vc-raise-plan/SKILL.md", "## Flags", "Flag", ("raise_pipeline",)),
     _Table("vc-round-sizing/SKILL.md", "## Flags", "Flag", ("runway_plan",)),
     _Table("vc-round-sizing/SKILL.md", "## Ownership flags", "Flag", ("deal_check",)),
+    _Table("vc-term-sheet-compare/SKILL.md", "## Flags", "Flag", ("term_sheet_compare",)),
     _Table("vc-term-sheet-review/SKILL.md", "## Flags", "Flag", ("deal_check",)),
 )
 

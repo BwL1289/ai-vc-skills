@@ -6,7 +6,7 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
 ``equity_calculator.schemas.equity_*`` modules it re-exports (``equity_common``, ``equity_pool``, ``equity_round``,
 ``equity_dilution``, ``equity_vesting``, ``equity_waterfall``, ``equity_deal_check``, ``equity_runway_plan``,
 ``equity_metrics_check``, ``equity_market_sizing``, ``equity_instrument_compare``, ``equity_pool_plan``,
-``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``).
+``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``, ``equity_term_sheet_compare``).
 
   - ``exact``       — exact arithmetic, display rounding, the money split that adds up to the cent;
   - ``equation``    — PG's test, R = (1 - n)·m, and its inverse for a hire, n = (i - 1)/i;
@@ -60,6 +60,12 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
     each round and every group's take-home at each exit, through the round and waterfall code;
   - ``assumptions_dilution_paths`` — the paths' labelled assumptions (the round's and the waterfall's rows reused,
     the paths' own unverified);
+  - ``term_sheet_compare`` — one to four priced term sheets on one cap table side by side: price, effective pre-money,
+    who owns what and who gets what at each exit, through the round and waterfall code, never ranked;
+  - ``term_sheet_groups`` — a term sheet comparison's cap table by its own holder groups: its preferred classes and
+    one exit's exact split;
+  - ``assumptions_term_sheet_compare`` — the comparison's labelled assumptions (deal_check's post-money rows quoted,
+    the round's and the waterfall's reused, its own unverified);
   - ``scenarios``   — ``compute``: any scenario's input to its result;
   - ``result_range`` — the size limit on an answer: no value a spreadsheet cell cannot hold reaches a workbook;
   - ``sheet_parts`` — ``Line`` and ``Sheet``, the parts every report is built from;
@@ -79,6 +85,7 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
   - ``layout_raise_pipeline`` — the report lines of a raise pipeline (the Raise pipeline sheet);
   - ``layout_cap_table_check`` — the report lines of a cap table check (the Cap table check sheet);
   - ``layout_dilution_paths`` — the report lines of funding paths side by side (the Dilution paths sheet);
+  - ``layout_term_sheet_compare`` — the report lines of term sheets side by side (the Term sheets sheet);
   - ``text``        — the CLI's printed report;
   - ``workbook``    — the formatted Excel workbook (real formulas, number formats, verdict colours);
   - ``cli_numbers`` — the CLI's number readers (amounts, percents, whole counts, customers, investors, the workbook
@@ -91,9 +98,10 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
   - ``cli_raise_pipeline`` — a raise pipeline's cash and burn flags gathered into its runway;
   - ``cli_dilution_paths`` — a dilution path's flags (``--path``, ``--path-round``, ``--path-safe``, ``--path-note``)
     gathered into its nested paths, and where each came from;
+  - ``cli_term_sheet_compare`` — a term sheet comparison's flags and ``--sheet``'s terms;
   - ``__main__``    — the CLI, ``equity_calculator investor|employee|pool|round|dilution|vesting|waterfall|deal_check|
     runway_plan|metrics_check|market_sizing|instrument_compare|pool_plan|raise_pipeline|cap_table_check|
-    dilution_paths [--json] [--xlsx PATH]``;
+    dilution_paths|term_sheet_compare [--json] [--xlsx PATH]``;
   - ``mcp_server``  — the MCP server, ``equity_calculator_mcp [--output-dir DIR]``: one tool per scenario over stdio.
 
 Nothing here reads the network or a database; it is pure arithmetic plus the workbook writes: the CLI's ``--xlsx``

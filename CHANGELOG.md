@@ -6,6 +6,19 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.4.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the two new skills and the calculator's two new scenarios below.
+- `vc-term-sheet-compare` (preview) and the calculator's seventeenth scenario, `term_sheet_compare`: a founder holding
+  one to four priced term sheets sees them side by side on their own cap table, in their own order and never ranked:
+  the price per share, the effective pre-money after the option-pool shuffle and the SAFE and note conversions, who
+  owns what after the round and who gets what at each exit they name, every preference honoured. A difference column
+  appears only against a sheet the founder names as the reference, sheets that raise different amounts are flagged as
+  not like for like, and who is paid as common at a sale (the unissued pool, granted options) is asked, never assumed.
+  A sheet's stated price per share is checked at its own places. Control terms are quoted from each sheet, never
+  scored, and the skill ends with questions for the founder's lawyer and never says which sheet to sign. The
+  `equity_term_sheet_compare` MCP tool, the `term_sheet_compare` command with its `--sheet` flag, and its "Term sheets"
+  workbook sheet come with it; the `equity-calculator` skill sends two or more term sheets to the new skill, and
+  `vc-term-sheet-review`, `vc-option-pool-plan` and `vc-deal-math` hand off to it.
 - `vc-dilution-scenarios` (preview) and the calculator's sixteenth scenario, `dilution_paths`: a founder sets up to
   four funding paths side by side from their own cap table (a seed then a Series A, one bigger round, a SAFE now that
   converts at the A, a SAFE alone) and sees the cash each raises, their ownership after every priced round and every
@@ -362,6 +375,11 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The `equity-calculator` skill's description now names each founder-question scenario by its bare name and points to
+  its scenario table, which leaves room under the 1,024-character limit for the scenarios still to come; the routing
+  sentence that sends a priced round weighed against a note to `vc-deal-math` is kept. Its routing paragraph sends
+  funding paths to `vc-dilution-scenarios` and two to four priced term sheets to `vc-term-sheet-compare`, and says
+  where `instrument_compare` ends and `dilution_paths` begins.
 - `vc-term-sheet-review` step 4: the baseline run leaves `cap_multiple` out for a capped class, since the tool takes
   a cap only with `capped`; read literally, "every other input the same" kept the cap, and the tool refused the call.
 - The calculator's cap-table helpers that `instrument_compare` kept private (round and exit terms with exact,

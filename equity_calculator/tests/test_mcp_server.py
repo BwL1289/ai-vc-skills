@@ -44,6 +44,7 @@ from tests.support import (
     sliver_round,
 )
 from tests.support_dilution_paths import DILUTION_PATHS_DP
+from tests.support_term_sheets import TERM_SHEETS_TA
 
 anyio = pytest.importorskip("anyio")
 mcp = pytest.importorskip("mcp")
@@ -141,6 +142,7 @@ _SAMPLES: dict[str, dict[str, object]] = {
     "raise_pipeline": RAISE_PIPELINE_RA,
     "cap_table_check": CAP_TABLE_CQ,
     "dilution_paths": DILUTION_PATHS_DP,
+    "term_sheet_compare": TERM_SHEETS_TA,
 }
 # $1M in at a $1M pre-money with a 25% pre-money pool target and a $250k SAFE at a 50% discount: the pooled price is
 # exactly zero, so the round has no price (the same case as test_round_pool.py).
@@ -187,7 +189,7 @@ async def test_one_read_only_tool_per_scenario_and_no_workbook_tool_without_a_fo
     tools = await _tools(mcp_server.build_server())
 
     assert sorted(tool.name for tool in tools) == sorted(f"equity_{scenario}" for scenario in _INPUT_MODELS)
-    assert len(tools) == len(_SAMPLES) == 16
+    assert len(tools) == len(_SAMPLES) == 17
     for tool in tools:
         assert tool.annotations.readOnlyHint is True
         assert tool.annotations.openWorldHint is False

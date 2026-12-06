@@ -4,8 +4,8 @@ a fundraising ask checked before a VC reads it, how long a raise lasts on a foun
 metrics checked against their parts, a founder's market size built bottom-up, a priced round now set beside a
 convertible note now, the option pool a hiring plan needs set beside the pool a term sheet asks for, a raise's
 pipeline: the allocation left, the term sheets a founder's funnel is expected to give and when to start raising, a
-founder's cap table checked against itself, or up to four funding paths side by side: the founders' ownership after
-each round and take-home at each exit.
+founder's cap table checked against itself, up to four funding paths side by side: the founders' ownership after
+each round and take-home at each exit, or up to four priced term sheets side by side on one cap table.
 
     equity_calculator investor (--equity-percent N | --pre-money V --investment I)
         (--outcome-multiplier M | --growth-percent G) [--holder-percent H]
@@ -78,6 +78,10 @@ each round and take-home at each exit.
         [--path-safe "AMOUNT path=P (round=R TERMS | unconverted [LISTED TERMS])"]...
         [--path-note "PRINCIPAL path=P (round=R TERMS | unconverted [LISTED TERMS])"]...
         (--exit E)... [--pool-at-exit as_common|left_out]
+    equity_calculator term_sheet_compare --founder-shares F --team-common-shares C --granted-option-shares G
+        --unissued-pool-shares U [--existing-series "TERMS"]... [--existing-safe "TERMS" | --existing-note "TERMS"]...
+        (--sheet "TERMS")... (--exit E)... --pool-at-exit as_common|left_out
+        [--granted-options-at-exit exercised|left_out] [--reference-sheet N]
 
 Every scenario also takes ``--json`` (print the whole result model, exact fractions included, instead of the
 report) and ``--xlsx PATH`` (also write the formatted workbook to PATH; the report then names it). The report is
@@ -93,8 +97,9 @@ file in the system's temporary folder (``TMPDIR`` if set), so that folder must b
 ``--note``, ``--round``, ``--class``, ``--use-of-funds``, ``--phase``, ``--raise``, ``--raise-use-of-funds``,
 ``--segment``, ``--top-down``, ``--sensitivity``, ``--priced-preference``, ``--next-round``, ``--hire``,
 ``--commitment``, ``--stage``, ``--share-class``, ``--holder``, ``--preview``, ``--planned-round``, ``--path``,
-``--path-round``, ``--path-safe`` or ``--path-note`` is one argument of terms (``equity_calculator.cli_instruments``;
-a path's in ``equity_calculator.cli_dilution_paths``); a runway plan's flags become its cases and raises in
+``--path-round``, ``--path-safe``, ``--path-note`` or ``--sheet`` is one argument of terms
+(``equity_calculator.cli_instruments``; a path's in ``equity_calculator.cli_dilution_paths``, a term sheet's in
+``equity_calculator.cli_term_sheet_compare``); a runway plan's flags become its cases and raises in
 ``equity_calculator.cli_runway_plan``, a raise pipeline's cash and burn flags its runway in
 ``equity_calculator.cli_raise_pipeline``, and a dilution path's flags its nested paths in
 ``equity_calculator.cli_dilution_paths``. A refusal names the flag, or a repeated flag's item as ``--note #2`` (the
@@ -132,6 +137,7 @@ from equity_calculator.cli_dilution_paths import dilution_paths_arguments, dilut
 from equity_calculator.cli_numbers import parse_workbook_path
 from equity_calculator.cli_raise_pipeline import raise_pipeline_fields
 from equity_calculator.cli_runway_plan import Places, runway_plan_fields
+from equity_calculator.cli_term_sheet_compare import term_sheet_compare_arguments
 from equity_calculator.errors import EquityComputeError
 from equity_calculator.layout import sheet_for
 from equity_calculator.scenarios import compute
@@ -151,6 +157,7 @@ from equity_calculator.schemas.equity import (
     RoundInput,
     RunwayPlanInput,
     ScenarioInput,
+    TermSheetCompareInput,
     VestingInput,
     WaterfallInput,
 )
@@ -178,6 +185,7 @@ _INPUT_MODELS: dict[str, type[ScenarioInput]] = {
     "raise_pipeline": RaisePipelineInput,
     "cap_table_check": CapTableCheckInput,
     "dilution_paths": DilutionPathsInput,
+    "term_sheet_compare": TermSheetCompareInput,
 }
 # A scenario whose flags do not map one to one onto its model's fields: the fields they make, and where each came from.
 _SHAPES: dict[str, Callable[[dict[str, Any]], tuple[dict[str, object], Places]]] = {
@@ -266,6 +274,12 @@ def _build_parser() -> argparse.ArgumentParser:
             "Funding paths side by side: your ownership after each round and your take-home at each exit, for up to "
             "four paths; never a recommendation",
             dilution_paths_arguments,
+        ),
+        (
+            "term_sheet_compare",
+            "Up to four priced term sheets on your cap table, side by side: price, effective pre-money, who owns what "
+            "and who gets what at each exit; never a ranking",
+            term_sheet_compare_arguments,
         ),
     )
     for name, summary, add_arguments in scenarios_help:

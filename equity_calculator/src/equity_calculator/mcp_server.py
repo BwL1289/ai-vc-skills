@@ -5,11 +5,12 @@
 Each scenario is one tool, ``equity_<scenario>`` (``equity_investor``, ``equity_employee``, ``equity_pool``,
 ``equity_round``, ``equity_dilution``, ``equity_vesting``, ``equity_waterfall``, ``equity_deal_check``,
 ``equity_runway_plan``, ``equity_metrics_check``, ``equity_market_sizing``, ``equity_instrument_compare``,
-``equity_pool_plan``, ``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``). A tool takes
-one argument, ``inputs``: that scenario's input model (``equity_calculator.schemas``). It returns exactly the text
-``equity_calculator <scenario> --json`` prints: the result model as JSON, exact fractions and labelled assumptions
-included. An input the model refuses, or one it accepts that has no answer (``equity_calculator.errors``), comes back
-as a tool error that says why. The arithmetic runs on a worker thread, so a large round never stalls the server.
+``equity_pool_plan``, ``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``,
+``equity_term_sheet_compare``). A tool takes one argument, ``inputs``: that scenario's input model
+(``equity_calculator.schemas``). It returns exactly the text ``equity_calculator <scenario> --json`` prints: the result
+model as JSON, exact fractions and labelled assumptions included. An input the model refuses, or one it accepts that
+has no answer (``equity_calculator.errors``), comes back as a tool error that says why. The arithmetic runs on a worker
+thread, so a large round never stalls the server.
 
 With ``--output-dir DIR`` the server adds one more tool, ``equity_workbook``: it works a scenario and writes its
 formatted workbook as a NEW ``.xlsx`` file inside DIR. The file name must be a bare name (no folder, no ``..``, no
@@ -69,6 +70,7 @@ from equity_calculator.schemas.equity import (
     RoundInput,
     RunwayPlanInput,
     ScenarioInput,
+    TermSheetCompareInput,
     VestingInput,
     WaterfallInput,
 )
@@ -365,6 +367,27 @@ _SCENARIOS: dict[str, tuple[type[ScenarioInput], str, str]] = {
         'reads "not computed: set at the next priced round". No exit is weighted by a chance, and flags never pick '
         "a path. Never assume a term.",
     ),
+    "term_sheet_compare": (
+        TermSheetCompareInput,
+        "Priced term sheets compared (side by side, never a ranking)",
+        "One to four priced term sheets (sheets, numbered in the founder's order and never reordered) worked side "
+        "by side on one cap table: founder_shares, team_common_shares, granted_option_shares and "
+        "unissued_pool_shares (each required, 0 for none), existing_series (the waterfall's classes, each with its "
+        "own preference_multiple and participation) and existing_instruments (SAFEs and notes converting in every "
+        "sheet's round; a note gives its compounding). Each sheet gives exactly one of pre_money and post_money "
+        "(V = post_money - investment, exactly), investment, preference (standard only when the sheet says 1x "
+        "non-participating, else preference_multiple and participation), any target_pool_percent with its "
+        "pool_timing (pre_money or post_money, never assumed) and, with granted options, target_pool_basis "
+        "(unissued or unissued_and_granted), and any stated_price_per_share as text with the sheet's places. Each "
+        "round is the round scenario's and each exit the waterfall's: the price per share, the effective pre-money "
+        "(FD - U)·p, what the pre-money buys, who owns what by holder group, and at each of exit_amounts each "
+        "group's payout and each class's converts. pool_at_exit (as_common or left_out) and, with granted options, "
+        "granted_options_at_exit (exercised or left_out) are never assumed: a missing one is refused. Differences "
+        "only against reference_sheet; payouts compared only between sheets raising the same amount "
+        "(amounts_differ). Flags (one sheet only, amounts differ, different pools paid at an exit, the pool "
+        "shuffle, conversions, a stated price that does not match, a rank not given beside an existing series, a "
+        "down round) never rank the sheets or say which to sign. Control terms are no input.",
+    ),
 }
 
 _INSTRUCTIONS = (
@@ -386,7 +409,9 @@ _INSTRUCTIONS = (
     "start raising), equity_cap_table_check (a founder's cap table checked against itself: totals, each class's and "
     "holder's exact percent, authorised shares, SAFEs and notes outstanding, departed holders, never a ruling on "
     "legal validity), equity_dilution_paths (up to four funding paths side by side: the founders' ownership after "
-    "each round and take-home at each exit, never a pick). Pass the "
+    "each round and take-home at each exit, never a pick), equity_term_sheet_compare (one to four priced term sheets "
+    "on one cap table side by side: price, effective pre-money, who owns what and each exit's payouts; never a "
+    "ranking, and who is paid as common at an exit is never assumed). Pass the "
     "scenario's fields in `inputs`; give money and percents as JSON strings to keep every digit. Quote the result's "
     "numbers and its labelled assumptions; never round them further without saying so. A value whose unit is "
     "fraction is a share of the whole: show it as a percent by moving the decimal point of its rounded value two "
@@ -558,7 +583,8 @@ def build_server(output_dir: Path | None = None) -> FastMCP:
                 f"existing file, a link or an answer too large for a workbook is refused. `inputs` is any "
                 f'scenario\'s input with its `scenario` tag set ("investor", "employee", "pool", "round", "dilution", '
                 f'"vesting", "waterfall", "deal_check", "runway_plan", "metrics_check", "market_sizing", '
-                f'"instrument_compare", "pool_plan", "raise_pipeline", "cap_table_check" or "dilution_paths"). Returns '
+                f'"instrument_compare", "pool_plan", "raise_pipeline", "cap_table_check", "dilution_paths" or '
+                f'"term_sheet_compare"). Returns '
                 f"the path written. {_DIGITS_ADVICE}"
             ),
             annotations=ToolAnnotations(

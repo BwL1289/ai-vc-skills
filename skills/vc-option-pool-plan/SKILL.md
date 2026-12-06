@@ -30,6 +30,8 @@ the founder's answer. The skill never says which pool to accept.
     hire is worth): the equity-calculator skill (`equity_pool`, `equity_round`, `equity_employee`).
   - A round's pool followed through later rounds and to each exit, path by path: the vc-dilution-scenarios skill
     (preview).
+  - Two or more term sheets, each with its own pool, set side by side on the cap table: the vc-term-sheet-compare skill
+    (preview).
 
 ## Inputs
 

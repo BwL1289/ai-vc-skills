@@ -42,6 +42,8 @@ the founder did not give. It always tells the founder to have a lawyer review th
   - Diligence after the term sheet, with a data-room checklist: the vc-diligence-questions skill.
   - This term sheet's round set beside other funding paths, ownership and take-home at each exit: the
     vc-dilution-scenarios skill (preview).
+  - Two to four priced term sheets set side by side on one cap table, never ranked: the vc-term-sheet-compare skill
+    (preview).
 
 ## Inputs
 
@@ -125,6 +127,9 @@ Venture Financing Report says liquidation-preference structures "remained favora
 words, with the report and its date, when a founder asks whether a 1x non-participating preference is still usual.
 
 ## Steps
+
+With two or more priced sheets, run the vc-term-sheet-compare skill (preview) first, which calls
+`equity_term_sheet_compare` once over all of them; this skill then reads the one sheet the founder picks, in depth.
 
 With a subagent tool (in Claude Code, the Agent or Task tool), step 6 spawns the four lens subagents in one message,
 however short the sheet, then one refute subagent per objection that survives the quote check, as "How to run the

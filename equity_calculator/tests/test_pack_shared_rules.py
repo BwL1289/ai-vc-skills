@@ -225,6 +225,7 @@ _FOUNDER_TEXT_SKILLS = (
     "vc-intro-email",
     "vc-cap-table-check",
     "vc-dilution-scenarios",
+    "vc-term-sheet-compare",
 )
 _PARTNER_MEETING_BAN = 'never a difference, sum or ratio of two figures the founder gave ("from $80k to $120k a month"'
 # The lean refute pass, with {noun} filled by what the skill's lenses raise: an objection, or a question.
@@ -293,6 +294,7 @@ _READ_THE_FILE_SKILLS = (
     "vc-raise-plan",
     "vc-round-sizing",
     "vc-taste-check",
+    "vc-term-sheet-compare",
     "vc-term-sheet-review",
 )
 _FILE_TOO = "Any of these may come as a file the agent can read in this session."

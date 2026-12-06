@@ -58,11 +58,14 @@ from equity_calculator.schemas.equity import (
     RunwayPlanResult,
     ScenarioInput,
     ScenarioResult,
+    TermSheetCompareInput,
+    TermSheetCompareResult,
     VestingInput,
     VestingResult,
     WaterfallInput,
     WaterfallResult,
 )
+from equity_calculator.term_sheet_compare import compute_term_sheet_compare
 from equity_calculator.vesting import compute_vesting
 from equity_calculator.waterfall import compute_waterfall
 
@@ -147,6 +150,11 @@ def compute(inputs: DilutionPathsInput) -> DilutionPathsResult:
     ...
 
 
+@overload
+def compute(inputs: TermSheetCompareInput) -> TermSheetCompareResult:
+    ...
+
+
 def compute(inputs: ScenarioInput) -> ScenarioResult:
     """The worked result of ``inputs``' scenario.
 
@@ -156,7 +164,8 @@ def compute(inputs: ScenarioInput) -> ScenarioResult:
     an exit waterfall (or a comparison's exit) whose convert-or-stay search finds no stable choice
     (``NoConversionEquilibrium``), or a dilution path whose round grants more from the pool than it carries in
     (``PoolGrantsExceedPool``). A dilution path's round and exit errors name the path
-    (``path 2 (One bigger round), round 1: …``, ``…, exit 20000000: …``).
+    (``path 2 (One bigger round), round 1: …``, ``…, exit 20000000: …``), and a term sheet comparison's name the
+    sheet (and the exit).
     """
     match inputs:
         case InvestorInput():
@@ -191,5 +200,7 @@ def compute(inputs: ScenarioInput) -> ScenarioResult:
             return compute_cap_table_check(inputs)
         case DilutionPathsInput():
             return compute_dilution_paths(inputs)
+        case TermSheetCompareInput():
+            return compute_term_sheet_compare(inputs)
         case _:
             assert_never(inputs)
