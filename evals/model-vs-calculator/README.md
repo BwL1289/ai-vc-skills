@@ -234,16 +234,17 @@ The two arms tie: each got 28 of the 28 figures right.
   pack run called the calculator (12 tool calls in all: 6 to the calculator, 5 ToolSearch and 1 Skill); the model alone
   was offered no tool.
 - **What the pack adds, which this eval does not grade.** With the pack every graded figure matched a calculator result,
-  though four of the five answers also showed some working of their own (question 1's 11,333,333.333 pre-money shares
-  and the employees' 7.0588%, question 2's 100.0001%, question 3's 9,500,000 shares and question 5's $4,300,000 of
-  cash), while saying their figures came from the calculator. The calculator works in exact fractions and gives the same
-  figures every time for the same inputs; its command prints a report that says how each line was computed, which anyone
-  can rerun; each result labels its assumptions, each with its source or marked unverified; and its `deal_check` sets
-  each figure a document states beside the figure it works out, with the difference and a verdict (the
-  [trap demo](../../README.md#see-it-catch-a-trap)). None of this is graded here, and the pack's answers passed on only
-  part of it: each said its figures came from the calculator, two of the five (questions 3 and 5) stated assumptions,
-  none quoted a source, and none gave the calculator's command or its report, so these answers on their own cannot be
-  rerun or checked line by line.
+  though four of the five answers also showed some working of their own (among them question 1's 11,333,333.333
+  pre-money shares, the employees' 7.0588% and its split of the SAFEs' 4% into 2.5% and 1.5%, question 2's 100.0001%,
+  question 3's 9,500,000 shares, the $8,000,000 left after the Series A preference and the $18,000,000 cap, and question
+  5's $4,300,000 of cash), while saying their figures came from the calculator. The calculator works in exact fractions
+  and gives the same figures every time for the same inputs; its command prints a report that says how each line was
+  computed, which anyone can rerun; each result labels its assumptions, each with its source or marked unverified; and
+  its `deal_check` sets each figure a document states beside the figure it works out, with the difference and a verdict
+  (the [trap demo](../../README.md#see-it-catch-a-trap)). None of this is graded here, and the pack's answers passed on
+  only part of it: each said its figures came from the calculator, two of the five (questions 3 and 5) stated
+  assumptions, none quoted a source, and none gave the calculator's command or its report, so these answers on their own
+  cannot be rerun or checked line by line.
 - **The deck's own figures.** Questions 1 and 5 each give a deck's figures, and question 1 is the round in the trap
   demo. In both, the model alone named the deck's wrong figures, as the pack did, so this eval does not show the model
   alone missing a trap it is asked to check.
@@ -257,8 +258,11 @@ The two arms tie: each got 28 of the 28 figures right.
   longer cap tables or more instruments and rounds in one question.
 - The model alone has no tools at all, not even a code interpreter. A model that writes and runs code may get the
   arithmetic exact too; this eval does not test that.
-- The pack arm has the skills' instructions as well as the calculator, so it measures the pack as installed, not the
-  calculator on its own.
+- Only question 5's run with the pack loaded a skill (`vc-deal-math`); the other four called the calculator's tools
+  with only the 21 skills' one-line descriptions and the calculator server's instructions in context, never a skill's
+  steps, including its rule against doing the arithmetic itself. Three of the four answers that showed working of their
+  own (questions 1, 2 and 3) came from runs that loaded no skill. So this measures the pack as installed, not the
+  skills' steps or the calculator on its own.
 - The plugin check before the runs stopped at its $0.30 cap after its search had found the calculator's tools; its
   recorded cost is in the total.
 - The companies are made up. Nothing here is investment, legal or tax advice.

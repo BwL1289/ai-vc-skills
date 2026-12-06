@@ -835,7 +835,7 @@ def test_which_files_are_the_answer_key(relative: str, flagged: bool) -> None:
     assert grade.is_answer_key(relative) is flagged
 
 
-# Expected figures common enough that a skill shows them in its own text (checked 2026-12-06): the pack arm loads every
+# Expected figures common enough that a skill shows them in its own text (checked 2026-12-06): a pack run can load any
 # skill, so any other expected figure there would hand it an answer.
 _COMMON_FIGURES = {"6.6667%", "$1,500,000.00", "20.0000%"}
 

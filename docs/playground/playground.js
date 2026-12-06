@@ -16,6 +16,10 @@ const INTEGRITY_PROBE = "./integrity-probe.mjs";
 const UNCHECKED_BROWSER =
   "This browser does not check the hashes this page pins for Pyodide's two modules, so the playground will not " +
   "load them. Use Chrome or Edge 127 or later, Firefox 138 or later, or Safari 18 or later.";
+const PROBE_NOT_SERVED =
+  "The playground could not download its own integrity-probe.mjs as JavaScript, so it cannot tell whether this " +
+  "browser checks the hashes it pins for Pyodide's two modules, and will not load them. Reload the page to try " +
+  "again; a content blocker can also stop that file.";
 const STALE =
   "You changed the inputs after this run: the figures below are for the inputs you ran. Run the calculator again " +
   "to see and copy figures for the inputs as they are now.";
@@ -75,6 +79,17 @@ function pinFetches() {
   };
 }
 
+/** Whether the page's own server returns the integrity probe, as JavaScript. */
+async function probeIsServed() {
+  try {
+    const response = await fetch(INTEGRITY_PROBE, { cache: "no-store" });
+    const type = response.headers.get("content-type") ?? "";
+    return response.ok && /javascript|ecmascript/i.test(type);
+  } catch {
+    return false;
+  }
+}
+
 async function ownFile(name, as) {
   const response = await fetch(name);
   if (!response.ok) {
@@ -107,6 +122,10 @@ async function load(say) {
   );
   // Only the import map checks Pyodide's two modules. A browser that loads the probe ignores its hashes and would
   // run them unchecked, with access to what is typed here, so the playground stops before it downloads anything.
+  // A refused import alone does not prove the browser checks: a network error, a content blocker or a server that
+  // does not serve the probe as JavaScript refuses it too. So the probe is first fetched as a plain file, and a
+  // refused import counts as a hash check only when that fetch brought it back as JavaScript.
+  if (!(await probeIsServed())) throw new Error(PROBE_NOT_SERVED);
   const unchecked = await import(INTEGRITY_PROBE).then(
     () => true,
     () => false,

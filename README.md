@@ -422,9 +422,9 @@ Once the plugin is installed, ask in plain words.
 
 1. **You ask in plain words.** Paste the ask slide, the SAFE list, the one-liner or the whole deck, or give the file.
    The skill asks for what is missing, by name, and a review quotes your own lines word for word.
-2. **The calculator does the math.** Every figure a skill works out comes from the exact equity calculator (its MCP
-   tools or its command). Its report says how each line was computed, and each result lists its assumptions and their
-   sources. The model reads, asks and writes; the skills tell it never to do the arithmetic itself. A
+2. **The calculator does the math.** Every figure a skill works out is meant to come from the exact equity calculator
+   (its MCP tools or its command). Its report says how each line was computed, and each result lists its assumptions
+   and their sources. The model reads, asks and writes; the skills tell it never to do the arithmetic itself. A
    [dated eval](evals/model-vs-calculator/README.md) puts five cap-table questions about made-up companies to the same
    model with no tools and with this pack, every figure graded against the calculator's exact answer. With every
    convention stated in the prompt it was a tie: the model alone got all 28 figures right, and so did the model with the

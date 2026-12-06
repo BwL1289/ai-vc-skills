@@ -515,6 +515,15 @@ def test_the_integrity_probe_is_pinned_to_a_hash_it_does_not_have() -> None:
     assert "sha384-" + base64.b64encode(hashlib.sha384(probe).digest()).decode("ascii") != _EMPTY_SHA384
     assert f'const INTEGRITY_PROBE = "{_PROBE_KEY}";' in script
     assert script.index("await import(INTEGRITY_PROBE)") < script.index("await import(`${pins.base}pyodide.mjs`)")
+    # Fail closed: a refused import counts as a hash check only once a plain fetch got the probe back as JavaScript,
+    # since a network error, a blocker or a wrong type refuses the import in a browser that checks nothing.
+    served = script[script.index("async function probeIsServed()") :]
+    served = served[: served.index("\n}\n")]
+    assert "await fetch(INTEGRITY_PROBE" in served and "response.ok &&" in served and "javascript" in served
+    assert "return false;" in served.split("catch")[-1]
+    assert script.index("if (!(await probeIsServed())) throw new Error(PROBE_NOT_SERVED);") < script.index(
+        "await import(INTEGRITY_PROBE)"
+    )
 
 
 def test_the_page_allows_exactly_the_sources_it_needs() -> None:

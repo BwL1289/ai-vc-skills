@@ -14,8 +14,9 @@ It serves ``docs/`` from a local static server, opens ``/playground/`` and check
   until the form matches the run again or the calculator runs again;
 - every request the page makes goes to the page's own server or to the pinned Pyodide folder, none sends a body, a
   CDN file whose bytes do not match its pinned hash is refused (``pyodide.asm.wasm`` through fetch, ``pyodide.mjs``
-  through the import map), and a browser that ignores import-map hashes is refused before anything is downloaded
-  (simulated by serving ``integrity-probe.mjs`` empty, which matches its pin);
+  through the import map), a browser that ignores import-map hashes is refused before anything is downloaded
+  (simulated by serving ``integrity-probe.mjs`` empty, which matches its pin), and so is any browser when the probe
+  does not arrive as JavaScript (a 404, the wrong type, a failed download), which would otherwise read as a check;
 - the page fits a 375px-wide screen, follows dark mode, and copies the result card as a PNG image.
 
     python scripts/playground_browser_check.py [--cli-python PYTHON] [--shots DIR] [--chromium BINARY]
@@ -344,6 +345,38 @@ def _unchecked_browser_check(browser: Any, base: str, checks: _Checks) -> None:
     context.close()
 
 
+def _probe_not_served_check(browser: Any, base: str, checks: _Checks, how: str, serve: Callable[[Any], None]) -> None:
+    """A probe the page cannot get as JavaScript proves nothing about the browser: the page must download nothing."""
+    context = browser.new_context()
+    page = context.new_page()
+    requests: list[str] = []
+    page.on("request", lambda request: requests.append(request.url))
+    page.route(f"**/playground/{PROBE}", serve)
+    page.goto(f"{base}/playground/")
+    page.get_by_role("button", name="Run the calculator").first.click()
+    errors = page.locator("#panel-trap .errors")
+    # A page that fails open loads Pyodide and shows an answer instead of an error: wait for either.
+    page.locator("#panel-trap .errors:visible, #panel-trap section.result:visible").first.wait_for(
+        timeout=FIRST_RUN_TIMEOUT_MS
+    )
+    message = (errors.text_content() or "") if errors.is_visible() else "the page loaded Pyodide and ran"
+    downloaded = [url for url in requests if url.startswith(CDN)]
+    checks.check(
+        f"a probe {how} stops the load before anything is downloaded from the CDN",
+        "could not download its own integrity-probe.mjs" in message and not downloaded,
+        ", ".join(downloaded) or message[:160],
+    )
+    context.close()
+
+
+# Ways the probe can fail to arrive as JavaScript, in a browser that checks the hashes or one that does not.
+PROBE_NOT_SERVED: tuple[tuple[str, Callable[[Any], None]], ...] = (
+    ("answered with a 404", lambda route: route.fulfill(status=404, content_type="text/plain", body="not found")),
+    ("served as text/plain", lambda route: route.fulfill(status=200, content_type="text/plain", body="")),
+    ("whose download fails", lambda route: route.abort()),
+)
+
+
 def _mobile_and_dark_checks(browser: Any, base: str, checks: _Checks, shots: Path | None) -> None:
     for scheme in ("light", "dark"):
         context = browser.new_context(
@@ -390,6 +423,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             for name in TAMPERED:
                 _tamper_check(browser, base, checks, name)
             _unchecked_browser_check(browser, base, checks)
+            for how, serve in PROBE_NOT_SERVED:
+                _probe_not_served_check(browser, base, checks, how, serve)
             _mobile_and_dark_checks(browser, base, checks, args.shots)
             browser.close()
     finally:

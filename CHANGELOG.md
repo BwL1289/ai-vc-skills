@@ -63,7 +63,8 @@ All notable changes to this repository. Dates are UTC.
   image" makes a PNG card of the run's inputs and the calculator's figures, ending with the pack's name and the site's
   address (off while the form differs from the last run). Every Pyodide file is pinned with a Subresource Integrity
   hash; a browser that does not check import-map hashes (older than Chrome or Edge 127, Firefox 138 or Safari 18) is
-  told so and downloads nothing; and the page's Content-Security-Policy allows only its own files and that CDN folder.
+  told so and downloads nothing, as does any browser when the page cannot first fetch that check's own file as
+  JavaScript; and the page's Content-Security-Policy allows only its own files and that CDN folder.
   The page runs a copy of the package, `docs/playground/equity_calculator.zip`, which
   `scripts/build_playground_bundle.py` rebuilds from src; `scripts/test_playground.py` fails when the copy differs from
   src, when the page's entry imports openpyxl or the MCP SDK, when a field or choice is not its model's, or when a tab
