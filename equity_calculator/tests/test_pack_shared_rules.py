@@ -227,6 +227,7 @@ _FOUNDER_TEXT_SKILLS = (
     "vc-dilution-scenarios",
     "vc-term-sheet-compare",
     "vc-founder-split",
+    "vc-term-sheet-negotiation",
 )
 _PARTNER_MEETING_BAN = 'never a difference, sum or ratio of two figures the founder gave ("from $80k to $120k a month"'
 # The lean refute pass, with {noun} filled by what the skill's lenses raise: an objection, or a question.
@@ -297,6 +298,7 @@ _READ_THE_FILE_SKILLS = (
     "vc-round-sizing",
     "vc-taste-check",
     "vc-term-sheet-compare",
+    "vc-term-sheet-negotiation",
     "vc-term-sheet-review",
 )
 _FILE_TOO = "Any of these may come as a file the agent can read in this session."
@@ -332,7 +334,7 @@ _FOUNDER_AWAY_STEP = {
     "vc-deal-math": "## Steps",
 }
 # The skills with one skeptic and at most three attacks, whose refute pass is small enough to need no lean mode.
-_NO_LEAN_SKILLS = ("vc-claims-check", "vc-round-sizing")
+_NO_LEAN_SKILLS = ("vc-claims-check", "vc-round-sizing", "vc-term-sheet-negotiation")
 _NO_LEAN = (
     "One skeptic raises at most three attacks here, so the refute pass never has more than eight and lean mode, which"
     " other review skills use past eight, never applies, with or without a subagent tool."
@@ -512,7 +514,7 @@ def test_a_lens_run_without_subagents_is_never_told_to_be_blind_to_this_skill(na
     assert "less independent than separate subagents and were not blind to this skill's tables" in answering
 
 
-@pytest.mark.parametrize("name", [*sorted(_LEAN_REFUTE_SKILLS), "vc-claims-check"])
+@pytest.mark.parametrize("name", [*sorted(_LEAN_REFUTE_SKILLS), "vc-claims-check", "vc-term-sheet-negotiation"])
 def test_a_refute_pass_checks_its_answering_line_as_the_quote_check_does(name: str) -> None:
     """A line that wraps in the founder's file, quoted on one line, is still word for word."""
     assert _ANSWER_SPACING.search(_unwrapped(name)), name

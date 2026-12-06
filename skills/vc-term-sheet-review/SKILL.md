@@ -44,6 +44,8 @@ the founder did not give. It always tells the founder to have a lawyer review th
     vc-dilution-scenarios skill (preview).
   - Two to four priced term sheets set side by side on one cap table, never ranked: the vc-term-sheet-compare skill
     (preview).
+  - Preparing a counter the founder has chosen to make, every term and figure theirs, worked beside the sheet as
+    offered: the vc-term-sheet-negotiation skill (preview).
   - How the founders split their stock and what their own vesting does if one leaves: the vc-founder-split skill
     (preview).
 

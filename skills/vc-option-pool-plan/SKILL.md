@@ -34,6 +34,8 @@ the founder's answer. The skill never says which pool to accept.
     (preview).
   - How the founders split the founder stock, with the pool reserve counted beside it: the vc-founder-split skill
     (preview).
+  - A pool counter the founder has chosen, worked beside the sheet as offered and drafted in their own words: the
+    vc-term-sheet-negotiation skill (preview).
 
 ## Inputs
 

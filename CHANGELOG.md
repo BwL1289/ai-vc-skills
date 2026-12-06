@@ -6,6 +6,13 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- `vc-term-sheet-negotiation` (preview): founders work the counter they choose to a term sheet beside the sheet as
+  offered on the calculator (`term_sheet_compare`, with `deal_check` checking each ownership percent their draft
+  states), with the control terms quoted side by side, a partner's read that tests only whether their numbers and
+  reasons hold, and the counter email or call script in their own words. It never proposes a term, a figure or a
+  trade, or says what to accept. `vc-term-sheet-review`, `vc-term-sheet-compare`, `vc-option-pool-plan` and
+  `vc-deal-math` hand off to it; `vc-term-sheet-compare`'s hand-off and its Limits line pointing a counter to it are
+  back, now that the skill is in the pack.
 - `vc-founder-split` (preview) and the calculator's eighteenth scenario, `founder_split`: co-founders split their
   founder stock from their own percents, points or share counts, and see each founder's whole shares (by largest
   remainder, ties to the founder listed first), their share of the founder stock and of the fully diluted shares with

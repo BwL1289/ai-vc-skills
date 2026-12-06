@@ -56,6 +56,7 @@ _HANDOFF_SKILLS = (
     "vc-deck-review",
     "vc-round-sizing",
     "vc-diligence-questions",
+    "vc-term-sheet-negotiation",
 )
 # Evals run in a live session: each records an excerpt of the run, blockquoted, under "## Recorded answer".
 _RECORDED = ("ar",)

@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://github.com/BwL1289/ai-vc-skills/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/BwL1289/ai-vc-skills/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3fb950"></a>
-  <a href="#skills"><img alt="Skills: 24" src="https://img.shields.io/badge/skills-24-C9470D"></a>
+  <a href="#skills"><img alt="Skills: 25" src="https://img.shields.io/badge/skills-25-C9470D"></a>
   <a href="#install"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757"></a>
   <a href="docs/install.md"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-6e7681"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
@@ -152,7 +152,7 @@ pip install "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skill
 ```
 
 Add the server to the client's MCP settings, then load `skills/equity-calculator/`, `skills/vc-deal-math/`,
-`skills/vc-positioning/`, `skills/vc-claims-check/`, `skills/vc-deck-review/`, `skills/vc-partner-meeting/`, `skills/vc-taste-check/`, `skills/vc-round-sizing/`, `skills/vc-term-sheet-review/`, `skills/vc-diligence-questions/`, `skills/vc-current-investor-update/`, `skills/vc-metrics-readiness/`, `skills/vc-investor-memo/`, `skills/vc-market-sizing/`, `skills/vc-prospective-investor-update/`, `skills/vc-competitive-landscape/`, `skills/vc-raise-plan/`, `skills/vc-intro-email/`, `skills/vc-pass-debrief/`, `skills/vc-option-pool-plan/`, `skills/vc-dilution-scenarios/`, `skills/vc-term-sheet-compare/`, `skills/vc-founder-split/` and `skills/vc-cap-table-check/` where the client reads skills.
+`skills/vc-positioning/`, `skills/vc-claims-check/`, `skills/vc-deck-review/`, `skills/vc-partner-meeting/`, `skills/vc-taste-check/`, `skills/vc-round-sizing/`, `skills/vc-term-sheet-review/`, `skills/vc-diligence-questions/`, `skills/vc-current-investor-update/`, `skills/vc-metrics-readiness/`, `skills/vc-investor-memo/`, `skills/vc-market-sizing/`, `skills/vc-prospective-investor-update/`, `skills/vc-competitive-landscape/`, `skills/vc-raise-plan/`, `skills/vc-intro-email/`, `skills/vc-pass-debrief/`, `skills/vc-option-pool-plan/`, `skills/vc-dilution-scenarios/`, `skills/vc-term-sheet-compare/`, `skills/vc-term-sheet-negotiation/`, `skills/vc-founder-split/` and `skills/vc-cap-table-check/` where the client reads skills.
 `vc-diligence-questions` reads `vc-partner-meeting`'s question bank, so load both folders.
 `vc-prospective-investor-update` reads `vc-current-investor-update`'s metric rules file, so load both folders.
 Step by step for each client: [docs/install.md](docs/install.md).
@@ -206,9 +206,10 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000
 | [`vc-cap-table-check`](skills/vc-cap-table-check/SKILL.md)                         | For founders: ties out your cap table before an investor's lawyers do: every class added up to the fully diluted shares, each class's and holder's percent beside the shares behind it, issued against authorised shares, the SAFEs and notes not yet converted and the share held by people who have left, every figure on the calculator; previews your SAFEs converting at your next round. Never rules on legal validity: it lists the questions for your lawyer.                                                                                                                                                                                                                     | 🧪 Preview   |
 | [`vc-dilution-scenarios`](skills/vc-dilution-scenarios/SKILL.md)                   | For founders: up to four funding paths side by side from your own cap table: the cash each raises, your ownership after every priced round and your take-home at each exit through the preference waterfall, including a sale the preferences take whole. A SAFE no round converts is not computed. Never picks a path.                                                                                                                                                                                                                                                                                                                                                                   | 🧪 Preview   |
 | [`vc-term-sheet-compare`](skills/vc-term-sheet-compare/SKILL.md)                   | For founders: sets two to four priced term sheets side by side on your own cap table: the price per share, the effective pre-money, who owns what after each round and who gets what at each exit you name, every figure on the calculator, in your order; flags sheets that raise different amounts, quotes the control terms side by side and ends with questions for your lawyer. Never ranks the sheets or says which to sign.                                                                                                                                                                                                                                                        | 🧪 Preview   |
+| [`vc-term-sheet-negotiation`](skills/vc-term-sheet-negotiation/SKILL.md)           | For founders: works the counter you choose to a term sheet you were offered: every term and figure is yours, each version runs on the calculator beside the sheet as offered (price, ownership, who gets what at each exit), control terms are quoted side by side, and a partner's read tests whether your numbers and reasons hold before it drafts your email or call script in your words. Never proposes a term, figure or trade, or says what to accept.                                                                                                                                                                                                                            | 🧪 Preview   |
 | [`vc-founder-split`](skills/vc-founder-split/SKILL.md)                             | For founders: splits your founder stock from your own percents, points or share counts: each founder's whole shares, their share of the founder stock and of the fully diluted shares with the option pool counted, vesting at a month on each founder's own terms and what returns to the company if one of you leaves, beside the equal split as arithmetic, every figure on the calculator; weighs a co-founder's stake with Paul Graham's equity equation on your own estimate. Never picks a split: 83(b) timing and IP assignment go to your lawyer or accountant as questions.                                                                                                     | 🧪 Preview   |
 
-`vc-claims-check`, `vc-term-sheet-review`, `vc-current-investor-update`, `vc-metrics-readiness`, `vc-prospective-investor-update`, `vc-competitive-landscape`, `vc-raise-plan`, `vc-intro-email`, `vc-pass-debrief`, `vc-option-pool-plan`, `vc-cap-table-check`, `vc-dilution-scenarios`, `vc-term-sheet-compare` and `vc-founder-split` are in preview until they have been checked on
+`vc-claims-check`, `vc-term-sheet-review`, `vc-current-investor-update`, `vc-metrics-readiness`, `vc-prospective-investor-update`, `vc-competitive-landscape`, `vc-raise-plan`, `vc-intro-email`, `vc-pass-debrief`, `vc-option-pool-plan`, `vc-cap-table-check`, `vc-dilution-scenarios`, `vc-term-sheet-compare`, `vc-term-sheet-negotiation` and `vc-founder-split` are in preview until they have been checked on
 real decks and meetings. The calculator's arithmetic is tested; the reviews' wording may change. The `vc-positioning` and
 `vc-claims-check` evals, all but the newer Company BK one, were run in live Claude Code sessions on 2026-11-22, and
 each of those files holds an excerpt of its recorded answer with a verdict against its pass sentence: two passed and
@@ -288,6 +289,9 @@ Once the plugin is installed, ask in plain words.
 
 > We have two term sheets: sheet 1 is $3M at $12M pre with a 15% pool in the pre-money, sheet 2 is $3M at $16M post,
 > 1x participating. Set them side by side on our cap table at a $15M and a $60M sale.
+
+> We'll counter our term sheet's 20% pool with 12% and keep the rest. Here is our cap table and our hiring plan:
+> show us both at a $6M and a $30M sale, then draft the email to the lead.
 
 > Write the investment memo for my champion: here is our deck, the round, the cap table and the exits we believe in.
 
@@ -428,6 +432,9 @@ The formulas, their sources, every flag and a worked example per scenario are in
       after each round and their take-home at each exit (preview)
 - [ ] `vc-term-sheet-compare`: founders set two to four priced term sheets side by side on the calculator, never
       ranked, with the control terms quoted and the questions for their own lawyer (preview)
+- [ ] `vc-term-sheet-negotiation`: founders work the counter they choose beside the sheet as offered on the
+      calculator, with a partner's read of their numbers and reasons and the email in their own words; proposes nothing
+      (preview)
 - [ ] `vc-founder-split`: co-founders split founder stock from their own split on the calculator, vesting and a
       departure included, never a pick (preview)
 - [ ] `vc-retention-cohorts`: founders work retention by customer cohort and where the curve flattens, with the deck's

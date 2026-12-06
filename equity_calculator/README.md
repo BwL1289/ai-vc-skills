@@ -14,7 +14,7 @@ arithmetic, printed as a report, as JSON, or as a formatted Excel workbook with 
 command, `equity_calculator`; an MCP server, `equity_calculator_mcp`, that gives an AI assistant one tool per
 scenario; and a Python package, `equity_calculator`. An agent skill in
 [`skills/equity-calculator/`](../skills/equity-calculator/SKILL.md), at the repository root, tells an assistant when and
-how to use it. The twenty-three founder skills in the root README's [skills table](../README.md#skills), fourteen of
+how to use it. The twenty-four founder skills in the root README's [skills table](../README.md#skills), fifteen of
 them in preview, take every figure they work out from these scenarios; ten were built around one:
 `deal_check` for `vc-deal-math`, `runway_plan` for `vc-round-sizing`, `metrics_check` for `vc-metrics-readiness`,
 `market_sizing` for `vc-market-sizing`, `pool_plan` for `vc-option-pool-plan`, `raise_pipeline` for `vc-raise-plan`,

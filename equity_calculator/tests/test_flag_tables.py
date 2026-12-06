@@ -128,6 +128,13 @@ _TABLES = (
     _Table("vc-round-sizing/SKILL.md", "## Flags", "Flag", ("runway_plan",)),
     _Table("vc-round-sizing/SKILL.md", "## Ownership flags", "Flag", ("deal_check",)),
     _Table("vc-term-sheet-compare/SKILL.md", "## Flags", "Flag", ("term_sheet_compare",)),
+    _Table(
+        "vc-term-sheet-negotiation/references/flags.md",
+        "## Flags",
+        "Flag (`equity_term_sheet_compare`)",
+        ("term_sheet_compare",),
+    ),
+    _Table("vc-term-sheet-negotiation/references/flags.md", "## Flags", "Flag (`equity_deal_check`)", ("deal_check",)),
     _Table("vc-term-sheet-review/SKILL.md", "## Flags", "Flag", ("deal_check",)),
 )
 

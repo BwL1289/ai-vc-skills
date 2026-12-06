@@ -27,6 +27,7 @@ never says which sheet to sign.
 - Hand off:
   - One sheet in depth (every term against a standard one, a skeptical read, questions for the lawyer): the
     vc-term-sheet-review skill (preview).
+  - Preparing a counter to a sheet the founder has chosen to answer: the vc-term-sheet-negotiation skill (preview).
   - The pool a sheet asks for, set beside the pool the founder's own hiring plan needs: the vc-option-pool-plan skill
     (preview).
   - Whole funding paths (later rounds, SAFEs, timing) followed to each exit, rather than one round's sheets: the
@@ -249,7 +250,8 @@ skill's own, unverified.
 ## Limits
 
 - Not legal, tax or investment advice. It never says which sheet to sign, never ranks or sorts the sheets, never calls
-  one better or worse, and never proposes a counter-offer.
+  one better or worse, and never proposes a counter-offer; preparing a counter goes to the vc-term-sheet-negotiation
+  skill (preview).
 - No arithmetic outside the calculator's tools. Never work out how two of the founder's figures relate (a difference,
   a sum, a ratio or multiple, a share left over, "doubled") in a rewrite, a line or a table cell unless the founder's
   material states it or a tool returned it; quote both figures as stated instead ("from 2,000 to 4,500", never "more
