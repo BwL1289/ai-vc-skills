@@ -1,0 +1,16 @@
+I'm a co-founder and I own 38% of the company today, on a fully diluted basis. I want to see what our three planned rounds do to my stake. I buy nothing in any round.
+
+1. Seed: $2,500,000 at a $9,000,000 pre-money valuation, plus new options equal to 8% of the company right after the round.
+2. Series A: $9,000,000 at a $30,000,000 pre-money valuation, plus new options equal to 5% of the company right after the round.
+3. Series B: $24,000,000 at a $96,000,000 pre-money valuation, plus new options equal to 3% of the company right after the round.
+
+In each round the new investors end up with exactly the investment divided by the post-money valuation (the pre-money plus the investment), and the new options are created in that same round, counted in the pre-money, so both dilute me. Nothing else changes the cap table.
+
+Please work out my stake after each round, and what my stake is worth at the Series B post-money valuation.
+
+Shares need not be whole numbers; keep every working value unrounded and round only the figures you report. Give percents to 4 decimal places and money to the cent, and end your answer with exactly these lines, filled in:
+
+My stake after the seed: %
+My stake after the Series A: %
+My stake after the Series B: %
+Value of my stake at the Series B post-money: $

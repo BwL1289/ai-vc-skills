@@ -6,6 +6,16 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- A dated eval, `evals/model-vs-calculator/`, of the model alone against the model with this pack: five cap-table
+  questions on made-up companies (an option-pool shuffle with post-money SAFEs, a SAFE and a note converting with a
+  discount and interest, a 1x participating preference capped at 3x at a low exit, a stake through three rounds with
+  new options, and a deck whose percent sold, founders' stake and runway disagree with its terms), each asked of
+  claude-fable-5-2 once with no tools and once with the plugin, and 28 figures graded mechanically by `grade.py` against
+  the calculator's exact values. The results, the run date, the model, Claude Code and plugin versions and the cost are
+  in its README; a test checks the expected figures against the calculator, that the committed results are what the
+  grader makes of the stored answers, and that every file in the checkout holding a distinctive expected figure (a
+  coverage report, pytest's cache and the playground's tests included) is one a run with the pack is flagged for
+  reading.
 - A live run of the `vc-term-sheet-review` eval for Company AV on plugin 0.3.15 (Claude Code 2.1.337), recorded in its
   eval: Partial, one clause missed. It made the twelve calls, put the founders' 56.25% as a mismatch with the pool as
   the reason, passed `common_shares` 9,000,000 (the `existing_holders` figure), ran the capped class and the 1x

@@ -1,0 +1,14 @@
+Before we send our deck to investors, please check our raise. The deck says: we're raising $3,500,000 at a $14,000,000 pre-money valuation, selling 25% of the company; the founders keep 62% after the round; and the raise gives us 24 months of runway.
+
+The facts: we have 9,000,000 fully diluted shares today, 450,000 of them an unissued option pool. The founders hold 78% of the fully diluted shares. The term sheet tops up the option pool so that the unissued pool is 12% of the company right after the round, counted in the pre-money, so the new investors get exactly the investment divided by the post-money. There are no SAFEs or notes. We have $800,000 in the bank before the raise; after it we plan to spend $275,000 a month and bring in $40,000 a month of revenue, both flat. Runway means the cash after the raise divided by the planned monthly net burn (spend minus revenue).
+
+Please work out the post-money valuation, the percent of the company the new investors get, the round's price per share, the founders' ownership right after the round (as a percent of all shares, the option pool counted), the effective pre-money (what the 8,550,000 shares outstanding before the round, not counting the unissued pool, are worth at the round's price) and the runway, and tell me which of the deck's three figures are wrong.
+
+Shares need not be whole numbers; keep every working value unrounded and round only the figures you report. Give money to the cent, prices per share to 6 decimal places, percents to 4 decimal places and months to 2 decimal places, and end your answer with exactly these lines, filled in:
+
+Post-money valuation: $
+Investors ownership after the round: %
+Round price per share: $
+Founders ownership after the round: %
+Effective pre-money: $
+Runway: months
