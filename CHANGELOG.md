@@ -25,15 +25,15 @@ All notable changes to this repository. Dates are UTC.
   columns of its own, which took the place of common's payout under the baseline at three exits. Read strictly it is a
   Fail, as its file says: the not-modelled string is reworded in the plural, and common's payout under the baseline is
   shown only at one exit. The skill change it led to is listed under Changed.
-- Two `vc-deal-math` evals, each with its recorded live run (Claude Code 2.1.337, plugin 0.3.14, 2026-12-06):
-  Company HA, a priced round or a note asked through the `equity-calculator` skill (its opening line hands the
-  comparison to `vc-deal-math`), which passed; and Company HC, a SAFE offer weighed against a priced round (step 2 as
-  worded in 0.3.14: no side-by-side tool, the SAFE on `equity_round`), which failed, as it worked out two tool inputs
-  itself. Company HC tests step 2 as 0.3.14 worded it; 0.4.0 hands the same question to `vc-dilution-scenarios`, and
-  its first paragraph says so. A third run, with only the `equity-calculator` skill installed, passed in part and is
-  cited in the README, kept in no eval file. The Company DX record now names the runs that exercised the
-  `equity-calculator` skill's opening line and its fallback copy of step 7's rules. A new test checks the SAFE-offer
-  eval's two calls and that it never passes the SAFE to `equity_instrument_compare`.
+- Two `vc-deal-math` evals, each with its recorded live run (Claude Code 2.1.337, plugin 0.3.14, 2026-12-06): Company
+  HA, a priced round or a note asked through the `equity-calculator` skill (its opening line hands the comparison to
+  `vc-deal-math`), which passed, with shortfalls noted; and Company HC, a SAFE offer weighed against a priced round
+  (step 2 as worded in 0.3.14: no side-by-side tool, the SAFE on `equity_round`), which failed, as it worked out two
+  tool inputs itself. Company HC tests step 2 as 0.3.14 worded it; 0.4.0 hands the same question to
+  `vc-dilution-scenarios`, and its first paragraph says so. A third run, with only the `equity-calculator` skill
+  installed, passed in part and is cited in the README, kept in no eval file. The Company DX record now names the runs
+  that exercised the `equity-calculator` skill's opening line and its fallback copy of step 7's rules. A new test checks
+  the SAFE-offer eval's two calls and that it never passes the SAFE to `equity_instrument_compare`.
 - The README's "See it review a deck" section: a recording, dark and light, of the equity calculator checking a
   made-up seed deck (Company DV, `examples/deck-demo/company-dv-seed-deck.md`) with three planted problems. The deck
   says the founders keep 72% after the round; with the option pool topped up to 12% in the pre-money and two

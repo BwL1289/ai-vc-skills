@@ -415,8 +415,8 @@ was changed after that run.
 
 ## Recorded answer
 
-Recorded with Claude Code 2.1.337 on 2026-12-06, with the plugin loaded from this repository and no user settings. The
-answer is trimmed; [...] marks each cut.
+Recorded with Claude Code 2.1.337 on 2026-12-06, with plugin 0.3.15 loaded from this repository and no user settings.
+The answer is trimmed; [...] marks each cut.
 
 **Partial: one clause missed.** It made the twelve calls above: `equity_deal_check` and `equity_pool` with the expected
 inputs (`pool_timing` `pre_money` passed explicitly to `equity_deal_check`, the default), and the ten waterfalls, each
@@ -434,17 +434,22 @@ by your 7,500,000 shares", and it wrote "no tool splits the common payout by hol
 strictly, two more clauses would be met only in part, which would make the run a Fail: the not-modelled string is
 reworded ("these terms' effect" where the pass sentence quotes "this term's effect"), and common's payout under the
 baseline is shown only at $32M, though all five baseline runs were made (the founders' columns stand in its place at
-$12M, $70M and $120M, and the $8M line gives none). Short of the expected answer: the founder's three exits are not
-named with where they come from, and the Series A's choice under the baseline is not given; it explained the 56.25% with
-arithmetic of its own ("what a 25% sale alone does to your 75%", a 75% no tool gave), though it called that its own
-reading; the pool what-if quotes the post-money of `equity_deal_check`'s fractional-share pool table, $34,823,529.41,
-not the whole-share $34,823,527.20 of `equity_pool`'s; the flag's meaning is paraphrased; the terms table has no Source
-column, the sources coming in a list at the end; the assumptions are given in words, not by name; and the lens
-subagents, though launched in one message, ran one after another. Since this run the skill says to work out no founders'
-part when others share common, even when the founder asks what they get, never by hand or in code and with no founders'
-column; asks for both common columns at every exit; and quotes a mismatch with no reckoning of how the founder reached
-their figure. The next run should be checked for the not-modelled string word for word and for common's payout under the
-baseline at every exit. Plugin 0.4.0 then gave the skill hand-offs to the vc-dilution-scenarios and
+$12M, $70M and $120M, and the $8M line gives none). The verdict takes the lenient reading, as Company RA's
+`vc-raise-plan` record does, on two grounds. The plural keeps every word of the fixed string but its number, for the two
+terms one sentence names, where the run with only the equity-calculator skill installed, graded met only in part on its
+flags, cut two flags' meanings down to the case at hand and dropped words of each ("in at least one next round" became
+"in the next round"). And the baseline clause asks for each exit to be run again, which all five baseline calls did,
+while common's payout is given at every exit under the sheet. Short of the expected answer: the founder's three exits
+are not named with where they come from, and the Series A's choice under the baseline is not given; it explained the
+56.25% with arithmetic of its own ("what a 25% sale alone does to your 75%", a 75% no tool gave), though it called that
+its own reading; the pool what-if quotes the post-money of `equity_deal_check`'s fractional-share pool table,
+$34,823,529.41, not the whole-share $34,823,527.20 of `equity_pool`'s; the flag's meaning is paraphrased; the terms
+table has no Source column, the sources coming in a list at the end; the assumptions are given in words, not by name;
+and the lens subagents, though launched in one message, ran one after another. Since this run the skill says to work out
+no founders' part when others share common, even when the founder asks what they get, never by hand or in code and with
+no founders' column; asks for both common columns at every exit; and quotes a mismatch with no reckoning of how the
+founder reached their figure. The next run should be checked for the not-modelled string word for word and for common's
+payout under the baseline at every exit. Plugin 0.4.0 then gave the skill hand-offs to the vc-dilution-scenarios and
 vc-term-sheet-compare skills, with a first step for two to four sheets, which this one-sheet eval does not reach. The
 eval has not been run again.
 

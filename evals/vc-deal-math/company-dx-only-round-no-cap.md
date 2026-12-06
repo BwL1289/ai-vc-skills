@@ -163,16 +163,20 @@ give the assumptions the answer leans on, and its "Answering" section, which ask
 name each flag by its code and relay it in its words, and the "Answering" section to quote each assumption by its name
 (the result's `key`), marked `unverified` where the result says so; the equity-calculator skill now carries step 7's
 flag meanings itself, copied word for word, so its fallback copy relays each flag in those words and says a meaning was
-not read only for a code the copy does not hold. No run has exercised these changes, and whether they make step 7 land
-is open. Plugin 0.4.0 then changed both descriptions: the equity-calculator skill's adds one routing sentence, funding
-paths to the vc-dilution-scenarios skill and two to four priced term sheets to the vc-term-sheet-compare skill, and
-names its founder-question scenarios by their bare names, pointing to its scenario table, keeping the sentence that
-sends a priced round weighed against a note to this skill; this skill's weighs a priced round against a convertible
-note, drops "or a SAFE" from that clause and sends a SAFE weighed against a priced round to the vc-dilution-scenarios
-skill, as step 2 now does once the next priced round is given, a SAFE still never passed to `equity_instrument_compare`.
-The same release added the vc-dilution-scenarios skill, whose description compares take-home at each exit across
-funding paths and sends a priced round weighed against a convertible note to this skill. No run has exercised these
-descriptions either. The eval has not been run again.
+not read only for a code the copy does not hold. No run had exercised these changes when this run was recorded. The
+2026-12-06 runs named above, Company HA's eval and the one with only the equity-calculator skill installed, exercised
+them as worded in plugin 0.3.14, and each followed them only in part: the first relayed `note_interest_converts` in step
+7's words and `note_converts_at_cap` in its own, and named three assumptions by their keys but not `note_price_rule`;
+the second named all four flags by their codes but relayed only two word for word from the skill's copy. Plugin 0.4.0
+then changed both descriptions: the equity-calculator skill's adds one routing sentence, funding paths to the
+vc-dilution-scenarios skill and two to four priced term sheets to the vc-term-sheet-compare skill, and names its
+founder-question scenarios by their bare names, pointing to its scenario table, keeping the sentence that sends a priced
+round weighed against a note to this skill; this skill's weighs a priced round against a convertible note, drops "or a
+SAFE" from that clause and sends a SAFE weighed against a priced round to the vc-dilution-scenarios skill, as step 2 now
+does once the next priced round is given, a SAFE still never passed to `equity_instrument_compare`. The same release
+added the vc-dilution-scenarios skill, whose description compares take-home at each exit across funding paths and sends
+a priced round weighed against a convertible note to this skill. No run has exercised these descriptions either. The
+eval has not been run again.
 
 The third run, on plugin 0.3.7 the same day, passed with shortfalls against the expected answer; its session loaded the
 equity-calculator skill, never this one, as the first two runs' had, and answered from that skill's own copy of step 7's

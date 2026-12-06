@@ -354,7 +354,7 @@ def test_figures_outside_the_deal_terms_go_to_the_skills_built_for_them() -> Non
     assert "(a growth rate, a market size, unit economics)" not in limits
 
 
-def test_one_eval_calls_the_comparison_tool_and_the_rest_deal_check() -> None:
+def test_three_evals_call_the_comparison_tool_and_three_deal_check() -> None:
     tools = [_CALLED_TOOL.search(path.read_text(encoding="utf-8")) for path in _CALL_EVALS]
 
     assert sorted(match.group(1) for match in tools if match is not None) == [
@@ -462,8 +462,8 @@ def test_a_founder_who_expects_no_next_round_is_asked_for_the_note_s_own_maturit
         " across funding paths and sends a priced round weighed against a convertible note to this skill."
     ) in verdict
     assert "No run has exercised these descriptions either" in verdict
-    # The later rewording of step 7 and Answering, made to land what the run missed, is named, and so is its being
-    # untested: the record never says the step 7 the run read is today's.
+    # The later rewording of step 7 and Answering, made to land what the run missed, is named, and so are the later
+    # runs that exercised it: the record never says the step 7 the run read is today's.
     assert (
         "Later changes, in plugin 0.3.13, reword step 7 to name each flag by its code and relay it in its"
         ' words, and the "Answering" section to quote each assumption by its name (the result\'s `key`), marked'
@@ -472,7 +472,12 @@ def test_a_founder_who_expects_no_next_round_is_asked_for_the_note_s_own_maturit
     # The calculator skill's fallback still says a meaning was not read, for a code its copy does not hold.
     assert "says a meaning was not read only for a code the copy does not hold" in verdict
     assert "no longer says a meaning was not read" not in verdict
-    assert "No run has exercised these changes" in verdict
+    assert "No run had exercised these changes when this run was recorded." in verdict
+    assert (
+        "The 2026-12-06 runs named above, Company HA's eval and the one with only the equity-calculator skill"
+        " installed, exercised them as worded in plugin 0.3.14, and each followed them only in part"
+    ) in verdict
+    assert "No run has exercised these changes" not in verdict
     assert 'this skill\'s step 7 and its "Answering" section are as the run had them' not in verdict
     assert "on plugin 0.3.7 the same day, passed with shortfalls against the expected answer" in third
     assert "its session loaded the equity-calculator skill, never this one" in third

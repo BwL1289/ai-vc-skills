@@ -309,18 +309,17 @@ noted, though its session again loaded the `equity-calculator` skill and answere
 comparison's rules. Run once more on plugin 0.3.9, after a fix to the hand-off between the two skills, it passed again,
 with shortfalls noted, and its session loaded `vc-deal-math` for the first time; its file records that run and describes
 the two before it. On 2026-12-06, on plugin 0.3.14, three more live runs aimed at what no earlier run had reached, and
-all of them got there: the `vc-deal-math` eval Company HA, asked through the `equity-calculator` skill, passed, and its
-session loaded `vc-deal-math` by that skill's opening line; a comparison run with only the `equity-calculator` skill
-installed, kept in no eval file, passed in part: it named each flag by its code, but relayed only two of the four word
-for word in that skill's copy of the meanings and cut the other two down to the case at hand; and the `vc-deal-math`
-eval Company HC, a SAFE offer weighed against a priced round, failed: its session loaded `vc-deal-math` first and it
-passed no SAFE to the comparison tool as a note, but it worked out two tool inputs itself (the pool's 7.5% from the
-founder's 750,000 of 10,000,000 shares, and its own long decimal for a tool's exact 1/6) and put the 7.5% in a table of
-its own. The same day, on plugin 0.3.15, a `vc-term-sheet-review` eval (Company AV) was run live and recorded: it passed
-in part (read strictly, a Fail, as its file says), because it worked out the founders' part of common's payout by hand,
-which no tool splits; the skill now says not to. An eval file whose first paragraph says a live run is recorded holds an
-excerpt of it with
-its verdict; every other eval states the expected behaviour only.
+all of them got there: the `vc-deal-math` eval Company HA, asked through the `equity-calculator` skill, passed, with
+shortfalls noted, and its session loaded `vc-deal-math` by that skill's opening line; a comparison run with only the
+`equity-calculator` skill installed, kept in no eval file, passed in part: it named each flag by its code, but relayed
+only two of the four word for word in that skill's copy of the meanings and cut the other two down to the case at hand;
+and the `vc-deal-math` eval Company HC, a SAFE offer weighed against a priced round, failed: its session loaded
+`vc-deal-math` first and it passed no SAFE to the comparison tool as a note, but it worked out two tool inputs itself
+(the pool's 7.5% from the founder's 750,000 of 10,000,000 shares, and its own long decimal for a tool's exact 1/6) and
+put the 7.5% in a table of its own. The same day, on plugin 0.3.15, a `vc-term-sheet-review` eval (Company AV) was run
+live and recorded: it passed in part (read strictly, a Fail, as its file says), because it worked out the founders' part
+of common's payout by hand, which no tool splits; the skill now says not to. An eval file whose first paragraph says a
+live run is recorded holds an excerpt of it with its verdict; every other eval states the expected behaviour only.
 
 The `equity-calculator` skill covers seventeen scenarios:
 
@@ -425,13 +424,15 @@ Once the plugin is installed, ask in plain words.
    The skill asks for what is missing, by name, and a review quotes your own lines word for word.
 2. **The calculator does the math.** Every figure a skill works out comes from the exact equity calculator (its MCP
    tools or its command). Its report says how each line was computed, and each result lists its assumptions and their
-   sources. The model reads, asks and writes; it never does the arithmetic. A
+   sources. The model reads, asks and writes; the skills tell it never to do the arithmetic itself. A
    [dated eval](evals/model-vs-calculator/README.md) puts five cap-table questions about made-up companies to the same
    model with no tools and with this pack, every figure graded against the calculator's exact answer. With every
    convention stated in the prompt it was a tie: the model alone got all 28 figures right, and so did the model with the
    pack, at about six times the cost; on the two questions that give a deck's figures, the model alone also named the
-   deck's wrong ones. With the pack the figures came from the calculator, which gives the same exact answer for the same
-   inputs; the eval does not grade that, and the answers did not give the calculator's command or its report.
+   deck's wrong ones. With the pack every graded figure matched a calculator result, though four of the five answers
+   also showed some working of their own while saying their figures came from the calculator. The calculator gives the
+   same exact answer for the same inputs; the eval does not grade that, and the answers did not give the calculator's
+   command or its report.
 3. **A review attacks, then refutes.** In every review (each skill but `equity-calculator`, the four that check figures
    on the calculator, `vc-deal-math`, `vc-cap-table-check`, `vc-dilution-scenarios` and `vc-term-sheet-compare`, and
    the four that plan or draft: `vc-raise-plan`,

@@ -738,10 +738,12 @@ def test_the_company_av_run_is_recorded_as_partial_for_the_founders_part_it_work
     text, _, _ = _eval("av")
     recorded = _unwrapped(text.split(_RECORDED_HEADING, 1)[1]).strip()
 
-    assert recorded.startswith("Recorded with Claude Code 2.1.337 on 2026-12-06")
+    assert recorded.startswith("Recorded with Claude Code 2.1.337 on 2026-12-06, with plugin 0.3.15 loaded")
     assert "**Partial: one clause missed.**" in recorded
-    # Two more clauses are met only in part when read strictly; the recording says so, as the Company RA one does.
+    # Two more clauses are met only in part when read strictly; the recording says so, as the Company RA one does,
+    # and says why the verdict takes the lenient reading.
     assert "Read strictly, two more clauses would be met only in part, which would make the run a Fail" in recorded
+    assert "The verdict takes the lenient reading, as Company RA's `vc-raise-plan` record does" in recorded
     assert "The founder columns are my own multiplication" in recorded
     assert "launched the four lens subagents in one message" in recorded
     assert "The eval has not been run again." in recorded
