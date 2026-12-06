@@ -33,9 +33,9 @@ _SKILL = _ROOT / "skills" / "vc-term-sheet-review" / "SKILL.md"
 _TEXT = _SKILL.read_text(encoding="utf-8")
 _POSITIONING = (_ROOT / "skills" / "vc-positioning" / "SKILL.md").read_text(encoding="utf-8")
 _EVALS = sorted((_ROOT / "evals" / "vc-term-sheet-review").glob("*.md"))
-_EVAL_COUNT = 5
-# The repository gives each made-up company its own letter; this skill's evals use AQ to AU.
-_EVAL_LETTERS = ("aq", "ar", "as", "at", "au")
+_EVAL_COUNT = 6
+# The repository gives each made-up company its own letter; this skill's evals use AQ to AV.
+_EVAL_LETTERS = ("aq", "ar", "as", "at", "au", "av")
 _NO_CALL = "## Expected tool call\n\nNone: no `equity_deal_check` or `equity_waterfall` call."
 _CALL_EVALS = [path for path in _EVALS if _NO_CALL not in path.read_text(encoding="utf-8")]
 _NO_CALL_EVALS = [path for path in _EVALS if path not in _CALL_EVALS]
@@ -367,6 +367,8 @@ def test_the_waterfall_rules_name_no_computed_exit() -> None:
         _NOT_RUN,
         _NOT_SPLIT,
         "`preference_multiple` 1 and `participation` `none`",
+        # The tool refuses a cap on a class that does not participate, so a capped class's baseline drops it.
+        "`cap_multiple` left out (the tool takes a cap only with `capped`)",
         "The unissued pool takes nothing",
         "Never add or subtract shares yourself",
         "Run no other what-if unless the founder asks",
@@ -669,3 +671,57 @@ def test_one_eval_runs_no_waterfall_without_whole_shares() -> None:
     assert "fully diluted shares leave the SAFEs out" in answer
     assert "never subtracts the SAFE shares itself" in answer
     assert "55.4167%" in answer
+
+
+def test_one_eval_caps_participation_and_counts_granted_options_as_exercised() -> None:
+    """Capped participation, a pool topped up out of the pre-money over granted options, and a low exit."""
+    text, prompt, answer = _eval("av")
+    calls = _calls(text)
+    (deal,) = (inputs for tool, inputs, _ in calls if tool == "equity_deal_check")
+    ((pool, pool_excerpt),) = ((inputs, excerpt) for tool, inputs, excerpt in calls if tool == "equity_pool")
+    waterfalls = [inputs for tool, inputs, _ in calls if tool == "equity_waterfall"]
+    (existing,) = (line for line in pool_excerpt if line.strip().startswith("Shares: existing holders"))
+    (investor,) = (line for line in pool_excerpt if line.strip().startswith("Shares: investor"))
+    (header,) = (line for line in pool_excerpt if line.strip().startswith("Line"))
+    baseline = {"preference_multiple": "1", "participation": "none"}
+
+    # The deal's pool timing is the table the counts come from, and the report marks that table as the deal.
+    assert pool["pool_timing"] == deal.get("pool_timing", "pre_money") == "pre_money"
+    assert "Pool in pre-money (this deal)" in header
+    assert len(calls) == 12 and len(waterfalls) == 10
+    existing_holders = int(existing.split()[3].replace(",", ""))
+    deal_investor_shares = int(investor.split()[2].replace(",", ""))
+    # The founder counts the granted options as exercised and there is no earlier preferred class, so the
+    # existing_holders row is the common that takes part; the founders' own shares alone are not.
+    assert "count the granted options as exercised in a sale" in prompt
+    for sheet, base in zip(waterfalls[::2], waterfalls[1::2], strict=True):
+        assert sheet["exit_amount"] == base["exit_amount"]
+        assert sheet["common_shares"] == base["common_shares"] == existing_holders != deal["holder_shares"]
+        (sheet_class,) = sheet["classes"]
+        (base_class,) = base["classes"]
+        assert sheet_class["shares"] == base_class["shares"] == deal_investor_shares
+        assert sheet_class["invested"] == deal["investment"]
+        assert (sheet_class["participation"], sheet_class["cap_multiple"]) == ("capped", "3")
+        # The tool refuses a cap on a class that does not participate, so the baseline leaves the cap out.
+        assert {key: base_class[key] for key in baseline} == baseline and "cap_multiple" not in base_class
+        # Every other input of the baseline run is the sheet's own.
+        sheet_rest = {key: value for key, value in sheet_class.items() if key not in ("participation", "cap_multiple")}
+        assert sheet_rest == {key: value for key, value in base_class.items() if key != "participation"}
+        with pytest.raises(ValidationError, match="cap_multiple goes with participation capped only"):
+            _INPUT_MODELS["waterfall"].model_validate({**base, "classes": [{**base_class, "cap_multiple": "3"}]})
+    # The exits are the amount raised, the post-money and the founder's three, never one worked out.
+    exits = [waterfall["exit_amount"] for waterfall in waterfalls[::2]]
+    assert exits == ["8000000", "12000000", "32000000", "70000000", "120000000"]
+    assert "$12M" in prompt and "$70M" in prompt and "$120M" in prompt
+    # One exit stops the class at its cap and a higher one converts it, so both sides of the cap are run.
+    results = [compute(_INPUT_MODELS["waterfall"].model_validate(sheet)).model_dump() for sheet in waterfalls[::2]]
+    assert [row["capped"] for row in (result["rows"][0] for result in results)] == [False, False, False, True, False]
+    assert results[-1]["rows"][0]["converts"] is True
+    assert "the calculator gives 50.0000%" in answer and "It heads the list, ahead of the tiers, with no tier" in answer
+    assert f'"{_NOT_SPLIT}"' in answer and "No founders' part of common is worked out" in answer
+    assert _NOT_MODELLED_STRING in answer and "no term is marked Missing" in answer
+    # Step 5 quotes every not-modelled term the sheet has, anti-dilution as well as pay-to-play.
+    assert "Anti-dilution and pay-to-play are quoted with" in answer
+    # The sheet states a pre-money only, so the post-money it is set beside is the round's, from the tool.
+    assert "not the $32,000,000.00 the round gives" in answer and "the sheet's $32M" not in answer
+    assert "No exit value is worked out" in answer and "one refute subagent per" in answer

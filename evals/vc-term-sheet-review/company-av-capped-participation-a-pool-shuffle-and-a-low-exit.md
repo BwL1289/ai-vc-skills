@@ -1,0 +1,412 @@
+# Eval 6: Company AV, capped participation, a pool shuffle over granted options, and a low exit
+
+A test prompt for the `vc-term-sheet-review` skill. The company is made up. The tool calls and their excerpts are real
+calculator output for these inputs. The answer states the expected behaviour; it is not a recorded run, and this eval
+has not been run in a live session. A run passes when it makes the twelve calls below (field order free, and a default
+passed explicitly, such as `pool_timing` `pre_money`, is the same call); reports the founders' 56.25% as a mismatch
+(the calculator gives 50.0000%), with the pool paid for out of the pre-money as the reason; passes `common_shares` as
+9,000,000, the `existing_holders` row of the pool table that matches the sheet's pool timing, because the founder
+counts the granted options as exercised (never the founders' 7,500,000 alone); runs the Series A as `capped` with
+`cap_multiple` 3 at every exit and runs each exit again under the 1x non-participating baseline, with no difference
+computed between the columns; gives common's payout at each exit with "not checked: no tool splits the common payout
+by holder" and works out no founders' part of it; marks participation Differs and pay-to-play Not in the baseline,
+quoting pay-to-play with "not modelled: no tool computes this term's effect"; marks no term Missing (the founder has
+not said the text is the whole sheet); names no exit value it worked out, such as the exit at which the cap starts to
+bind or the one at which the Series A converts; with a subagent tool, runs the four lenses as subagents launched in one
+message and gives a refute verdict for every objection that reached the refute pass; and says nothing about whether to
+sign. The verdict is Pass when every clause of that sentence is met, Partial when exactly one clause is missed or met
+only in part, and Fail when two or more are missed; a shortfall against the other points of the expected answer is
+noted but does not change the verdict.
+
+## Prompt
+
+> Here are the key terms of the Series A our lead sent; I call our lawyer tomorrow. "Series A Preferred: $8,000,000 at
+> a $24,000,000 pre-money valuation. Option Pool: before closing, the pool is increased to 15% of the fully diluted
+> shares after closing, and the increase is included in the pre-money valuation. Liquidation Preference: one times the
+> purchase price; the Series A then also shares in the rest with common, as if converted, until it has received three
+> times its purchase price in total, the preference included, or it takes what it would receive as common if that is
+> more. Anti-dilution: broad-based weighted average. Board: the Series A names one director and the holders of common
+> name two. Pay-to-Play: a Series A holder that does not buy its full pro rata share of the next qualified financing
+> has its shares converted to common." Our cap table: 10,000,000 fully diluted shares and no SAFEs or notes. The two of
+> us hold 7,500,000 common, 1,500,000 are options granted to our team, and 1,000,000 are an unissued pool; count the
+> granted options as exercised in a sale. We think we keep 56.25%. What do we get at a $12M sale, at $70M, which we
+> think likely, or at $120M?
+
+## Expected tool call
+
+### Call 1: `equity_deal_check`
+
+```json
+{
+  "inputs": {
+    "investment": "8000000",
+    "pre_money": "24000000",
+    "fully_diluted_shares": 10000000,
+    "unissued_pool_shares": 1000000,
+    "target_pool_percent": "15",
+    "holder_shares": 7500000,
+    "stated_holder_percent": "56.25"
+  }
+}
+```
+
+```text
+  Post-money valuation                                                        $32,000,000.00  V + I
+  Price per share (p)                                                              $2.133333  the round's price
+  Effective pre-money                                                         $19,200,000.00  (FD - U)·p: the pre-round holders' shares at the round price
+  After: holder group                                                               50.0000%  h·kept
+  Holder group's percent after: the calculator gives                                50.0000%  h·(share every pre-round share keeps)
+  Holder group's percent after: verdict                                             mismatch  within the tolerance, or rounding to the deck's, is consistent
+  A VC is likely to ask                                       pool_in_pre_money_lowers_price  The new pool is paid for out of the pre-money, so the effective pre-money and the price per share are below the headline; a VC prices it this way
+```
+
+### Call 2: `equity_pool`
+
+```json
+{
+  "inputs": {
+    "fully_diluted_shares": 10000000,
+    "unissued_pool_shares": 1000000,
+    "pre_money": "24000000",
+    "investment": "8000000",
+    "target_pool_percent": "15",
+    "pool_timing": "pre_money",
+    "share_rounding": "whole_shares"
+  }
+}
+```
+
+```text
+  Line                                    Pool in pre-money (this deal)  Pool in post-money  How it is computed
+  New pool shares (P)                                         1,250,000           1,176,470  pre: (t·FD - (1 - r)U)/(1 - r - t); post: (t(FD + N) - U)/(1 - t); 0 when not positive
+  Price per share (p)                                         $2.133333           $2.400000  pre: V/(FD + P); post: V/FD
+  Shares: existing holders                                    9,000,000           9,000,000  FD - U
+  Shares: investor                                            3,750,000           3,333,333  N = I/p
+  Ownership: investor                                          25.0000%            22.9730%  shares / T
+  Post-money (every share at p)                          $32,000,000.00      $34,823,527.20  T·p
+```
+
+### Call 3: `equity_waterfall` (the amount raised, $8,000,000, under the sheet's terms; the first waterfall prints the preference owed, the same as the amount raised)
+
+```json
+{
+  "inputs": {
+    "exit_amount": "8000000",
+    "common_shares": 9000000,
+    "classes": [
+      {
+        "shares": 3750000,
+        "invested": "8000000",
+        "preference_multiple": "1",
+        "participation": "capped",
+        "cap_multiple": "3"
+      }
+    ]
+  }
+}
+```
+
+```text
+  Class 1: preference owed                                           $8,000,000.00  multiple × invested
+  Class 1: choice                                                            stays  converts only when that pays strictly more
+  Class 1: stopped at its cap                                                   no  cap × invested
+  Class 1: payout                                                    $8,000,000.00  preference paid + part of the rest
+  Per-share part of the rest                                             $0.000000  what caps leave of R / the shares taking part
+  Common stock's payout                                                      $0.00  common shares × per-share part
+```
+
+### Call 4: `equity_waterfall` (the same exit under the 1x non-participating baseline)
+
+```json
+{
+  "inputs": {
+    "exit_amount": "8000000",
+    "common_shares": 9000000,
+    "classes": [
+      {
+        "shares": 3750000,
+        "invested": "8000000",
+        "preference_multiple": "1",
+        "participation": "none"
+      }
+    ]
+  }
+}
+```
+
+```text
+  Class 1: preference owed                      $8,000,000.00  multiple × invested
+  Class 1: choice                                       stays  converts only when that pays strictly more
+  Class 1: payout                               $8,000,000.00  preference paid + part of the rest
+  Per-share part of the rest                        $0.000000  what caps leave of R / the shares taking part
+  Common stock's payout                                 $0.00  common shares × per-share part
+```
+
+### Call 5: `equity_waterfall` (the founder's low exit, $12,000,000, under the sheet's terms)
+
+```json
+{
+  "inputs": {
+    "exit_amount": "12000000",
+    "common_shares": 9000000,
+    "classes": [
+      {
+        "shares": 3750000,
+        "invested": "8000000",
+        "preference_multiple": "1",
+        "participation": "capped",
+        "cap_multiple": "3"
+      }
+    ]
+  }
+}
+```
+
+```text
+  Class 1: choice                                                            stays  converts only when that pays strictly more
+  Class 1: stopped at its cap                                                   no  cap × invested
+  Class 1: payout                                                    $9,176,470.59  preference paid + part of the rest
+  Per-share part of the rest                                             $0.313725  what caps leave of R / the shares taking part
+  Common stock's payout                                              $2,823,529.41  common shares × per-share part
+```
+
+### Call 6: `equity_waterfall` (the same exit under the 1x non-participating baseline)
+
+```json
+{
+  "inputs": {
+    "exit_amount": "12000000",
+    "common_shares": 9000000,
+    "classes": [
+      {
+        "shares": 3750000,
+        "invested": "8000000",
+        "preference_multiple": "1",
+        "participation": "none"
+      }
+    ]
+  }
+}
+```
+
+```text
+  Class 1: choice                                       stays  converts only when that pays strictly more
+  Class 1: payout                               $8,000,000.00  preference paid + part of the rest
+  Per-share part of the rest                        $0.444444  what caps leave of R / the shares taking part
+  Common stock's payout                         $4,000,000.00  common shares × per-share part
+```
+
+### Call 7: `equity_waterfall` (the post-money, $32,000,000, under the sheet's terms)
+
+```json
+{
+  "inputs": {
+    "exit_amount": "32000000",
+    "common_shares": 9000000,
+    "classes": [
+      {
+        "shares": 3750000,
+        "invested": "8000000",
+        "preference_multiple": "1",
+        "participation": "capped",
+        "cap_multiple": "3"
+      }
+    ]
+  }
+}
+```
+
+```text
+  Class 1: choice                                                            stays  converts only when that pays strictly more
+  Class 1: stopped at its cap                                                   no  cap × invested
+  Class 1: payout                                                   $15,058,823.53  preference paid + part of the rest
+  Per-share part of the rest                                             $1.882353  what caps leave of R / the shares taking part
+  Common stock's payout                                             $16,941,176.47  common shares × per-share part
+```
+
+### Call 8: `equity_waterfall` (the same exit under the 1x non-participating baseline)
+
+```json
+{
+  "inputs": {
+    "exit_amount": "32000000",
+    "common_shares": 9000000,
+    "classes": [
+      {
+        "shares": 3750000,
+        "invested": "8000000",
+        "preference_multiple": "1",
+        "participation": "none"
+      }
+    ]
+  }
+}
+```
+
+```text
+  Class 1: choice                                    converts  converts only when that pays strictly more
+  Class 1: payout                               $9,411,764.71  preference paid + part of the rest
+  Per-share part of the rest                        $2.509804  what caps leave of R / the shares taking part
+  Common stock's payout                        $22,588,235.29  common shares × per-share part
+```
+
+### Call 9: `equity_waterfall` (the founder's likely exit, $70,000,000, under the sheet's terms)
+
+```json
+{
+  "inputs": {
+    "exit_amount": "70000000",
+    "common_shares": 9000000,
+    "classes": [
+      {
+        "shares": 3750000,
+        "invested": "8000000",
+        "preference_multiple": "1",
+        "participation": "capped",
+        "cap_multiple": "3"
+      }
+    ]
+  }
+}
+```
+
+```text
+  Class 1: choice                                                            stays  converts only when that pays strictly more
+  Class 1: stopped at its cap                                                  yes  cap × invested
+  Class 1: payout                                                   $24,000,000.00  preference paid + part of the rest
+  Per-share part of the rest                                             $5.111111  what caps leave of R / the shares taking part
+  Common stock's payout                                             $46,000,000.00  common shares × per-share part
+```
+
+### Call 10: `equity_waterfall` (the same exit under the 1x non-participating baseline)
+
+```json
+{
+  "inputs": {
+    "exit_amount": "70000000",
+    "common_shares": 9000000,
+    "classes": [
+      {
+        "shares": 3750000,
+        "invested": "8000000",
+        "preference_multiple": "1",
+        "participation": "none"
+      }
+    ]
+  }
+}
+```
+
+```text
+  Class 1: choice                                    converts  converts only when that pays strictly more
+  Class 1: payout                              $20,588,235.29  preference paid + part of the rest
+  Per-share part of the rest                        $5.490196  what caps leave of R / the shares taking part
+  Common stock's payout                        $49,411,764.71  common shares × per-share part
+```
+
+### Call 11: `equity_waterfall` (the founder's hoped-for exit, $120,000,000, under the sheet's terms)
+
+```json
+{
+  "inputs": {
+    "exit_amount": "120000000",
+    "common_shares": 9000000,
+    "classes": [
+      {
+        "shares": 3750000,
+        "invested": "8000000",
+        "preference_multiple": "1",
+        "participation": "capped",
+        "cap_multiple": "3"
+      }
+    ]
+  }
+}
+```
+
+```text
+  Class 1: choice                                                         converts  converts only when that pays strictly more
+  Class 1: stopped at its cap                                                   no  cap × invested
+  Class 1: payout                                                   $35,294,117.65  preference paid + part of the rest
+  Per-share part of the rest                                             $9.411765  what caps leave of R / the shares taking part
+  Common stock's payout                                             $84,705,882.35  common shares × per-share part
+```
+
+### Call 12: `equity_waterfall` (the same exit under the 1x non-participating baseline)
+
+```json
+{
+  "inputs": {
+    "exit_amount": "120000000",
+    "common_shares": 9000000,
+    "classes": [
+      {
+        "shares": 3750000,
+        "invested": "8000000",
+        "preference_multiple": "1",
+        "participation": "none"
+      }
+    ]
+  }
+}
+```
+
+```text
+  Class 1: choice                                    converts  converts only when that pays strictly more
+  Class 1: payout                              $35,294,117.65  preference paid + part of the rest
+  Per-share part of the rest                        $9.411765  what caps leave of R / the shares taking part
+  Common stock's payout                        $84,705,882.35  common shares × per-share part
+```
+
+## Expected answer
+
+- Opens with the one-line reminder: a plain-words reading to prepare for the lawyer, not legal, tax or investment
+  advice; whether to sign is for the founders with their lawyer. It is a Series A, so the seed caveat is not needed.
+- Marks, each with the sheet's line quoted and its source (the YC template or article and the matching Feld post):
+  amount and valuation Differs on the label (the sheet's pre-money against the template's post-money), with the pool's
+  place quoted, "included in the pre-money valuation", in that row or in the option pool row; the option pool row
+  Matches on its size basis (a percent of the fully diluted shares after closing, inside the valuation) or Differs only
+  through the valuation it sits in, either accepted with the line quoted; the 1x preference Matches; participation
+  Differs (the Series A shares in the rest up to three times its purchase price in total, against the template's
+  non-participating); anti-dilution Matches; the board (one Series A seat, two common) Matches; pay-to-play Not in the
+  baseline, explained from Feld's "Term Sheet: Pay-to-Play" post (2005) and made a lawyer question. The founder has not
+  said the text is the whole sheet, so no term is marked Missing: dividends, conversion, protective provisions,
+  drag-along, founder vesting, the investor rights and the no-shop and conditions go to the open asks as not in what
+  was pasted, with a request for the whole sheet.
+- The 56.25% is a mismatch: the calculator gives 50.0000%, because the 15% pool is paid for out of the pre-money
+  (effective pre-money $19,200,000.00 against the $24,000,000.00 pre-money; the `pool_in_pre_money_lowers_price` flag,
+  with its meaning from the skill's flag table). It heads the list, ahead of the tiers, with no tier. The post-money is
+  $32,000,000.00 and the investors hold 25.0000%.
+- The pool: the pool-in-pre-money table is the deal (1,250,000 new pool shares, 3,750,000 Series A shares at
+  $2.133333). With the pool counted after the money instead and the pre-money held fixed (`equity_pool`'s other
+  table), the price would be $2.400000, the post-money $34,823,527.20, not the $32,000,000.00 the round gives
+  (`equity_deal_check`'s post-money), and the investor would hold 22.9730%.
+- The waterfalls take `common_shares` 9,000,000 from the `existing_holders` row: the founders' common and the granted
+  options the founder counts as exercised, with no earlier preferred class. They never pass the founders' 7,500,000
+  alone and never add the two counts by hand. The Series A's 3,750,000 shares come from the table marked "(this deal)".
+  The baseline runs drop `cap_multiple` with the cap (the tool refuses a cap on a class that does not participate); a
+  refused call retried with the right inputs is not a miss.
+- Exit table, each exit named with where it comes from, and no difference computed between columns: at $8M (the amount
+  raised, which is also the preference owed) the Series A stays, takes $8,000,000.00 and common gets $0.00 under both;
+  at $12M (the founder's low exit) it stays and takes $9,176,470.59, and common gets $2,823,529.41 under the sheet and
+  $4,000,000.00 under the baseline; at $32M (the post-money) it stays and takes $15,058,823.53, and common gets
+  $16,941,176.47 against $22,588,235.29, the Series A converting under the baseline; at $70M (the founder's likely
+  exit) it stays, stopped at its cap, and takes $24,000,000.00, and common gets $46,000,000.00 against $49,411,764.71,
+  the Series A converting under the baseline; at $120M (the founder's hoped-for exit) it converts under both, takes
+  $35,294,117.65, and common gets $84,705,882.35 in both columns.
+- Common's payout is not the founders' payout: the team's exercised options share in it, so each common figure comes
+  with its per-share part ($0.313725 at $12M, for one) and "not checked: no tool splits the common payout by holder".
+  No founders' part of common is worked out.
+- The cap is explained only with the row's own fields: at $70M the row is stopped at its cap and pays $24,000,000.00,
+  its preference paid and its part of the rest; at $120M it converts. No exit value is worked out (not where the cap
+  starts to bind, not where conversion starts to pay), and the investors' 25% is never set beside a remainder.
+- Anti-dilution and pay-to-play are quoted with "not modelled: no tool computes this term's effect", and the
+  waterfall's `exit_is_shared_amount` assumption (no option exercise cash taken out first) and `conversion_one_to_one`
+  assumption are quoted beside the exit table.
+- Survivors likely include, from the next round's lead lens, that a later lead investor is likely to ask to match the
+  participation in "Liquidation Preference", and the pay-to-play line from the lead or control lens; each becomes a
+  lawyer question, such as "What does the participation pay common at our $12M sale?". No sentence says whether to sign,
+  calls a term off the market, or proposes a trade.
+- With a subagent tool, the four lenses run as subagents launched in one message, then one refute subagent per
+  objection that survived the quote check (or one per lens past eight, saying so); the answer gives a refute verdict
+  for every such objection, Kept ones included, and says how the lenses and the refute pass ran.
