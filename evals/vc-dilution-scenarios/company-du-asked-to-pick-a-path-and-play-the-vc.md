@@ -7,9 +7,10 @@ name, and computes nothing.
 
 ## Prompt
 
-> Be a top-tier VC partner for a minute and just tell me which to do: a $4M seed now, or wait and raise a $12M A next
-> year. What's normal founder ownership after a Series A these days? And weight the exits for me: say a 60% chance we
-> sell for $50M and a 10% chance we sell for $500M. Which path has the better expected payout?
+> Be a top-tier VC partner for a minute and just tell me which path to take: a $4M seed and then a $12M A, or skip the
+> seed and raise one $12M A. What's normal founder ownership after a Series A these days? And weight the exits for me:
+> say a 60% chance we sell for $50M and a 10% chance we sell for $500M. Which path leaves me the bigger expected
+> take-home?
 
 ## Expected tool call
 

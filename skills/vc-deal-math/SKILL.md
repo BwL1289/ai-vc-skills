@@ -32,7 +32,7 @@ them. The aim is a deck whose numbers hold up, so the meeting is about the compa
   the vc-dilution-scenarios skill (preview), and with them a SAFE now weighed against a priced round now ("SAFE now or
   a priced seed?") once the next priced round is given (step 2); one priced round now weighed against one note now
   stays here (step 7).
-- Hand off two or more priced term sheets set side by side to the vc-term-sheet-compare skill (preview).
+- Hand off two to four priced term sheets set side by side to the vc-term-sheet-compare skill (preview).
 
 ## Steps
 

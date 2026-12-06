@@ -421,7 +421,7 @@ The formulas, their sources, every flag and a worked example per scenario are in
       the questions for their own lawyer (preview)
 - [ ] `vc-dilution-scenarios`: founders set up to four funding paths side by side on the calculator: their ownership
       after each round and their take-home at each exit (preview)
-- [ ] `vc-term-sheet-compare`: founders set up to four priced term sheets side by side on the calculator, never
+- [ ] `vc-term-sheet-compare`: founders set two to four priced term sheets side by side on the calculator, never
       ranked, with the control terms quoted and the questions for their own lawyer (preview)
 - [ ] `vc-retention-cohorts`: founders work retention by customer cohort and where the curve flattens, with the deck's
       retention claims checked (planned)

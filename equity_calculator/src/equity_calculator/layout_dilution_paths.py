@@ -40,6 +40,8 @@ _SUMMARY = "Summary"
 _DIFFERENCE = "path - path 1"
 _DIFFERENCE_HOW = "path - path 1 of the exact values, rounded once"
 _NOT_GIVEN_TIMING = "pre_money (not given: read as pre_money)"
+# A round that makes no pool has no timing to give, so it is never marked as read as pre_money.
+_NO_POOL = "no pool"
 # In the code's form, as the assumption row gives it: "read as as common" read like a typo.
 _NOT_GIVEN_POOL_AT_EXIT = "not given: read as as_common"
 _KIND_NAMES = {"safe": "SAFE", "note": "note"}
@@ -284,7 +286,9 @@ def _round_line(
 
 
 def _timing_text(item: PathRoundResult) -> str:
-    return item.pool_timing if item.pool_timing_given else _NOT_GIVEN_TIMING
+    if item.pool_timing_given:
+        return item.pool_timing
+    return _NO_POOL if item.pool_percent.exact == 0 else _NOT_GIVEN_TIMING
 
 
 def _months_text(item: PathRoundResult) -> Cell:
@@ -392,11 +396,18 @@ def _round_lines(result: DilutionPathsResult, number: int) -> list[Line]:
             number,
             "pool_definition",
             "pool percent measures",
-            lambda item: "no pool" if item.pool_definition is None else item.pool_definition,
+            lambda item: _NO_POOL if item.pool_definition is None else item.pool_definition,
             "new_pool_share: the new pool's share after the round; unissued_pool_target: the whole unissued pool's "
             "share after the round",
         ),
-        _round_line(paths, number, "pool_timing", "pool counted in the", _timing_text, "as given, else pre_money"),
+        _round_line(
+            paths,
+            number,
+            "pool_timing",
+            "pool counted in the",
+            _timing_text,
+            "as given, else pre_money; no pool when the pool percent is 0",
+        ),
         _round_line(paths, number, "grants", "pool granted to the team before it", grants, "moved from the pool"),
         _round_line(
             paths,

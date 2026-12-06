@@ -25,7 +25,7 @@ from equity_calculator.assumptions_round import YC_GUIDE_SOURCE, round_assumptio
 from equity_calculator.assumptions_waterfall import waterfall_assumptions
 from equity_calculator.holder_groups import RoundShape
 from equity_calculator.schemas.equity_common import EquityAssumption
-from equity_calculator.schemas.equity_dilution_paths import NOT_COMPUTED_TEXT, DilutionPathsInput, PathStatus
+from equity_calculator.schemas.equity_dilution_paths import NOT_COMPUTED_TEXT, DilutionPathsInput, PathRound, PathStatus
 from equity_calculator.schemas.equity_round import NoteTerms, SafeTerms
 
 if TYPE_CHECKING:  # dilution_paths imports this module; the waterfall protocol is read for type checks only
@@ -38,6 +38,8 @@ _REWORDED_ROUND_ROWS = frozenset({"pool_timing", "money_split", "note_interest"}
 _FIRST = 1
 _COMPUTED: frozenset[PathStatus] = frozenset({"worked", "no_raise"})
 _NOT_GIVEN_TIMING = "pre_money (not given: read as pre_money)"
+# A round that makes no pool has no timing to give, so it is never marked as read as pre_money.
+_NO_POOL = "no pool"
 _NOT_GIVEN_POOL_AT_EXIT = "not given: read as as_common"
 # YC's Post-Money Safe User Guide on a post-money valuation, as ``assumptions_deal_check`` quotes it.
 _POST_MONEY_QUOTE = (
@@ -75,10 +77,17 @@ def _round_rows(inputs: DilutionPathsInput) -> list[EquityAssumption]:
     return [row for row in round_assumptions(shape) if row.key not in _REWORDED_ROUND_ROWS]
 
 
+def _round_timing(terms: PathRound) -> str:
+    """A round's pool timing as given; else no pool when it makes none, or pre_money marked not given."""
+    if terms.pool_timing is not None:
+        return terms.pool_timing
+    return _NO_POOL if terms.pool_percent == 0 else _NOT_GIVEN_TIMING
+
+
 def _timing_setting(inputs: DilutionPathsInput) -> str:
-    """Each round's pool timing, as given or read as pre_money and marked not given."""
+    """Each round's pool timing, as given, no pool, or read as pre_money and marked not given."""
     parts = [
-        f"path {number} round {index} {_NOT_GIVEN_TIMING if terms.pool_timing is None else terms.pool_timing}"
+        f"path {number} round {index} {_round_timing(terms)}"
         for number, path in enumerate(inputs.paths, start=_FIRST)
         for index, terms in enumerate(path.rounds, start=_FIRST)
     ]
@@ -139,8 +148,9 @@ def _pool_rows(inputs: DilutionPathsInput) -> list[EquityAssumption]:
             "pool_timing",
             _timing_setting(inputs),
             "pre_money: a round's new pool is made inside its pre-money valuation; post_money: it is topped up after "
-            "the round, diluting that round's investors too. A round that does not give its timing is read as "
-            'pre_money, the round scenario\'s default, and its setting here says "not given: read as pre_money".',
+            "the round, diluting that round's investors too. A round with a pool that does not give its timing is "
+            "read as pre_money, the round scenario's default, and its setting here says \"not given: read as "
+            'pre_money"; a round with no pool (pool_percent 0) has no timing to give, and its setting says "no pool".',
             UNVERIFIED,
         )
     ]

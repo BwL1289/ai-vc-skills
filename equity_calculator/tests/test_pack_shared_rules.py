@@ -773,6 +773,55 @@ def test_both_skills_hand_a_priced_round_weighed_against_a_note_to_the_deal_math
     assert f"Quote each assumption {assumptions}." in calculator_text
 
 
+def _description(name: str) -> str:
+    match = re.search(r"^description: (.*)$", (_SKILLS / name / "SKILL.md").read_text(encoding="utf-8"), re.M)
+    assert match is not None, name
+    return match.group(1)
+
+
+def test_the_paths_and_round_sizing_descriptions_each_send_the_other_s_question_on() -> None:
+    """ "Should we raise a $3M seed now, or wait and go straight to a $12M A next year?" matched both descriptions: the
+    paths skill listed "should we raise a seed or go straight to an A" and round sizing "raise now or wait", and only
+    their bodies sent each question on. Live runs that loaded the wrong skill have ignored exactly that kind of body
+    hand-off, so each description now names the other's question: runway and raise now or wait go to round sizing,
+    ownership and take-home across funding paths to each exit go to the paths skill."""
+    paths, sizing = _description("vc-dilution-scenarios"), _description("vc-round-sizing")
+
+    assert "Runway and raise now or wait go to vc-round-sizing." in paths
+    assert "go straight to an A" not in paths
+    assert "seed then A or one bigger round, what do I own and take home at each exit" in paths
+    assert "Ownership and take-home across funding paths to each exit go to vc-dilution-scenarios." in sizing
+    assert "raise now or wait" in sizing
+
+
+def test_every_skill_that_reads_a_term_sheet_sends_two_to_four_to_the_comparison_in_its_description() -> None:
+    """The comparison's description sent one sheet to the review, but the review's and the pool plan's sent nothing
+    back, so "review these two term sheets" could load either of them; both now name the comparison."""
+    assert "Two to four sheets side by side go to vc-term-sheet-compare." in _description("vc-term-sheet-review")
+    assert "two to four side by side to vc-term-sheet-compare" in _description("vc-option-pool-plan")
+    assert "One sheet in depth goes to vc-term-sheet-review." in _description("vc-term-sheet-compare")
+
+
+def test_every_hand_off_to_the_term_sheet_comparison_says_two_to_four_sheets() -> None:
+    """The comparison takes two to four sheets and its tool refuses a fifth: hand-offs that said "two or more" did
+    not say so."""
+    sentences = [
+        (path.parent.name, sentence)
+        for path in sorted(_SKILLS.glob("*/SKILL.md"))
+        if path.parent.name != "vc-term-sheet-compare"
+        for sentence in re.split(r"(?<=[.;])\s", _unwrapped(path.parent.name))
+        if "to the vc-term-sheet-compare skill" in sentence
+        or "the vc-term-sheet-compare skill (preview)" in sentence
+        or "to vc-term-sheet-compare" in sentence
+    ]
+
+    assert len(sentences) >= 6
+    for name, sentence in sentences:
+        assert "two to four" in sentence.lower(), (name, sentence)
+    readme = (_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "`vc-term-sheet-compare`: founders set two to four priced term sheets side by side" in readme
+
+
 def _instrument_flag_meanings(name: str) -> str:
     """The meanings of ``instrument_compare``'s flag codes as ``name`` gives them, its line breaks taken out: from the
     instruction to relay them to the end of their paragraph."""

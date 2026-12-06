@@ -44,10 +44,11 @@ _DESCRIPTION_LIMIT = 1024
 _LINE_LIMIT = 500
 # Every trigger compares paths. A one-scenario trigger ("what do I take home if we sell for $50M", asked of one term
 # sheet) would load this skill and its asks for named paths, where the calculator skill or vc-term-sheet-review
-# answers it, so none is a trigger and the description says where those go.
+# answers it, so none is a trigger and the description says where those go. "Should we raise a seed or go straight to
+# an A" read as raise now or wait, vc-round-sizing's question, so the seed-or-A trigger asks about ownership and exits.
 _TRIGGERS = (
     "compare our funding paths",
-    "should we raise a seed or go straight to an A",
+    "seed then A or one bigger round, what do I own and take home at each exit",
     "what would I own after each round on each path",
     "how much dilution does each path cost us",
     "compare what I take home at a $50M sale across our paths",
@@ -57,6 +58,7 @@ _ONE_SCENARIO_TRIGGERS = (
     "how much dilution will we take",
     "what do I take home if we sell for $50M",
     "which kind of company am I building",
+    "should we raise a seed or go straight to an A",
 )
 _HANDOFF_SKILLS = (
     "vc-round-sizing",
@@ -237,9 +239,11 @@ def test_the_inputs_never_assume_a_term_and_supply_no_figure() -> None:
     assert "never assumed" in inputs
     assert "only when the founder says the terms are standard" in inputs
     assert (
-        "A round that leaves its timing out is read as pre-money, and one that leaves its grants out counts the whole "
-        "pool carried into it as unissued (`pool_grants_not_given`), and the result says so" in inputs
+        "A round with a pool that leaves its timing out is read as pre-money, and one that leaves its grants out "
+        "counts the whole pool carried into it as unissued (`pool_grants_not_given`), and the result says so" in inputs
     )
+    # A round with no pool has no timing to ask for: the founder is never asked where a pool that does not exist goes.
+    assert 'A round with no pool (`pool_percent` 0) has no timing to ask for, and the result says "no pool"' in inputs
     assert '"not computed: set at the next priced round"' in inputs and "never guess its conversion" in inputs
     assert "The exit values:** what the company might sell for, the founder's own figures" in inputs
     assert "Make no call until every input above is given" in inputs

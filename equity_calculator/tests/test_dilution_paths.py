@@ -415,11 +415,32 @@ def test_pool_timing_not_given_is_read_as_pre_money_and_said_so() -> None:
     assert first.founders_after.exact == Fraction(14, 25)
     assert first.pool_timing == "pre_money" and first.pool_timing_given is False
     assert timing.setting.startswith("path 1 round 1 pre_money (not given: read as pre_money)")
-    assert timing.setting.count("not given: read as pre_money") == 3
+    # Path 1's round 2 makes no pool, so it has no timing to give and is not marked as read as pre_money.
+    assert timing.setting.count("not given: read as pre_money") == 2
     timed = _paths({"rounds": [_round(pool_percent="10", pool_definition="new_pool_share", pool_timing="post_money")]})
     (only,) = timed.paths[0].rounds
     assert only.founders_after.exact == Fraction(72, 125)
     assert only.pool_timing_given is True
+
+
+def test_a_round_with_no_pool_says_no_pool_and_is_never_marked_as_timing_not_given() -> None:
+    """A round that makes no pool has no timing to give: the sheet and the pool_timing row say "no pool" there, so
+    nobody is asked where a pool that does not exist is counted. A round with a pool still says its timing was not
+    given, and a timing the founder gives is shown as given, pool or not."""
+    no_pool = _round()
+    pooled = _round(pool_percent="10", pool_definition="new_pool_share")
+    result = _paths({"name": "Seed", "rounds": [no_pool]}, {"name": "Seed with pool", "rounds": [pooled]})
+    (timing,) = (row for row in result.assumptions if row.key == "pool_timing")
+    lines = render_sheet(dilution_paths_sheet(result)).splitlines()
+    (line,) = (text for text in lines if "Round 1: pool counted in the" in text)
+
+    assert timing.setting == "path 1 round 1 no pool, path 2 round 1 pre_money (not given: read as pre_money)"
+    assert line.split("Round 1: pool counted in the", 1)[1].split()[:2] == ["no", "pool"]
+    assert line.count("not given: read as pre_money") == 1
+    assert '"no pool"' in timing.statement
+    given = _paths({"rounds": [_round(pool_timing="post_money")]})
+    (given_timing,) = (row for row in given.assumptions if row.key == "pool_timing")
+    assert given_timing.setting == "path 1 round 1 post_money"
 
 
 def test_pool_already_large_enough_is_none_without_an_unissued_target() -> None:

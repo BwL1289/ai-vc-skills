@@ -1,6 +1,6 @@
 ---
 name: vc-term-sheet-review
-description: Helps a founder understand a VC term sheet before the lawyer call. It explains each term in plain words, sets it beside a published standard-and-clean Series A term sheet, and marks it as matching that baseline, differing from it, or not covered by it, with the source. The economics run on the equity calculator, never by hand - the valuation and the option-pool shuffle with deal_check and pool, the founders' ownership after the round, and an exit waterfall at several exits, low ones included, beside a 1x non-participating baseline when the preference differs. An adversarial review reads the terms the way the next round's lead, an acquirer, the team and the board will, and a refute pass drops every objection the sheet itself answers. It ends with questions for the lawyer. Use when a founder says review my term sheet, what does this term mean, is this term sheet standard, what do I get at a low exit, or what is the liquidation preference doing. Never says whether to sign. Not legal, tax or investment advice.
+description: Helps a founder understand a VC term sheet before the lawyer call. It explains each term plainly, sets it beside a published standard-and-clean Series A term sheet, and marks it as matching, differing from or not covered by that baseline. The economics run on the equity calculator, never by hand - the valuation and the option-pool shuffle with deal_check and pool, the founders' ownership after the round, and a waterfall at several exits, low ones too, beside a 1x non-participating baseline when the preference differs. An adversarial review reads the terms as the next round's lead, an acquirer, the team and board will, and a refute pass drops each objection the sheet answers. It ends with questions for the lawyer. Use when a founder says review my term sheet, what does this term mean, is this term sheet standard, what do I get at a low exit, or what is the liquidation preference doing. Two to four sheets side by side go to vc-term-sheet-compare. Never says whether to sign. Not legal, tax or investment advice.
 ---
 
 # VC term sheet review
@@ -128,7 +128,7 @@ words, with the report and its date, when a founder asks whether a 1x non-partic
 
 ## Steps
 
-With two or more priced sheets, run the vc-term-sheet-compare skill (preview) first, which calls
+With two to four priced sheets, run the vc-term-sheet-compare skill (preview) first, which calls
 `equity_term_sheet_compare` once over all of them; this skill then reads the one sheet the founder picks, in depth.
 
 With a subagent tool (in Claude Code, the Agent or Task tool), step 6 spawns the four lens subagents in one message,

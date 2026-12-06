@@ -1,6 +1,6 @@
 ---
 name: vc-dilution-scenarios
-description: Helps a founder compare the funding paths they might take, with the equity calculator's dilution_paths tool. Up to four paths side by side from the founder's own cap table (seed then an A, one bigger round, a SAFE that converts at the A, a SAFE alone), each with the cash it raises, the founders' ownership after every priced round, and every holder's take-home at each exit through the liquidation-preference waterfall, which shows when preferences take a sale. A SAFE no priced round converts is not computed, set at the next priced round. Use when a founder says compare our funding paths, should we raise a seed or go straight to an A, what would I own after each round on each path, how much dilution does each path cost us, or compare what I take home at a $50M sale across our paths. Every figure comes from the calculator or the founder, and it never picks a path. One round or one exit on its own goes to the equity-calculator skill, one term sheet to vc-term-sheet-review. Not investment, legal or tax advice.
+description: Helps a founder compare their funding paths with the equity calculator's dilution_paths tool. Up to four side by side from the founder's own cap table (seed then an A, one bigger round, a SAFE converting at the A, a SAFE alone), each with the cash it raises, the founders' ownership after every priced round, and every holder's take-home at each exit, which shows when preferences take a sale. A SAFE no round converts is not computed, set at the next priced round. Use when a founder says compare our funding paths, seed then A or one bigger round, what do I own and take home at each exit, what would I own after each round on each path, how much dilution does each path cost us, or compare what I take home at a $50M sale across our paths. Every figure comes from the calculator or the founder; it never picks a path. Runway and raise now or wait go to vc-round-sizing. One round or one exit on its own goes to the equity-calculator skill, one term sheet to vc-term-sheet-review. Not investment, legal or tax advice.
 ---
 
 # VC dilution scenarios
@@ -16,8 +16,9 @@ founder answer is which kind of company they are building; it never says which p
 
 ## When to use it
 
-- "Compare our funding paths." "Should we raise a seed or go straight to an A?" "What would I own after each round on
-  each path?" "How much dilution does each path cost us?" "Compare what I take home at a $50M sale across our paths."
+- "Compare our funding paths." "Seed then A, or one bigger round: what do I own and take home at each exit?" "What
+  would I own after each round on each path?" "How much dilution does each path cost us?" "Compare what I take home at
+  a $50M sale across our paths."
 - "A SAFE now or a priced seed?", with the next priced round given: the SAFE converting in that round is one path, and
   the priced seed followed by the same round is another (the vc-deal-math skill hands this choice here, its step 2).
 - One round or one exit on its own, with no second path to set beside it ("what do I take home if we sell for $50M?"
@@ -25,7 +26,8 @@ founder answer is which kind of company they are building; it never says which p
 - The founder's cap table and the rounds, SAFEs and term sheets each path would bring, typed in or as files. Any of
   them may come as a file the agent can read in this session.
 - Hand off:
-  - How much to raise, how long it lasts on the plan, raise now or wait: the vc-round-sizing skill.
+  - How much to raise, how long it lasts on the plan (its runway), raise now or wait: the vc-round-sizing skill. A
+    question that sets ownership and take-home at each exit across paths stays here.
   - One priced round now weighed against one convertible note now, for the same money and the same next rounds: the
     vc-deal-math skill, which weighs that choice with `equity_instrument_compare`.
   - Today's cap table tied out before it is used here (classes, holders, SAFEs outstanding): the vc-cap-table-check
@@ -67,8 +69,9 @@ the founder**, the open asks under that name; a live drill waits for the founder
 3. **Each round's pool, never assumed:** its percent and what that percent measures, the new pool's share after the
    round (`new_pool_share`) or the whole unissued pool after the round (`unissued_pool_target`); where it is counted,
    the pre-money or the post-money; and the options granted from the pool before the round (`0` for none). A round
-   that leaves its timing out is read as pre-money, and one that leaves its grants out counts the whole pool carried
-   into it as unissued (`pool_grants_not_given`), and the result says so: ask rather than let either pass silently.
+   with a pool that leaves its timing out is read as pre-money, and one that leaves its grants out counts the whole
+   pool carried into it as unissued (`pool_grants_not_given`), and the result says so: ask rather than let either pass
+   silently. A round with no pool (`pool_percent` 0) has no timing to ask for, and the result says "no pool" there.
 4. **SAFEs and notes a path raises:** each one's amount and terms and the round it converts in, or that it comes after
    the path's last priced round; a note that converts in a round with its interest rate, its compounding (simple, annual
    or monthly; never assumed) and its months outstanding at that round. One no priced round converts holds no shares, so
