@@ -407,6 +407,72 @@
           "more": true
         }
       ]
+    },
+    "founder": {
+      "tag": null,
+      "label": "Founder",
+      "fields": [
+        {
+          "name": "role",
+          "kind": "text",
+          "label": "Role",
+          "help": "Optional: a label such as CEO, never a name."
+        },
+        {
+          "name": "percent",
+          "kind": "percent",
+          "label": "Percent of the founder stock",
+          "help": "Or points, or a share count: one of the three, given the same way for every founder."
+        },
+        {
+          "name": "weight",
+          "kind": "decimal",
+          "label": "Points (instead of a percent)"
+        },
+        {
+          "name": "shares",
+          "kind": "shares",
+          "label": "Share count (instead of a percent)"
+        },
+        {
+          "name": "vesting_months",
+          "kind": "months",
+          "label": "Vesting, months"
+        },
+        {
+          "name": "cliff_months",
+          "kind": "months",
+          "label": "Cliff, months"
+        },
+        {
+          "name": "start_offset_months",
+          "kind": "months",
+          "label": "Vesting start, months from the split",
+          "help": "Negative when vesting began before the split. A missing vesting term is flagged, never filled in."
+        },
+        {
+          "name": "acceleration",
+          "kind": "choice",
+          "label": "Acceleration",
+          "choices": [
+            ["", "not given"],
+            ["none", "none"],
+            ["single_trigger", "single trigger"],
+            ["double_trigger", "double trigger"]
+          ]
+        },
+        {
+          "name": "acceleration_percent",
+          "kind": "percent",
+          "label": "Acceleration, percent of the unvested",
+          "help": "With a trigger: a percent of the shares still unvested when it fires."
+        },
+        {
+          "name": "fully_vested",
+          "kind": "flag",
+          "label": "Fully vested at issue, no schedule"
+        }
+      ]
     }
   },
   "tabs": [
@@ -939,6 +1005,121 @@
         "exit_amounts": ["10000000", "50000000"],
         "pool_at_exit": "left_out",
         "reference_sheet": "1"
+      }
+    },
+    {
+      "id": "founders",
+      "title": "Splitting founder stock",
+      "scenario": "founder_split",
+      "intro": "Three made-up co-founders agree 50, 30 and 20 percent of the founder stock inside 10,000,000 fully diluted shares, with a 10% option-pool reserve. Each vests over 48 months with a 12-month cliff from the split (month 0) and no acceleration, and vesting is asked about at month 18. The report gives each founder's whole shares, their percent of the fully diluted shares and their vesting at that month, with the equal split beside them as arithmetic, not a recommendation. It never says which split is fair.",
+      "source": "equity_calculator/README.md, \"A split inside a fully diluted target, with a departure\", without its departure",
+      "command": "equity_calculator founder_split --fully-diluted-shares 10,000,000 --reserve-percent-of-fully-diluted 10 --founder \"CEO: percent=50 vesting-months=48 cliff-months=12 start-offset-months=0 acceleration=none\" --founder \"CTO: percent=30 vesting-months=48 cliff-months=12 start-offset-months=0 acceleration=none\" --founder \"percent=20 vesting-months=48 cliff-months=12 start-offset-months=0 acceleration=none\" --as-of-month 18",
+      "verdict": null,
+      "card": [
+        {
+          "label": "Founder 1 (CEO): whole shares"
+        },
+        {
+          "label": "Founder 1 (CEO): of fully diluted"
+        },
+        {
+          "label": "Founder 2 (CTO): whole shares"
+        },
+        {
+          "label": "Founder 2 (CTO): of fully diluted"
+        },
+        {
+          "label": "Founder 3: whole shares"
+        },
+        {
+          "label": "Founder 3: of fully diluted"
+        },
+        {
+          "label": "Founder stock (N)"
+        },
+        {
+          "label": "Reserve (R)"
+        },
+        {
+          "label": "Fully diluted shares (FD)"
+        }
+      ],
+      "fields": [
+        {
+          "name": "founders",
+          "kind": "list",
+          "label": "Founders (up to ten), in order",
+          "items": ["founder"]
+        },
+        {
+          "name": "fully_diluted_shares",
+          "kind": "shares",
+          "label": "Fully diluted target (FD)",
+          "help": "The founder stock plus the reserve, with percents or points. Or give the founder stock."
+        },
+        {
+          "name": "founder_shares",
+          "kind": "shares",
+          "label": "Founder stock to issue (N)",
+          "help": "With percents or points, instead of the target; never with share counts."
+        },
+        {
+          "name": "reserve_percent_of_fully_diluted",
+          "kind": "percent",
+          "label": "Option-pool reserve, percent of FD",
+          "help": "A percent of the fully diluted shares, never of the founder stock."
+        },
+        {
+          "name": "reserve_shares",
+          "kind": "shares",
+          "label": "Option-pool reserve, shares (instead of the percent)"
+        },
+        {
+          "name": "as_of_month",
+          "kind": "months",
+          "label": "Month asked about",
+          "help": "Months from the split (month 0)."
+        },
+        {
+          "name": "change_of_control_month",
+          "kind": "months",
+          "label": "Month of a sale (change of control)",
+          "help": "Empty: no sale. One sale for every founder, in months from the split.",
+          "more": true
+        }
+      ],
+      "example": {
+        "founders": [
+          {
+            "kind": "founder",
+            "role": "CEO",
+            "percent": "50",
+            "vesting_months": "48",
+            "cliff_months": "12",
+            "start_offset_months": "0",
+            "acceleration": "none"
+          },
+          {
+            "kind": "founder",
+            "role": "CTO",
+            "percent": "30",
+            "vesting_months": "48",
+            "cliff_months": "12",
+            "start_offset_months": "0",
+            "acceleration": "none"
+          },
+          {
+            "kind": "founder",
+            "percent": "20",
+            "vesting_months": "48",
+            "cliff_months": "12",
+            "start_offset_months": "0",
+            "acceleration": "none"
+          }
+        ],
+        "fully_diluted_shares": "10000000",
+        "reserve_percent_of_fully_diluted": "10",
+        "as_of_month": "18"
       }
     }
   ]

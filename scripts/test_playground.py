@@ -38,6 +38,7 @@ from build_playground_bundle import BUNDLE, EXCLUDED, PACKAGE, ROOT, build, bund
 from equity_calculator.__main__ import _build_parser, run
 from equity_calculator.schemas.equity_deal_check import FundsLine
 from equity_calculator.schemas.equity_dilution_paths import FundingPath, PathRound, UnconvertedInstrument
+from equity_calculator.schemas.equity_founder_split import Founder
 from equity_calculator.schemas.equity_round import NoteTerms, SafeTerms
 from equity_calculator.schemas.equity_term_sheet_compare import TermSheet
 from equity_calculator.schemas.equity_waterfall import PreferredClass
@@ -53,6 +54,9 @@ _TABS = {tab["id"]: tab for tab in _SPECS["tabs"]}
 _SITE = ROOT / "docs" / "index.html"
 _EXAMPLE = ROOT / "examples" / "option-pool-shuffle.sh"
 _PACKAGE_README = ROOT / "equity_calculator" / "README.md"
+_FOUNDERS_EXAMPLE = "**A split inside a fully diluted target, with a departure (Company FA, made up).**"
+# The founder split tab leaves the departure out: its founder number is read by a reader no field kind uses.
+_DEPARTURE = ["--departed-founder", "3", "--departure-month", "15"]
 _BLOCKED = ("openpyxl", "mcp")
 _ITEM_MODELS: dict[str, type[BaseModel]] = {
     "safe": SafeTerms,
@@ -64,6 +68,7 @@ _ITEM_MODELS: dict[str, type[BaseModel]] = {
     "unconverted_safe": UnconvertedInstrument,
     "unconverted_note": UnconvertedInstrument,
     "sheet": TermSheet,
+    "founder": Founder,
 }
 # A choice may start with this value, shown as "not given": it sends nothing, so the model's default (or its refusal of
 # a missing answer) stands, as when the flag is left out.
@@ -342,6 +347,19 @@ def test_each_readme_tab_is_the_package_readmes_example(name: str, heading: str)
 
     assert shlex.split(_joined(section))[1:] == _command(_TABS[name])
     assert _TABS[name]["source"].startswith("equity_calculator/README.md, ")
+
+
+def test_the_founders_tab_is_the_package_readmes_split_without_its_departure() -> None:
+    readme = _PACKAGE_README.read_text(encoding="utf-8")
+    command = shlex.split(_joined(readme[readme.index(_FOUNDERS_EXAMPLE) :]))[1:]
+    start = command.index(_DEPARTURE[0])
+
+    assert command[start : start + len(_DEPARTURE)] == _DEPARTURE
+    assert command[:start] + command[start + len(_DEPARTURE) :] == _command(_TABS["founders"])
+    assert _TABS["founders"]["source"].startswith("equity_calculator/README.md, ")
+    assert not {"departed_founder", "departure_month", "departure_counts_as_trigger"} & {
+        field["name"] for field in _TABS["founders"]["fields"]
+    }
 
 
 @pytest.mark.parametrize("name", sorted(_TABS))

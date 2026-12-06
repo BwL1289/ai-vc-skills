@@ -545,6 +545,8 @@ The formulas, their sources, every flag and a worked example per scenario are in
       departure included, never a pick (preview)
 - [ ] `vc-retention-cohorts`: founders work retention by customer cohort and where the curve flattens, with the deck's
       retention claims checked (planned)
+- [ ] `vc-investor-fit-check`: founders weigh whether a fund has the time and reserves to follow on and what conflicts
+      a strategic investor brings (planned)
 
 Want a skill that is not here? [Request it](https://github.com/BwL1289/ai-vc-skills/issues/new?template=skill_request.yml).
 

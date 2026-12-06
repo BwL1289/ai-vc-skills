@@ -6,6 +6,8 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.5.1 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the `vc-term-sheet-review` change listed under Changed.
 - A dated eval, `evals/model-vs-calculator/`, of the model alone against the model with this pack: five cap-table
   questions on made-up companies (an option-pool shuffle with post-money SAFEs, a SAFE and a note converting with a
   discount and interest, a 1x participating preference capped at 3x at a low exit, a stake through three rounds with
@@ -55,23 +57,22 @@ All notable changes to this repository. Dates are UTC.
   the quote, was wrong: it suggested a post-round table that left out the granted options, so its rows do not add up
   to 100%.
 - A browser playground on the website (`docs/playground/`): the real calculator running in the page with Pyodide
-  314.0.8, no install and no API key, and nothing typed sent anywhere. Four tabs, each prefilled with a made-up example:
+  314.0.8, no install and no API key, and nothing typed sent anywhere. Five tabs, each prefilled with a made-up example:
   "Catch the trap", the seed round of `examples/option-pool-shuffle.sh` (`deal_check`); "SAFEs in a priced round", the
-  package README's two-SAFE round (`round`); "Funding paths side by side", its Company DP paths (`dilution_paths`); and
-  "Term sheets side by side", its Company TA sheets (`term_sheet_compare`). Every field is editable, paths, rounds,
-  sheets, SAFEs and notes can be added and removed, the report prints as the command prints it, and "Copy result as
-  image" makes a PNG card of the run's inputs and the calculator's figures, ending with the pack's name and the site's
-  address (off while the form differs from the last run). Every Pyodide file is pinned with a Subresource Integrity
-  hash; a browser that does not check import-map hashes (older than Chrome or Edge 127, Firefox 138 or Safari 18) is
-  told so and downloads nothing, as does any browser when the page cannot first fetch that check's own file as
-  JavaScript or cannot import a second module, pinned to its own hash, beside it, but for one rare case SECURITY.md
-  describes; and the page's Content-Security-Policy
-  allows only its own files and that CDN folder.
-  The page runs a copy of the package, `docs/playground/equity_calculator.zip`, which
-  `scripts/build_playground_bundle.py` rebuilds from src; `scripts/test_playground.py` fails when the copy differs from
-  src, when the page's entry imports openpyxl or the MCP SDK, when a field or choice is not its model's, or when a tab
-  prints anything but what its command prints. `scripts/playground_browser_check.py` checks the page in a real browser
-  (opt-in: Playwright).
+  package README's two-SAFE round (`round`); "Funding paths side by side", its Company DP paths (`dilution_paths`);
+  "Term sheets side by side", its Company TA sheets (`term_sheet_compare`); and "Splitting founder stock", its Company
+  FA split, without the founder who leaves (`founder_split`). Every field is editable, paths, rounds, sheets, founders,
+  SAFEs and notes can be added and removed, the report prints as the command prints it, and "Copy result as image" makes
+  a PNG card of the run's inputs and the calculator's figures, ending with the pack's name and the site's address (off
+  while the form differs from the last run). Every Pyodide file is pinned with a Subresource Integrity hash; a browser
+  that does not check import-map hashes (older than Chrome or Edge 127, Firefox 138 or Safari 18) is told so and
+  downloads nothing, as does any browser when the page cannot first fetch that check's own file as JavaScript or cannot
+  import a second module, pinned to its own hash, beside it, but for one rare case SECURITY.md describes; and the page's
+  Content-Security-Policy allows only its own files and that CDN folder. The page runs a copy of the package,
+  `docs/playground/equity_calculator.zip`, which `scripts/build_playground_bundle.py` rebuilds from src;
+  `scripts/test_playground.py` fails when the copy differs from src, when the page's entry imports openpyxl or the MCP
+  SDK, when a field or choice is not its model's, or when a tab prints anything but what its command prints.
+  `scripts/playground_browser_check.py` checks the page in a real browser (opt-in: Playwright).
 - Plugin version 0.5.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the two new skills and the calculator's new scenario below.
 - `vc-term-sheet-negotiation` (preview): founders work the counter they choose to a term sheet beside the sheet as
@@ -471,6 +472,8 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The README's roadmap adds `vc-investor-fit-check` (planned): founders weigh whether a fund has the time and reserves
+  to follow on and what conflicts a strategic investor brings.
 - `vc-term-sheet-review`, after the Company AV run listed under Added: when others share common, step 4 now says to
   work out no founders' part even when the founder asks what they get, never multiplying the per-share part by their
   shares by hand or in code, and the exit table takes no founders' column but both common columns at every exit. A
