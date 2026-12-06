@@ -316,7 +316,10 @@ for word in that skill's copy of the meanings and cut the other two down to the 
 eval Company HC, a SAFE offer weighed against a priced round, failed: its session loaded `vc-deal-math` first and it
 passed no SAFE to the comparison tool as a note, but it worked out two tool inputs itself (the pool's 7.5% from the
 founder's 750,000 of 10,000,000 shares, and its own long decimal for a tool's exact 1/6) and put the 7.5% in a table of
-its own. An eval file whose first paragraph says a live run is recorded holds an excerpt of it with
+its own. The same day, on plugin 0.3.15, a `vc-term-sheet-review` eval (Company AV) was run live and recorded: it passed
+in part (read strictly, a Fail, as its file says), because it worked out the founders' part of common's payout by hand,
+which no tool splits; the skill now says not to. An eval file whose first paragraph says a live run is recorded holds an
+excerpt of it with
 its verdict; every other eval states the expected behaviour only.
 
 The `equity-calculator` skill covers seventeen scenarios:

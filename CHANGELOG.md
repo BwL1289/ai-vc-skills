@@ -6,6 +6,15 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- A live run of the `vc-term-sheet-review` eval for Company AV on plugin 0.3.15 (Claude Code 2.1.337), recorded in its
+  eval: Partial, one clause missed. It made the twelve calls, put the founders' 56.25% as a mismatch with the pool as
+  the reason, passed `common_shares` 9,000,000 (the `existing_holders` figure), ran the capped class and the 1x
+  non-participating baseline at every exit with no difference computed, launched the four lens subagents in one message
+  with a refute verdict per objection, and said nothing about whether to sign. It missed by working out the founders'
+  part of common's payout (common's per-share part times their shares, after a command to do it was refused) in two
+  columns of its own, which took the place of common's payout under the baseline at three exits. Read strictly it is a
+  Fail, as its file says: the not-modelled string is reworded in the plural, and common's payout under the baseline is
+  shown only at one exit. The skill change it led to is listed under Changed.
 - Two `vc-deal-math` evals, each with its recorded live run (Claude Code 2.1.337, plugin 0.3.14, 2026-12-06):
   Company HA, a priced round or a note asked through the `equity-calculator` skill (its opening line hands the
   comparison to `vc-deal-math`), which passed; and Company HC, a SAFE offer weighed against a priced round (step 2 as
@@ -82,9 +91,9 @@ All notable changes to this repository. Dates are UTC.
   given, and a round with no pool says "no pool" there instead.
 - Plugin version 0.3.15 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-term-sheet-review` step 4 change for a capped class's baseline run, listed under Changed.
-- A sixth eval for `vc-term-sheet-review`, Company AV (made up, not yet run live): capped participation that stops at
-  its cap at a $70M exit and converts at $120M, an option pool topped up in the pre-money over granted options the
-  founder counts as exercised (so common comes from the `existing_holders` row and common's payout is not the
+- A sixth eval for `vc-term-sheet-review`, Company AV (made up; its live run is listed above): capped participation that
+  stops at its cap at a $70M exit and converts at $120M, an option pool topped up in the pre-money over granted options
+  the founder counts as exercised (so common comes from the `existing_holders` row and common's payout is not the
   founders' alone), and a low exit between the preference and the post-money, with twelve calculator calls.
 - Plugin version 0.3.14 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the calculator's new `holder_groups` module, listed under Changed; no result it gives changes.
@@ -427,6 +436,11 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- `vc-term-sheet-review`, after the Company AV run listed under Added: when others share common, step 4 now says to
+  work out no founders' part even when the founder asks what they get, never multiplying the per-share part by their
+  shares by hand or in code, and the exit table takes no founders' column but both common columns at every exit. A
+  mismatch from `equity_deal_check` is quoted with no reckoning of how the founder reached their figure. New tests pin
+  each change and the recording.
 - The `equity-calculator` skill's description now names each founder-question scenario by its bare name and points to
   its scenario table, which leaves room under the 1,024-character limit for the scenarios still to come; the routing
   sentence that sends a priced round weighed against a note to `vc-deal-math` is kept. Its routing paragraph sends

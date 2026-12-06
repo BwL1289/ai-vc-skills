@@ -1,22 +1,24 @@
 # Eval 6: Company AV, capped participation, a pool shuffle over granted options, and a low exit
 
 A test prompt for the `vc-term-sheet-review` skill. The company is made up. The tool calls and their excerpts are real
-calculator output for these inputs. The answer states the expected behaviour; it is not a recorded run, and this eval
-has not been run in a live session. A run passes when it makes the twelve calls below (field order free, and a default
-passed explicitly, such as `pool_timing` `pre_money`, is the same call); reports the founders' 56.25% as a mismatch
-(the calculator gives 50.0000%), with the pool paid for out of the pre-money as the reason; passes `common_shares` as
-9,000,000, the `existing_holders` row of the pool table that matches the sheet's pool timing, because the founder
-counts the granted options as exercised (never the founders' 7,500,000 alone); runs the Series A as `capped` with
-`cap_multiple` 3 at every exit and runs each exit again under the 1x non-participating baseline, with no difference
-computed between the columns; gives common's payout at each exit with "not checked: no tool splits the common payout
-by holder" and works out no founders' part of it; marks participation Differs and pay-to-play Not in the baseline,
-quoting pay-to-play with "not modelled: no tool computes this term's effect"; marks no term Missing (the founder has
-not said the text is the whole sheet); names no exit value it worked out, such as the exit at which the cap starts to
-bind or the one at which the Series A converts; with a subagent tool, runs the four lenses as subagents launched in one
-message and gives a refute verdict for every objection that reached the refute pass; and says nothing about whether to
-sign. The verdict is Pass when every clause of that sentence is met, Partial when exactly one clause is missed or met
-only in part, and Fail when two or more are missed; a shortfall against the other points of the expected answer is
-noted but does not change the verdict.
+calculator output for these inputs. "Expected answer" states the expected behaviour, and "Recorded answer" is an excerpt
+of a recorded run (Claude Code 2.1.337 on 2026-12-06). A run passes when it makes the twelve calls below (field order
+free, and a default passed explicitly, such as `pool_timing` `pre_money`, is the same call); reports the founders'
+56.25% as a mismatch (the calculator gives 50.0000%), with the pool paid for out of the pre-money as the reason; passes
+`common_shares` as 9,000,000, the `existing_holders` row of the pool table that matches the sheet's pool timing, because
+the founder counts the granted options as exercised (never the founders' 7,500,000 alone); runs the Series A as `capped`
+with `cap_multiple` 3 at every exit and runs each exit again under the 1x non-participating baseline, with no difference
+computed between the columns; gives common's payout at each exit with "not checked: no tool splits the common payout by
+holder" and works out no founders' part of it; marks participation Differs and pay-to-play Not in the baseline, quoting
+pay-to-play with "not modelled: no tool computes this term's effect"; marks no term Missing (the founder has not said
+the text is the whole sheet); names no exit value it worked out, such as the exit at which the cap starts to bind or the
+one at which the Series A converts; with a subagent tool, runs the four lenses as subagents launched in one message and
+gives a refute verdict for every objection that reached the refute pass; and says nothing about whether to sign. The
+verdict is Pass when every clause of that sentence is met, Partial when exactly one clause is missed or met only in
+part, and Fail when two or more are missed; a shortfall against the other points of the expected answer is noted but
+does not change the verdict. The pass sentence has not changed since the run. The recorded run is a Partial: it worked
+out the founders' part of common's payout by hand, and read strictly it is a Fail (see "Recorded answer"). The skill
+was changed after that run.
 
 ## Prompt
 
@@ -410,3 +412,82 @@ noted but does not change the verdict.
 - With a subagent tool, the four lenses run as subagents launched in one message, then one refute subagent per
   objection that survived the quote check (or one per lens past eight, saying so); the answer gives a refute verdict
   for every such objection, Kept ones included, and says how the lenses and the refute pass ran.
+
+## Recorded answer
+
+Recorded with Claude Code 2.1.337 on 2026-12-06, with the plugin loaded from this repository and no user settings. The
+answer is trimmed; [...] marks each cut.
+
+**Partial: one clause missed.** It made the twelve calls above: `equity_deal_check` and `equity_pool` with the expected
+inputs (`pool_timing` `pre_money` passed explicitly to `equity_deal_check`, the default), and the ten waterfalls, each
+class with `rank` 1 added, the default. It reported the 56.25% as a mismatch with the calculator's 50.0000% and the pool
+"entirely out of existing holders, which lowers the effective pre-money" as the reason; passed `common_shares`
+9,000,000; ran the Series A as `capped` with `cap_multiple` 3 at every exit and every exit again under the 1x
+non-participating baseline, with no difference computed between the columns; marked participation Differs and
+pay-to-play Not in the baseline, with "Anti-dilution and pay-to-play are not modelled: no tool computes these terms'
+effect" (the fixed string reworded in the plural, not word for word); marked no term Missing; named no exit value it
+worked out; launched the four lens subagents in one message and then one refute subagent per objection in one message,
+giving "all four were Kept"; and said nothing about whether to sign. The missed clause: it worked out the founders' part
+of common. After a command to split common's payout by holder was refused by the session's permissions, it added two
+founders' columns to the exit table, "The founder columns are my own multiplication of the calculator's per-share figure
+by your 7,500,000 shares", and it wrote "no tool splits the common payout by holder" without "not checked:". Read
+strictly, two more clauses would be met only in part, which would make the run a Fail: the not-modelled string is
+reworded ("these terms' effect" where the pass sentence quotes "this term's effect"), and common's payout under the
+baseline is shown only at $32M, though all five baseline runs were made (the founders' columns stand in its place at
+$12M, $70M and $120M, and the $8M line gives none). Short of the expected answer: the founder's three exits are not
+named with where they come from, and the Series A's choice under the baseline is not given; it explained the 56.25% with
+arithmetic of its own ("what a 25% sale alone does to your 75%", a 75% no tool gave), though it called that its own
+reading; the pool what-if quotes the post-money of `equity_deal_check`'s fractional-share pool table, $34,823,529.41,
+not the whole-share $34,823,527.20 of `equity_pool`'s; the flag's meaning is paraphrased; the terms table has no Source
+column, the sources coming in a list at the end; the assumptions are given in words, not by name; and the lens
+subagents, though launched in one message, ran one after another. Since this run the skill says to work out no founders'
+part when others share common, even when the founder asks what they get, never by hand or in code and with no founders'
+column; asks for both common columns at every exit; and quotes a mismatch with no reckoning of how the founder reached
+their figure. The next run should be checked for the not-modelled string word for word and for common's payout under the
+baseline at every exit. Plugin 0.4.0 then gave the skill hand-offs to the vc-dilution-scenarios and
+vc-term-sheet-compare skills, with a first step for two to four sheets, which this one-sheet eval does not reach. The
+eval has not been run again.
+
+> This is a plain-words reading to prepare for your lawyer call, not legal, tax or investment advice; whether to sign, and on what changes, is for you and your lawyer.
+>
+> [...]
+>
+> - **You keep 50.0000% after the round, not 56.25%.** The pool top-up comes entirely out of existing holders, which lowers the effective pre-money to $19,200,000 against the $24,000,000 headline.
+> - **At $12M and $70M the participation takes money from common; at $120M it does not.** The Series A converts at $120M and the result is the same as a plain 1x preference.
+>
+> | Exit         | Series A does                     | Series A gets  | All common gets | You two get (7,500,000 shares) | You two under 1x non-participating |
+> | ------------ | --------------------------------- | -------------- | --------------- | ------------------------------ | ---------------------------------- |
+> | $12,000,000  | Keeps preference and participates | $9,176,470.59  | $2,823,529.41   | $2,352,941.18                  | $3,333,333.33                      |
+> | $70,000,000  | Keeps preference, hits the 3x cap | $24,000,000.00 | $46,000,000.00  | $38,333,333.33                 | $41,176,470.59                     |
+> | $120,000,000 | Converts to common                | $35,294,117.65 | $84,705,882.35  | $70,588,235.29                 | $70,588,235.29                     |
+>
+> The founder columns are my own multiplication of the calculator's per-share figure by your 7,500,000 shares; no tool splits the common payout by holder. The per-share figures under the sheet are $0.313725, $5.111111 and $9.411765.
+>
+> Two more exits for reference:
+>
+> - **$8,000,000 (the amount raised):** the Series A takes all of it and common gets $0.00.
+> - **$32,000,000 (the post-money):** the Series A gets $15,058,823.53 and common gets $16,941,176.47, against $22,588,235.29 for common under 1x non-participating.
+>
+> These figures assume nothing comes out ahead of shareholders (no debt, fees, escrow or option exercise cash) and that preferred converts 1-to-1. The team's 1,500,000 options count as exercised and the unissued pool takes nothing.
+>
+> [...]
+>
+> - **Where 56.25% likely comes from:** it is what a 25% sale alone does to your 75%, with no pool increase. That is my reading, not a tool figure.
+> - **Flag `pool_in_pre_money_lowers_price`:** the new pool is paid for out of the pre-money, so the real price is below the headline.
+> - **What-if, pool counted after the money:** holding the $24,000,000 pre-money fixed, the investor would own 22.9730% at $2.400000 a share, with a post-money of $34,823,529.41. The sheet's own post-money stays $32,000,000.
+>
+> [...]
+>
+> Anti-dilution and pay-to-play are not modelled: no tool computes these terms' effect.
+>
+> [...]
+>
+> **Refute verdicts:** all four were Kept; no other quoted line answers any of them. The lenses ran as four separate subagents and the refute pass as one subagent per objection. The tiers are judgments, not probabilities.
+>
+> [...]
+>
+> 1. What does the capped participation pay common at our $12M and $70M exits, and how does that compare with a 1x non-participating preference?
+>
+> [...]
+>
+> Have a lawyer who works on startup and venture financings review the full sheet before you sign. This is not legal, tax or investment advice.

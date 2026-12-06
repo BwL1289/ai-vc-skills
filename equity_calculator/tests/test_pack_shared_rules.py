@@ -119,6 +119,7 @@ _PASS_SENTENCE_AT_RUN = {
     "company-ag-a-runway-that-ignores-planned-hires": "341cf1179008",
     "company-am-run-rate-called-arr": "d554795c549d",
     "company-ar-a-2x-participating-seed": "8d634ea67d45",
+    "company-av-capped-participation-a-pool-shuffle-and-a-low-exit": "814fa94be0e4",
     "company-aw-bottom-up-against-the-deck": "d7ee0daae37d",
     "company-be-a-moved-target-and-a-redefined-customer-count": "686844b0304f",
     "company-bk-a-contrarian-claim-most-investors-share": "99a2398ee98a",
