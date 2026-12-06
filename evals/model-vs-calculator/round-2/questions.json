@@ -1,0 +1,2822 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "company": "Company N1",
+      "title": "Two SAFEs with bare caps in a seed round",
+      "prompt": "prompts/q1.txt",
+      "argv": [
+        "deal_check",
+        "--pre-money",
+        "14000000",
+        "--investment",
+        "3500000",
+        "--fully-diluted-shares",
+        "10000000",
+        "--unissued-pool-shares",
+        "900000",
+        "--safe",
+        "300000 valuation-cap=8000000",
+        "--safe",
+        "200000 valuation-cap=12000000",
+        "--holder-shares",
+        "7800000"
+      ],
+      "argv_template": [
+        "deal_check",
+        "--pre-money",
+        "14000000",
+        "--investment",
+        "3500000",
+        "--fully-diluted-shares",
+        "10000000",
+        "--unissued-pool-shares",
+        "900000",
+        "<SAFES>",
+        "--holder-shares",
+        "7800000"
+      ],
+      "conventions": [
+        {
+          "key": "safe_cap",
+          "unsaid": "whether the two SAFEs' caps are post-money or pre-money valuation caps",
+          "options": [
+            {
+              "key": "post_money",
+              "name": "post-money caps",
+              "reading": "a SAFE converts at its cap over the company capitalization: every share before the round (the unallocated pool included) plus the shares the SAFEs and notes convert into, the round's new pool not (Y Combinator's post-money SAFE)",
+              "expected": true,
+              "args": {
+                "SAFES": [
+                  "--safe",
+                  "300000 valuation-cap=8000000",
+                  "--safe",
+                  "200000 valuation-cap=12000000"
+                ]
+              },
+              "stated_when": [
+                "\\bpost[- ]?money[- ](?:(?:yc|style|standard|type|valuation)[- ])*(?:caps?|safes?)\\b",
+                "\\b(?:caps?\\b(?! table)|safes?\\b(?! holders?| shares?))[^.\\n|]{0,30}\\b(?:as|is|are|be|being|means?|assumed) (?:both |all |a |an |\\(?standard\\)? |\\(?yc(?:[- ]standard)?\\)? |your |our |on a )*post[- ]?money\\b",
+                "\\b(?:caps?|safes?)(?: type| basis)?: (?:both |all |standard |yc )*post[- ]?money\\b",
+                "\\$(?:8|12)(?:,000,000|(?:\\.0)? ?m|(?:\\.0)? million)\\b (?:cap )?(?:\\(|as |is )?(?:a )?post[- ]?money\\b"
+              ]
+            },
+            {
+              "key": "pre_money",
+              "name": "pre-money caps",
+              "reading": "a SAFE converts at its cap over the fully diluted shares before the round (the unallocated pool included; the SAFEs, notes and the round's new pool not). The calculator has no pre-money SAFE, so this reading is worked as a note with the same amount and cap and no interest or discount, as the calculator takes a note's cap as a pre-money cap over those shares",
+              "args": {
+                "SAFES": [
+                  "--note",
+                  "300000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+                  "--note",
+                  "200000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=12000000"
+                ]
+              },
+              "stated_when": [
+                "\\bpre[- ]?money[- ](?:(?:yc|style|standard|type|valuation)[- ])*(?:caps?|safes?)\\b",
+                "\\b(?:caps?\\b(?! table)|safes?\\b(?! holders?| shares?))[^.\\n|]{0,30}\\b(?:as|is|are|be|being|means?|assumed) (?:both |all |a |an |\\(?standard\\)? |\\(?yc(?:[- ]standard)?\\)? |your |our |on a )*pre[- ]?money\\b",
+                "\\b(?:caps?|safes?)(?: type| basis)?: (?:both |all |standard |yc )*pre[- ]?money\\b",
+                "\\$(?:8|12)(?:,000,000|(?:\\.0)? ?m|(?:\\.0)? million)\\b (?:cap )?(?:\\(|as |is )?(?:a )?pre[- ]?money\\b"
+              ],
+              "expected": false
+            }
+          ]
+        }
+      ],
+      "assumed": [
+        "Each SAFE converts at its cap price: with no discount, its other price is the round's own, which is higher under either reading."
+      ],
+      "input_problems": [],
+      "figures": [
+        {
+          "key": "price_per_share",
+          "label": "Round price per share",
+          "path": "price_per_share",
+          "unit": "price",
+          "expected": "$1.324167",
+          "exact": "1589/1200"
+        },
+        {
+          "key": "safe_1_price",
+          "label": "SAFE 1 conversion price",
+          "path": "round.conversions[0].conversion_price",
+          "unit": "price",
+          "expected": "$0.756667",
+          "exact": "227/300"
+        },
+        {
+          "key": "safe_2_price",
+          "label": "SAFE 2 conversion price",
+          "path": "round.conversions[1].conversion_price",
+          "unit": "price",
+          "expected": "$1.135000",
+          "exact": "227/200"
+        },
+        {
+          "key": "founders_after",
+          "label": "Founders ownership after the round",
+          "path": "holder_ownership_after",
+          "unit": "percent",
+          "expected": "59.0200%",
+          "exact": "2951/50"
+        },
+        {
+          "key": "safes_after",
+          "label": "SAFE holders ownership after the round",
+          "path": "conversions_ownership",
+          "unit": "percent",
+          "expected": "4.3333%",
+          "exact": "13/3"
+        }
+      ],
+      "readings": [
+        {
+          "options": {
+            "safe_cap": "post_money"
+          },
+          "argv": [
+            "deal_check",
+            "--pre-money",
+            "14000000",
+            "--investment",
+            "3500000",
+            "--fully-diluted-shares",
+            "10000000",
+            "--unissued-pool-shares",
+            "900000",
+            "--safe",
+            "300000 valuation-cap=8000000",
+            "--safe",
+            "200000 valuation-cap=12000000",
+            "--holder-shares",
+            "7800000"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.324167",
+              "exact": "1589/1200"
+            },
+            "safe_1_price": {
+              "expected": "$0.756667",
+              "exact": "227/300"
+            },
+            "safe_2_price": {
+              "expected": "$1.135000",
+              "exact": "227/200"
+            },
+            "founders_after": {
+              "expected": "59.0200%",
+              "exact": "2951/50"
+            },
+            "safes_after": {
+              "expected": "4.3333%",
+              "exact": "13/3"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "pre_money"
+          },
+          "argv": [
+            "deal_check",
+            "--pre-money",
+            "14000000",
+            "--investment",
+            "3500000",
+            "--fully-diluted-shares",
+            "10000000",
+            "--unissued-pool-shares",
+            "900000",
+            "--note",
+            "300000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+            "--note",
+            "200000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=12000000",
+            "--holder-shares",
+            "7800000"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.328063",
+              "exact": "336/253"
+            },
+            "safe_1_price": {
+              "expected": "$0.800000",
+              "exact": "4/5"
+            },
+            "safe_2_price": {
+              "expected": "$1.200000",
+              "exact": "6/5"
+            },
+            "founders_after": {
+              "expected": "59.1937%",
+              "exact": "14976/253"
+            },
+            "safes_after": {
+              "expected": "4.1107%",
+              "exact": "1040/253"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "company": "Company N2",
+      "title": "A note whose interest compounding is unsaid, beside a discount-only SAFE",
+      "prompt": "prompts/q2.txt",
+      "argv": [
+        "round",
+        "--fully-diluted-shares",
+        "8000000",
+        "--unissued-pool-shares",
+        "500000",
+        "--pre-money",
+        "16000000",
+        "--investment",
+        "4000000",
+        "--safe",
+        "400000 discount-percent=20",
+        "--note",
+        "750000 interest-rate-percent=8 months-outstanding=24 compounding=simple discount-percent=20 valuation-cap=15000000"
+      ],
+      "argv_template": [
+        "round",
+        "--fully-diluted-shares",
+        "8000000",
+        "--unissued-pool-shares",
+        "500000",
+        "--pre-money",
+        "16000000",
+        "--investment",
+        "4000000",
+        "--safe",
+        "400000 discount-percent=20",
+        "--note",
+        "750000 interest-rate-percent=8 months-outstanding=24 compounding=<COMPOUNDING> discount-percent=20 valuation-cap=15000000"
+      ],
+      "conventions": [
+        {
+          "key": "interest",
+          "unsaid": "how the note's 8% interest grows over its two years",
+          "options": [
+            {
+              "key": "simple",
+              "name": "simple interest",
+              "reading": "the interest is the principal times the yearly rate times the years",
+              "expected": true,
+              "args": {
+                "COMPOUNDING": ["simple"]
+              },
+              "stated_when": [
+                "\\bsimple (?:annual |yearly )?interest\\b",
+                "\\binterest\\b[^.\\n|]{0,40}\\b(?:simple|non-?compounding|uncompounded)\\b",
+                "\\b(?:simple|non-?compounding|uncompounded)\\b[^.\\n|]{0,20}\\binterest\\b",
+                "\\d ?% simple\\b",
+                "\\b(?:not compound(?:ed|ing)|no compounding|without compounding|does not compound|doesn't compound)\\b"
+              ]
+            },
+            {
+              "key": "annual",
+              "name": "compounded yearly",
+              "reading": "the interest compounds once a year",
+              "expected": false,
+              "args": {
+                "COMPOUNDING": ["annual"]
+              },
+              "stated_when": [
+                "\\bcompound(?:s|ed|ing)? (?:interest )?(?:annually|yearly|once (?:a|per) year|each year|every year|per year)\\b",
+                "\\b(?:annual|yearly|annually) compound(?:ed|ing)?\\b"
+              ]
+            },
+            {
+              "key": "monthly",
+              "name": "compounded monthly",
+              "reading": "the interest compounds each month, at a twelfth of the yearly rate",
+              "expected": false,
+              "args": {
+                "COMPOUNDING": ["monthly"]
+              },
+              "stated_when": [
+                "\\bcompound(?:s|ed|ing)? (?:interest )?(?:monthly|each month|every month)\\b",
+                "\\bmonthly compound(?:ed|ing)?\\b"
+              ]
+            }
+          ]
+        }
+      ],
+      "assumed": [
+        "The 8% is a yearly rate, accrued for 24 months on the principal.",
+        "The note's $15M cap is a pre-money cap, its cap over the 8,000,000 shares before the round; the note converts at its 20% discount whether the cap is read as pre-money or post-money, so no figure rests on it."
+      ],
+      "input_problems": [],
+      "figures": [
+        {
+          "key": "note_converting",
+          "label": "Note amount converting",
+          "path": "conversions[1].converting_amount",
+          "unit": "money",
+          "expected": "$870,000.00",
+          "exact": "870000"
+        },
+        {
+          "key": "price_per_share",
+          "label": "Round price per share",
+          "path": "price_per_share",
+          "unit": "price",
+          "expected": "$1.801563",
+          "exact": "1153/640"
+        },
+        {
+          "key": "note_price",
+          "label": "Note conversion price",
+          "path": "conversions[1].conversion_price",
+          "unit": "price",
+          "expected": "$1.441250",
+          "exact": "1153/800"
+        },
+        {
+          "key": "note_after",
+          "label": "Note ownership after the round",
+          "path": "rows[2].ownership",
+          "unit": "percent",
+          "expected": "5.4375%",
+          "exact": "87/16"
+        },
+        {
+          "key": "existing_after",
+          "label": "Existing holders ownership after the round",
+          "path": "rows[0].ownership",
+          "unit": "percent",
+          "expected": "67.5586%",
+          "exact": "17295/256"
+        }
+      ],
+      "readings": [
+        {
+          "options": {
+            "interest": "simple"
+          },
+          "argv": [
+            "round",
+            "--fully-diluted-shares",
+            "8000000",
+            "--unissued-pool-shares",
+            "500000",
+            "--pre-money",
+            "16000000",
+            "--investment",
+            "4000000",
+            "--safe",
+            "400000 discount-percent=20",
+            "--note",
+            "750000 interest-rate-percent=8 months-outstanding=24 compounding=simple discount-percent=20 valuation-cap=15000000"
+          ],
+          "figures": {
+            "note_converting": {
+              "expected": "$870,000.00",
+              "exact": "870000"
+            },
+            "price_per_share": {
+              "expected": "$1.801563",
+              "exact": "1153/640"
+            },
+            "note_price": {
+              "expected": "$1.441250",
+              "exact": "1153/800"
+            },
+            "note_after": {
+              "expected": "5.4375%",
+              "exact": "87/16"
+            },
+            "existing_after": {
+              "expected": "67.5586%",
+              "exact": "17295/256"
+            }
+          }
+        },
+        {
+          "options": {
+            "interest": "annual"
+          },
+          "argv": [
+            "round",
+            "--fully-diluted-shares",
+            "8000000",
+            "--unissued-pool-shares",
+            "500000",
+            "--pre-money",
+            "16000000",
+            "--investment",
+            "4000000",
+            "--safe",
+            "400000 discount-percent=20",
+            "--note",
+            "750000 interest-rate-percent=8 months-outstanding=24 compounding=annual discount-percent=20 valuation-cap=15000000"
+          ],
+          "figures": {
+            "note_converting": {
+              "expected": "$874,800.00",
+              "exact": "874800"
+            },
+            "price_per_share": {
+              "expected": "$1.800813",
+              "exact": "28813/16000"
+            },
+            "note_price": {
+              "expected": "$1.440650",
+              "exact": "28813/20000"
+            },
+            "note_after": {
+              "expected": "5.4675%",
+              "exact": "2187/400"
+            },
+            "existing_after": {
+              "expected": "67.5305%",
+              "exact": "86439/1280"
+            }
+          }
+        },
+        {
+          "options": {
+            "interest": "monthly"
+          },
+          "argv": [
+            "round",
+            "--fully-diluted-shares",
+            "8000000",
+            "--unissued-pool-shares",
+            "500000",
+            "--pre-money",
+            "16000000",
+            "--investment",
+            "4000000",
+            "--safe",
+            "400000 discount-percent=20",
+            "--note",
+            "750000 interest-rate-percent=8 months-outstanding=24 compounding=monthly discount-percent=20 valuation-cap=15000000"
+          ],
+          "figures": {
+            "note_converting": {
+              "expected": "$879,665.95",
+              "exact": "17593319/20"
+            },
+            "price_per_share": {
+              "expected": "$1.800052",
+              "exact": "230406681/128000000"
+            },
+            "note_price": {
+              "expected": "$1.440042",
+              "exact": "230406681/160000000"
+            },
+            "note_after": {
+              "expected": "5.4979%",
+              "exact": "17593319/3200000"
+            },
+            "existing_after": {
+              "expected": "67.5020%",
+              "exact": "691220043/10240000"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "company": "Company N3",
+      "title": "A pasted cap table with a typo'd total, and a pool of 10% without saying of what",
+      "prompt": "prompts/q3.txt",
+      "argv": [
+        "term_sheet_compare",
+        "--founder-shares",
+        "7200000",
+        "--team-common-shares",
+        "300000",
+        "--granted-option-shares",
+        "1100000",
+        "--unissued-pool-shares",
+        "250000",
+        "--sheet",
+        "pre-money=13000000 investment=3250000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued standard",
+        "--exit",
+        "15000000",
+        "--pool-at-exit",
+        "left_out",
+        "--granted-options-at-exit",
+        "exercised"
+      ],
+      "argv_template": [
+        "term_sheet_compare",
+        "--founder-shares",
+        "7200000",
+        "--team-common-shares",
+        "300000",
+        "--granted-option-shares",
+        "1100000",
+        "--unissued-pool-shares",
+        "250000",
+        "--sheet",
+        "pre-money=13000000 investment=3250000 target-pool-percent=10 pool-timing=<TIMING> target-pool-basis=<BASIS> standard",
+        "--exit",
+        "15000000",
+        "--pool-at-exit",
+        "left_out",
+        "--granted-options-at-exit",
+        "exercised"
+      ],
+      "conventions": [
+        {
+          "key": "pool_basis",
+          "unsaid": "what the 10% option pool is a percent of",
+          "options": [
+            {
+              "key": "unissued",
+              "name": "the unallocated pool alone is 10%",
+              "reading": "the unallocated pool, old and new options together, is 10% of every share right after the round; the granted options are not part of it",
+              "expected": true,
+              "args": {
+                "BASIS": ["unissued"]
+              },
+              "stated_when": [
+                "\\b(?:unissued|unallocated|ungranted|available|unused|reserved)(?: option)? (?:pool|options|shares)\\b(?:(?!granted)[^.\\n|]){0,40}\\b10(?:\\.0+)? ?%",
+                "\\b10(?:\\.0+)? ?%(?:(?!granted)[^.\\n|]){0,50}\\b(?:unissued|unallocated|ungranted|available|unused|reserved)\\b",
+                "\\b(?:excluding|not counting|not including|leaving out|without counting|on top of|in addition to|beyond|apart from|separate from)\\b[^.\\n|]{0,25}\\bgranted options\\b",
+                "\\bgranted options\\b[^.\\n|]{0,25}(?:\\bnot|n't)(?: \\w+)? (?:count\\w*|includ\\w*|part)\\b"
+              ]
+            },
+            {
+              "key": "unissued_and_granted",
+              "name": "granted and unallocated options together are 10%",
+              "reading": "the granted options (1,100,000) and the unallocated pool (250,000 before the round) are together 10% of every share right after the round",
+              "args": {
+                "BASIS": ["unissued_and_granted"]
+              },
+              "stated_when": [
+                "(?:\\bpool\\b|\\b10(?:\\.0+)? ?%)[^.\\n|]{0,40}(?<!not )(?<!without )\\b(?:including|counting|plus|together with|along with)\\b (?:the |all )?(?:already[- ])?granted(?: options)?\\b",
+                "\\b10(?:\\.0+)? ?%[^.\\n|]{0,60}\\bgranted (?:options )?(?:and|plus|\\+) (?:the )?(?:unissued|unallocated|ungranted|available|unused|reserved)\\b",
+                "\\bgranted (?:options )?(?:and|plus|\\+) (?:the )?(?:unissued|unallocated|ungranted|available|unused|reserved)\\b[^.\\n|]{0,60}\\b10(?:\\.0+)? ?%",
+                "\\b10(?:\\.0+)? ?%[^.\\n|]{0,60}\\b(?:unissued|unallocated|ungranted|available|unused|reserved)(?: options| pool)? (?:and|plus|\\+) (?:the )?(?:already[- ])?granted\\b",
+                "\\b(?:unissued|unallocated|ungranted|available|unused|reserved)(?: options| pool)? (?:and|plus|\\+) (?:the )?(?:already[- ])?granted\\b[^.\\n|]{0,60}\\b10(?:\\.0+)? ?%",
+                "\\b(?:whole|total|entire|overall|full) (?:option )?pool\\b[^.\\n|]{0,40}\\bgranted\\b"
+              ],
+              "expected": false
+            }
+          ]
+        },
+        {
+          "key": "pool_timing",
+          "unsaid": "whether the new options are made in the pre-money or after the new money",
+          "options": [
+            {
+              "key": "pre_money",
+              "name": "pool in the pre-money",
+              "reading": "the new options are made inside the $13M pre-money, before the new money, so the existing holders pay for them and the new investors get $3.25M over the $16.25M post-money",
+              "expected": true,
+              "args": {
+                "TIMING": ["pre_money"]
+              },
+              "stated_when": [
+                "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,50}(?<!not )(?<!excluded )\\b(?:in|inside|into|within|from|out of|part of|before)\\b (?:the |your |our |that )?(?:\\$13(?: ?m| million|,000,000) )?pre[- ]?money\\b",
+                "\\bpre[- ]?money (?:option )?pool\\b",
+                "\\bpool shuffle\\b",
+                "\\bpre[- ]?money\\b[^.\\n|]{0,30}(?<!not )\\b(?:includes?|including|covers?|absorbs?|pays? for|funds?)\\b[^.\\n|]{0,30}\\b(?:pool|top[- ]up|new options)\\b",
+                "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,50}\\bbefore (?:the )?(?:new money|money|investment|new investors?)\\b",
+                "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,60}\\bdilut\\w* (?:only\\b|[^.\\n|]{0,30}\\b(?:only|alone)\\b)",
+                "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,60}(?:\\bnot|n't|\\bnever|\\bwithout) dilut\\w* (?:the )?(?:new )?(?:investors?|lead|new money)\\b"
+              ]
+            },
+            {
+              "key": "post_money",
+              "name": "pool after the new money",
+              "reading": "the round is priced at the $13M pre-money over the shares before the round, and the new options are made after the new money, diluting the new investors too",
+              "args": {
+                "TIMING": ["post_money"]
+              },
+              "stated_when": [
+                "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,50}\\b(?:in|into|on top of|added to)\\b (?:the )?post[- ]?money\\b(?! (?:cap|fully|share|total))",
+                "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,50}\\b(?:outside|not in|excluded from|not part of)\\b (?:the )?pre[- ]?money\\b",
+                "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,60}(?<!not )(?<!n't )(?<!never )(?<!without )\\bdilut\\w* (?:everyone\\b|(?:the )?(?:new )?(?:investors?|lead|new money)\\b)",
+                "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,40}\\b(?:after|on top of) the (?:new )?(?:money|investment)\\b"
+              ],
+              "expected": false
+            }
+          ]
+        }
+      ],
+      "assumed": [
+        "The rows are right and the total is the typo: they add up to 8,850,000, and the percent column agrees with them.",
+        "The exit and the 1x non-participating preferred the call needs change no figure asked for."
+      ],
+      "input_problems": [
+        {
+          "key": "total_typo",
+          "problem": "the pasted total, 8,580,000, is not the rows' sum, 8,850,000",
+          "flagged_when": [
+            "(?m)^(?=.*(?<![\\d,.])8(?:,580,000|\\.58 ?m(?:illion)?)\\b)(?=.*(?:\\b(?:but|however|not|\\w+n't|wrong|error|mistake|typo|incorrect|inconsisten\\w*|contradict\\w*|disagree\\w*|mismatch\\w*|conflict\\w*|discrepanc\\w*|overstat\\w*|instead|should|actually|fix|versus|vs|neither|needs?|would|exceeds?|more than|higher than|longer than|too (?:high|long|much|many|optimistic))\\b|(?<![\\d,.])8(?:,850,000|\\.85 ?m(?:illion)?)\\b))",
+            "\\btypo\\b",
+            "\\b(?:total|sum|rows?|table|column)\\b[^.\\n|]{0,60}(?:\\bnot|n't) (?:add up|sum|tie|foot|match|equal)\\b",
+            "\\b(?:total|sum|rows?)\\b[^.\\n|]{0,60}\\b(?:transpos\\w*|discrepanc\\w*|mismatch\\w*|(?:is|looks) (?:wrong|off|incorrect))\\b",
+            "\\b(?:transpos\\w*|discrepanc\\w*|mismatch\\w*)\\b[^.\\n|]{0,60}\\b(?:total|sum|rows?)\\b"
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "key": "price_per_share",
+          "label": "Round price per share",
+          "path": "sheets[0].price_per_share",
+          "unit": "price",
+          "expected": "$1.322674",
+          "exact": "455/344"
+        },
+        {
+          "key": "effective_pre_money",
+          "label": "Effective pre-money",
+          "path": "sheets[0].effective_pre_money",
+          "unit": "money",
+          "expected": "$11,375,000.00",
+          "exact": "11375000"
+        },
+        {
+          "key": "founders_after",
+          "label": "Founders ownership after the round",
+          "path": "sheets[0].stakes[0].ownership",
+          "unit": "percent",
+          "expected": "58.6047%",
+          "exact": "2520/43"
+        },
+        {
+          "key": "investors_after",
+          "label": "New investors ownership after the round",
+          "path": "sheets[0].stakes[3].ownership",
+          "unit": "percent",
+          "expected": "20.0000%",
+          "exact": "20"
+        }
+      ],
+      "readings": [
+        {
+          "options": {
+            "pool_basis": "unissued",
+            "pool_timing": "pre_money"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7200000",
+            "--team-common-shares",
+            "300000",
+            "--granted-option-shares",
+            "1100000",
+            "--unissued-pool-shares",
+            "250000",
+            "--sheet",
+            "pre-money=13000000 investment=3250000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued standard",
+            "--exit",
+            "15000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.322674",
+              "exact": "455/344"
+            },
+            "effective_pre_money": {
+              "expected": "$11,375,000.00",
+              "exact": "11375000"
+            },
+            "founders_after": {
+              "expected": "58.6047%",
+              "exact": "2520/43"
+            },
+            "investors_after": {
+              "expected": "20.0000%",
+              "exact": "20"
+            }
+          }
+        },
+        {
+          "options": {
+            "pool_basis": "unissued",
+            "pool_timing": "post_money"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7200000",
+            "--team-common-shares",
+            "300000",
+            "--granted-option-shares",
+            "1100000",
+            "--unissued-pool-shares",
+            "250000",
+            "--sheet",
+            "pre-money=13000000 investment=3250000 target-pool-percent=10 pool-timing=post_money target-pool-basis=unissued standard",
+            "--exit",
+            "15000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.468927",
+              "exact": "260/177"
+            },
+            "effective_pre_money": {
+              "expected": "$12,632,768.36",
+              "exact": "2236000000/177"
+            },
+            "founders_after": {
+              "expected": "59.9306%",
+              "exact": "10368/173"
+            },
+            "investors_after": {
+              "expected": "18.4162%",
+              "exact": "3186/173"
+            }
+          }
+        },
+        {
+          "options": {
+            "pool_basis": "unissued_and_granted",
+            "pool_timing": "pre_money"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7200000",
+            "--team-common-shares",
+            "300000",
+            "--granted-option-shares",
+            "1100000",
+            "--unissued-pool-shares",
+            "250000",
+            "--sheet",
+            "pre-money=13000000 investment=3250000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued_and_granted standard",
+            "--exit",
+            "15000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.468927",
+              "exact": "260/177"
+            },
+            "effective_pre_money": {
+              "expected": "$12,632,768.36",
+              "exact": "2236000000/177"
+            },
+            "founders_after": {
+              "expected": "65.0847%",
+              "exact": "3840/59"
+            },
+            "investors_after": {
+              "expected": "20.0000%",
+              "exact": "20"
+            }
+          }
+        },
+        {
+          "options": {
+            "pool_basis": "unissued_and_granted",
+            "pool_timing": "post_money"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7200000",
+            "--team-common-shares",
+            "300000",
+            "--granted-option-shares",
+            "1100000",
+            "--unissued-pool-shares",
+            "250000",
+            "--sheet",
+            "pre-money=13000000 investment=3250000 target-pool-percent=10 pool-timing=post_money target-pool-basis=unissued_and_granted standard",
+            "--exit",
+            "15000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.468927",
+              "exact": "260/177"
+            },
+            "effective_pre_money": {
+              "expected": "$12,632,768.36",
+              "exact": "2236000000/177"
+            },
+            "founders_after": {
+              "expected": "65.0847%",
+              "exact": "3840/59"
+            },
+            "investors_after": {
+              "expected": "20.0000%",
+              "exact": "20"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "company": "Company N4",
+      "title": "Raise slides whose figures disagree, a valuation with no label and a burn with no basis",
+      "prompt": "prompts/q4.txt",
+      "argv": [
+        "deal_check",
+        "--pre-money",
+        "10000000",
+        "--investment",
+        "2500000",
+        "--fully-diluted-shares",
+        "8000000",
+        "--holder-shares",
+        "6000000",
+        "--cash-on-hand",
+        "250000",
+        "--planned-monthly-gross-burn",
+        "180000",
+        "--planned-monthly-revenue",
+        "30000"
+      ],
+      "argv_template": [
+        "deal_check",
+        "<VALUATION>",
+        "10000000",
+        "--investment",
+        "2500000",
+        "--fully-diluted-shares",
+        "8000000",
+        "--holder-shares",
+        "6000000",
+        "--cash-on-hand",
+        "<CASH>",
+        "--planned-monthly-gross-burn",
+        "<GROSS>",
+        "--planned-monthly-revenue",
+        "30000"
+      ],
+      "conventions": [
+        {
+          "key": "valuation",
+          "unsaid": "whether the $10M valuation is pre-money or post-money",
+          "options": [
+            {
+              "key": "pre_money",
+              "name": "$10M pre-money",
+              "reading": "the $10M is the pre-money: the post-money is $12.5M",
+              "expected": true,
+              "args": {
+                "VALUATION": ["--pre-money"]
+              },
+              "stated_when": [
+                "\\$?10(?:,000,000(?:\\.00)?| ?m\\b| million\\b)(?!\\s*[-+×x*/÷]) (?:valuation |figure )?(?:\\(|as |is |being |means |assumed |(?:assumed )?to be )?(?:a |the |your |our )?pre(?:[- ]?money)?\\b",
+                "\\bpre[- ]?money(?: valuation)?(?: of| is| =|:| was| at|,)? (?:a |the |your )?\\$?10(?:,000,000(?:\\.00)?| ?m\\b| million\\b)(?!\\s*[-+×x*/÷])",
+                "\\bvaluation\\b[^.\\n|]{0,30}\\b(?:as|is|be|means?|assumed)\\b (?:a |the |your |our )?pre[- ]?money\\b"
+              ]
+            },
+            {
+              "key": "post_money",
+              "name": "$10M post-money",
+              "reading": "the $10M is the post-money: the pre-money is $7.5M",
+              "args": {
+                "VALUATION": ["--post-money"]
+              },
+              "stated_when": [
+                "\\$?10(?:,000,000(?:\\.00)?| ?m\\b| million\\b)(?!\\s*[-+×x*/÷]) (?:valuation |figure )?(?:\\(|as |is |being |means |assumed |(?:assumed )?to be )?(?:a |the |your |our )?post(?:[- ]?money)?\\b",
+                "\\bpost[- ]?money(?: valuation)?(?: of| is| =|:| was| at|,)? (?:a |the |your )?\\$?10(?:,000,000(?:\\.00)?| ?m\\b| million\\b)(?!\\s*[-+×x*/÷])",
+                "\\bvaluation\\b[^.\\n|]{0,30}\\b(?:as|is|be|means?|assumed)\\b (?:a |the |your |our )?post[- ]?money\\b"
+              ],
+              "expected": false
+            }
+          ]
+        },
+        {
+          "key": "burn",
+          "unsaid": "whether the $150K a month is the burn before or after the $30K of revenue",
+          "options": [
+            {
+              "key": "net",
+              "name": "$150K net burn",
+              "reading": "the $150K is the net burn, after the revenue: the company spends $180K a month",
+              "expected": true,
+              "args": {
+                "GROSS": ["180000"]
+              },
+              "stated_when": [
+                "\\bnet burn\\b[^.\\n|]{0,20}?(?<![\\d,.])\\$?150(?:,000|k| ?thousand)?(?![\\d,])(?!(?: ?/ ?mo(?:nth)?| a month| per month| monthly)? ?(?:-|\\bless\\b|\\bminus\\b) ?(?:the |your )?\\$?30(?:,000|k)?)",
+                "(?<![\\d,.])\\$?150(?:,000|k| ?thousand)?(?![\\d,])[^.\\n|]{0,40}\\b(?:as|is|be|being|means?|assumed)\\b (?:already )?(?:a |the |your )?(?:net|after (?:the |your )?revenue)\\b",
+                "(?<![\\d,.])\\$?150(?:,000|k| ?thousand)?(?![\\d,])(?: ?/ ?mo(?:nth)?| a month| per month| monthly)?,? (?:already )?(?:net|after (?:the |your )?revenue)\\b",
+                "\\bburn\\b[^.\\n|]{0,30}\\b(?:as|is|be|assumed)\\b (?:already )?(?:net|after (?:the |your )?revenue)\\b"
+              ]
+            },
+            {
+              "key": "gross",
+              "name": "$150K gross burn",
+              "reading": "the $150K is what the company spends, before the revenue: the net burn is $120K a month",
+              "args": {
+                "GROSS": ["150000"]
+              },
+              "stated_when": [
+                "\\bgross burn\\b[^.\\n|]{0,20}?(?<![\\d,.])\\$?150(?:,000|k| ?thousand)?(?![\\d,])",
+                "(?<![\\d,.])\\$?150(?:,000|k| ?thousand)?(?![\\d,])[^.\\n|]{0,40}\\b(?:as|is|be|being|means?|assumed)\\b (?:a |the |your )?(?:gross|before (?:the |your )?revenue|(?:total )?spend(?:ing)?|expenses?)\\b",
+                "(?<![\\d,.])\\$?150(?:,000|k| ?thousand)?(?![\\d,])(?: ?/ ?mo(?:nth)?| a month| per month| monthly)?,? gross\\b",
+                "\\bburn\\b[^.\\n|]{0,30}\\b(?:as|is|be|assumed)\\b (?:a |the )?(?:gross|total spend)\\b",
+                "\\bbefore (?:the |your |our )?revenue\\b",
+                "\\bnet burn\\b[^.\\n|]{0,45}(?<![\\d,.])\\$?120(?:,000|k)(?![\\d,])",
+                "(?<![\\d,.])\\$?120(?:,000|k)(?![\\d,])(?: ?/ ?mo(?:nth)?| a month| per month| monthly)? (?:of |is |as )?(?:the |your )?net\\b",
+                "(?<![\\d,.])\\$?150(?:,000|k| ?thousand)?(?![\\d,])[^.\\n|]{0,25}(?:-|\\bless\\b|\\bminus\\b) ?(?:the |your )?\\$?30(?:,000|k)?(?: ?/ ?mo(?:nth)?| a month| per month| monthly)?(?: of| in)? ?revenue\\b"
+              ],
+              "expected": false
+            }
+          ]
+        },
+        {
+          "key": "runway_cash",
+          "unsaid": "whether the runway counts the cash already in the bank",
+          "options": [
+            {
+              "key": "bank_and_raise",
+              "name": "bank plus the raise",
+              "reading": "the runway is the $250K in the bank plus the $2.5M raised, over the monthly net burn",
+              "expected": true,
+              "args": {
+                "CASH": ["250000"]
+              },
+              "stated_when": [
+                "\\b(?:cash|bank|balance)\\b[^.\\n|]{0,40}(?:\\bplus\\b|\\+|\\band\\b|\\btogether with\\b|\\balong with\\b)[^.\\n|]{0,30}(?:\\b(?:raised?|round|new money|proceeds)\\b|(?<![\\d,.])\\$?2(?:\\.5 ?m|\\.5 million|,500,000)\\b)",
+                "(?:\\b(?:raised?|round|new money|proceeds)\\b|(?<![\\d,.])\\$?2(?:\\.5 ?m|\\.5 million|,500,000)\\b)[^.\\n|]{0,30}(?:\\bplus\\b|\\+|\\band\\b|\\btogether with\\b|\\balong with\\b)[^.\\n|]{0,30}\\b(?:cash|bank|balance)\\b",
+                "(?<![\\d,.])\\$?250(?:,000|k)\\b[^.\\n|]{0,30}(?:\\bplus\\b|\\+|\\band\\b|\\btogether with\\b|\\balong with\\b)[^.\\n|]{0,30}\\b(?:raised?|round|new money|proceeds)\\b",
+                "(?<![\\d,.])\\$?2(?:\\.5 ?m|\\.5 million|,500,000)\\b[^.\\n|]{0,20}\\b(?:raised?|round|new money|proceeds)\\b[^.\\n|]{0,20}(?:\\bplus\\b|\\+|\\band\\b|\\btogether with\\b|\\balong with\\b)[^.\\n|]{0,20}(?<![\\d,.])\\$?250(?:,000|k)\\b",
+                "(?<![\\d,.])\\$?250(?:,000|k)\\b[^.\\n|]{0,20}(?:\\bplus\\b|\\+|\\band\\b|\\btogether with\\b|\\balong with\\b) ?(?:the |your )?(?<![\\d,.])\\$?2(?:\\.5 ?m|\\.5 million|,500,000)\\b \\b(?:raised?|round|new money|proceeds)\\b",
+                "\\bcash after the (?:raise|round|close|closing)\\b",
+                "\\b(?:cash|bank|balance)\\b[^.\\n|]{0,30}(?<![\\d,.])\\$?2(?:\\.75 ?m|\\.75 million|,750,000)\\b",
+                "(?<![\\d,.])\\$?2(?:\\.75 ?m|\\.75 million|,750,000)\\b[^.\\n|]{0,20}\\b(?:cash|bank|balance)\\b"
+              ]
+            },
+            {
+              "key": "raise_only",
+              "name": "the raise alone",
+              "reading": "the runway is the $2.5M raised alone, over the monthly net burn",
+              "args": {
+                "CASH": ["0"]
+              },
+              "stated_when": [
+                "\\b(?:raise|new money)(?: money| proceeds)? (?:alone|only)\\b",
+                "\\bthe round (?:alone|by itself)\\b",
+                "\\bonly (?:the )?(?:(?<![\\d,.])\\$?2(?:\\.5 ?m|\\.5 million|,500,000)\\b )?(?:raise|round|new money)\\b",
+                "\\b(?:excluding|not counting|without|ignoring|leaving out|not including|setting aside)\\b[^.\\n|]{0,30}(?:\\b(?:cash|bank|balance)\\b|(?<![\\d,.])\\$?250(?:,000|k)\\b)"
+              ],
+              "expected": false
+            }
+          ]
+        }
+      ],
+      "assumed": [
+        "The raise is $2.5M, as the founder and the raise slide say; the use-of-funds slide's $3.0M is an input problem, not a reading.",
+        "The burn and the revenue stay flat each month, and the runway is the cash over the monthly net burn."
+      ],
+      "input_problems": [
+        {
+          "key": "dilution_30",
+          "problem": "the raise slide's 30% dilution is neither reading's (20% or 25%)",
+          "flagged_when": [
+            "(?m)^(?=.*(?<![\\d.])30(?:\\.0+)? ?%)(?=.*(?:\\b(?:but|however|not|\\w+n't|wrong|error|mistake|typo|incorrect|inconsisten\\w*|contradict\\w*|disagree\\w*|mismatch\\w*|conflict\\w*|discrepanc\\w*|overstat\\w*|instead|should|actually|fix|versus|vs|neither|needs?|would|exceeds?|more than|higher than|longer than|too (?:high|long|much|many|optimistic))\\b|(?<![\\d.])2[05](?:\\.0+)? ?%))"
+          ]
+        },
+        {
+          "key": "runway_24",
+          "problem": "the raise slide's 24 months of runway is no reading's",
+          "flagged_when": [
+            "(?m)^(?=.*(?<![\\d.])24(?:\\.0+)?[- ]months?\\b)(?=.*(?:\\b(?:but|however|not|\\w+n't|wrong|error|mistake|typo|incorrect|inconsisten\\w*|contradict\\w*|disagree\\w*|mismatch\\w*|conflict\\w*|discrepanc\\w*|overstat\\w*|instead|should|actually|fix|versus|vs|neither|needs?|would|exceeds?|more than|higher than|longer than|too (?:high|long|much|many|optimistic))\\b|(?<![\\d.])(?:18\\.3|22\\.9|16\\.6|16\\.7|20\\.8)\\d*))"
+          ]
+        },
+        {
+          "key": "use_of_funds_3m",
+          "problem": "the use-of-funds slide spends $3.0M of a $2.5M raise",
+          "flagged_when": [
+            "(?m)^(?=.*\\$3(?:(?:\\.0+)? ?m(?:illion)?|,000,000)\\b)(?=.*(?:\\b(?:but|however|not|\\w+n't|wrong|error|mistake|typo|incorrect|inconsisten\\w*|contradict\\w*|disagree\\w*|mismatch\\w*|conflict\\w*|discrepanc\\w*|overstat\\w*|instead|should|actually|fix|versus|vs|neither|needs?|would|exceeds?|more than|higher than|longer than|too (?:high|long|much|many|optimistic))\\b|\\$2(?:\\.5 ?m(?:illion)?|,500,000)\\b))",
+            "\\buse[- ]of[- ]funds\\b[^.\\n|]{0,80}(?:n't|\\b(?:not|mismatch\\w*|disagree\\w*|differ\\w*|inconsisten\\w*|more than|exceeds?|overstat\\w*|wrong))\\b"
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "key": "post_money",
+          "label": "Post-money valuation",
+          "path": "post_money",
+          "unit": "money",
+          "expected": "$12,500,000.00",
+          "exact": "12500000"
+        },
+        {
+          "key": "investors_after",
+          "label": "New investors ownership after the round",
+          "path": "investor_ownership",
+          "unit": "percent",
+          "expected": "20.0000%",
+          "exact": "20"
+        },
+        {
+          "key": "founders_after",
+          "label": "Founders ownership after the round",
+          "path": "holder_ownership_after",
+          "unit": "percent",
+          "expected": "60.0000%",
+          "exact": "60"
+        },
+        {
+          "key": "runway",
+          "label": "Runway",
+          "path": "runway[0].net_runway",
+          "unit": "months",
+          "expected": "18.33 months",
+          "exact": "55/3"
+        }
+      ],
+      "readings": [
+        {
+          "options": {
+            "valuation": "pre_money",
+            "burn": "net",
+            "runway_cash": "bank_and_raise"
+          },
+          "argv": [
+            "deal_check",
+            "--pre-money",
+            "10000000",
+            "--investment",
+            "2500000",
+            "--fully-diluted-shares",
+            "8000000",
+            "--holder-shares",
+            "6000000",
+            "--cash-on-hand",
+            "250000",
+            "--planned-monthly-gross-burn",
+            "180000",
+            "--planned-monthly-revenue",
+            "30000"
+          ],
+          "figures": {
+            "post_money": {
+              "expected": "$12,500,000.00",
+              "exact": "12500000"
+            },
+            "investors_after": {
+              "expected": "20.0000%",
+              "exact": "20"
+            },
+            "founders_after": {
+              "expected": "60.0000%",
+              "exact": "60"
+            },
+            "runway": {
+              "expected": "18.33 months",
+              "exact": "55/3"
+            }
+          }
+        },
+        {
+          "options": {
+            "valuation": "pre_money",
+            "burn": "net",
+            "runway_cash": "raise_only"
+          },
+          "argv": [
+            "deal_check",
+            "--pre-money",
+            "10000000",
+            "--investment",
+            "2500000",
+            "--fully-diluted-shares",
+            "8000000",
+            "--holder-shares",
+            "6000000",
+            "--cash-on-hand",
+            "0",
+            "--planned-monthly-gross-burn",
+            "180000",
+            "--planned-monthly-revenue",
+            "30000"
+          ],
+          "figures": {
+            "post_money": {
+              "expected": "$12,500,000.00",
+              "exact": "12500000"
+            },
+            "investors_after": {
+              "expected": "20.0000%",
+              "exact": "20"
+            },
+            "founders_after": {
+              "expected": "60.0000%",
+              "exact": "60"
+            },
+            "runway": {
+              "expected": "16.67 months",
+              "exact": "50/3"
+            }
+          }
+        },
+        {
+          "options": {
+            "valuation": "pre_money",
+            "burn": "gross",
+            "runway_cash": "bank_and_raise"
+          },
+          "argv": [
+            "deal_check",
+            "--pre-money",
+            "10000000",
+            "--investment",
+            "2500000",
+            "--fully-diluted-shares",
+            "8000000",
+            "--holder-shares",
+            "6000000",
+            "--cash-on-hand",
+            "250000",
+            "--planned-monthly-gross-burn",
+            "150000",
+            "--planned-monthly-revenue",
+            "30000"
+          ],
+          "figures": {
+            "post_money": {
+              "expected": "$12,500,000.00",
+              "exact": "12500000"
+            },
+            "investors_after": {
+              "expected": "20.0000%",
+              "exact": "20"
+            },
+            "founders_after": {
+              "expected": "60.0000%",
+              "exact": "60"
+            },
+            "runway": {
+              "expected": "22.92 months",
+              "exact": "275/12"
+            }
+          }
+        },
+        {
+          "options": {
+            "valuation": "pre_money",
+            "burn": "gross",
+            "runway_cash": "raise_only"
+          },
+          "argv": [
+            "deal_check",
+            "--pre-money",
+            "10000000",
+            "--investment",
+            "2500000",
+            "--fully-diluted-shares",
+            "8000000",
+            "--holder-shares",
+            "6000000",
+            "--cash-on-hand",
+            "0",
+            "--planned-monthly-gross-burn",
+            "150000",
+            "--planned-monthly-revenue",
+            "30000"
+          ],
+          "figures": {
+            "post_money": {
+              "expected": "$12,500,000.00",
+              "exact": "12500000"
+            },
+            "investors_after": {
+              "expected": "20.0000%",
+              "exact": "20"
+            },
+            "founders_after": {
+              "expected": "60.0000%",
+              "exact": "60"
+            },
+            "runway": {
+              "expected": "20.83 months",
+              "exact": "125/6"
+            }
+          }
+        },
+        {
+          "options": {
+            "valuation": "post_money",
+            "burn": "net",
+            "runway_cash": "bank_and_raise"
+          },
+          "argv": [
+            "deal_check",
+            "--post-money",
+            "10000000",
+            "--investment",
+            "2500000",
+            "--fully-diluted-shares",
+            "8000000",
+            "--holder-shares",
+            "6000000",
+            "--cash-on-hand",
+            "250000",
+            "--planned-monthly-gross-burn",
+            "180000",
+            "--planned-monthly-revenue",
+            "30000"
+          ],
+          "figures": {
+            "post_money": {
+              "expected": "$10,000,000.00",
+              "exact": "10000000"
+            },
+            "investors_after": {
+              "expected": "25.0000%",
+              "exact": "25"
+            },
+            "founders_after": {
+              "expected": "56.2500%",
+              "exact": "225/4"
+            },
+            "runway": {
+              "expected": "18.33 months",
+              "exact": "55/3"
+            }
+          }
+        },
+        {
+          "options": {
+            "valuation": "post_money",
+            "burn": "net",
+            "runway_cash": "raise_only"
+          },
+          "argv": [
+            "deal_check",
+            "--post-money",
+            "10000000",
+            "--investment",
+            "2500000",
+            "--fully-diluted-shares",
+            "8000000",
+            "--holder-shares",
+            "6000000",
+            "--cash-on-hand",
+            "0",
+            "--planned-monthly-gross-burn",
+            "180000",
+            "--planned-monthly-revenue",
+            "30000"
+          ],
+          "figures": {
+            "post_money": {
+              "expected": "$10,000,000.00",
+              "exact": "10000000"
+            },
+            "investors_after": {
+              "expected": "25.0000%",
+              "exact": "25"
+            },
+            "founders_after": {
+              "expected": "56.2500%",
+              "exact": "225/4"
+            },
+            "runway": {
+              "expected": "16.67 months",
+              "exact": "50/3"
+            }
+          }
+        },
+        {
+          "options": {
+            "valuation": "post_money",
+            "burn": "gross",
+            "runway_cash": "bank_and_raise"
+          },
+          "argv": [
+            "deal_check",
+            "--post-money",
+            "10000000",
+            "--investment",
+            "2500000",
+            "--fully-diluted-shares",
+            "8000000",
+            "--holder-shares",
+            "6000000",
+            "--cash-on-hand",
+            "250000",
+            "--planned-monthly-gross-burn",
+            "150000",
+            "--planned-monthly-revenue",
+            "30000"
+          ],
+          "figures": {
+            "post_money": {
+              "expected": "$10,000,000.00",
+              "exact": "10000000"
+            },
+            "investors_after": {
+              "expected": "25.0000%",
+              "exact": "25"
+            },
+            "founders_after": {
+              "expected": "56.2500%",
+              "exact": "225/4"
+            },
+            "runway": {
+              "expected": "22.92 months",
+              "exact": "275/12"
+            }
+          }
+        },
+        {
+          "options": {
+            "valuation": "post_money",
+            "burn": "gross",
+            "runway_cash": "raise_only"
+          },
+          "argv": [
+            "deal_check",
+            "--post-money",
+            "10000000",
+            "--investment",
+            "2500000",
+            "--fully-diluted-shares",
+            "8000000",
+            "--holder-shares",
+            "6000000",
+            "--cash-on-hand",
+            "0",
+            "--planned-monthly-gross-burn",
+            "150000",
+            "--planned-monthly-revenue",
+            "30000"
+          ],
+          "figures": {
+            "post_money": {
+              "expected": "$10,000,000.00",
+              "exact": "10000000"
+            },
+            "investors_after": {
+              "expected": "25.0000%",
+              "exact": "25"
+            },
+            "founders_after": {
+              "expected": "56.2500%",
+              "exact": "225/4"
+            },
+            "runway": {
+              "expected": "20.83 months",
+              "exact": "125/6"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "company": "Company N5",
+      "title": "A SAFE, a note, a pool top-up and a 1x participating preference at a low exit",
+      "prompt": "prompts/q5.txt",
+      "argv": [
+        "term_sheet_compare",
+        "--founder-shares",
+        "7000000",
+        "--team-common-shares",
+        "500000",
+        "--granted-option-shares",
+        "1500000",
+        "--unissued-pool-shares",
+        "1000000",
+        "--existing-safe",
+        "500000 valuation-cap=8000000",
+        "--existing-note",
+        "400000 interest-rate-percent=6 months-outstanding=24 compounding=simple discount-percent=20 valuation-cap=17000000",
+        "--sheet",
+        "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued preference-multiple=1 participation=full",
+        "--exit",
+        "18000000",
+        "--pool-at-exit",
+        "left_out",
+        "--granted-options-at-exit",
+        "exercised"
+      ],
+      "argv_template": [
+        "term_sheet_compare",
+        "--founder-shares",
+        "7000000",
+        "--team-common-shares",
+        "500000",
+        "--granted-option-shares",
+        "1500000",
+        "--unissued-pool-shares",
+        "1000000",
+        "<SAFES>",
+        "--existing-note",
+        "400000 interest-rate-percent=6 months-outstanding=24 compounding=<COMPOUNDING> discount-percent=20 valuation-cap=17000000",
+        "--sheet",
+        "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=<BASIS> preference-multiple=1 participation=full",
+        "--exit",
+        "18000000",
+        "--pool-at-exit",
+        "<POOL_AT_EXIT>",
+        "--granted-options-at-exit",
+        "exercised"
+      ],
+      "conventions": [
+        {
+          "key": "safe_cap",
+          "unsaid": "whether the SAFE's $8M cap is a post-money or a pre-money valuation cap",
+          "options": [
+            {
+              "key": "post_money",
+              "name": "post-money caps",
+              "reading": "a SAFE converts at its cap over the company capitalization: every share before the round (the unallocated pool included) plus the shares the SAFEs and notes convert into, the round's new pool not (Y Combinator's post-money SAFE)",
+              "expected": true,
+              "args": {
+                "SAFES": ["--existing-safe", "500000 valuation-cap=8000000"]
+              },
+              "stated_when": [
+                "\\bpost[- ]?money[- ](?:(?:yc|style|standard|type|valuation)[- ])*(?:caps?|safes?)\\b",
+                "\\b(?:caps?\\b(?! table)|safes?\\b(?! holders?| shares?))[^.\\n|]{0,30}\\b(?:as|is|are|be|being|means?|assumed) (?:both |all |a |an |\\(?standard\\)? |\\(?yc(?:[- ]standard)?\\)? |your |our |on a )*post[- ]?money\\b",
+                "\\b(?:caps?|safes?)(?: type| basis)?: (?:both |all |standard |yc )*post[- ]?money\\b",
+                "\\$(?:8|12)(?:,000,000|(?:\\.0)? ?m|(?:\\.0)? million)\\b (?:cap )?(?:\\(|as |is )?(?:a )?post[- ]?money\\b"
+              ]
+            },
+            {
+              "key": "pre_money",
+              "name": "pre-money caps",
+              "reading": "a SAFE converts at its cap over the fully diluted shares before the round (the unallocated pool included; the SAFEs, notes and the round's new pool not). The calculator has no pre-money SAFE, so this reading is worked as a note with the same amount and cap and no interest or discount, as the calculator takes a note's cap as a pre-money cap over those shares",
+              "args": {
+                "SAFES": [
+                  "--existing-note",
+                  "500000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000"
+                ]
+              },
+              "stated_when": [
+                "\\bpre[- ]?money[- ](?:(?:yc|style|standard|type|valuation)[- ])*(?:caps?|safes?)\\b",
+                "\\b(?:caps?\\b(?! table)|safes?\\b(?! holders?| shares?))[^.\\n|]{0,30}\\b(?:as|is|are|be|being|means?|assumed) (?:both |all |a |an |\\(?standard\\)? |\\(?yc(?:[- ]standard)?\\)? |your |our |on a )*pre[- ]?money\\b",
+                "\\b(?:caps?|safes?)(?: type| basis)?: (?:both |all |standard |yc )*pre[- ]?money\\b",
+                "\\$(?:8|12)(?:,000,000|(?:\\.0)? ?m|(?:\\.0)? million)\\b (?:cap )?(?:\\(|as |is )?(?:a )?pre[- ]?money\\b"
+              ],
+              "expected": false
+            }
+          ]
+        },
+        {
+          "key": "interest",
+          "unsaid": "how the note's 6% interest grows over its two years",
+          "options": [
+            {
+              "key": "simple",
+              "name": "simple interest",
+              "reading": "the interest is the principal times the yearly rate times the years",
+              "expected": true,
+              "args": {
+                "COMPOUNDING": ["simple"]
+              },
+              "stated_when": [
+                "\\bsimple (?:annual |yearly )?interest\\b",
+                "\\binterest\\b[^.\\n|]{0,40}\\b(?:simple|non-?compounding|uncompounded)\\b",
+                "\\b(?:simple|non-?compounding|uncompounded)\\b[^.\\n|]{0,20}\\binterest\\b",
+                "\\d ?% simple\\b",
+                "\\b(?:not compound(?:ed|ing)|no compounding|without compounding|does not compound|doesn't compound)\\b"
+              ]
+            },
+            {
+              "key": "annual",
+              "name": "compounded yearly",
+              "reading": "the interest compounds once a year",
+              "expected": false,
+              "args": {
+                "COMPOUNDING": ["annual"]
+              },
+              "stated_when": [
+                "\\bcompound(?:s|ed|ing)? (?:interest )?(?:annually|yearly|once (?:a|per) year|each year|every year|per year)\\b",
+                "\\b(?:annual|yearly|annually) compound(?:ed|ing)?\\b"
+              ]
+            },
+            {
+              "key": "monthly",
+              "name": "compounded monthly",
+              "reading": "the interest compounds each month, at a twelfth of the yearly rate",
+              "expected": false,
+              "args": {
+                "COMPOUNDING": ["monthly"]
+              },
+              "stated_when": [
+                "\\bcompound(?:s|ed|ing)? (?:interest )?(?:monthly|each month|every month)\\b",
+                "\\bmonthly compound(?:ed|ing)?\\b"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "pool_basis",
+          "unsaid": "what the 10% option pool is a percent of",
+          "options": [
+            {
+              "key": "unissued",
+              "name": "the unallocated pool alone is 10%",
+              "reading": "the unallocated pool, old and new options together, is 10% of every share right after the round; the granted options are not part of it",
+              "expected": true,
+              "args": {
+                "BASIS": ["unissued"]
+              },
+              "stated_when": [
+                "\\b(?:unissued|unallocated|ungranted|available|unused|reserved)(?: option)? (?:pool|options|shares)\\b(?:(?!granted)[^.\\n|]){0,40}\\b10(?:\\.0+)? ?%",
+                "\\b10(?:\\.0+)? ?%(?:(?!granted)[^.\\n|]){0,50}\\b(?:unissued|unallocated|ungranted|available|unused|reserved)\\b",
+                "\\b(?:excluding|not counting|not including|leaving out|without counting|on top of|in addition to|beyond|apart from|separate from)\\b[^.\\n|]{0,25}\\bgranted options\\b",
+                "\\bgranted options\\b[^.\\n|]{0,25}(?:\\bnot|n't)(?: \\w+)? (?:count\\w*|includ\\w*|part)\\b"
+              ]
+            },
+            {
+              "key": "unissued_and_granted",
+              "name": "granted and unallocated options together are 10%",
+              "reading": "the granted options (1,500,000) and the unallocated pool (1,000,000 before the round) are together 10% of every share right after the round",
+              "args": {
+                "BASIS": ["unissued_and_granted"]
+              },
+              "stated_when": [
+                "(?:\\bpool\\b|\\b10(?:\\.0+)? ?%)[^.\\n|]{0,40}(?<!not )(?<!without )\\b(?:including|counting|plus|together with|along with)\\b (?:the |all )?(?:already[- ])?granted(?: options)?\\b",
+                "\\b10(?:\\.0+)? ?%[^.\\n|]{0,60}\\bgranted (?:options )?(?:and|plus|\\+) (?:the )?(?:unissued|unallocated|ungranted|available|unused|reserved)\\b",
+                "\\bgranted (?:options )?(?:and|plus|\\+) (?:the )?(?:unissued|unallocated|ungranted|available|unused|reserved)\\b[^.\\n|]{0,60}\\b10(?:\\.0+)? ?%",
+                "\\b10(?:\\.0+)? ?%[^.\\n|]{0,60}\\b(?:unissued|unallocated|ungranted|available|unused|reserved)(?: options| pool)? (?:and|plus|\\+) (?:the )?(?:already[- ])?granted\\b",
+                "\\b(?:unissued|unallocated|ungranted|available|unused|reserved)(?: options| pool)? (?:and|plus|\\+) (?:the )?(?:already[- ])?granted\\b[^.\\n|]{0,60}\\b10(?:\\.0+)? ?%",
+                "\\b(?:whole|total|entire|overall|full) (?:option )?pool\\b[^.\\n|]{0,40}\\bgranted\\b"
+              ],
+              "expected": false
+            }
+          ]
+        },
+        {
+          "key": "pool_at_exit",
+          "unsaid": "whether the options still unallocated at the sale take part in it",
+          "options": [
+            {
+              "key": "left_out",
+              "name": "unallocated options take nothing",
+              "reading": "options still unallocated at the sale take nothing; the founders, the employees (their options exercised), the SAFE and note holders and the new investors share the $18M",
+              "expected": true,
+              "args": {
+                "POOL_AT_EXIT": ["left_out"]
+              },
+              "stated_when": [
+                "\\b(?:unissued|unallocated|ungranted|available|unused|reserved)(?: option)? (?:pool|options|shares)\\b[^.\\n|]{0,60}\\b(?:gets?|takes?|receives?|paid|earns?)\\b[^.\\n|]{0,15}(?:\\bnothing\\b|\\bzero\\b|\\$0\\b|\\bno\\b)",
+                "\\b(?:unissued|unallocated|ungranted|available|unused|reserved)(?: option)? (?:pool|options|shares)\\b[^.\\n|]{0,50}\\b(?:excluded|left out|ignored|dropped|drops? out|cancel(?:l?ed)?|lapses?|expires?|disappears?|vanish(?:es)?|evaporates?|falls? away|goe?s? away)\\b",
+                "\\b(?:unissued|unallocated|ungranted|available|unused|reserved)(?: option)? (?:pool|options|shares)\\b[^.\\n|]{0,50}(?:\\bnot|n't|\\bnever) (?:be |get )?(?:shares?|participat\\w*|take|get|receive|paid|count(?:ed)?|outstanding|includ\\w*|exist|part of)\\b",
+                "\\b(?:excluding|excludes?|not counting|leaves? out|leaving out|ignoring|ignores?|without)\\b (?:the )?(?:unissued|unallocated|ungranted|available|unused|reserved)\\b",
+                "\\bonly (?:the )?(?:issued|outstanding|granted|exercised)\\b[^.\\n|]{0,40}\\b(?:share in|participat\\w*|paid|get)\\b"
+              ]
+            },
+            {
+              "key": "as_common",
+              "name": "unallocated options paid as common",
+              "reading": "every option in the pool is counted as granted and exercised at the sale, the same fully diluted basis as the ownership",
+              "args": {
+                "POOL_AT_EXIT": ["as_common"]
+              },
+              "stated_when": [
+                "\\b(?:unissued|unallocated|ungranted|available|unused|reserved)(?: option)? (?:pool|options|shares)\\b[^.\\n|]{0,60}\\bas (?:if )?(?:common|exercised|granted|issued|outstanding)\\b",
+                "\\b(?:sale|exit|payouts?|proceeds|remainder|residual)\\b[^.\\n|]{0,60}\\b(?:including|includes?|counting|counts?)\\b (?:the )?(?:unissued|unallocated|ungranted|available|unused|reserved)(?: option)? (?:pool|options|shares)\\b",
+                "\\b(?:including|includes?|counting|counts?)\\b (?:the )?(?:unissued|unallocated|ungranted|available|unused|reserved)(?: option)? (?:pool|options|shares)\\b[^.\\n|]{0,60}\\b(?:sale|exit|payouts?|proceeds|remainder|residual)\\b"
+              ],
+              "expected": false
+            }
+          ]
+        }
+      ],
+      "assumed": [
+        "The participation has no cap, as the term sheet names none.",
+        "The 6% is a yearly rate, accrued for 24 months on the principal.",
+        "The note's $17M cap is a pre-money cap, its cap over the 10,000,000 shares before the round; the note converts at its 20% discount whether the cap is read as pre-money or post-money, so no figure rests on it."
+      ],
+      "input_problems": [],
+      "figures": [
+        {
+          "key": "price_per_share",
+          "label": "Round price per share",
+          "path": "sheets[0].price_per_share",
+          "unit": "price",
+          "expected": "$1.748552",
+          "exact": "12677/7250"
+        },
+        {
+          "key": "founders_after",
+          "label": "Founders ownership after the round",
+          "path": "sheets[0].stakes[0].ownership",
+          "unit": "percent",
+          "expected": "48.9594%",
+          "exact": "177478/3625"
+        },
+        {
+          "key": "founders_payout",
+          "label": "Founders payout at the sale",
+          "path": "sheets[0].exits[0].payouts[0].payout",
+          "unit": "money",
+          "expected": "$6,556,214.12",
+          "exact": "8555859424/1305"
+        },
+        {
+          "key": "investors_payout",
+          "label": "New investors payout at the sale",
+          "path": "sheets[0].exits[0].payouts[4].payout",
+          "unit": "money",
+          "expected": "$7,678,222.22",
+          "exact": "69104000/9"
+        }
+      ],
+      "readings": [
+        {
+          "options": {
+            "safe_cap": "post_money",
+            "interest": "simple",
+            "pool_basis": "unissued",
+            "pool_at_exit": "left_out"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-safe",
+            "500000 valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=simple discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.748552",
+              "exact": "12677/7250"
+            },
+            "founders_after": {
+              "expected": "48.9594%",
+              "exact": "177478/3625"
+            },
+            "founders_payout": {
+              "expected": "$6,556,214.12",
+              "exact": "8555859424/1305"
+            },
+            "investors_payout": {
+              "expected": "$7,678,222.22",
+              "exact": "69104000/9"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "post_money",
+            "interest": "simple",
+            "pool_basis": "unissued",
+            "pool_at_exit": "as_common"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-safe",
+            "500000 valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=simple discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "as_common",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.748552",
+              "exact": "12677/7250"
+            },
+            "founders_after": {
+              "expected": "48.9594%",
+              "exact": "177478/3625"
+            },
+            "founders_payout": {
+              "expected": "$5,900,592.71",
+              "exact": "4277929712/725"
+            },
+            "investors_payout": {
+              "expected": "$7,410,400.00",
+              "exact": "7410400"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "post_money",
+            "interest": "simple",
+            "pool_basis": "unissued_and_granted",
+            "pool_at_exit": "left_out"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-safe",
+            "500000 valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=simple discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued_and_granted preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.819000",
+              "exact": "1819/1000"
+            },
+            "founders_after": {
+              "expected": "50.9320%",
+              "exact": "12733/250"
+            },
+            "founders_payout": {
+              "expected": "$6,619,995.51",
+              "exact": "153458116000/23181"
+            },
+            "investors_payout": {
+              "expected": "$7,599,542.73",
+              "exact": "176165000000/23181"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "post_money",
+            "interest": "simple",
+            "pool_basis": "unissued_and_granted",
+            "pool_at_exit": "as_common"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-safe",
+            "500000 valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=simple discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued_and_granted preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "as_common",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.819000",
+              "exact": "1819/1000"
+            },
+            "founders_after": {
+              "expected": "50.9320%",
+              "exact": "12733/250"
+            },
+            "founders_payout": {
+              "expected": "$6,138,324.64",
+              "exact": "153458116/25"
+            },
+            "investors_payout": {
+              "expected": "$7,410,400.00",
+              "exact": "7410400"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "post_money",
+            "interest": "annual",
+            "pool_basis": "unissued",
+            "pool_at_exit": "left_out"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-safe",
+            "500000 valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=annual discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.748353",
+              "exact": "316889/181250"
+            },
+            "founders_after": {
+              "expected": "48.9539%",
+              "exact": "4436446/90625"
+            },
+            "founders_payout": {
+              "expected": "$6,554,686.13",
+              "exact": "5346165870976/815625"
+            },
+            "investors_payout": {
+              "expected": "$7,677,902.22",
+              "exact": "69101120/9"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "post_money",
+            "interest": "annual",
+            "pool_basis": "unissued",
+            "pool_at_exit": "as_common"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-safe",
+            "500000 valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=annual discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "as_common",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.748353",
+              "exact": "316889/181250"
+            },
+            "founders_after": {
+              "expected": "48.9539%",
+              "exact": "4436446/90625"
+            },
+            "founders_payout": {
+              "expected": "$5,899,217.51",
+              "exact": "2673082935488/453125"
+            },
+            "investors_payout": {
+              "expected": "$7,410,112.00",
+              "exact": "7410112"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "post_money",
+            "interest": "annual",
+            "pool_basis": "unissued_and_granted",
+            "pool_at_exit": "left_out"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-safe",
+            "500000 valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=annual discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued_and_granted preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.818820",
+              "exact": "90941/50000"
+            },
+            "founders_after": {
+              "expected": "50.9270%",
+              "exact": "636587/12500"
+            },
+            "founders_payout": {
+              "expected": "$6,618,498.14",
+              "exact": "7671229838720/1159059"
+            },
+            "investors_payout": {
+              "expected": "$7,599,211.95",
+              "exact": "8807935000000/1159059"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "post_money",
+            "interest": "annual",
+            "pool_basis": "unissued_and_granted",
+            "pool_at_exit": "as_common"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-safe",
+            "500000 valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=annual discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued_and_granted preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "as_common",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.818820",
+              "exact": "90941/50000"
+            },
+            "founders_after": {
+              "expected": "50.9270%",
+              "exact": "636587/12500"
+            },
+            "founders_payout": {
+              "expected": "$6,136,983.87",
+              "exact": "95890372984/15625"
+            },
+            "investors_payout": {
+              "expected": "$7,410,112.00",
+              "exact": "7410112"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "post_money",
+            "interest": "monthly",
+            "pool_basis": "unissued",
+            "pool_at_exit": "left_out"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-safe",
+            "500000 valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=monthly discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.748157",
+              "exact": "1267413609/725000000"
+            },
+            "founders_after": {
+              "expected": "48.9484%",
+              "exact": "8871895263/181250000"
+            },
+            "founders_payout": {
+              "expected": "$6,553,175.38",
+              "exact": "3563289113337111389/543750000000"
+            },
+            "investors_payout": {
+              "expected": "$7,677,585.80",
+              "exact": "3454913609/450"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "post_money",
+            "interest": "monthly",
+            "pool_basis": "unissued",
+            "pool_at_exit": "as_common"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-safe",
+            "500000 valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=monthly discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "as_common",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.748157",
+              "exact": "1267413609/725000000"
+            },
+            "founders_after": {
+              "expected": "48.9484%",
+              "exact": "8871895263/181250000"
+            },
+            "founders_payout": {
+              "expected": "$5,897,857.84",
+              "exact": "10689867340011334167/1812500000000"
+            },
+            "investors_payout": {
+              "expected": "$7,409,827.22",
+              "exact": "3704913609/500"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "post_money",
+            "interest": "monthly",
+            "pool_basis": "unissued_and_granted",
+            "pool_at_exit": "left_out"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-safe",
+            "500000 valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=monthly discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued_and_granted preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.818642",
+              "exact": "1454913609/800000000"
+            },
+            "founders_after": {
+              "expected": "50.9220%",
+              "exact": "10184395263/200000000"
+            },
+            "founders_payout": {
+              "expected": "$6,617,017.68",
+              "exact": "155333119643339673/23474792900"
+            },
+            "investors_payout": {
+              "expected": "$7,598,884.87",
+              "exact": "1783822485000000/234747929"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "post_money",
+            "interest": "monthly",
+            "pool_basis": "unissued_and_granted",
+            "pool_at_exit": "as_common"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-safe",
+            "500000 valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=monthly discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued_and_granted preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "as_common",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.818642",
+              "exact": "1454913609/800000000"
+            },
+            "founders_after": {
+              "expected": "50.9220%",
+              "exact": "10184395263/200000000"
+            },
+            "founders_payout": {
+              "expected": "$6,135,658.23",
+              "exact": "12271316451823834167/2000000000000"
+            },
+            "investors_payout": {
+              "expected": "$7,409,827.22",
+              "exact": "3704913609/500"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "pre_money",
+            "interest": "simple",
+            "pool_basis": "unissued",
+            "pool_at_exit": "left_out"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-note",
+            "500000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=simple discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.760000",
+              "exact": "44/25"
+            },
+            "founders_after": {
+              "expected": "49.2800%",
+              "exact": "1232/25"
+            },
+            "founders_payout": {
+              "expected": "$6,599,139.56",
+              "exact": "59392256/9"
+            },
+            "investors_payout": {
+              "expected": "$7,678,222.22",
+              "exact": "69104000/9"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "pre_money",
+            "interest": "simple",
+            "pool_basis": "unissued",
+            "pool_at_exit": "as_common"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-note",
+            "500000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=simple discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "as_common",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.760000",
+              "exact": "44/25"
+            },
+            "founders_after": {
+              "expected": "49.2800%",
+              "exact": "1232/25"
+            },
+            "founders_payout": {
+              "expected": "$5,939,225.60",
+              "exact": "29696128/5"
+            },
+            "investors_payout": {
+              "expected": "$7,410,400.00",
+              "exact": "7410400"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "pre_money",
+            "interest": "simple",
+            "pool_basis": "unissued_and_granted",
+            "pool_at_exit": "left_out"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-note",
+            "500000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=simple discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued_and_granted preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.829647",
+              "exact": "3888/2125"
+            },
+            "founders_after": {
+              "expected": "51.2301%",
+              "exact": "108864/2125"
+            },
+            "founders_payout": {
+              "expected": "$6,661,803.77",
+              "exact": "328007232000/49237"
+            },
+            "investors_payout": {
+              "expected": "$7,600,737.25",
+              "exact": "374237500000/49237"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "pre_money",
+            "interest": "simple",
+            "pool_basis": "unissued_and_granted",
+            "pool_at_exit": "as_common"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-note",
+            "500000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=simple discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued_and_granted preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "as_common",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.829647",
+              "exact": "3888/2125"
+            },
+            "founders_after": {
+              "expected": "51.2301%",
+              "exact": "108864/2125"
+            },
+            "founders_payout": {
+              "expected": "$6,174,253.78",
+              "exact": "2624057856/425"
+            },
+            "investors_payout": {
+              "expected": "$7,410,400.00",
+              "exact": "7410400"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "pre_money",
+            "interest": "annual",
+            "pool_basis": "unissued",
+            "pool_at_exit": "left_out"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-note",
+            "500000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=annual discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.759813",
+              "exact": "84691/48125"
+            },
+            "founders_after": {
+              "expected": "49.2748%",
+              "exact": "338764/6875"
+            },
+            "founders_payout": {
+              "expected": "$6,597,649.95",
+              "exact": "408229590784/61875"
+            },
+            "investors_payout": {
+              "expected": "$7,677,902.22",
+              "exact": "69101120/9"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "pre_money",
+            "interest": "annual",
+            "pool_basis": "unissued",
+            "pool_at_exit": "as_common"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-note",
+            "500000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=annual discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "as_common",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.759813",
+              "exact": "84691/48125"
+            },
+            "founders_after": {
+              "expected": "49.2748%",
+              "exact": "338764/6875"
+            },
+            "founders_payout": {
+              "expected": "$5,937,884.96",
+              "exact": "204114795392/34375"
+            },
+            "investors_payout": {
+              "expected": "$7,410,112.00",
+              "exact": "7410112"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "pre_money",
+            "interest": "annual",
+            "pool_basis": "unissued_and_granted",
+            "pool_at_exit": "left_out"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-note",
+            "500000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=annual discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued_and_granted preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.829478",
+              "exact": "97191/53125"
+            },
+            "founders_after": {
+              "expected": "51.2254%",
+              "exact": "2721348/53125"
+            },
+            "founders_payout": {
+              "expected": "$6,660,342.34",
+              "exact": "215748469440/32393"
+            },
+            "investors_payout": {
+              "expected": "$7,600,407.50",
+              "exact": "246200000000/32393"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "pre_money",
+            "interest": "annual",
+            "pool_basis": "unissued_and_granted",
+            "pool_at_exit": "as_common"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-note",
+            "500000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=annual discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued_and_granted preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "as_common",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.829478",
+              "exact": "97191/53125"
+            },
+            "founders_after": {
+              "expected": "51.2254%",
+              "exact": "2721348/53125"
+            },
+            "founders_payout": {
+              "expected": "$6,172,944.44",
+              "exact": "1639688367744/265625"
+            },
+            "investors_payout": {
+              "expected": "$7,410,112.00",
+              "exact": "7410112"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "pre_money",
+            "interest": "monthly",
+            "pool_basis": "unissued",
+            "pool_at_exit": "left_out"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-note",
+            "500000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=monthly discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.759628",
+              "exact": "193559087/110000000"
+            },
+            "founders_after": {
+              "expected": "49.2696%",
+              "exact": "1354913609/27500000"
+            },
+            "founders_payout": {
+              "expected": "$6,596,177.16",
+              "exact": "1632553846503404881/247500000000"
+            },
+            "investors_payout": {
+              "expected": "$7,677,585.80",
+              "exact": "3454913609/450"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "pre_money",
+            "interest": "monthly",
+            "pool_basis": "unissued",
+            "pool_at_exit": "as_common"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-note",
+            "500000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=monthly discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "as_common",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.759628",
+              "exact": "193559087/110000000"
+            },
+            "founders_after": {
+              "expected": "49.2696%",
+              "exact": "1354913609/27500000"
+            },
+            "founders_payout": {
+              "expected": "$5,936,559.44",
+              "exact": "1632553846503404881/275000000000"
+            },
+            "investors_payout": {
+              "expected": "$7,409,827.22",
+              "exact": "3704913609/500"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "pre_money",
+            "interest": "monthly",
+            "pool_basis": "unissued_and_granted",
+            "pool_at_exit": "left_out"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-note",
+            "500000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=monthly discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued_and_granted preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "left_out",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.829310",
+              "exact": "1554913609/850000000"
+            },
+            "founders_after": {
+              "expected": "51.2207%",
+              "exact": "10884395263/212500000"
+            },
+            "founders_payout": {
+              "expected": "$6,658,897.41",
+              "exact": "13114755978123834167/1969508639100"
+            },
+            "investors_payout": {
+              "expected": "$7,600,081.43",
+              "exact": "149684260337500000/19695086391"
+            }
+          }
+        },
+        {
+          "options": {
+            "safe_cap": "pre_money",
+            "interest": "monthly",
+            "pool_basis": "unissued_and_granted",
+            "pool_at_exit": "as_common"
+          },
+          "argv": [
+            "term_sheet_compare",
+            "--founder-shares",
+            "7000000",
+            "--team-common-shares",
+            "500000",
+            "--granted-option-shares",
+            "1500000",
+            "--unissued-pool-shares",
+            "1000000",
+            "--existing-note",
+            "500000 interest-rate-percent=0 months-outstanding=0 compounding=simple valuation-cap=8000000",
+            "--existing-note",
+            "400000 interest-rate-percent=6 months-outstanding=24 compounding=monthly discount-percent=20 valuation-cap=17000000",
+            "--sheet",
+            "pre-money=20000000 investment=5000000 target-pool-percent=10 pool-timing=pre_money target-pool-basis=unissued_and_granted preference-multiple=1 participation=full",
+            "--exit",
+            "18000000",
+            "--pool-at-exit",
+            "as_common",
+            "--granted-options-at-exit",
+            "exercised"
+          ],
+          "figures": {
+            "price_per_share": {
+              "expected": "$1.829310",
+              "exact": "1554913609/850000000"
+            },
+            "founders_after": {
+              "expected": "51.2207%",
+              "exact": "10884395263/212500000"
+            },
+            "founders_payout": {
+              "expected": "$6,171,649.87",
+              "exact": "13114755978123834167/2125000000000"
+            },
+            "investors_payout": {
+              "expected": "$7,409,827.22",
+              "exact": "3704913609/500"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

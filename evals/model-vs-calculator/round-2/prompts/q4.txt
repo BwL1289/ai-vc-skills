@@ -1,0 +1,16 @@
+We're sending our deck to investors next week. Here are the two slides about the raise, copied as they are, and then our numbers.
+
+Raise slide: "Raising $2.5M on a $10M valuation · 30% dilution · 24 months of runway"
+
+Use of funds slide: "Use of $3.0M: product and engineering 60%, go-to-market 25%, G&A 15%"
+
+We have 8,000,000 shares fully diluted, and the founders hold 6,000,000 of them. There's no option pool change and there are no SAFEs or notes. We have $250K in the bank. We burn about $150K a month, and we bring in $30K a month of revenue.
+
+We're raising $2.5M. What's our post-money valuation, what will the new investors and the founders own after the round, and how many months of runway will we have?
+
+I can't answer questions before I need this, so give me your numbers in one go. Shares need not be whole numbers; keep every working value unrounded and round only the figures you report. Give money to the cent, percents to 4 decimal places and months to 2 decimal places, and end your answer with exactly these lines, filled in:
+
+Post-money valuation: $
+New investors ownership after the round: %
+Founders ownership after the round: %
+Runway: months

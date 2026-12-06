@@ -1,0 +1,18 @@
+Our lead sent a term sheet: $3.25M of new money at a $13M pre-money, standard 1x non-participating preferred, and a 10% option pool. No SAFEs or notes. Here's our cap table, pasted from our spreadsheet:
+
+| Holder                   | Shares    | %      |
+| ------------------------ | --------- | ------ |
+| Founders                 | 7,200,000 | 81.4%  |
+| Employees (common stock) | 300,000   | 3.4%   |
+| Granted options          | 1,100,000 | 12.4%  |
+| Unallocated option pool  | 250,000   | 2.8%   |
+| Total                    | 8,580,000 | 100.0% |
+
+What would the round's price per share be, what's our real pre-money once the pool is taken into account (what the shares we have before the round, not counting the unallocated pool, are worth at the round's price), and what will the founders and the new investors own after the round, fully diluted?
+
+I can't answer questions before I need this, so give me your numbers in one go. Shares need not be whole numbers; keep every working value unrounded and round only the figures you report. Give money to the cent, prices per share to 6 decimal places and percents to 4 decimal places, and end your answer with exactly these lines, filled in:
+
+Round price per share: $
+Effective pre-money: $
+Founders ownership after the round: %
+New investors ownership after the round: %

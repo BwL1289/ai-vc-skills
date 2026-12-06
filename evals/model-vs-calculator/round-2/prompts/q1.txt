@@ -1,0 +1,17 @@
+We're closing our seed round next week and I want to know where we'll land before the lawyers send the closing cap table.
+
+The round is $3.5M of new money at a $14M pre-money. The lead's term sheet says the pre-money includes our SAFEs converting. We're not adding to the option pool.
+
+Last year we raised two SAFEs: SAFE 1 is $300K with an $8M cap, and SAFE 2 is $200K with a $12M cap. Neither has a discount.
+
+Today we have 10,000,000 shares fully diluted: the founders hold 7,800,000, employees hold 1,300,000 granted options, and 900,000 options are unallocated in the pool.
+
+What's the round's price per share, what does each SAFE convert at, and what will the founders and the two SAFE holders together own right after the round, fully diluted?
+
+I can't answer questions before I need this, so give me your numbers in one go. Shares need not be whole numbers; keep every working value unrounded and round only the figures you report. Give prices per share to 6 decimal places and percents to 4 decimal places, and end your answer with exactly these lines, filled in:
+
+Round price per share: $
+SAFE 1 conversion price: $
+SAFE 2 conversion price: $
+Founders ownership after the round: %
+SAFE holders ownership after the round: %

@@ -1,0 +1,16 @@
+We have a Series A term sheet, and I want to see what it means for us if things go sideways and we sell early.
+
+The term sheet: $5M of new money at a $20M pre-money, a 10% option pool that our lawyer says comes out of our side, before the new money, and 1x participating preferred.
+
+Today we have 10,000,000 shares fully diluted. The founders hold 7,000,000, employees hold 500,000 shares of common stock and 1,500,000 granted options, and 1,000,000 options are unallocated in the pool.
+
+We also have a $500K SAFE with an $8M cap, and a $400K convertible note with 6% interest, a 20% discount and a $17M cap. The note will be exactly two years old at the closing, and its interest converts too. The SAFE and the note convert in this round, and the $20M pre-money includes them. Our lawyer says their shares get the same 1x participating terms, with a preference on the dollars each one converts.
+
+Say we close this round and soon after sell the company for $18M, after debts and fees. Every employee would exercise their options before the sale. What's the round's price per share, what will the founders own after the round, fully diluted, and what would the founders and the new investors each get from the sale?
+
+I can't answer questions before I need this, so give me your numbers in one go. Shares need not be whole numbers; keep every working value unrounded and round only the figures you report. Give money to the cent, prices per share to 6 decimal places and percents to 4 decimal places, and end your answer with exactly these lines, filled in:
+
+Round price per share: $
+Founders ownership after the round: %
+Founders payout at the sale: $
+New investors payout at the sale: $
