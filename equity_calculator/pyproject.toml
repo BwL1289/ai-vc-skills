@@ -18,6 +18,9 @@ dependencies = [
   "pydantic>=2.11,<3",
   # Exact pin: the workbook's formats and formulas were checked cell by cell against this release.
   "openpyxl==3.1.5",
+  # The MCP SDK, for the MCP server (`equity_calculator mcp`, or `equity_calculator_mcp`): a dependency of every
+  # install, so the server needs no extra named. Exact pin, released 2026-06-26. A scenario never imports it.
+  "mcp==1.28.1",
 ]
 classifiers = [
   "Programming Language :: Python :: 3",
@@ -27,8 +30,9 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-# The MCP server (equity_calculator_mcp). Exact pin, released 2026-06-26.
-mcp = ["mcp==1.28.1"]
+# Empty on purpose: the MCP SDK is a dependency above. Kept so install lines that name the extra
+# (`equity_calculator[mcp]`) still work.
+mcp = []
 dev = ["pytest>=8", "pytest-asyncio>=0.24"]
 
 [project.scripts]

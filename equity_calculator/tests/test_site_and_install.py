@@ -169,15 +169,20 @@ def test_the_plugin_starts_the_server_from_the_package_whose_version_it_carries(
     assert server["command"] == "uvx"
     # uv starts a tool on the Python its own discovery finds, not one the package's requires-python names: where that
     # was 3.11, the server did not install, so the plugin asks for 3.12, as the README's `claude mcp add` line does.
+    # The MCP SDK is one of the package's dependencies, so the folder needs no extra, and `equity_calculator mcp`
+    # starts the same server as `equity_calculator_mcp`.
     assert server["args"] == [
         "--python",
         "3.12",
         "--from",
-        "${CLAUDE_PLUGIN_ROOT}/equity_calculator[mcp]",
-        "equity_calculator_mcp",
+        "${CLAUDE_PLUGIN_ROOT}/equity_calculator",
+        "equity_calculator",
+        "mcp",
     ]
-    assert tomllib.loads(_PACKAGE.read_text(encoding="utf-8"))["project"]["requires-python"] == ">=3.12"
-    folder = server["args"][3].removeprefix("${CLAUDE_PLUGIN_ROOT}/").removesuffix("[mcp]")
+    package = tomllib.loads(_PACKAGE.read_text(encoding="utf-8"))["project"]
+    assert package["requires-python"] == ">=3.12"
+    assert package["scripts"]["equity_calculator"] == "equity_calculator.__main__:main"
+    folder = server["args"][3].removeprefix("${CLAUDE_PLUGIN_ROOT}/")
     assert _ROOT / folder / "pyproject.toml" == _PACKAGE
 
 

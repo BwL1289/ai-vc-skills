@@ -1,6 +1,11 @@
-"""``equity_calculator_mcp`` — the calculator as an MCP server over stdio, one tool per scenario.
+"""``equity_calculator mcp`` and ``equity_calculator_mcp`` — the calculator as an MCP server over stdio, one tool per
+scenario.
 
+    equity_calculator mcp [--output-dir DIR]
     equity_calculator_mcp [--output-dir DIR]
+
+Both commands start this same server (``serve``), with the same flag (``cli_arguments.server_arguments``). The MCP SDK
+is one of the package's dependencies, so every install can start it.
 
 Each scenario is one tool, ``equity_<scenario>`` (``equity_investor``, ``equity_employee``, ``equity_pool``,
 ``equity_round``, ``equity_dilution``, ``equity_vesting``, ``equity_waterfall``, ``equity_deal_check``,
@@ -45,11 +50,12 @@ try:
     from mcp.server.fastmcp import FastMCP
     from mcp.server.fastmcp.exceptions import ToolError
     from mcp.types import ToolAnnotations
-except ModuleNotFoundError as error:  # the optional extra is missing
+except ModuleNotFoundError as error:  # a dependency, so missing only from an environment changed by hand
     if (error.name or "").partition(".")[0] != "mcp":
         raise
-    raise SystemExit("equity_calculator_mcp needs the MCP SDK: pip install 'mcp==1.28.1'") from None
+    raise SystemExit("The equity calculator's MCP server needs the MCP SDK: pip install 'mcp==1.28.1'") from None
 
+from equity_calculator.cli_arguments import server_arguments
 from equity_calculator.errors import EquityComputeError
 from equity_calculator.layout import sheet_for
 from equity_calculator.scenarios import compute
@@ -559,11 +565,9 @@ def _output_folder(path: Path) -> Path:
         path.expanduser().mkdir(parents=True, exist_ok=True)
         folder = path.expanduser().resolve(strict=True)
     except OSError as error:
-        raise SystemExit(
-            f"{_PROG}: --output-dir {path} is not a folder that can be made or used ({error.strerror})"
-        ) from error
+        raise SystemExit(f"--output-dir {path} is not a folder that can be made or used ({error.strerror})") from error
     if not folder.is_dir():
-        raise SystemExit(f"{_PROG}: --output-dir {path} is not a folder")
+        raise SystemExit(f"--output-dir {path} is not a folder")
 
     return folder
 
@@ -624,19 +628,20 @@ def build_server(output_dir: Path | None = None) -> FastMCP:
     return server
 
 
+def serve(output_dir: Path | None = None) -> None:
+    """Serve over stdio until the client closes it: what ``equity_calculator mcp`` and ``equity_calculator_mcp`` run.
+
+    It starts its own event loop, so it is called outside one.
+    """
+    build_server(output_dir).run("stdio")
+
+
 def main(argv: Sequence[str] | None = None) -> None:
-    """Entry point for ``equity_calculator_mcp``: serve over stdio until the client closes it."""
+    """Entry point for ``equity_calculator_mcp``."""
     parser = argparse.ArgumentParser(prog=_PROG, description="The equity calculator as an MCP server over stdio.")
-    parser.add_argument(
-        "--output-dir",
-        type=Path,
-        help=(
-            "Add the equity_workbook tool, which writes new .xlsx files only inside this folder (made if missing); "
-            "a save also uses a short-lived file in the system's temporary folder, which must be writable."
-        ),
-    )
+    server_arguments(parser)
     args = parser.parse_args(argv)
-    build_server(args.output_dir).run("stdio")
+    serve(args.output_dir)
 
 
 if __name__ == "__main__":

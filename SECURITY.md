@@ -3,14 +3,15 @@
 ## What runs on your machine
 
 - The skills are Markdown instructions; they run nothing by themselves.
-- The MCP server (`equity_calculator_mcp`) runs locally over stdio and makes no network calls. The package's own code
-  reads no files; the MCP library it runs on reads a `.env` file in the folder the server starts in, and its
-  `FASTMCP_*` environment variables (no value there changes this server's settings).
+- The MCP server (`equity_calculator mcp`, or `equity_calculator_mcp`) runs locally over stdio and makes no network
+  calls. The package's own code reads no files; the MCP library it runs on reads a `.env` file in the folder the
+  server starts in, and its `FASTMCP_*` environment variables (no value there changes this server's settings).
 - The server writes nothing unless it is started with an output folder (the plugin starts it without one). With one,
   it writes each new workbook there, and the Excel library writes and deletes a short-lived file in the system's
   temporary folder while saving.
 - The Claude Code plugin starts the server with `uvx`, which downloads the package's dependencies (Pydantic, openpyxl
-  and the MCP SDK) from PyPI the first time.
+  and the MCP SDK) from PyPI the first time. A pip install downloads the same three, an install for the command line
+  alone included: the MCP SDK is a dependency of the package, though a scenario never loads it.
 
 No document, deal term or result leaves your machine through this repository's code. What your AI client sends to
 its model provider is governed by that client.

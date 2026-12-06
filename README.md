@@ -122,7 +122,7 @@ note shares, $12,000,000.00 in all. The recording keeps the rows below (`grep`) 
 # Any agent (Claude Code, Codex, Cursor and more): every skill
 npx -y skills add BwL1289/ai-vc-skills
 # Claude Code: the calculator's MCP server, where every number comes from (needs uv; other clients: docs/install.md)
-claude mcp add equity_calculator -- uvx --python 3.12 --from "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator" equity_calculator_mcp
+claude mcp add equity_calculator -- uvx --python 3.12 --from "equity_calculator @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator" equity_calculator mcp
 # Or, in Claude Code (recommended), the plugin: the skills and the server together
 claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-vc-skills@ai-vc-skills
 ```
@@ -140,7 +140,7 @@ claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-v
 <summary><b>Claude Desktop, Cursor and other MCP clients</b></summary>
 
 ```
-pip install "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"
+pip install "equity_calculator @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"
 ```
 
 ```json
@@ -151,7 +151,8 @@ pip install "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skill
 }
 ```
 
-Add the server to the client's MCP settings, then load `skills/equity-calculator/`, `skills/vc-deal-math/`,
+The install includes the MCP SDK; a line that names the `mcp` extra (`equity_calculator[mcp]`) still works. Add the
+server to the client's MCP settings, then load `skills/equity-calculator/`, `skills/vc-deal-math/`,
 `skills/vc-positioning/`, `skills/vc-claims-check/`, `skills/vc-deck-review/`, `skills/vc-partner-meeting/`, `skills/vc-taste-check/`, `skills/vc-round-sizing/`, `skills/vc-term-sheet-review/`, `skills/vc-diligence-questions/`, `skills/vc-current-investor-update/`, `skills/vc-metrics-readiness/`, `skills/vc-investor-memo/`, `skills/vc-market-sizing/`, `skills/vc-prospective-investor-update/`, `skills/vc-competitive-landscape/`, `skills/vc-raise-plan/`, `skills/vc-intro-email/`, `skills/vc-pass-debrief/`, `skills/vc-option-pool-plan/`, `skills/vc-dilution-scenarios/`, `skills/vc-term-sheet-compare/`, `skills/vc-term-sheet-negotiation/`, `skills/vc-founder-split/` and `skills/vc-cap-table-check/` where the client reads skills.
 `vc-diligence-questions` reads `vc-partner-meeting`'s question bank, so load both folders.
 `vc-prospective-investor-update` reads `vc-current-investor-update`'s metric rules file, so load both folders.
@@ -466,10 +467,10 @@ New skills, fixes to the math and clearer docs are welcome; a wrong number is th
 <summary><b>Names: why most use underscores and two keep hyphens</b></summary>
 
 Every name uses underscores, the repository's style: the folder `equity_calculator/`, the pip package
-`equity_calculator`, the commands `equity_calculator` and `equity_calculator_mcp`, and the MCP server name
-`equity_calculator`. Two things keep hyphens: skill names, such as `equity-calculator` (the Agent Skills format allows
-only lowercase letters, digits and hyphens, and the folder must carry the same name), and command-line flags, such as
-`--equity-percent`.
+`equity_calculator`, the commands `equity_calculator` and `equity_calculator_mcp` (`equity_calculator mcp` starts the
+same server), and the MCP server name `equity_calculator`. Two things keep hyphens: skill names, such as
+`equity-calculator` (the Agent Skills format allows only lowercase letters, digits and hyphens, and the folder must
+carry the same name), and command-line flags, such as `--equity-percent`.
 
 The first version used hyphens (`equity-calculator`, `equity-calculator-mcp`). If you installed it, remove it and its
 MCP server first, then install again with the lines above:

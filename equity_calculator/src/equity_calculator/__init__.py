@@ -108,8 +108,10 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
   - ``cli_founder_split`` — a founder split's flags and ``--founder``'s terms;
   - ``__main__``    — the CLI, ``equity_calculator investor|employee|pool|round|dilution|vesting|waterfall|deal_check|
     runway_plan|metrics_check|market_sizing|instrument_compare|pool_plan|raise_pipeline|cap_table_check|
-    dilution_paths|term_sheet_compare|founder_split [--json] [--xlsx PATH]``;
-  - ``mcp_server``  — the MCP server, ``equity_calculator_mcp [--output-dir DIR]``: one tool per scenario over stdio.
+    dilution_paths|term_sheet_compare|founder_split [--json] [--xlsx PATH]``, and ``equity_calculator mcp``, which
+    starts the MCP server;
+  - ``mcp_server``  — the MCP server, ``equity_calculator mcp [--output-dir DIR]`` or
+    ``equity_calculator_mcp [--output-dir DIR]``: one tool per scenario over stdio.
 
 Nothing here reads the network or a database; it is pure arithmetic plus the workbook writes: the CLI's ``--xlsx``
 file and the MCP server's ``equity_workbook`` tool, which makes files only inside its ``--output-dir`` folder.

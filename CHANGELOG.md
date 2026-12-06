@@ -6,6 +6,12 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- `equity_calculator mcp`: the command's new `mcp` subcommand starts the calculator's MCP server over stdio, the same
+  server `equity_calculator_mcp` starts, with the same `--output-dir` flag, so one command starts both the scenarios
+  and the server. `equity_calculator --help` lists it; it prints no report and takes neither `--json` nor `--xlsx`. It
+  loads the MCP SDK only when it runs, so a scenario never does. Tests check the listing, that it reaches the same
+  entry point as `equity_calculator_mcp` (with a stand-in server, so nothing waits on stdin), and one real round trip
+  over stdio through each command.
 - Plugin version 0.5.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the two new skills and the calculator's new scenario below.
 - `vc-term-sheet-negotiation` (preview): founders work the counter they choose to a term sheet beside the sheet as
@@ -405,6 +411,16 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The MCP SDK (`mcp==1.28.1`) is now a dependency of the `equity_calculator` package, no longer only of its `mcp`
+  extra: every install can start the server, and an install for the command line alone downloads the SDK too (a
+  scenario never loads it). The `mcp` extra is kept, empty, so install lines that name it (`equity_calculator[mcp]`)
+  keep working. The plugin now starts the server as `equity_calculator mcp` from the package's folder with no extra
+  (`uvx --python 3.12 --from ${CLAUDE_PLUGIN_ROOT}/equity_calculator equity_calculator mcp`); an installed copy picks
+  this up with the next plugin version. The `claude mcp add` line in the README and docs/install.md runs
+  `equity_calculator mcp` from the GitHub package with no extra, and the pip lines there, in the package README and on
+  the website no longer name `[mcp]`. With the server reachable through two commands, a missing SDK now reads "The
+  equity calculator's MCP server needs the MCP SDK", and an `--output-dir` that cannot be used is refused without the
+  `equity_calculator_mcp:` prefix.
 - `vc-deal-math`'s description sends two to four term sheets to `vc-term-sheet-compare`, as the term sheet review's
   and the pool plan's already do; to stay under the 1,024-character limit it no longer lists the one-scenario examples
   beside its hand-off to `equity-calculator`. Step 2 now says where the priced round's side goes when a SAFE is weighed

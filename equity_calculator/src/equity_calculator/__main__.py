@@ -6,7 +6,7 @@ convertible note now, the option pool a hiring plan needs set beside the pool a 
 pipeline: the allocation left, the term sheets a founder's funnel is expected to give and when to start raising, a
 founder's cap table checked against itself, up to four funding paths side by side: the founders' ownership after
 each round and take-home at each exit, up to four priced term sheets side by side on one cap table, or the founders'
-own split of founder stock.
+own split of founder stock. Or, with ``mcp``, it starts the calculator's MCP server.
 
     equity_calculator investor (--equity-percent N | --pre-money V --investment I)
         (--outcome-multiplier M | --growth-percent G) [--holder-percent H]
@@ -86,6 +86,11 @@ own split of founder stock.
     equity_calculator founder_split (--founder "[ROLE:] TERMS")... [--founder-shares N | --fully-diluted-shares FD]
         [--reserve-percent-of-fully-diluted R | --reserve-shares S] [--as-of-month M] [--change-of-control-month C]
         [--departed-founder K --departure-month T [--departure-counts-as-trigger yes|no]]
+    equity_calculator mcp [--output-dir DIR]
+
+``mcp`` is not a scenario: it starts the MCP server over stdio, the same server ``equity_calculator_mcp`` starts, with
+the same flag (``equity_calculator.mcp_server`` says what it reads and writes), and prints no report. It loads the MCP
+SDK, a dependency of the package, only then: a scenario never imports it.
 
 Every scenario also takes ``--json`` (print the whole result model, exact fractions included, instead of the
 report) and ``--xlsx PATH`` (also write the formatted workbook to PATH; the report then names it). The report is
@@ -135,6 +140,7 @@ from equity_calculator.cli_arguments import (
     raise_pipeline_arguments,
     round_arguments,
     runway_plan_arguments,
+    server_arguments,
     vesting_arguments,
     waterfall_arguments,
 )
@@ -173,6 +179,11 @@ from equity_calculator.workbook import save_workbook
 from pydantic import BaseModel, ValidationError
 
 _PROG = "equity_calculator"
+# Not a scenario: the command that starts the MCP server.
+_SERVER_COMMAND = "mcp"
+_SERVER_HELP = (
+    "Start the calculator's MCP server over stdio, one tool per scenario: the same server as equity_calculator_mcp"
+)
 _VALUE_ERROR_PREFIX = "Value error, "
 _JSON_INDENT = 2
 _INPUT_MODELS: dict[str, type[ScenarioInput]] = {
@@ -299,6 +310,8 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     for name, summary, add_arguments in scenarios_help:
         add_arguments(scenarios.add_parser(name, parents=[outputs], help=summary, description=summary))
+    # The server prints no report, so it takes the server's own flag and neither --json nor --xlsx.
+    server_arguments(scenarios.add_parser(_SERVER_COMMAND, help=_SERVER_HELP, description=_SERVER_HELP))
 
     return parser
 
@@ -400,10 +413,18 @@ async def run(argv: Sequence[str] | None = None) -> str:
     Raises ``SystemExit`` with a message for a bad argument, an input the model refuses (or, for a runway plan, a
     ``--raise-use-of-funds`` line naming a raise not given), an input with no answer
     (``equity_calculator.errors``), an unwritable workbook, or a workbook value too large for a cell
-    (``ResultOutOfRange``).
+    (``ResultOutOfRange``); and for ``mcp``, which starts a server and has no printout (``main`` starts it).
     """
     parser = _build_parser()
     args = parser.parse_args(argv)
+    if args.scenario == _SERVER_COMMAND:
+        raise SystemExit(f"{_PROG} {_SERVER_COMMAND} starts the MCP server and prints no report: run it as a command")
+
+    return await _report(parser, args)
+
+
+async def _report(parser: argparse.ArgumentParser, args: argparse.Namespace) -> str:
+    """The printout of the scenario ``args`` names, parsed by ``parser`` (``run`` says what it raises)."""
     model = _INPUT_MODELS[args.scenario]
     given = {
         name: value
@@ -441,8 +462,23 @@ async def run(argv: Sequence[str] | None = None) -> str:
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    """Entry point for ``equity_calculator`` (``argv`` is for tests)."""
-    sys.stdout.write(asyncio.run(run(argv)) + "\n")
+    """Entry point for ``equity_calculator`` (``argv`` is for tests): a scenario's printout, or, for ``mcp``, the MCP
+    server, served until the client closes it."""
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    if args.scenario == _SERVER_COMMAND:
+        _serve(args.output_dir)
+        return
+
+    sys.stdout.write(asyncio.run(_report(parser, args)) + "\n")
+
+
+def _serve(output_dir: Path | None) -> None:
+    """Start the MCP server as ``equity_calculator_mcp`` does. The server runs its own event loop, so this is called
+    outside one, and the MCP SDK is imported only here, so a scenario never loads it."""
+    from equity_calculator.mcp_server import serve
+
+    serve(output_dir)
 
 
 if __name__ == "__main__":

@@ -11,8 +11,8 @@ The first of the [AI VC skills](../README.md).
 
 Should we trade stock for this, and what does a round do to the cap table? Eighteen scenarios, worked with exact
 arithmetic, printed as a report, as JSON, or as a formatted Excel workbook with live formulas. It comes three ways: a
-command, `equity_calculator`; an MCP server, `equity_calculator_mcp`, that gives an AI assistant one tool per
-scenario; and a Python package, `equity_calculator`. An agent skill in
+command, `equity_calculator`; an MCP server, `equity_calculator mcp` (also its own command, `equity_calculator_mcp`),
+that gives an AI assistant one tool per scenario; and a Python package, `equity_calculator`. An agent skill in
 [`skills/equity-calculator/`](../skills/equity-calculator/SKILL.md), at the repository root, tells an assistant when and
 how to use it. The twenty-four founder skills in the root README's [skills table](../README.md#skills), fifteen of
 them in preview, take every figure they work out from these scenarios; ten were built around one:
@@ -59,10 +59,10 @@ In Claude Code, as a plugin (every skill and the MCP server, started with [`uvx`
 On Claude Code before 2.1.275, add the marketplace first: `/plugin marketplace add BwL1289/ai-vc-skills`, then
 `/plugin install ai-vc-skills@ai-vc-skills`.
 
-As a Python package, Python 3.12 or later. From GitHub, with the MCP server:
+As a Python package, Python 3.12 or later. From GitHub, the MCP server included:
 
 ```
-pip install "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"
+pip install "equity_calculator @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"
 ```
 
 Or from a clone:
@@ -72,11 +72,13 @@ git clone https://github.com/BwL1289/ai-vc-skills
 cd ai-vc-skills/equity_calculator
 python3.12 -m venv .venv
 . .venv/bin/activate
-pip install -e '.[mcp,dev]'
+pip install -e '.[dev]'
 ```
 
-The `mcp` extra adds the MCP server and `dev` adds the test tools; leave both out for the command and the library
-alone, which need only Pydantic and openpyxl.
+Every install includes the MCP server and the MCP SDK it runs on (`mcp`, a dependency), so `equity_calculator mcp`
+works with no extra named; the `mcp` extra is kept, empty, so install lines that name it (`equity_calculator[mcp]`)
+still work. `dev` adds the test tools. A scenario never loads the MCP SDK: the command and the library need only
+Pydantic and openpyxl.
 
 ## Quick start
 
@@ -111,8 +113,9 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000
 
 ## MCP server
 
-`equity_calculator_mcp` serves the calculator over MCP on stdio, so an AI assistant can work a scenario exactly
-instead of doing the arithmetic itself.
+`equity_calculator mcp` serves the calculator over MCP on stdio, so an AI assistant can work a scenario exactly
+instead of doing the arithmetic itself. `equity_calculator_mcp` is the same server as a command of its own, with the
+same flag.
 
 | Tool                                                                                                                                                                                                                                                                                                                                                                                                      | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2463,7 +2466,7 @@ worked, the trigger rows when a sale is worked with a trigger, the departure row
 ## Tests
 
 ```
-pip install -e '.[mcp,dev]'
+pip install -e '.[dev]'
 pytest
 ```
 
