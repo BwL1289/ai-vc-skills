@@ -408,9 +408,15 @@ All notable changes to this repository. Dates are UTC.
 - `vc-deal-math`'s description sends two to four term sheets to `vc-term-sheet-compare`, as the term sheet review's
   and the pool plan's already do; to stay under the 1,024-character limit it no longer lists the one-scenario examples
   beside its hand-off to `equity-calculator`. Step 2 now says where the priced round's side goes when a SAFE is weighed
-  against it and no next priced round is given: the SAFE's share stays "not computed", and the founders' stake after
-  the priced round runs in `equity_dilution`, on the founders' percent as they state it or as a tool printed it, never
-  one worked out by hand; its Limits say the same.
+  against it and no next priced round is given: the SAFE's share stays "not computed", and the founders' stake right
+  after the priced round runs in the skill's own `equity_deal_check`, with every SAFE and note already outstanding as
+  `instruments` and the pool target and its timing as the term sheet states them; its Limits say the same.
+  `equity_dilution` is not used there: it converts no SAFE or note and reads its pool as only the pool the round
+  creates: for $2M at $8M pre on 10,000,000 shares, the founders holding 6,000,000, with an earlier $500k SAFE capped
+  at $5M, it gave the founders 48.0000% where `deal_check` gives 43.2000%.
+- The pool plan's, the term sheet review's, the term sheet comparison's and the deal math's descriptions now send a
+  counter the founder has chosen to `vc-term-sheet-negotiation`, and the cap table check's sends founder stock not yet
+  issued to `vc-founder-split`; each was trimmed to stay under the 1,024-character limit.
 - The `equity-calculator` skill's description now names each founder-question scenario by its bare name and points to
   its scenario table, which leaves room under the 1,024-character limit for the scenarios still to come; the routing
   sentence that sends a priced round weighed against a note to `vc-deal-math` is kept. Its routing paragraph sends
