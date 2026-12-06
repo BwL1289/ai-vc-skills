@@ -39,18 +39,18 @@ work them out by hand, and do not round or re-derive what it returns.
 | What does each of our priced term sheets do, side by side: price, effective pre-money, who owns what, who gets what at each exit?                        | `term_sheet_compare` | `equity_term_sheet_compare` |
 | How many shares does each founder get from our split, what does each own with the pool, what has vested, what returns if one leaves?                     | `founder_split`      | `equity_founder_split`      |
 
-A founder's question about a whole raise goes to the review built for it, which runs these tools and explains what
-they return: a deck's ask, ownership after the round and runway to the vc-deal-math skill; a priced round now weighed
-against a convertible note now, with a next round or none (`instrument_compare`), to the vc-deal-math skill's step 7;
-how much to raise on a phased plan to the vc-round-sizing skill; traction metrics to the vc-metrics-readiness skill; a
-market slide to the vc-market-sizing skill; one term sheet to the vc-term-sheet-review skill, and two to four priced
-term sheets set side by side to the vc-term-sheet-compare skill (preview); an update to current
-investors to the vc-current-investor-update skill; a hiring plan against a term sheet's pool ask to the
-vc-option-pool-plan skill; whom to pitch, in what order, and whether the pipeline fills the round to the vc-raise-plan
-skill; a cap table to tie out to the vc-cap-table-check skill (preview); funding paths compared round by round and at
-each exit to the vc-dilution-scenarios skill (preview); how co-founders split founder stock not yet issued (each
-founder's whole shares from their own split, the pool beside it, their vesting and a departure) to the vc-founder-split
-skill (preview), while one grant's vesting on its own stays here (`vesting`). One priced round now or one convertible note now, for the same
+A founder's question about a whole raise goes to the review built for it, which runs these tools and explains what they
+return: a deck's ask, ownership after the round and runway to the vc-deal-math skill; a priced round now weighed against
+a convertible note now, with a next round or none (`instrument_compare`), to the vc-deal-math skill's step 7; how much
+to raise on a phased plan to the vc-round-sizing skill; traction metrics to the vc-metrics-readiness skill; a market
+slide to the vc-market-sizing skill; one term sheet to the vc-term-sheet-review skill, and two to four priced term
+sheets set side by side to the vc-term-sheet-compare skill (preview); an update to current investors to the
+vc-current-investor-update skill; a hiring plan against a term sheet's pool ask to the vc-option-pool-plan skill; whom
+to pitch, in what order, and whether the pipeline fills the round to the vc-raise-plan skill; a cap table to tie out to
+the vc-cap-table-check skill (preview); funding paths compared round by round and at each exit to the
+vc-dilution-scenarios skill (preview); how co-founders split founder stock not yet issued (each founder's whole shares
+from their own split, the pool beside it, their vesting and a departure) to the vc-founder-split skill (preview), while
+one grant's vesting on its own stays here (`vesting`). One priced round now or one convertible note now, for the same
 money, followed through the same next rounds: `instrument_compare`; two to four paths that differ in their rounds,
 amounts, timing or SAFEs: `dilution_paths`. For such a question, load that skill and answer from it, not from this one.
 This skill answers one scenario on its own.

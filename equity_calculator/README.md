@@ -1024,8 +1024,8 @@ percents, points or share counts are the founders' own.
 7. **A departed founder.** One founder leaves at a month on the company's clock: they keep what has vested by then
    (rounded down) and the rest returns to the company, never to another founder. The percents after it are shown two
    ways, each labelled and neither called the result, since the stock agreement and the board decide which applies:
-   held (the returned shares stay outstanding and every percent is on the unchanged FD, with the reserve beside the
-   returned shares added to it) and cancelled (every percent on FD less the returned shares). A founder whose needed
+   held (the returned shares stay outstanding and every percent is on the unchanged FD, the reserve also shown with
+   the returned shares added to it) and cancelled (every percent on FD less the returned shares). A founder whose needed
    terms are not all given has a departure that is not worked. Unverified: the stock agreements, any repurchase price
    and which departures count for a double trigger are questions for the company's lawyer.
 8. **Flags**, never a pick: `weights_normalised`, `founder_gets_no_stock`, `split_rounded_to_whole_shares`,
@@ -2449,7 +2449,7 @@ worked, the trigger rows when a sale is worked with a trigger, the departure row
 | `no_vesting_default`    | a missing vesting term is flagged, never filled                                        | give the term                                            | method                                                                                                                      |
 | `vesting_clock`         | vesting month = month asked about - start offset                                       | `start-offset-months=`                                   | unverified (the stock agreement's vesting start date decides)                                                               |
 | `vested_rounding`       | rounded down to a whole share                                                          | fixed                                                    | unverified                                                                                                                  |
-| `acceleration_base`     | unvested                                                                               | fixed                                                    | unverified                                                                                                                  |
+| `acceleration_base`     | the unvested shares                                                                    | fixed                                                    | unverified                                                                                                                  |
 | `acceleration_order`    | off the end of the schedule                                                            | fixed                                                    | unverified                                                                                                                  |
 | `double_trigger_window` | a departure at or after the change of control that the founders say counts             | `--departure-counts-as-trigger`                          | unverified                                                                                                                  |
 | `change_of_control`     | one month for every founder                                                            | `--change-of-control-month`                              | unverified                                                                                                                  |
