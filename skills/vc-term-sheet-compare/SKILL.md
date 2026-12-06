@@ -1,6 +1,6 @@
 ---
 name: vc-term-sheet-compare
-description: Helps a founder holding two to four priced term sheets see them side by side on their own cap table with the equity calculator's term_sheet_compare tool. Each sheet is worked on its own, in the founder's order, never ranked - the price per share, the effective pre-money after the pool shuffle and conversions, who owns what and who gets what at each exit the founder names. Differences show only against the founder's reference sheet; sheets raising different amounts are flagged as not like for like. Control terms are quoted, never weighed. Use when a founder says compare these term sheets, which term sheet is better for us, we have two term sheets, one has a higher valuation but a bigger pool, or what does each offer leave us at a sale. One sheet in depth goes to vc-term-sheet-review. Whole funding paths (later rounds, SAFEs, timing) go to vc-dilution-scenarios. Every figure comes from the calculator; it never says which sheet to sign and ends with questions for the lawyer. Not legal, tax or investment advice.
+description: Helps a founder holding two to four priced term sheets see them side by side on their own cap table with the calculator's term_sheet_compare tool. Each sheet is worked alone, in the founder's order, never ranked - its price per share, effective pre-money after the pool shuffle and conversions, who owns what and gets what at each exit the founder names. Differences show only against the founder's reference sheet; sheets raising different amounts are flagged as not like for like. Control terms are quoted, never weighed. Use when a founder says compare these term sheets, which term sheet is better for us, we have two term sheets, one has a higher valuation but a bigger pool, or what does each offer leave us at a sale. One sheet in depth goes to vc-term-sheet-review. Whole funding paths (later rounds, SAFEs, timing) go to vc-dilution-scenarios. Preparing a counter goes to vc-term-sheet-negotiation. Every figure comes from the calculator; it never says which sheet to sign. Not legal, tax or investment advice.
 ---
 
 # VC term sheet compare
@@ -27,6 +27,7 @@ never says which sheet to sign.
 - Hand off:
   - One sheet in depth (every term against a standard one, a skeptical read, questions for the lawyer): the
     vc-term-sheet-review skill (preview).
+  - Preparing a counter to a sheet the founder has chosen to answer: the vc-term-sheet-negotiation skill (preview).
   - The pool a sheet asks for, set beside the pool the founder's own hiring plan needs: the vc-option-pool-plan skill
     (preview).
   - Whole funding paths (later rounds, SAFEs, timing) followed to each exit, rather than one round's sheets: the
@@ -249,7 +250,8 @@ skill's own, unverified.
 ## Limits
 
 - Not legal, tax or investment advice. It never says which sheet to sign, never ranks or sorts the sheets, never calls
-  one better or worse, and never proposes a counter-offer.
+  one better or worse, and never proposes a counter-offer; preparing a counter goes to the vc-term-sheet-negotiation
+  skill (preview).
 - No arithmetic outside the calculator's tools. Never work out how two of the founder's figures relate (a difference,
   a sum, a ratio or multiple, a share left over, "doubled") in a rewrite, a line or a table cell unless the founder's
   material states it or a tool returned it; quote both figures as stated instead ("from 2,000 to 4,500", never "more

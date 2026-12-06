@@ -1,6 +1,6 @@
 ---
 name: vc-option-pool-plan
-description: Helps a founder size the option pool their own hiring plan needs until the next round and set it beside the pool a term sheet asks for, with the equity calculator's pool_plan tool. It works the round both ways, the plan's pool and the requested one, each created in the pre-money, and shows the price per share, the effective pre-money after the option-pool shuffle, the founders' ownership and the pool left ungranted at the next round, with the requested pool less the plan's, then one evidence line built only from the founder's plan. Use when a founder says the term sheet asks for a 15% pool, is this pool too big, how big a pool do we need, what does the pool cost us, size our option pool from our hiring plan, or the VC wants a bigger pool. Every figure comes from the calculator or the founder, and it never says which pool to accept. Not investment, legal or tax advice. One whole term sheet goes to vc-term-sheet-review, two to four side by side to vc-term-sheet-compare, how much to raise to vc-round-sizing.
+description: Helps a founder size the option pool their hiring plan needs to the next round and set it beside the pool a term sheet asks for, with the calculator's pool_plan tool. It works the round with the plan's pool and the requested one, both in the pre-money, showing the price per share, the effective pre-money after the pool shuffle, the founders' ownership and the pool left ungranted at the next round, the requested pool less the plan's, and one evidence line from the founder's plan alone. Use when a founder says the term sheet asks for a 15% pool, is this pool too big, how big a pool do we need, what does the pool cost us, size our option pool from our hiring plan, or the VC wants a bigger pool. Every figure comes from the calculator or the founder; it never says which pool to accept. Not investment, legal or tax advice. One whole term sheet goes to vc-term-sheet-review, two to four side by side to vc-term-sheet-compare, the founder's counter to vc-term-sheet-negotiation, how much to raise to vc-round-sizing.
 ---
 
 # VC option pool plan
@@ -32,6 +32,10 @@ the founder's answer. The skill never says which pool to accept.
     (preview).
   - Two to four term sheets, each with its own pool, set side by side on the cap table: the vc-term-sheet-compare skill
     (preview).
+  - How the founders split the founder stock, with the pool reserve counted beside it: the vc-founder-split skill
+    (preview).
+  - A pool counter the founder has chosen, worked beside the sheet as offered and drafted in their own words: the
+    vc-term-sheet-negotiation skill (preview).
 
 ## Inputs
 

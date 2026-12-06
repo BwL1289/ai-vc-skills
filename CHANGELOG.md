@@ -6,6 +6,28 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.5.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the two new skills and the calculator's new scenario below.
+- `vc-term-sheet-negotiation` (preview): founders work the counter they choose to a term sheet beside the sheet as
+  offered on the calculator (`term_sheet_compare`, with `deal_check` checking each ownership percent their draft
+  states), with the control terms quoted side by side, a partner's read that tests only whether their numbers and
+  reasons hold, and the counter email or call script in their own words. It never proposes a term, a figure or a
+  trade, or says what to accept. `vc-term-sheet-review`, `vc-term-sheet-compare`, `vc-option-pool-plan` and
+  `vc-deal-math` hand off to it; `vc-term-sheet-compare`'s hand-off and its Limits line pointing a counter to it are
+  back, now that the skill is in the pack.
+- `vc-founder-split` (preview) and the calculator's eighteenth scenario, `founder_split`: co-founders split their
+  founder stock from their own percents, points or share counts, and see each founder's whole shares (by largest
+  remainder, ties to the founder listed first), their share of the founder stock and of the fully diluted shares with
+  the option-pool reserve, vesting at a month on each founder's own terms (no term ever filled in), and what returns to
+  the company if one of them leaves, with the percents after it held and cancelled, neither called the result. The
+  equal split sits beside it as an arithmetic baseline, never a recommendation; no factor is scored and no split is
+  called fair, and Paul Graham's equity equation weighs a co-founder's stake through `equity_employee` on the founders'
+  own estimate. A departed founder's double trigger at or after a sale needs the founders' answer on whether that
+  departure counts, never assumed. The skill cites Paul Graham's "The Equity Equation" and Sam Altman's "Employee
+  Equity" under its Sources, and puts 83(b) timing and IP assignment to the founders' lawyer or accountant as
+  questions. The `equity_founder_split` MCP tool, the `founder_split` command with its `--founder` flag, and its
+  "Founder split" workbook sheet come with it; the `equity-calculator` skill routes a split of founder stock to the new
+  skill, and `vc-cap-table-check`, `vc-option-pool-plan`, `vc-deal-math` and `vc-term-sheet-review` hand off to it.
 - Plugin version 0.4.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the two new skills and the calculator's two new scenarios below.
 - `vc-term-sheet-compare` (preview) and the calculator's seventeenth scenario, `term_sheet_compare`: a founder holding
@@ -383,6 +405,18 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- `vc-deal-math`'s description sends two to four term sheets to `vc-term-sheet-compare`, as the term sheet review's
+  and the pool plan's already do; to stay under the 1,024-character limit it no longer lists the one-scenario examples
+  beside its hand-off to `equity-calculator`. Step 2 now says where the priced round's side goes when a SAFE is weighed
+  against it and no next priced round is given: the SAFE's share stays "not computed", and the founders' stake right
+  after the priced round runs in the skill's own `equity_deal_check`, with every SAFE and note already outstanding as
+  `instruments` and the pool target and its timing as the term sheet states them; its Limits say the same.
+  `equity_dilution` is not used there: it converts no SAFE or note and reads its pool as only the pool the round
+  creates: for $2M at $8M pre on 10,000,000 shares, the founders holding 6,000,000, with an earlier $500k SAFE capped
+  at $5M, it gave the founders 48.0000% where `deal_check` gives 43.2000%.
+- The pool plan's, the term sheet review's, the term sheet comparison's and the deal math's descriptions now send a
+  counter the founder has chosen to `vc-term-sheet-negotiation`, and the cap table check's sends founder stock not yet
+  issued to `vc-founder-split`; each was trimmed to stay under the 1,024-character limit.
 - The `equity-calculator` skill's description now names each founder-question scenario by its bare name and points to
   its scenario table, which leaves room under the 1,024-character limit for the scenarios still to come; the routing
   sentence that sends a priced round weighed against a note to `vc-deal-math` is kept. Its routing paragraph sends

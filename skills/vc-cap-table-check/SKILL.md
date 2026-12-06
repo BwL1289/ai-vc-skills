@@ -1,6 +1,6 @@
 ---
 name: vc-cap-table-check
-description: Helps a founder tie out their own cap table before an investor's lawyers do, with the equity calculator's cap_table_check tool. It adds every class up to the fully diluted shares, works each class's and each holder's exact percent and sets it beside the percent the table states (rounding-aware), compares issued with authorised shares, lists the SAFEs and notes not yet converted, and shows the share held by people who have left. On the founder's own next round it previews the conversions, and on their planned rounds it follows the founders' ownership. Use when a founder says check my cap table, does our cap table add up, how much do the founders really own, what do our SAFEs do to the cap table, how much dead equity do we have, or shares a cap table. Every figure comes from the calculator. It never says whether a share was validly issued; it lists the questions for the company's lawyer. Not legal, tax or investment advice.
+description: Helps a founder tie out their own cap table before an investor's lawyers do, with the equity calculator's cap_table_check tool. It adds every class up to the fully diluted shares, works each class's and each holder's exact percent and sets it beside the percent the table states (rounding-aware), compares issued with authorised shares, lists the SAFEs and notes not yet converted, and shows the share held by people who have left. On the founder's own next round it previews the conversions, and on their planned rounds it follows the founders' ownership. Use when a founder says check my cap table, does our cap table add up, how much do the founders really own, what do our SAFEs do to the cap table, how much dead equity do we have, or shares a cap table. Every figure comes from the calculator. It never says whether a share was validly issued; it lists the questions for the company's lawyer. Founder stock not yet issued goes to vc-founder-split. Not legal, tax or investment advice.
 ---
 
 # VC cap table check
@@ -28,6 +28,8 @@ rules on whether a share, a grant or a transfer is legally valid.
   to ask about the company to the vc-diligence-questions skill.
 - Hand off alternative funding paths compared side by side to each exit, from the tied-out table, to the
   vc-dilution-scenarios skill (preview).
+- Hand off a split of founder stock not yet issued (each founder's shares from the founders' own split, vesting, a
+  departure) to the vc-founder-split skill (preview), which works it with `equity_founder_split`.
 
 ## Steps
 

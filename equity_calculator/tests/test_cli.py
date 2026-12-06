@@ -43,6 +43,7 @@ from tests.support import (
     runway_plan,
 )
 from tests.support_dilution_paths import DILUTION_PATHS_DP, DILUTION_PATHS_DP_COMMAND, dilution_paths
+from tests.support_founder_split import FOUNDER_SPLIT_FB, FOUNDER_SPLIT_FB_ARGV, founder_split
 from tests.support_term_sheets import TERM_SHEETS_TA, TERM_SHEETS_TA_ARGV, term_sheet_compare
 
 _INVESTOR = ["investor", "--equity-percent", "7", "--outcome-multiplier", "1.10"]
@@ -315,6 +316,7 @@ async def test_pool_report_has_both_timings_and_names_the_deal() -> None:
         (CAP_TABLE_CR_ARGV, cap_table_check(**CAP_TABLE_CR).assumptions),
         (shlex.split(DILUTION_PATHS_DP_COMMAND)[1:], dilution_paths(**DILUTION_PATHS_DP).assumptions),
         (["term_sheet_compare", *TERM_SHEETS_TA_ARGV], term_sheet_compare(**TERM_SHEETS_TA).assumptions),
+        (["founder_split", *FOUNDER_SPLIT_FB_ARGV], founder_split(**FOUNDER_SPLIT_FB).assumptions),
     ],
     ids=[
         "investor",
@@ -330,6 +332,7 @@ async def test_pool_report_has_both_timings_and_names_the_deal() -> None:
         "cap_table_check",
         "dilution_paths",
         "term_sheet_compare",
+        "founder_split",
     ],
 )
 async def test_every_assumption_prints_with_its_setting_statement_and_source(

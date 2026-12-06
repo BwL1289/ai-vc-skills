@@ -24,7 +24,7 @@ from equity_calculator.errors import RoundHasNoPrice
 from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity_deal_check import DealCheckInput, DealCheckResult
 from pydantic import ValidationError
-from tests.support import DEAL_A, DEAL_B, DEAL_C, deal_check, pool, round_
+from tests.support import DEAL_A, DEAL_B, DEAL_C, deal_check, dilution, pool, round_
 
 _SEED = 20261122
 _CASES = 60
@@ -682,3 +682,35 @@ def test_the_tolerance_row_states_the_rounding_rule_and_what_keeps_the_tolerance
     assert "people write figures rounded to the places they show" in rows["tolerance"].statement
     assert "The post-money and the use-of-funds total are held to the tolerance alone" in rows["tolerance"].statement
     assert rows["tolerance"].source == "unverified (the rounding test is standard arithmetic)"
+
+
+def test_a_priced_round_weighed_against_a_safe_counts_what_dilution_leaves_out() -> None:
+    """vc-deal-math step 2 runs a priced round's side in deal_check, never dilution. 10M fully diluted shares, the
+    founders' 6M, $2M at $8M pre. A $500k SAFE already outstanding, capped at $5M post, takes 1/10 of C = 100M/9; the
+    price is 8M/C = 18/25 and T = C + 2M/p = 125M/9, so the founders keep 6M/T = 54/125, where dilution, which
+    converts no SAFE, gives 3/5·4/5 = 12/25. A 15% pool in the pre-money over a 1M pool already there: 10M + P = 4T/5
+    and 1M + P = 3T/20, so T = 180M/13 and the founders keep 13/30, where dilution reads 15% as only the new pool,
+    3/5·13/20 = 39/100."""
+    priced = {"investment": "2000000", "pre_money": "8000000", "fully_diluted_shares": 10_000_000}
+    with_safe = deal_check(
+        **priced,
+        instruments=[{"kind": "safe", "purchase_amount": "500000", "valuation_cap": "5000000"}],
+        holder_shares=6_000_000,
+    )
+    with_pool = deal_check(
+        **priced,
+        unissued_pool_shares=1_000_000,
+        target_pool_percent="15",
+        pool_timing="pre_money",
+        holder_shares=6_000_000,
+    )
+    round_only = {"pre_money": "8000000", "investment": "2000000"}
+
+    assert with_safe.holder_ownership_after is not None
+    assert with_safe.holder_ownership_after.exact == Fraction(54, 125)
+    assert dilution(holder_percent="60", rounds=[round_only]).final_stake.exact == Fraction(12, 25)
+    assert with_pool.holder_ownership_after is not None
+    assert with_pool.holder_ownership_after.exact == Fraction(13, 30)
+    assert dilution(holder_percent="60", rounds=[{**round_only, "pool_percent": "15"}]).final_stake.exact == Fraction(
+        39, 100
+    )

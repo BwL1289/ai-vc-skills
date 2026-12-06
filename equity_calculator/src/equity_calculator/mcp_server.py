@@ -6,11 +6,11 @@ Each scenario is one tool, ``equity_<scenario>`` (``equity_investor``, ``equity_
 ``equity_round``, ``equity_dilution``, ``equity_vesting``, ``equity_waterfall``, ``equity_deal_check``,
 ``equity_runway_plan``, ``equity_metrics_check``, ``equity_market_sizing``, ``equity_instrument_compare``,
 ``equity_pool_plan``, ``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``,
-``equity_term_sheet_compare``). A tool takes one argument, ``inputs``: that scenario's input model
-(``equity_calculator.schemas``). It returns exactly the text ``equity_calculator <scenario> --json`` prints: the result
-model as JSON, exact fractions and labelled assumptions included. An input the model refuses, or one it accepts that
-has no answer (``equity_calculator.errors``), comes back as a tool error that says why. The arithmetic runs on a worker
-thread, so a large round never stalls the server.
+``equity_term_sheet_compare``, ``equity_founder_split``). A tool takes one argument, ``inputs``: that scenario's input
+model (``equity_calculator.schemas``). It returns exactly the text ``equity_calculator <scenario> --json`` prints: the
+result model as JSON, exact fractions and labelled assumptions included. An input the model refuses, or one it accepts
+that has no answer (``equity_calculator.errors``), comes back as a tool error that says why. The arithmetic runs on a
+worker thread, so a large round never stalls the server.
 
 With ``--output-dir DIR`` the server adds one more tool, ``equity_workbook``: it works a scenario and writes its
 formatted workbook as a NEW ``.xlsx`` file inside DIR. The file name must be a bare name (no folder, no ``..``, no
@@ -60,6 +60,7 @@ from equity_calculator.schemas.equity import (
     DilutionPathsInput,
     EmployeeInput,
     EquityInput,
+    FounderSplitInput,
     InstrumentCompareInput,
     InvestorInput,
     MarketSizingInput,
@@ -389,6 +390,30 @@ _SCENARIOS: dict[str, tuple[type[ScenarioInput], str, str]] = {
         "shuffle, conversions, a stated price that does not match, a rank not given beside an existing series, a "
         "down round) never rank the sheets or say which to sign. Control terms are no input.",
     ),
+    "founder_split": (
+        FounderSplitInput,
+        "Founder split: whole shares, fully diluted with a reserve, vesting, a departure (never a pick)",
+        "The founders' own split worked exactly. founders (one to 10, numbered in order; role is a label, never a "
+        "name) each give exactly one of percent (of the founder stock; the percents add up to exactly 100, else "
+        "refused: percents_do_not_add_to_100), weight (points, normalised: share = points / points in all) or shares "
+        "(a share count; every founder the same way, else refused: split_modes_mixed), and their own vesting terms: "
+        "vesting_months, cliff_months, start_offset_months (months from the split; negative = vesting began before "
+        "it), acceleration (none, single_trigger, double_trigger) with acceleration_percent (of the unvested shares "
+        "when it fires, never of the whole grant), or fully_vested. With percents or points give founder_shares (N) or "
+        "fully_diluted_shares (FD); with share counts neither (their sum is N). The option-pool reserve is "
+        "reserve_percent_of_fully_diluted (a percent of FD, never of the founder stock) or reserve_shares, required "
+        "with FD (reserve_missing). Whole shares by largest remainder, ties to the founder listed first (flagged); "
+        "each founder's share of the founder stock and of FD; the equal split (1/n of N for the n founders with a "
+        "share above 0, N/n exact shares) as an arithmetic baseline, never a recommendation. as_of_month, "
+        "change_of_control_month and departure_month are months from the split, one clock: vesting at the month asked "
+        "about uses the vesting scenario's schedule on each founder's own clock, no term ever filled in (a missing one "
+        "is flagged and its figure not worked); a departure (departed_founder with departure_month) keeps what has "
+        "vested, returns the rest to the company (never to another founder) and shows the percents after it held (FD "
+        "unchanged) and cancelled (FD less the returned shares), neither the result. A departed double trigger at or "
+        "after the change of control needs departure_counts_as_trigger (true or false), the founders' answer from the "
+        "stock agreement (departure_trigger_missing otherwise). No factor (role, time, capital, idea) is scored. Every "
+        "figure and term is the founders': never assume one.",
+    ),
 }
 
 _INSTRUCTIONS = (
@@ -412,7 +437,9 @@ _INSTRUCTIONS = (
     "legal validity), equity_dilution_paths (up to four funding paths side by side: the founders' ownership after "
     "each round and take-home at each exit, never a pick), equity_term_sheet_compare (one to four priced term sheets "
     "on one cap table side by side: price, effective pre-money, who owns what and each exit's payouts; never a "
-    "ranking, and who is paid as common at an exit is never assumed). Pass the "
+    "ranking, and who is paid as common at an exit is never assumed), equity_founder_split (the founders' split in "
+    "whole shares, the fully diluted share with a reserve, vesting at a month, a departed founder's shares returned; "
+    "the equal split as a baseline, never a pick). Pass the "
     "scenario's fields in `inputs`; give money and percents as JSON strings to keep every digit. Quote the result's "
     "numbers and its labelled assumptions; never round them further without saying so. A value whose unit is "
     "fraction is a share of the whole: show it as a percent by moving the decimal point of its rounded value two "
@@ -584,8 +611,8 @@ def build_server(output_dir: Path | None = None) -> FastMCP:
                 f"existing file, a link or an answer too large for a workbook is refused. `inputs` is any "
                 f'scenario\'s input with its `scenario` tag set ("investor", "employee", "pool", "round", "dilution", '
                 f'"vesting", "waterfall", "deal_check", "runway_plan", "metrics_check", "market_sizing", '
-                f'"instrument_compare", "pool_plan", "raise_pipeline", "cap_table_check", "dilution_paths" or '
-                f'"term_sheet_compare"). Returns '
+                f'"instrument_compare", "pool_plan", "raise_pipeline", "cap_table_check", "dilution_paths", '
+                f'"term_sheet_compare" or "founder_split"). Returns '
                 f"the path written. {_DIGITS_ADVICE}"
             ),
             annotations=ToolAnnotations(

@@ -59,12 +59,14 @@ _HANDOFF_SKILLS = (
     "vc-deal-math",
     "equity-calculator",
     "vc-dilution-scenarios",
+    "vc-term-sheet-negotiation",
 )
 _PREVIEW_HANDOFFS = (
     "the vc-term-sheet-review skill (preview)",
     "the vc-option-pool-plan skill (preview)",
     "the vc-cap-table-check skill (preview)",
     "the vc-dilution-scenarios skill (preview)",
+    "the vc-term-sheet-negotiation skill (preview)",
 )
 _EVAL_COMPANIES = ("tc", "td", "te", "tf")
 _NO_CALL = "## Expected tool call\n\nNone: no `equity_term_sheet_compare` call."
