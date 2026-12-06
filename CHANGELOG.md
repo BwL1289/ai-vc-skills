@@ -24,6 +24,8 @@ All notable changes to this repository. Dates are UTC.
   acquisition LOI to the new skill, and `vc-term-sheet-review`, `vc-cap-table-check`, `vc-deal-math` and
   `vc-option-pool-plan` hand off to it, and it hands a customer's letter of intent to `vc-claims-check`. The
   repository's scope widens from getting a raise ready to reading an offer to buy the company.
+- `glama.json` at the repository root, which names the repository's owner as its maintainer, so the owner can claim
+  the calculator's MCP server on Glama's directory of MCP servers. A test checks that it parses and names the owner.
 - Plugin version 0.5.1 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-term-sheet-review` change listed under Changed.
 - A dated eval, `evals/model-vs-calculator/`, of the model alone against the model with this pack: five cap-table
@@ -490,6 +492,10 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The guide to writing a skill is now a section of CONTRIBUTING.md, "Writing the SKILL.md" at the end of "Adding a
+  skill", instead of a page of its own, `docs/writing-a-skill.md`: Skills Directory was reported to list that page as
+  a skill named Docs. Every rule it stated is kept. CONTRIBUTING.md's step 2, the README's Contributing section and
+  AGENTS.md point to the section, and a test checks that the old page is gone and that the links find the new one.
 - The README's roadmap adds `vc-investor-fit-check` (planned): founders weigh whether a fund has the time and reserves
   to follow on and what conflicts a strategic investor brings.
 - `vc-term-sheet-review`, after the Company AV run listed under Added: when others share common, step 4 now says to
