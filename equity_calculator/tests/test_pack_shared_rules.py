@@ -229,6 +229,8 @@ _FOUNDER_TEXT_SKILLS = (
     "vc-cap-table-check",
     "vc-dilution-scenarios",
     "vc-term-sheet-compare",
+    "vc-founder-split",
+    "vc-term-sheet-negotiation",
 )
 _PARTNER_MEETING_BAN = 'never a difference, sum or ratio of two figures the founder gave ("from $80k to $120k a month"'
 # The lean refute pass, with {noun} filled by what the skill's lenses raise: an objection, or a question.
@@ -285,6 +287,7 @@ _READ_THE_FILE_SKILLS = (
     "vc-deck-review",
     "vc-diligence-questions",
     "vc-dilution-scenarios",
+    "vc-founder-split",
     "vc-intro-email",
     "vc-investor-memo",
     "vc-market-sizing",
@@ -298,6 +301,7 @@ _READ_THE_FILE_SKILLS = (
     "vc-round-sizing",
     "vc-taste-check",
     "vc-term-sheet-compare",
+    "vc-term-sheet-negotiation",
     "vc-term-sheet-review",
 )
 _FILE_TOO = "Any of these may come as a file the agent can read in this session."
@@ -333,7 +337,7 @@ _FOUNDER_AWAY_STEP = {
     "vc-deal-math": "## Steps",
 }
 # The skills with one skeptic and at most three attacks, whose refute pass is small enough to need no lean mode.
-_NO_LEAN_SKILLS = ("vc-claims-check", "vc-round-sizing")
+_NO_LEAN_SKILLS = ("vc-claims-check", "vc-round-sizing", "vc-term-sheet-negotiation")
 _NO_LEAN = (
     "One skeptic raises at most three attacks here, so the refute pass never has more than eight and lean mode, which"
     " other review skills use past eight, never applies, with or without a subagent tool."
@@ -513,7 +517,7 @@ def test_a_lens_run_without_subagents_is_never_told_to_be_blind_to_this_skill(na
     assert "less independent than separate subagents and were not blind to this skill's tables" in answering
 
 
-@pytest.mark.parametrize("name", [*sorted(_LEAN_REFUTE_SKILLS), "vc-claims-check"])
+@pytest.mark.parametrize("name", [*sorted(_LEAN_REFUTE_SKILLS), "vc-claims-check", "vc-term-sheet-negotiation"])
 def test_a_refute_pass_checks_its_answering_line_as_the_quote_check_does(name: str) -> None:
     """A line that wraps in the founder's file, quoted on one line, is still word for word."""
     assert _ANSWER_SPACING.search(_unwrapped(name)), name
@@ -740,8 +744,28 @@ def test_the_deal_math_hub_sends_a_weighed_note_to_step_7_and_says_where_equity_
     assert "hand the choice to the vc-dilution-scenarios skill: its `equity_dilution_paths` sets two paths" in step_2
     assert "no side-by-side tool" not in steps
     assert "One SAFE or note on its own, with nothing to weigh it against, stays with `equity_round`" in step_2
+    # With no next round, the SAFE's side is not computed and the priced round's side runs in deal_check, which converts
+    # the SAFEs and notes already outstanding and reads a pool target the way a term sheet states it. equity_dilution
+    # converts no SAFE or note and reads its pool as only the new pool: 10M shares, founders 6M, $2M at $8M pre and a
+    # $500k SAFE capped at $5M gave 43.2000% in deal_check and 48.0000% in dilution.
+    unwrapped_step_2 = " ".join(step_2.split())
+    assert (
+        "the priced round's side of that choice, the founders' stake right after the priced round now, runs in this"
+        " skill's own `equity_deal_check` (step 3), never in `equity_dilution`"
+    ) in unwrapped_step_2
+    assert (
+        "every SAFE and note already outstanding as `instruments` (never the SAFE being weighed, which is the other"
+        " side)"
+    ) in unwrapped_step_2
+    assert "its `target_pool_percent` and `pool_timing`" in unwrapped_step_2
+    assert "the founders' `holder_shares` or `holder_percent`" in unwrapped_step_2
+    assert "runs in `equity_dilution` (the equity-calculator skill)" not in unwrapped_step_2
     assert "a note weighed against a priced round now goes to `equity_instrument_compare`, step 7" in limits
     assert "a SAFE weighed against one, with the next priced round given, to the vc-dilution-scenarios skill" in limits
+    assert (
+        "with none given, only the priced round's side runs, in `deal_check` with every outstanding SAFE and note as"
+        " `instruments`"
+    ) in limits
 
 
 def test_both_skills_hand_a_priced_round_weighed_against_a_note_to_the_deal_math_skill_in_the_same_words() -> None:
@@ -799,10 +823,26 @@ def test_the_paths_and_round_sizing_descriptions_each_send_the_other_s_question_
 
 def test_every_skill_that_reads_a_term_sheet_sends_two_to_four_to_the_comparison_in_its_description() -> None:
     """The comparison's description sent one sheet to the review, but the review's and the pool plan's sent nothing
-    back, so "review these two term sheets" could load either of them; both now name the comparison."""
+    back, so "review these two term sheets" could load either of them; both now name the comparison. The deal math's
+    description, whose triggers ("check my deck's numbers", "what does this round do to my ownership") also match a
+    founder holding several term sheets, names it too."""
     assert "Two to four sheets side by side go to vc-term-sheet-compare." in _description("vc-term-sheet-review")
     assert "two to four side by side to vc-term-sheet-compare" in _description("vc-option-pool-plan")
     assert "One sheet in depth goes to vc-term-sheet-review." in _description("vc-term-sheet-compare")
+    assert "two to four term sheets to vc-term-sheet-compare" in _description("vc-deal-math")
+
+
+def test_the_new_founder_skills_are_named_in_their_overlapping_neighbours_descriptions() -> None:
+    """A counter to a term sheet ("we'll counter our term sheet's 20% pool with 12%... here is our hiring plan") matches
+    the pool plan's triggers, and the review, the comparison and the deal math all read the same sheet, but none of
+    their descriptions named the negotiation skill; "how much does each of us own after the pool" is close to the cap
+    table check's "how much do the founders really own", which did not name the founder split. Only the bodies handed
+    off, so a wrong first load had to recover; each description now names the new skill."""
+    assert "the founder's counter to vc-term-sheet-negotiation" in _description("vc-option-pool-plan")
+    assert "Preparing a counter goes to vc-term-sheet-negotiation." in _description("vc-term-sheet-review")
+    assert "Preparing a counter goes to vc-term-sheet-negotiation." in _description("vc-term-sheet-compare")
+    assert "a counter to vc-term-sheet-negotiation" in _description("vc-deal-math")
+    assert "Founder stock not yet issued goes to vc-founder-split." in _description("vc-cap-table-check")
 
 
 def test_the_paths_description_and_its_overlapping_neighbours_each_send_the_other_s_question_on() -> None:

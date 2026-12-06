@@ -1,6 +1,6 @@
 ---
 name: vc-term-sheet-review
-description: Helps a founder understand a VC term sheet before the lawyer call. It explains each term plainly, sets it beside a published standard-and-clean Series A term sheet, and marks it as matching, differing from or not covered by that baseline. The economics run on the equity calculator, never by hand - the valuation and the option-pool shuffle with deal_check and pool, the founders' ownership after the round, and a waterfall at several exits, low ones too, beside a 1x non-participating baseline when the preference differs. An adversarial review reads the terms as the next round's lead, an acquirer, the team and board will, and a refute pass drops each objection the sheet answers. It ends with questions for the lawyer. Use when a founder says review my term sheet, what does this term mean, is this term sheet standard, what do I get at a low exit, or what is the liquidation preference doing. Two to four sheets side by side go to vc-term-sheet-compare. Never says whether to sign. Not legal, tax or investment advice.
+description: Helps a founder understand a VC term sheet before the lawyer call. It explains each term plainly, sets it beside a published standard-and-clean Series A sheet, and marks it matching, differing from or not covered by the baseline. The economics run on the calculator, never by hand - valuation and pool shuffle with deal_check and pool, the founders' stake after the round, and a waterfall at several exits, low ones too, beside a 1x non-participating baseline when the preference differs. An adversarial review reads the terms as the next lead, an acquirer, the team and board will; a refute pass drops what the sheet answers. It ends with questions for the lawyer. Use when a founder says review my term sheet, what does this term mean, is this term sheet standard, what do I get at a low exit, or what is the liquidation preference doing. Two to four sheets side by side go to vc-term-sheet-compare. Preparing a counter goes to vc-term-sheet-negotiation. Never says whether to sign. Not legal, tax or investment advice.
 ---
 
 # VC term sheet review
@@ -43,6 +43,10 @@ the founder did not give. It always tells the founder to have a lawyer review th
   - This term sheet's round set beside other funding paths, ownership and take-home at each exit: the
     vc-dilution-scenarios skill (preview).
   - Two to four priced term sheets set side by side on one cap table, never ranked: the vc-term-sheet-compare skill
+    (preview).
+  - Preparing a counter the founder has chosen to make, every term and figure theirs, worked beside the sheet as
+    offered: the vc-term-sheet-negotiation skill (preview).
+  - How the founders split their stock and what their own vesting does if one leaves: the vc-founder-split skill
     (preview).
 
 ## Inputs
