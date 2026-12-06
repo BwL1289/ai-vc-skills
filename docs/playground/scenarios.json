@@ -1017,22 +1017,7 @@
       "verdict": null,
       "card": [
         {
-          "label": "Founder 1 (CEO): whole shares"
-        },
-        {
-          "label": "Founder 1 (CEO): of fully diluted"
-        },
-        {
-          "label": "Founder 2 (CTO): whole shares"
-        },
-        {
-          "label": "Founder 2 (CTO): of fully diluted"
-        },
-        {
-          "label": "Founder 3: whole shares"
-        },
-        {
-          "label": "Founder 3: of fully diluted"
+          "pattern": "^Founder \\d+( \\(.+\\))?: (whole shares|of fully diluted)$"
         },
         {
           "label": "Founder stock (N)"

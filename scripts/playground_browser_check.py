@@ -8,10 +8,11 @@ It serves ``docs/`` from a local static server, opens ``/playground/`` and check
   (``python -m equity_calculator ...``, run with ``--cli-python`` on ``equity_calculator/src``), and an edited trap
   (the deck's founders' percent changed to 60) prints what the edited command prints;
 - the trap's verdict is shown as the calculator prints it, and a value the command line's reader refuses is named at
-  its field, with the last answer hidden;
+  its field, with the last answer hidden; a refusal names each field by its label and keeps its plain words;
 - the result card is a PNG of the inputs of the run and its figures, ending with the not-advice line and the pack's
-  name and address (what the canvas draws is recorded); after an edit without a new run both Copy buttons are off
-  until the form matches the run again or the calculator runs again;
+  name and address (what the canvas draws is recorded), and a founder split with a role changed, a role cleared and a
+  founder added still shows every founder's figures; after an edit without a new run both Copy buttons are off until
+  the form matches the run again or the calculator runs again;
 - every request the page makes goes to the page's own server or to the pinned Pyodide folder, none sends a body, a
   CDN file whose bytes do not match its pinned hash is refused (``pyodide.asm.wasm`` through fetch, ``pyodide.mjs``
   through the import map), a browser that ignores import-map hashes is refused before anything is downloaded
@@ -89,6 +90,28 @@ NESTED_CARD_ROWS = {
         "$1.250000",
     ),
 }
+# The founder split with a role changed, a role cleared and a fourth founder: each founder's two figures, then the totals.
+EDITED_FOUNDERS_FIGURES = [
+    ("Founder 1: whole shares", "3,600,000"),
+    ("Founder 1: of fully diluted", "36.0000%"),
+    ("Founder 2 (COO): whole shares", "2,700,000"),
+    ("Founder 2 (COO): of fully diluted", "27.0000%"),
+    ("Founder 3: whole shares", "1,800,000"),
+    ("Founder 3: of fully diluted", "18.0000%"),
+    ("Founder 4: whole shares", "900,000"),
+    ("Founder 4: of fully diluted", "9.0000%"),
+    ("Founder stock (N)", "9,000,000"),
+    ("Reserve (R)", "1,000,000"),
+    ("Fully diluted shares (FD)", "10,000,000"),
+]
+FIGURES_HEADING = "THE CALCULATOR'S FIGURES"
+# Founder 1's percent raised from 50 to 55: the refusal as the page shows it, field names as labels, plain words kept.
+PERCENTS_OFF_REFUSAL = (
+    "percents_do_not_add_to_100: the founders' percents add up to 105, not 100: give percents of the founder stock that "
+    "add up to exactly 100, or give each founder points (“Points (instead of a percent)”) instead, which are normalised "
+    "(1, 1, 1 for three equal founders). Percents of the whole company, with the reserve counted in them, go in as "
+    "points, with the reserve as “Option-pool reserve, percent of FD”"
+)
 # The card's last two lines, as playground.js draws them.
 CARD_LINE = "Exact arithmetic on your inputs. Not advice."
 CARD_SOURCE = "ai-vc-skills · bwl1289.github.io/ai-vc-skills"
@@ -156,6 +179,41 @@ def _png_size(data: bytes) -> tuple[int, int]:
     return struct.unpack(">II", data[16:24])
 
 
+def _founders_checks(page: Any, checks: _Checks, shots: Path | None) -> None:
+    """An edited founder split's card still holds every founder, and a refused split reads as the calculator wrote it."""
+    page.click("#tab-founders")
+    founders = page.locator("#panel-founders")
+    roles = founders.get_by_label("Role", exact=True)
+    percents = founders.get_by_label("Percent of the founder stock", exact=True)
+    roles.nth(0).fill("")
+    roles.nth(1).fill("COO")
+    percents.nth(0).fill("40")
+    founders.get_by_role("button", name="Add a founder").click()
+    percents.nth(3).fill("10")
+    _run_tab(page, "founders", RUN_TIMEOUT_MS)
+    drawn = _copy_card(page, founders)
+    figures = drawn[drawn.index(FIGURES_HEADING) + 1 : -2]
+    checks.check(
+        "founders: with a role changed, a role cleared and a founder added, the card holds every founder's figures",
+        figures == [text for row in EDITED_FOUNDERS_FIGURES for text in row],
+        " | ".join(figures),
+    )
+    if shots is not None:
+        (shots / "card-founders-edited-light.png").write_bytes(base64.b64decode(page.evaluate(CLIPBOARD_PNG)))
+
+    founders.get_by_role("button", name="Reset to the example").click()
+    percents.nth(0).fill("55")
+    founders.get_by_role("button", name="Run the calculator").click()
+    refusal = founders.locator(".errors li").first
+    refusal.wait_for(timeout=RUN_TIMEOUT_MS)
+    message = refusal.text_content() or ""
+    checks.check(
+        "founders: percents off 100 are refused in the calculator's words, each field it names by its label",
+        message == PERCENTS_OFF_REFUSAL,
+        message,
+    )
+
+
 def _main_page_checks(
     browser: Any, base: str, cli: Callable[[Sequence[str]], str], checks: _Checks, shots: Path | None
 ) -> None:
@@ -198,6 +256,8 @@ def _main_page_checks(
         if shots is not None:
             card = base64.b64decode(page.evaluate(CLIPBOARD_PNG))
             (shots / f"card-{tab_id}-light.png").write_bytes(card)
+
+    _founders_checks(page, checks, shots)
 
     page.click("#tab-trap")
     trap = page.locator("#panel-trap")

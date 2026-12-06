@@ -259,9 +259,10 @@ The two arms tie: each got 28 of the 28 figures right.
 - The model alone has no tools at all, not even a code interpreter. A model that writes and runs code may get the
   arithmetic exact too; this eval does not test that.
 - Only question 5's run with the pack loaded a skill (`vc-deal-math`); the other four called the calculator's tools
-  with only the 21 skills' one-line descriptions and the calculator server's instructions in context, never a skill's
-  steps, including its rule against doing the arithmetic itself. Three of the four answers that showed working of their
-  own (questions 1, 2 and 3) came from runs that loaded no skill. So this measures the pack as installed, not the
+  with only the 21 skills' descriptions and the calculator server's instructions in context, never a skill's steps. The
+  rule against arithmetic was still there in short form: the `equity-calculator` skill's description ended "Never do
+  arithmetic by hand." Three of those four answers (questions 1, 2 and 3) did not fully follow it: they showed some
+  working of their own, as question 5's did with its skill loaded. So this measures the pack as installed, not the
   skills' steps or the calculator on its own.
 - The plugin check before the runs stopped at its $0.30 cap after its search had found the calculator's tools; its
   recorded cost is in the total.

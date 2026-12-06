@@ -202,7 +202,7 @@ The recording keeps the ask's rows below and cuts each after its figure; in full
 # Pick one route: the first two commands, or the plugin line below them
 # Any agent (Claude Code, Codex, Cursor and more): every skill
 npx -y skills add BwL1289/ai-vc-skills
-# Claude Code: the calculator's MCP server, where every number comes from (needs uv; other clients: docs/install.md)
+# Claude Code: the calculator's MCP server, for the skills' figures (needs uv; other clients: docs/install.md)
 claude mcp add equity_calculator -- uvx --python 3.12 --from "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator" equity_calculator_mcp
 # Or, in Claude Code (recommended), the plugin: the skills and the server together
 claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-vc-skills@ai-vc-skills
@@ -518,7 +518,7 @@ The formulas, their sources, every flag and a worked example per scenario are in
       ratio on the calculator, with a ranked fix list (preview)
 - [x] `vc-investor-memo`: founders draft the memo their champion partner is likely to write, with the round and the
       outcome case on the calculator and a dissent pass
-- [x] `vc-market-sizing`: founders build their market size bottom-up from their own sources, every total from the
+- [x] `vc-market-sizing`: founders build their market size bottom-up from their own sources, every total on the
       calculator, with sensitivity and an adversarial review
 - [ ] `vc-prospective-investor-update`: founders keep the investors they hope to raise from updated before the raise,
       so each sees a line of progress, not a single dot (preview)

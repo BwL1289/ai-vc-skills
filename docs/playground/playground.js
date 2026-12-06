@@ -7,6 +7,8 @@
 // the report rows its card shows and the row that holds its verdict, if any. A list's items name entries of "items"
 // (each a model with its own fields, tagged with its kind in a union or untagged); an object holds its own "fields";
 // a values field is a list of plain numbers of the kind its "of" names (exit values, say).
+// A card entry takes every report row with its label, every row that starts with its "starts", or every row that
+// matches its "pattern": a row whose label holds something typed (a founder's number and role) needs the pattern.
 
 const CARD_LINE = "Exact arithmetic on your inputs. Not advice.";
 // The last line of the card, so a shared image leads back to the pack.
@@ -36,6 +38,12 @@ const TYPED_KINDS = new Set([
 ]);
 const WIDE_KINDS = new Set(["list", "object", "values"]);
 const NUMBER = /^([+-]?)(\d+)(\.\d+)?$/;
+// Field names without an underscore that the calculator's refusals use only to name the field.
+const FIELD_WORDS = new Set(["instruments", "investment", "mfn"]);
+// The two places a refusal names any field: the list in "give exactly one of percent, weight, shares (got 2)", and
+// brackets of its own, "points (weight)". Anything else is one word of the message.
+const FIELDS_OR_WORD =
+  /((?<=give exactly one of )[\w, ]+(?= \(got )|(?<=\()\w+(?=\)))|\w+/g;
 const PLAYGROUND_DIR = "/home/pyodide/playground";
 const pins = JSON.parse(document.getElementById("pyodide-pins").textContent);
 
@@ -574,11 +582,14 @@ function labelsByName(tab) {
   return labels;
 }
 
+/** A refusal with each field it names shown by its label on the page. Many field names are plain words too (founders,
+ * shares, percent), so a word without an underscore stays as it is unless the message uses it to name the field. */
 function namesAsLabels(message, labels) {
-  const names = [...labels.keys()].sort((a, b) => b.length - a.length);
-  if (names.length === 0) return message;
-  const pattern = new RegExp(`\\b(${names.join("|")})\\b`, "g");
-  return message.replace(pattern, (name) => `“${labels.get(name)}”`);
+  const asLabel = (name) => (labels.has(name) ? `“${labels.get(name)}”` : name);
+  return message.replace(FIELDS_OR_WORD, (word, fields) => {
+    if (fields !== undefined) return fields.replace(/\w+/g, asLabel);
+    return word.includes("_") || FIELD_WORDS.has(word) ? asLabel(word) : word;
+  });
 }
 
 function buildTab(tab, tabButton, panel) {
@@ -877,15 +888,18 @@ function cardInputs(controls) {
 
 // ---------- The result card ----------
 
+function cardRowMatches(wanted, label) {
+  if (wanted.label !== undefined) return label === wanted.label;
+  if (wanted.starts !== undefined) return label.startsWith(wanted.starts);
+  return new RegExp(wanted.pattern).test(label);
+}
+
 function cardRows(tab, answer) {
   const rows = [];
   for (const wanted of tab.card) {
     for (const row of answer.rows) {
-      const match =
-        wanted.label !== undefined
-          ? row.label === wanted.label
-          : row.label.startsWith(wanted.starts);
-      if (match) rows.push([row.label, row.values.join("  ")]);
+      if (cardRowMatches(wanted, row.label))
+        rows.push([row.label, row.values.join("  ")]);
     }
   }
   return rows;

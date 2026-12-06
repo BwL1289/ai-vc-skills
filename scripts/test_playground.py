@@ -6,8 +6,9 @@ without ``python scripts/build_playground_bundle.py`` fails here), and none of t
 the MCP SDK, which Pyodide does not load. Run on CPython from the zip, with both libraries blocked, the page's entry
 must print for each tab's made-up example exactly what that tab's command prints, and the trap tab's command must be
 ``examples/option-pool-shuffle.sh``'s. Every field the page shows must be a field of its scenario's model, read by the
-same reader as its flag, and every row the result card shows must be a row of the report. The page loads Pyodide
-from one pinned CDN folder only, with a Subresource Integrity hash for each file, refuses a browser that would not
+same reader as its flag, and every row the result card shows must be a row of the report, with every founder's rows on
+the founder split's card however the founders are edited. Where Node is installed, the page's own functions that pick
+the card's rows and word a refusal are run too. The page loads Pyodide from one pinned CDN folder only, with a Subresource Integrity hash for each file, refuses a browser that would not
 check the import map's hashes (``integrity-probe.mjs``, beside ``integrity-ok.mjs``, pinned to its own hash), allows
 exactly the sources its policy lists, and uses the site's colours.
 
@@ -25,6 +26,7 @@ import os
 import re
 import runpy
 import shlex
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -480,9 +482,17 @@ def test_every_choice_of_a_tab_offers_its_models_values(entry: dict[str, Any]) -
 
 
 def _rows(rows: list[dict[str, Any]], wanted: dict[str, str]) -> list[dict[str, Any]]:
+    """The report rows one card entry takes, as playground.js's ``cardRowMatches`` picks them."""
     if "label" in wanted:
         return [row for row in rows if row["label"] == wanted["label"]]
-    return [row for row in rows if row["label"].startswith(wanted["starts"])]
+    if "starts" in wanted:
+        return [row for row in rows if row["label"].startswith(wanted["starts"])]
+    return [row for row in rows if re.search(wanted["pattern"], row["label"])]
+
+
+def _card(tab: dict[str, Any], rows: list[dict[str, Any]]) -> list[list[str]]:
+    """The figures on ``tab``'s card, label and value, as playground.js's ``cardRows`` lists them."""
+    return [[row["label"], "  ".join(row["values"])] for wanted in tab["card"] for row in _rows(rows, wanted)]
 
 
 @pytest.mark.parametrize("name", sorted(_TABS))
@@ -496,6 +506,127 @@ def test_every_row_the_card_and_the_verdict_show_is_a_row_of_the_report(
         assert _rows(rows, wanted), wanted
     if tab["verdict"] is not None:
         assert [row["label"] for row in rows].count(tab["verdict"]) == 1
+
+
+def _founders_with(*edits: dict[str, Any]) -> dict[str, Any]:
+    """The founder split's form with each founder of the example edited in turn; an edit past the last adds one."""
+    tab = _TABS["founders"]
+    founders = [dict(founder) for founder in tab["example"]["founders"]]
+    for index, edit in enumerate(edits):
+        if index == len(founders):
+            founders.append({"kind": "founder"})
+        founders[index].update(edit)
+    return _form({**tab, "example": {**tab["example"], "founders": founders}})
+
+
+# Each edit of the example's three founders (a CEO, a CTO and one with no role), and the founders the card must show.
+_FOUNDER_EDITS: dict[str, tuple[tuple[dict[str, Any], ...], tuple[str, ...]]] = {
+    "as prefilled": ((), ("Founder 1 (CEO)", "Founder 2 (CTO)", "Founder 3")),
+    "a role changed": (({}, {"role": "COO"}), ("Founder 1 (CEO)", "Founder 2 (COO)", "Founder 3")),
+    "a role with brackets": (
+        ({"role": "Head (interim) of R&D"},),
+        ("Founder 1 (Head (interim) of R&D)", "Founder 2 (CTO)", "Founder 3"),
+    ),
+    "roles cleared": (({"role": None}, {"role": None}), ("Founder 1", "Founder 2", "Founder 3")),
+    "a founder added": (
+        ({"percent": "40"}, {}, {}, {"percent": "10"}),
+        ("Founder 1 (CEO)", "Founder 2 (CTO)", "Founder 3", "Founder 4"),
+    ),
+    "ten founders": (
+        tuple({"role": None, "percent": "10"} for _ in range(10)),
+        tuple(f"Founder {number}" for number in range(1, 11)),
+    ),
+}
+
+
+@pytest.mark.parametrize("edit", sorted(_FOUNDER_EDITS))
+def test_the_founders_card_holds_both_figures_of_every_founder_after_an_edit(edit: str, entry: dict[str, Any]) -> None:
+    edits, founders = _FOUNDER_EDITS[edit]
+    answer = _answer(entry, _founders_with(*edits))
+    assert answer["ok"], answer
+    report = {row["label"]: row["values"][0] for row in answer["rows"]}
+    labels = [f"{founder}: {figure}" for founder in founders for figure in ("whole shares", "of fully diluted")]
+    labels += ["Founder stock (N)", "Reserve (R)", "Fully diluted shares (FD)"]
+
+    assert _card(_TABS["founders"], answer["rows"]) == [[label, report[label]] for label in labels]
+
+
+def _page_code(*names: str) -> str:
+    """The named top-level functions and constants of playground.js, as the page has them."""
+    script = _SCRIPT.read_text(encoding="utf-8")
+    found = [
+        re.search(rf"^(?:function {name}\(.*?^}}|const {name} =.*?;)$", script, re.DOTALL | re.MULTILINE)
+        for name in names
+    ]
+    assert all(found), names
+    return "\n".join(match.group(0) for match in found if match is not None)
+
+
+def _in_node(code: str, value: Any) -> Any:
+    """What ``code`` leaves in ``answer``, run by Node with ``value`` as ``given``."""
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node is not installed: the page's own functions are not run")
+    program = (
+        'import { readFileSync } from "node:fs";\nconst given = JSON.parse(readFileSync(0, "utf8"));\n'
+        f"{code}\nconsole.log(JSON.stringify(answer));"
+    )
+    argv = [node, "--input-type=module", "-e", program]
+    completed = subprocess.run(
+        argv, input=json.dumps(value), capture_output=True, text=True, encoding="utf-8", check=False
+    )
+    assert completed.returncode == 0, completed.stderr
+    return json.loads(completed.stdout)
+
+
+def test_the_pages_own_code_picks_the_same_card_rows(entry: dict[str, Any]) -> None:
+    cases = [(tab, _answer(entry, _form(tab))) for tab in _SPECS["tabs"]]
+    cases += [(_TABS["founders"], _answer(entry, _founders_with(*edits))) for edits, _ in _FOUNDER_EDITS.values()]
+    code = _page_code("cardRowMatches", "cardRows") + "\nconst answer = given.map((each) => cardRows(...each));"
+
+    assert _in_node(code, cases) == [_card(tab, answer["rows"]) for tab, answer in cases]
+
+
+def _shown_refusal(tab: dict[str, Any], message: str) -> str:
+    """``message`` as the page shows it on ``tab``, by the page's own code."""
+    code = _page_code("FIELD_WORDS", "FIELDS_OR_WORD", "labelsByName", "namesAsLabels")
+    code += "\nconst specs = given.specs;\nconst answer = namesAsLabels(given.message, labelsByName(given.tab));"
+    return _in_node(code, {"specs": _SPECS, "tab": tab, "message": message})
+
+
+def test_a_refusal_keeps_its_plain_words_and_names_fields_by_their_labels(entry: dict[str, Any]) -> None:
+    answer = _answer(entry, _founders_with({"percent": "55"}))
+
+    assert [error["path"] for error in answer["errors"]] == [""]
+    message = answer["errors"][0]["message"]
+    assert _shown_refusal(_TABS["founders"], message) == playground_browser_check.PERCENTS_OFF_REFUSAL
+
+
+@pytest.mark.parametrize(
+    ("tab", "message", "shown"),
+    [
+        (
+            "founders",
+            "give exactly one of percent, weight, shares (got 2)",
+            "give exactly one of “Percent of the founder stock”, “Points (instead of a percent)”, “Share count (instead "
+            "of a percent)” (got 2)",
+        ),
+        (
+            "founders",
+            "shares_all_zero: every founder's share count is 0, so there is no founder stock: give each founder's "
+            "shares, at least one above 0",
+            "shares_all_zero: every founder's share count is 0, so there is no founder stock: give each founder's "
+            "shares, at least one above 0",
+        ),
+        (
+            "trap",
+            "post_money must be above investment (the pre-money would be zero or less)",
+            "“Post-money valuation as the deck states it” must be above “Raise” (the pre-money would be zero or less)",
+        ),
+    ],
+)
+def test_a_plain_word_becomes_a_label_only_where_it_names_the_field(tab: str, message: str, shown: str) -> None:
+    assert _shown_refusal(_TABS[tab], message) == shown
 
 
 def test_the_trap_tab_shows_the_mismatch_the_readme_quotes(browser_entry: dict[str, Any]) -> None:
