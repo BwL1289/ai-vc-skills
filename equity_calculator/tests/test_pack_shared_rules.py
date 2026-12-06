@@ -789,7 +789,7 @@ def test_the_paths_and_round_sizing_descriptions_each_send_the_other_s_question_
 
     assert "Runway and raise now or wait go to vc-round-sizing." in paths
     assert "go straight to an A" not in paths
-    assert "seed then A or one bigger round, what do I own and take home at each exit" in paths
+    assert "seed then A or one bigger round - what do I own and take home at each exit" in paths
     assert "Ownership and take-home across funding paths to each exit go to vc-dilution-scenarios." in sizing
     assert "raise now or wait" in sizing
 

@@ -1,5 +1,5 @@
 """The vc-dilution-scenarios skill stays true to the calculator: its frontmatter, its JSON example, its command and its
-output, its flag table and its evals.
+output, its flag table, its evals and its card on the site.
 
 The JSON example must be a valid ``equity_dilution_paths`` call, the ``equity_calculator`` command must run the same
 call, and every line of the output excerpt that follows it must be a line the command really prints, so no figure in
@@ -15,6 +15,7 @@ the tool it calls is a registered calculator scenario, and the calculator skill 
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import shlex
@@ -36,6 +37,10 @@ _NAME = "vc-dilution-scenarios"
 _SKILL = _ROOT / "skills" / _NAME / "SKILL.md"
 _EVALS = sorted((_ROOT / "evals" / _NAME).glob("*.md"))
 _TEXT = _SKILL.read_text(encoding="utf-8")
+_SITE = _ROOT / "docs" / "index.html"
+# The skill's card on the site, and each question under its "Try asking".
+_SITE_CARD = re.compile(rf"<h3><code>{_NAME}</code></h3>.*?</article>", re.DOTALL)
+_SITE_ASK = re.compile(r"<li>(.*?)</li>", re.DOTALL)
 _FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 # A fence inside a list item is indented; the indent is captured so it can be taken off each line.
 _FENCE = re.compile(r"^( *)```([a-z]*)\n(.*?)^\1```$", re.MULTILINE | re.DOTALL)
@@ -48,7 +53,7 @@ _LINE_LIMIT = 500
 # an A" read as raise now or wait, vc-round-sizing's question, so the seed-or-A trigger asks about ownership and exits.
 _TRIGGERS = (
     "compare our funding paths",
-    "seed then A or one bigger round, what do I own and take home at each exit",
+    "seed then A or one bigger round - what do I own and take home at each exit",
     "what would I own after each round on each path",
     "how much dilution does each path cost us",
     "compare what I take home at a $50M sale across our paths",
@@ -150,6 +155,22 @@ def test_the_frontmatter_names_the_skill_and_the_founders_questions() -> None:
     assert "it never picks a path" in fields["description"]
     assert "not computed, set at the next priced round" in fields["description"]
     assert "Not investment, legal or tax advice" in fields["description"]
+
+
+def test_the_site_card_asks_only_the_skill_s_own_questions_and_no_one_scenario_one() -> None:
+    """A founder types the card's "Try asking" lines as written, so each is one of the skill's own "When to use it"
+    questions and none holds a one-scenario trigger. "Should we raise a seed or go straight to an A?" stayed on the card
+    after it left the description, because it also matches vc-round-sizing's "raise now or wait"."""
+    card = _SITE_CARD.search(_SITE.read_text(encoding="utf-8"))
+    assert card is not None
+    asks = [" ".join(html.unescape(ask).split()) for ask in _SITE_ASK.findall(card.group(0))]
+    when = _unwrapped(_section("## When to use it"))
+
+    assert asks
+    for ask in asks:
+        assert f'"{ask}"' in when, ask
+        for trigger in _ONE_SCENARIO_TRIGGERS:
+            assert trigger.lower() not in ask.lower(), (ask, trigger)
 
 
 def test_the_skill_stays_under_the_pack_s_line_limit() -> None:

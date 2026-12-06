@@ -1468,38 +1468,38 @@ departed hire holds 2.4752%, and the SAFE is listed outstanding: no percent here
 converts it.
 
 **Funding paths side by side (Company DP, made up).** 8,000,000 founder shares, 1,000,000 for the team and a
-1,000,000-share unissued pool. Path 1 raises a $2,000,000 seed at an $8,000,000 pre-money with a new 10% pool, then a
+1,000,000-share unissued pool. Path 1 raises a $2,000,000 seed at an $8,000,000 pre-money with a new 10% pool in the pre-money, then a
 $10,000,000 Series A at $30,000,000 pre; path 2 raises one $5,000,000 round at a $20,000,000 post-money that tops the
-whole unissued pool up to 10%. Every series is standard and rank 1, so the series are paid side by side, none before
+whole unissued pool up to 10% in the pre-money. Every series is standard and rank 1, so the series are paid side by side, none before
 another; at a sale, whatever is left unissued in the pool counts as granted and exercised (`--pool-at-exit as_common`).
 The company sells for $20,000,000 or $100,000,000:
 
 ```
 equity_calculator dilution_paths --founder-shares 8,000,000 --team-shares 1,000,000 --unissued-pool-shares 1,000,000 \
     --pool-at-exit as_common --path "Seed then A" --path "One bigger round" \
-    --path-round "path=1 pre-money=8000000 investment=2000000 pool-percent=10 pool-definition=new_pool_share standard rank=1" \
+    --path-round "path=1 pre-money=8000000 investment=2000000 pool-percent=10 pool-definition=new_pool_share pool-timing=pre_money standard rank=1" \
     --path-round "path=1 pre-money=30000000 investment=10000000 standard rank=1" \
-    --path-round "path=2 post-money=20000000 investment=5000000 pool-percent=10 pool-definition=unissued_pool_target standard rank=1" \
+    --path-round "path=2 post-money=20000000 investment=5000000 pool-percent=10 pool-definition=unissued_pool_target pool-timing=pre_money standard rank=1" \
     --exit 20,000,000 --exit 100,000,000
-  Summary: cash raised                                                                         $12,000,000.00                             $5,000,000.00  every round's investment + the path's own SAFEs and notes (today's left out)
-  Summary: cash raised, path - path 1                                                                                                    $-7,000,000.00  path - path 1 of the exact values, rounded once
-  Summary, today: founders                                                                           80.0000%                                  80.0000%  as the Today lines below
-  Summary, after round 1: founders                                                                   56.0000%                                  57.7778%  as that round's lines below
-  Summary, after round 2: founders                                                                   42.0000%                no such round in this path  as that round's lines below
-  Summary, final: founders                                                                           42.0000%                                  57.7778%  after each path's last round (today's table with no round)
-  Summary, final: founders, path - path 1                                                                                                      15.7778%  path - path 1 of the exact values, rounded once
-  Summary, exit $20,000,000.00: founders' take-home                                             $5,600,000.00                            $11,555,555.56  as the exit's founders line below
-  Summary, exit $20,000,000.00: founders' take-home, path - path 1                                                                        $5,955,555.56  path - path 1 of the exact values, rounded once
-  Summary, exit $100,000,000.00: founders' take-home                                           $42,000,000.00                            $57,777,777.78  as the exit's founders line below
-  Summary, exit $100,000,000.00: founders' take-home, path - path 1                                                                      $15,777,777.78  path - path 1 of the exact values, rounded once
-  Round 1: valuation given as                                                                       pre-money                                post-money  the figure the pre-money comes from
-  Round 1: pre-money (V)                                                                        $8,000,000.00                            $15,000,000.00  given, or the stated post-money - the investment
-  Round 1: price per share                                                                          $0.700000                                 $1.444444  the round code's: V buys every share before, each converted share and (pre-money) the new pool
-  Round 2: price per share                                                                          $2.100000                                            the round code's: V buys every share before, each converted share and (pre-money) the new pool
-  Exit $20,000,000.00: founders                                                                 $5,600,000.00                            $11,555,555.56  the waterfall, every preference honoured; cents by largest remainder within the path
-  Exit $20,000,000.00: round 2 investors                                                       $10,000,000.00                                            the waterfall, every preference honoured; cents by largest remainder within the path
-  Exit $20,000,000.00: preferences paid                                                        $12,000,000.00                             $5,000,000.00  classes that stay
-  Flag                                                                                                                            pool_grants_not_given  A round's unissued-pool target counts the whole pool carried into it (today's, for round 1) as still unissued, as no grants before it were given: the top-up shown is the smallest it could be, and the founders' ownership after it the largest.
+  Summary: cash raised                                                        $12,000,000.00               $5,000,000.00  every round's investment + the path's own SAFEs and notes (today's left out)
+  Summary: cash raised, path - path 1                                                                     $-7,000,000.00  path - path 1 of the exact values, rounded once
+  Summary, today: founders                                                          80.0000%                    80.0000%  as the Today lines below
+  Summary, after round 1: founders                                                  56.0000%                    57.7778%  as that round's lines below
+  Summary, after round 2: founders                                                  42.0000%  no such round in this path  as that round's lines below
+  Summary, final: founders                                                          42.0000%                    57.7778%  after each path's last round (today's table with no round)
+  Summary, final: founders, path - path 1                                                                       15.7778%  path - path 1 of the exact values, rounded once
+  Summary, exit $20,000,000.00: founders' take-home                            $5,600,000.00              $11,555,555.56  as the exit's founders line below
+  Summary, exit $20,000,000.00: founders' take-home, path - path 1                                         $5,955,555.56  path - path 1 of the exact values, rounded once
+  Summary, exit $100,000,000.00: founders' take-home                          $42,000,000.00              $57,777,777.78  as the exit's founders line below
+  Summary, exit $100,000,000.00: founders' take-home, path - path 1                                       $15,777,777.78  path - path 1 of the exact values, rounded once
+  Round 1: valuation given as                                                      pre-money                  post-money  the figure the pre-money comes from
+  Round 1: pre-money (V)                                                       $8,000,000.00              $15,000,000.00  given, or the stated post-money - the investment
+  Round 1: price per share                                                         $0.700000                   $1.444444  the round code's: V buys every share before, each converted share and (pre-money) the new pool
+  Round 2: price per share                                                         $2.100000                              the round code's: V buys every share before, each converted share and (pre-money) the new pool
+  Exit $20,000,000.00: founders                                                $5,600,000.00              $11,555,555.56  the waterfall, every preference honoured; cents by largest remainder within the path
+  Exit $20,000,000.00: round 2 investors                                      $10,000,000.00                              the waterfall, every preference honoured; cents by largest remainder within the path
+  Exit $20,000,000.00: preferences paid                                       $12,000,000.00               $5,000,000.00  classes that stay
+  Flag                                                                                             pool_grants_not_given  A round's unissued-pool target counts the whole pool carried into it (today's, for round 1) as still unissued, as no grants before it were given: the top-up shown is the smallest it could be, and the founders' ownership after it the largest.
 ```
 
 Path 1 raises $12,000,000 and leaves the founders 56.0000% after the seed and 42.0000% after the A; path 2 raises
@@ -1512,30 +1512,30 @@ to take. The pool flag says the top-up assumed no grants from today's pool befor
 
 **A SAFE that converts beside one that does not (Company DQ, made up).** 9,000,000 founder shares and a 1,000,000-share
 pool, which takes nothing at a sale. Path 1 raises a $1,000,000 SAFE at a $10,000,000 cap that converts in a
-$4,000,000 Series A at $16,000,000 pre a year from now, its pool topped up to 10% of every share; path 2 raises the SAFE
+$4,000,000 Series A at $16,000,000 pre a year from now, its pool topped up to 10% of every share in the pre-money; path 2 raises the SAFE
 alone:
 
 ```
 equity_calculator dilution_paths --founder-shares 9,000,000 --team-shares 0 --unissued-pool-shares 1,000,000 \
     --pool-at-exit left_out --path "SAFE now, A next year" --path "SAFE alone" \
-    --path-round "path=1 months-after-today=12 pre-money=16000000 investment=4000000 pool-percent=10 pool-definition=unissued_pool_target standard" \
+    --path-round "path=1 months-after-today=12 pre-money=16000000 investment=4000000 pool-percent=10 pool-definition=unissued_pool_target pool-timing=pre_money standard" \
     --path-safe "1000000 path=1 round=1 valuation-cap=10000000" \
     --path-safe "1000000 path=2 unconverted valuation-cap=10000000" --exit 10,000,000 --exit 50,000,000
-  Summary: cash raised                                                            $5,000,000.00                               $1,000,000.00  every round's investment + the path's own SAFEs and notes (today's left out)
-  Summary: cash raised, path - path 1                                                                                        $-4,000,000.00  path - path 1 of the exact values, rounded once
-  Summary, today: founders                                                             90.0000%                                    90.0000%  as the Today lines below
-  Summary, after round 1: founders                                                     62.3077%                  no such round in this path  as that round's lines below
-  Summary, final: founders                                                             62.3077%  not computed: set at the next priced round  after each path's last round (today's table with no round)
-  Summary, exit $10,000,000.00: founders' take-home                               $5,000,000.00  not computed: set at the next priced round  as the exit's founders line below
-  Summary, exit $50,000,000.00: founders' take-home                              $34,615,384.62  not computed: set at the next priced round  as the exit's founders line below
-  Status                                                                                 worked  not computed: set at the next priced round  worked: every round and exit; raises nothing: today's cap table at each exit; otherwise a SAFE or note no priced round converts leaves the final ownership and the exits not computed
-  Round 1: SAFE or note 1: converts at                                                $0.900000                                              the lowest of its cap price, its discount price and the round price
-  Round 1: SAFE or note 1: price taken                                            its cap price                                              a tie takes the cap
-  After the last round: SAFE or note 1: converts into                                            not computed: set at the next priced round  no priced round in the path converts it
-  Exit $10,000,000.00: founders                                                   $5,000,000.00  not computed: set at the next priced round  the waterfall, every preference honoured; cents by largest remainder within the path
-  Flag                                                                                                                       safe_only_path  A path raises SAFEs or notes and no priced round: what they convert into is set at the next priced round, so that path's ownership after them and its exits are not computed.
-  Flag                                                                    pool_grants_not_given                                              A round's unissued-pool target counts the whole pool carried into it (today's, for round 1) as still unissued, as no grants before it were given: the top-up shown is the smallest it could be, and the founders' ownership after it the largest.
-  Flag                                                          conversions_bought_by_pre_money                                              SAFEs or notes convert in a round: the pre-money valuation pays for their shares, so they dilute the holders before the round, not that round's new money.
+  Summary: cash raised                                                   $5,000,000.00                               $1,000,000.00  every round's investment + the path's own SAFEs and notes (today's left out)
+  Summary: cash raised, path - path 1                                                                               $-4,000,000.00  path - path 1 of the exact values, rounded once
+  Summary, today: founders                                                    90.0000%                                    90.0000%  as the Today lines below
+  Summary, after round 1: founders                                            62.3077%                  no such round in this path  as that round's lines below
+  Summary, final: founders                                                    62.3077%  not computed: set at the next priced round  after each path's last round (today's table with no round)
+  Summary, exit $10,000,000.00: founders' take-home                      $5,000,000.00  not computed: set at the next priced round  as the exit's founders line below
+  Summary, exit $50,000,000.00: founders' take-home                     $34,615,384.62  not computed: set at the next priced round  as the exit's founders line below
+  Status                                                                        worked  not computed: set at the next priced round  worked: every round and exit; raises nothing: today's cap table at each exit; otherwise a SAFE or note no priced round converts leaves the final ownership and the exits not computed
+  Round 1: SAFE or note 1: converts at                                       $0.900000                                              the lowest of its cap price, its discount price and the round price
+  Round 1: SAFE or note 1: price taken                                   its cap price                                              a tie takes the cap
+  After the last round: SAFE or note 1: converts into                                   not computed: set at the next priced round  no priced round in the path converts it
+  Exit $10,000,000.00: founders                                          $5,000,000.00  not computed: set at the next priced round  the waterfall, every preference honoured; cents by largest remainder within the path
+  Flag                                                                                                              safe_only_path  A path raises SAFEs or notes and no priced round: what they convert into is set at the next priced round, so that path's ownership after them and its exits are not computed.
+  Flag                                                           pool_grants_not_given                                              A round's unissued-pool target counts the whole pool carried into it (today's, for round 1) as still unissued, as no grants before it were given: the top-up shown is the smallest it could be, and the founders' ownership after it the largest.
+  Flag                                                 conversions_bought_by_pre_money                                              SAFEs or notes convert in a round: the pre-money valuation pays for their shares, so they dilute the holders before the round, not that round's new money.
 ```
 
 In path 1 the SAFE converts at its cap price, $0.900000 against the A's $1.384615, and the founders hold 62.3077%
@@ -2216,31 +2216,31 @@ dilution's own rows that it does not already list:
 The `dilution_paths` scenario lists the round's rows when any path has a priced round (with SAFEs or notes, the
 round's SAFE rows too) and the waterfall's rows word for word, then these, each only when its input is used:
 
-| Key                                  | Default                                                                | How to change it                                  | Source                                        |
-| ------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------- | --------------------------------------------- |
-| `paths_side_by_side`                 | each path from today's cap table, the same exits                       | fixed                                             | method                                        |
-| `same_exit_whatever_raised`          | each exit value applied to every computed path as given                | fixed                                             | PG                                            |
-| `cash_raised`                        | rounds' investments + the path's own SAFEs and notes                   | fixed                                             | definition, no source needed                  |
-| `rounds_in_order`                    | each round on the shares after the one before                          | fixed                                             | unverified (standard priced-round arithmetic) |
-| `pool_timing`                        | each round's timing, pre_money when not given                          | each `--path-round`'s `pool-timing=`              | unverified                                    |
-| `pool_new_pool_share`                | pool_percent = the new pool's share after the round                    | `pool-definition=`                                | unverified                                    |
-| `pool_unissued_target`               | pool_percent = the whole unissued pool after the round                 | `pool-definition=`                                | unverified (the option-pool shuffle)          |
-| `pool_grants`                        | pool_granted_before_round, else none                                   | `pool-granted-before-round=`                      | unverified                                    |
-| `valuation_from_post_money`          | V = post_money - investment                                            | give `pre-money=` instead                         | YC user guide                                 |
-| `existing_instruments_convert_first` | in each path's first priced round                                      | fixed                                             | unverified                                    |
-| `instruments_convert_in_their_round` | each round's SAFEs and notes convert in it                             | each `--path-safe`'s and `--path-note`'s `round=` | method                                        |
-| `note_interest`                      | each note's own compounding; stub rule as given, else fractional_power | each note's `compounding=` and `stub-rule=`       | unverified                                    |
-| `not_computed`                       | not computed: set at the next priced round                             | give the round that converts it                   | scope of this scenario                        |
-| `series_terms`                       | converted shares take their round's series terms                       | each round's series terms                         | unverified                                    |
-| `series_rank`                        | rank 1 when not given                                                  | `rank=`                                           | method                                        |
-| `standard_preference`                | 1x, non-participating                                                  | `preference-multiple=` and `participation=`       | unverified (the usual preferred-stock terms)  |
-| `pool_at_exit`                       | the pool takes part as common                                          | `--pool-at-exit left_out`                         | method                                        |
-| `ownership_basis`                    | a group's shares / every share                                         | fixed                                             | unverified; Altman's fully-diluted measure    |
-| `dilution_rule`                      | founders keep T(k-1)/T(k) per round                                    | fixed                                             | PG                                            |
-| `no_probability`                     | every exit as if it happens                                            | fixed                                             | scope of this scenario                        |
-| `take_home_before_tax`               | the founders' payout from the waterfall                                | fixed                                             | scope of this scenario                        |
-| `money_split`                        | largest remainder within each path                                     | fixed                                             | display convention                            |
-| `difference_rounding`                | path - path 1 of the exact values, rounded once                        | fixed                                             | display convention                            |
+| Key                                  | Default                                                                                         | How to change it                                  | Source                                                           |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------- |
+| `paths_side_by_side`                 | each path from today's cap table, the same exits                                                | fixed                                             | method                                                           |
+| `same_exit_whatever_raised`          | each exit value applied to every computed path as given                                         | fixed                                             | PG                                                               |
+| `cash_raised`                        | rounds' investments + the path's own SAFEs and notes                                            | fixed                                             | definition, no source needed                                     |
+| `rounds_in_order`                    | each round on the shares after the one before                                                   | fixed                                             | unverified (standard priced-round arithmetic)                    |
+| `pool_timing`                        | each round's timing; pre_money (marked not given) when left out; no pool when pool_percent is 0 | each `--path-round`'s `pool-timing=`              | unverified                                                       |
+| `pool_new_pool_share`                | pool_percent = the new pool's share after the round                                             | `pool-definition=`                                | unverified                                                       |
+| `pool_unissued_target`               | pool_percent = the whole unissued pool after the round                                          | `pool-definition=`                                | unverified (the option-pool shuffle)                             |
+| `pool_grants`                        | pool_granted_before_round, else none                                                            | `pool-granted-before-round=`                      | unverified                                                       |
+| `valuation_from_post_money`          | V = post_money - investment                                                                     | give `pre-money=` instead                         | YC user guide                                                    |
+| `existing_instruments_convert_first` | in each path's first priced round                                                               | fixed                                             | unverified                                                       |
+| `instruments_convert_in_their_round` | each round's SAFEs and notes convert in it                                                      | each `--path-safe`'s and `--path-note`'s `round=` | method                                                           |
+| `note_interest`                      | each note's own compounding; stub rule as given, else fractional_power                          | each note's `compounding=` and `stub-rule=`       | unverified                                                       |
+| `not_computed`                       | not computed: set at the next priced round                                                      | give the round that converts it                   | scope of this scenario                                           |
+| `series_terms`                       | converted shares take their round's series terms                                                | each round's series terms                         | unverified                                                       |
+| `series_rank`                        | rank 1 when not given                                                                           | `rank=`                                           | method                                                           |
+| `standard_preference`                | 1x, non-participating                                                                           | `preference-multiple=` and `participation=`       | unverified (the usual preferred-stock terms)                     |
+| `pool_at_exit`                       | the pool takes part as common                                                                   | `--pool-at-exit left_out`                         | method when given; unverified when not given (read as as_common) |
+| `ownership_basis`                    | a group's shares / every share                                                                  | fixed                                             | unverified; Altman's fully-diluted measure                       |
+| `dilution_rule`                      | founders keep T(k-1)/T(k) per round                                                             | fixed                                             | PG                                                               |
+| `no_probability`                     | every exit as if it happens                                                                     | fixed                                             | scope of this scenario                                           |
+| `take_home_before_tax`               | the founders' payout from the waterfall                                                         | fixed                                             | scope of this scenario                                           |
+| `money_split`                        | largest remainder within each path                                                              | fixed                                             | display convention                                               |
+| `difference_rounding`                | path - path 1 of the exact values, rounded once                                                 | fixed                                             | display convention                                               |
 
 The `term_sheet_compare` scenario lists the round's rows for the sheets' rounds and the waterfall's rows word for word,
 the deal check's `post_money_rule` and `effective_pre_money` rows, then these, each only when its input is used:
