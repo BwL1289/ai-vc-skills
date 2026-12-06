@@ -1,21 +1,24 @@
 # Equity calculator
 
+<!-- mcp-name: io.github.BwL1289/equity-calculator -->
+
 <p>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3fb950"></a>
+  <a href="https://github.com/BwL1289/ai-vc-skills/blob/main/equity_calculator/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3fb950"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757">
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-6e7681">
 </p>
 
-The first of the [AI VC skills](../README.md).
+The first of the [AI VC skills](https://github.com/BwL1289/ai-vc-skills#readme).
 
 Should we trade stock for this, and what does a round do to the cap table? Eighteen scenarios, worked with exact
 arithmetic, printed as a report, as JSON, or as a formatted Excel workbook with live formulas. It comes three ways: a
 command, `equity_calculator`; an MCP server, `equity_calculator mcp` (also its own command, `equity_calculator_mcp`),
 that gives an AI assistant one tool per scenario; and a Python package, `equity_calculator`. An agent skill in
-[`skills/equity-calculator/`](../skills/equity-calculator/SKILL.md), at the repository root, tells an assistant when and
-how to use it. The twenty-four founder skills in the root README's [skills table](../README.md#skills), fifteen of
-them in preview, take every figure they work out from these scenarios; ten were built around one:
+[`skills/equity-calculator/`](https://github.com/BwL1289/ai-vc-skills/blob/main/skills/equity-calculator/SKILL.md),
+at the repository root, tells an assistant when and how to use it. The twenty-four founder skills in the root README's
+[skills table](https://github.com/BwL1289/ai-vc-skills#skills), fifteen of them in preview, take every figure they work
+out from these scenarios; ten were built around one:
 `deal_check` for `vc-deal-math`, `runway_plan` for `vc-round-sizing`, `metrics_check` for `vc-metrics-readiness`,
 `market_sizing` for `vc-market-sizing`, `pool_plan` for `vc-option-pool-plan`, `raise_pipeline` for `vc-raise-plan`,
 `cap_table_check` for `vc-cap-table-check`, `dilution_paths` for `vc-dilution-scenarios`, `term_sheet_compare` for
@@ -59,10 +62,11 @@ In Claude Code, as a plugin (every skill and the MCP server, started with [`uvx`
 On Claude Code before 2.1.275, add the marketplace first: `/plugin marketplace add BwL1289/ai-vc-skills`, then
 `/plugin install ai-vc-skills@ai-vc-skills`.
 
-As a Python package, Python 3.12 or later. From GitHub, the MCP server included:
+As a Python package from [PyPI](https://pypi.org/project/equity_calculator/), Python 3.12 or later, the MCP server
+included:
 
 ```
-pip install "equity_calculator @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"
+pip install equity_calculator
 ```
 
 Or from a clone:
@@ -136,14 +140,16 @@ valid text in the system's encoding (UTF-8 on most systems); any value of `FASTM
 JSON, an empty one included; and a non-empty value that is not valid JSON (a bare word, say) in
 `FASTMCP_TRANSPORT_SECURITY__ALLOWED_HOSTS` or `FASTMCP_TRANSPORT_SECURITY__ALLOWED_ORIGINS`.
 
-In Claude Code:
+In Claude Code, with the package installed:
 
 ```
 claude mcp add equity_calculator -- equity_calculator_mcp
 claude mcp add equity_calculator -- equity_calculator_mcp --output-dir ~/equity-workbooks
 ```
 
-The second form adds the workbook tool. In a client that reads an `mcpServers` file, such as Claude Desktop:
+The second form adds the workbook tool. With [uv](https://docs.astral.sh/uv/) nothing needs installing first: put
+`uvx --python 3.12 equity_calculator@latest mcp` after the `--`, and uv starts the newest server from PyPI. In a client
+that reads an `mcpServers` file, such as Claude Desktop:
 
 ```json
 {
@@ -161,15 +167,16 @@ path to it: it is in the `bin` folder of the environment it was installed into (
 
 ## Agent skill
 
-[`skills/equity-calculator/SKILL.md`](../skills/equity-calculator/SKILL.md), at the repository root, is an agent skill: it tells an assistant
-which scenario answers which question, how to run it with the MCP tools (the command is the fallback), the formulas
-and their sources, and to quote the labelled assumptions with every answer. In Claude Code, copy the folder to
-`~/.claude/skills/` (every project) or to a project's `.claude/skills/`. The skill alone keeps a hyphen,
-`equity-calculator`, in its name and folder: the Agent Skills format allows only lowercase letters, digits and
-hyphens in a skill's name, and the folder must carry the same name.
+[`skills/equity-calculator/SKILL.md`](https://github.com/BwL1289/ai-vc-skills/blob/main/skills/equity-calculator/SKILL.md),
+at the repository root, is an agent skill: it tells an assistant which scenario answers which question, how to run it
+with the MCP tools (the command is the fallback), the formulas and their sources, and to quote the labelled assumptions
+with every answer. In Claude Code, copy the folder to `~/.claude/skills/` (every project) or to a project's
+`.claude/skills/`. The skill alone keeps a hyphen, `equity-calculator`, in its name and folder: the Agent Skills format
+allows only lowercase letters, digits and hyphens in a skill's name, and the folder must carry the same name.
 
-The other skills, for founders, are listed in the root README's [skills table](../README.md#skills), each in
-preview until it has been checked on real decks and meetings; the table marks the nine that have been Available.
+The other skills, for founders, are listed in the root README's
+[skills table](https://github.com/BwL1289/ai-vc-skills#skills), each in preview until it has been checked on real decks
+and meetings; the table marks the nine that have been Available.
 
 ## Sources
 
@@ -2478,4 +2485,4 @@ pytest's cache and Python bytecode, they write only under pytest's temporary fol
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](https://github.com/BwL1289/ai-vc-skills/blob/main/equity_calculator/LICENSE).

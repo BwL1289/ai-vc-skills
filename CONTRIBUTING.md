@@ -34,6 +34,18 @@ README's [The formulas](equity_calculator/README.md#the-formulas); a change to a
 it, a test with a worked example, and an update to that section. Numbers are exact fractions: never introduce floating
 point into a result.
 
+The plugin starts the published server, from PyPI, so a change in your clone does not reach it, even with the plugin
+installed from the clone. To try your own server in Claude Code, start it from the package's folder, at the root of the
+clone:
+
+```
+claude mcp add equity_calculator_dev -- uvx --python 3.12 --from "$PWD/equity_calculator" equity_calculator mcp
+```
+
+uv reuses its cached build of a folder until a file in the package's cache keys changes. They name `pyproject.toml` and
+every module, so an edited or added module rebuilds the server the next time it starts; a module that is only deleted
+does not, until another listed file changes.
+
 ## Checks
 
 Set up a clone as in [docs/install.md](docs/install.md#from-a-clone), then:
@@ -51,17 +63,59 @@ CI runs the validator, the pre-commit hooks and pytest on every pull request.
 
 ## Releasing
 
-Every release bumps three versions together, to the same number: `version` in
-[`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), `metadata.version` in
-[`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json), and `version` in
-[`equity_calculator/pyproject.toml`](equity_calculator/pyproject.toml); a test fails when they differ. The plugin starts
-the calculator's server with `uvx` from that package's folder, and uv reuses its cached build of a folder until a file
-in the package's cache keys changes. A plugin loaded from one folder that is updated in place (a clone pulled with git)
-kept an old server that way, without the newest tools, while the package's `pyproject.toml` stayed the same from
-release to release; a plugin installed from the marketplace gets a new folder with each version, and so a new build.
-The cache keys now name the package's modules as well, so an edited or added module rebuilds the server during
-development, before any release; a module that is only deleted does not, until another listed file changes. Add the
-release's lines to [CHANGELOG.md](CHANGELOG.md) as well.
+Every release moves five versions together, to the same number; a test fails when they differ:
+
+1. The plugin's: `version` in [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json).
+2. The marketplace's: `metadata.version` in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
+3. The package's: `version` in [`equity_calculator/pyproject.toml`](equity_calculator/pyproject.toml).
+4. The MCP Registry entry's: both `version` fields in [`server.json`](server.json), the server's and its package's.
+5. The version the plugin starts: `equity_calculator==<version>` under `mcpServers` in
+   [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json).
+
+**PyPI comes first: a release is on PyPI before the pull request that names its version is merged.** The plugin
+downloads its server from PyPI at exactly the version it names, and the marketplace serves what is on `main`. Merged
+first, every new install would name a version PyPI does not have, and its server would not start. So, in this order:
+
+1. Open the release's pull request, with the five versions and the release's lines in [CHANGELOG.md](CHANGELOG.md), and
+   wait for CI to pass. Do not merge it yet.
+2. Publish a GitHub release tagged `v<version>` on the pull request's last commit:
+   `gh release create v<version> --target <commit> --title v<version> --notes "See CHANGELOG.md."`. The
+   [publishing workflow](.github/workflows/publish-pypi.yml) checks that the tag is the package's version, runs the
+   tests, builds the package and uploads it. PyPI never takes the same version twice: a mistake found after the upload
+   needs a new number.
+3. Start what the plugin will start:
+   `uvx --python 3.12 --from equity_calculator==<version> equity_calculator --help` must print the help.
+4. Merge the pull request with a merge commit, so the tagged commit is part of `main`.
+5. Update the [MCP Registry](https://registry.modelcontextprotocol.io) entry, in a checkout of the tag:
+   `mcp-publisher login github`, then `mcp-publisher publish`. It reads `server.json`, and the registry checks that the
+   package's page on PyPI carries the `mcp-name` line from the top of
+   [`equity_calculator/README.md`](equity_calculator/README.md), in the same letter case as `name` in `server.json`.
+
+Between releases `main` keeps the last release's versions, and the plugin its last published server. A skill that needs
+a calculator change therefore goes out in the same release as the change, never before it.
+
+### Setting up PyPI, once
+
+The workflow uploads with PyPI's [Trusted Publishing](https://docs.pypi.org/trusted-publishers/): PyPI trusts this
+repository's workflow, so there is no token to store. The owner sets it up once, before the first release:
+
+1. On GitHub, in the repository's Settings, Environments, create the environment `pypi`. Add yourself as a required
+   reviewer, so each upload waits for your approval, and allow deployments only from tags matching `v*`.
+2. On [pypi.org](https://pypi.org/manage/account/publishing/), in your account's Publishing page, add a pending
+   publisher for GitHub with these values. It creates the project at the first upload; it does not reserve the name
+   before then.
+
+   | Field             | Value               |
+   | ----------------- | ------------------- |
+   | PyPI Project Name | `equity_calculator` |
+   | Owner             | `BwL1289`           |
+   | Repository name   | `ai-vc-skills`      |
+   | Workflow name     | `publish-pypi.yml`  |
+   | Environment name  | `pypi`              |
+
+PyPI matches the repository, the workflow's file name and the environment by name. If any of them is renamed, add a
+publisher with the new name on the project's Publishing page before the next release; GitHub's redirects do not cover
+it. The package's name and the registry's name, `io.github.BwL1289/equity-calculator`, never change.
 
 ## Quality checklist for a skill
 

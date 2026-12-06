@@ -6,6 +6,15 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- The calculator is on [PyPI](https://pypi.org/project/equity_calculator/) as `equity_calculator`:
+  `pip install equity_calculator` replaces the long GitHub address in every install line, and
+  `uvx --python 3.12 equity_calculator@latest mcp` starts its MCP server with nothing installed first. The package page
+  has its links, license and classifiers, and the files hold the package only, with no tests.
+- A workflow, `.github/workflows/publish-pypi.yml`, that uploads the package when a GitHub release is published. It
+  stops unless the release's tag is the package's version, runs the tests, checks what the built files hold, and uploads
+  with PyPI's Trusted Publishing, so the repository stores no token. CONTRIBUTING.md has the one-time setup.
+- `server.json`, the calculator's entry in the official MCP Registry, as `io.github.BwL1289/equity-calculator`, and the
+  line in the package's README that the registry reads on PyPI to check the two belong together.
 - `equity_calculator mcp`: the command's new `mcp` subcommand starts the calculator's MCP server over stdio, the same
   server `equity_calculator_mcp` starts, with the same `--output-dir` flag, so one command starts both the scenarios
   and the server. `equity_calculator --help` lists it; it prints no report and takes neither `--json` nor `--xlsx`. It
@@ -411,6 +420,14 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The plugin starts the calculator's MCP server from PyPI, at exactly the plugin's own version
+  (`uvx --python 3.12 --from equity_calculator==<version> equity_calculator mcp`), and no longer from the package's
+  folder inside the plugin, as the next entry had it. So **a release is uploaded to PyPI before the pull request that
+  names its version is merged**: merged first, an installed plugin would name a version PyPI does not have. Five
+  versions now move together, and the version test checks them all: the plugin's, the marketplace's, the package's,
+  `server.json`'s and the one the plugin starts. A plugin loaded from a clone also runs the published server;
+  CONTRIBUTING.md, "Changing the calculator", says how to run the clone's own.
+- The package README's links to the repository are full addresses, so they work on its PyPI page too.
 - The MCP SDK (`mcp==1.28.1`) is now a dependency of the `equity_calculator` package, no longer only of its `mcp`
   extra: every install can start the server, and an install for the command line alone downloads the SDK too (a
   scenario never loads it). The `mcp` extra is kept, empty, so install lines that name it (`equity_calculator[mcp]`)

@@ -20,6 +20,7 @@ skills call through its MCP server first, with its command as the fallback.
 | `template/SKILL.md.template` | The starting point for a new skill, copied in as `skills/<name>/SKILL.md`; its own name keeps installers from listing it.                                                                   |
 | `equity_calculator/`         | The Python package: scenarios, command, workbook, MCP server, tests.                                                                                                                        |
 | `.claude-plugin/`            | `marketplace.json` (the marketplace) and `plugin.json` (the one plugin).                                                                                                                    |
+| `server.json`                | The calculator's entry in the official MCP Registry: its name, its PyPI package and how to start it.                                                                                        |
 | `scripts/validate_skills.py` | Checks every skill's frontmatter, that the README lists it, and that no other file is named `SKILL.md`.                                                                                     |
 | `docs/`                      | Install guide per client, how to write a skill, and the one-page website GitHub Pages serves (`index.html` and its assets; every file the page uses lives here).                            |
 | `examples/`                  | Inputs for the README's recording, as a command anyone can rerun (`sh examples/option-pool-shuffle.sh`), and `recording/trap_demo.py`, which records it.                                    |
@@ -34,9 +35,11 @@ skills call through its MCP server first, with its command as the fallback.
 - Name no file `SKILL.md` outside `skills/<name>/`: `npx skills add` listed `template/SKILL.md` as a skill, and other
   installers and skill directories may search the same way (the validator checks).
 - A new skill gets a row in the README's skills table (the validator checks) and a line in CHANGELOG.md.
-- A release bumps the plugin's, the marketplace's and the `equity_calculator` package's versions together
-  (CONTRIBUTING.md, "Releasing"): where the plugin is loaded from one folder that is updated in place, uv serves its
-  cached build of the server until a file in the package's cache keys changes.
+- A release moves five versions together (CONTRIBUTING.md, "Releasing"): the plugin's, the marketplace's, the
+  `equity_calculator` package's, `server.json`'s, and the PyPI version the plugin starts its server from. That version
+  goes to PyPI before the pull request that names it is merged; merged first, every new install's server fails to start.
+- The plugin runs the published server, not the folder's: to test a calculator change through MCP, start the server from
+  the folder (CONTRIBUTING.md, "Changing the calculator").
 - Use underscores in Python names and hyphens only in skill names and command-line flags (README, "Names").
 
 ## Before you finish

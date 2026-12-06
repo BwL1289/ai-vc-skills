@@ -28,7 +28,7 @@
         "--python",
         "3.12",
         "--from",
-        "${CLAUDE_PLUGIN_ROOT}/equity_calculator",
+        "equity_calculator==0.5.0",
         "equity_calculator",
         "mcp"
       ]

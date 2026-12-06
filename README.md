@@ -122,7 +122,7 @@ note shares, $12,000,000.00 in all. The recording keeps the rows below (`grep`) 
 # Any agent (Claude Code, Codex, Cursor and more): every skill
 npx -y skills add BwL1289/ai-vc-skills
 # Claude Code: the calculator's MCP server, where every number comes from (needs uv; other clients: docs/install.md)
-claude mcp add equity_calculator -- uvx --python 3.12 --from "equity_calculator @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator" equity_calculator mcp
+claude mcp add equity_calculator -- uvx --python 3.12 equity_calculator@latest mcp
 # Or, in Claude Code (recommended), the plugin: the skills and the server together
 claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-vc-skills@ai-vc-skills
 ```
@@ -132,15 +132,16 @@ claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-v
   side by side, but not the calculator, so add its MCP server too: the `claude mcp add` line above in Claude Code
   (install uv first), or as under "Claude Desktop, Cursor and other MCP clients" below in other clients.
 - **The plugin** (Claude Code, recommended) adds every skill and the calculator's MCP server, which starts with
-  [`uv`](https://docs.astral.sh/uv/)'s `uvx` (install uv first). Ask your first question in a new session. Inside a
-  session the same two steps are `/plugin marketplace add BwL1289/ai-vc-skills` and
+  [`uv`](https://docs.astral.sh/uv/)'s `uvx` (install uv first) from
+  [PyPI](https://pypi.org/project/equity_calculator/), at the plugin's own version. Ask your first question in a new
+  session. Inside a session the same two steps are `/plugin marketplace add BwL1289/ai-vc-skills` and
   `/plugin install ai-vc-skills@ai-vc-skills`.
 
 <details>
 <summary><b>Claude Desktop, Cursor and other MCP clients</b></summary>
 
 ```
-pip install "equity_calculator @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"
+pip install equity_calculator
 ```
 
 ```json
@@ -164,7 +165,7 @@ Step by step for each client: [docs/install.md](docs/install.md).
 <summary><b>Command line and Python</b></summary>
 
 ```
-pip install "equity_calculator @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"
+pip install equity_calculator
 equity_calculator investor --equity-percent 7 --outcome-multiplier 1.10
 ```
 
@@ -450,6 +451,7 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/ai-vc-ski
 | [`skills/`](skills/)                       | One folder per agent skill, each with its `SKILL.md`.                                                                                                                                                                                                                                  |
 | [`equity_calculator/`](equity_calculator/) | The calculator: a Python package with the command, the workbook, the MCP server and tests.                                                                                                                                                                                             |
 | [`.claude-plugin/`](.claude-plugin/)       | `marketplace.json` and `plugin.json`: the Claude Code marketplace and its one plugin.                                                                                                                                                                                                  |
+| [`server.json`](server.json)               | The calculator's entry in the official [MCP Registry](https://registry.modelcontextprotocol.io): its name, its PyPI package and how to start it.                                                                                                                                       |
 | [`evals/`](evals/)                         | Test prompts per skill: the prompt, the expected tool call and the expected answer. Calculator calls and excerpts are pasted from real output and re-checked by the tests; each file's first paragraph says whether it also holds a recorded answer from a live run, with its verdict. |
 | [`template/`](template/)                   | `SKILL.md.template`, the starting point for a new skill: copy it into the new folder as `SKILL.md`.                                                                                                                                                                                    |
 | [`scripts/`](scripts/)                     | `validate_skills.py`, which checks every skill in CI, and that no file outside `skills/` is named `SKILL.md`.                                                                                                                                                                          |

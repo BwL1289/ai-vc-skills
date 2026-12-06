@@ -9,9 +9,13 @@
 - The server writes nothing unless it is started with an output folder (the plugin starts it without one). With one,
   it writes each new workbook there, and the Excel library writes and deletes a short-lived file in the system's
   temporary folder while saving.
-- The Claude Code plugin starts the server with `uvx`, which downloads the package's dependencies (Pydantic, openpyxl
-  and the MCP SDK) from PyPI the first time. A pip install downloads the same three, an install for the command line
-  alone included: the MCP SDK is a dependency of the package, though a scenario never loads it.
+- The Claude Code plugin starts the server with `uvx`, which downloads the `equity_calculator` package, at the exact
+  version the plugin names, and its dependencies (Pydantic, openpyxl and the MCP SDK) from PyPI the first time. A pip
+  install downloads the same, an install for the command line alone included: the MCP SDK is a dependency of the
+  package, though a scenario never loads it.
+- The package on PyPI is built and uploaded by this repository's
+  [publishing workflow](.github/workflows/publish-pypi.yml) from a tagged release, with PyPI's Trusted Publishing: no
+  upload token is stored in the repository.
 
 No document, deal term or result leaves your machine through this repository's code. What your AI client sends to
 its model provider is governed by that client.

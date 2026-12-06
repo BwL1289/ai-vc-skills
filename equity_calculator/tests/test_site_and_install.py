@@ -6,11 +6,12 @@ output, so every line each one shows must appear in what its command prints toda
 install to load every folder under skills/ and repeats the README's two load-both-folders lines, because two skills
 read a file in another skill's folder. The plugin and marketplace descriptions promise no skill as still to come.
 
-The plugin starts the calculator's server with uvx from the package's own folder, and uv reused its cached build of
-that folder while the package's pyproject.toml stayed the same: with the package at 0.1.0 through every plugin release,
-a live run that loaded the plugin from one folder updated in place met an old server with eight tools. So the package
-carries the plugin's version, the marketplace's too, and uv's cache keys name the package's source, so an edited or
-added module rebuilds the server between releases.
+The plugin starts the calculator's server with uvx from PyPI, at exactly the version it names, and the MCP Registry
+entry (server.json) names the same package. So a release moves five versions together: the plugin's, the marketplace's,
+the package's, server.json's and the one the plugin starts. The registry lists the server only if the package's README,
+which is its page on PyPI, carries the server's name, and a version on PyPI can never be changed, so that line and the
+README's links are checked here. A server started from the package's own folder, as when working on it, is rebuilt when
+a module changes: uv's cache keys name the package's source.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ import re
 import shlex
 import tomllib
 from pathlib import Path
+from typing import Any
 
 import pytest
 from equity_calculator.__main__ import run
@@ -30,6 +32,8 @@ _SITE = _ROOT / "docs" / "index.html"
 _INSTALL = _ROOT / "docs" / "install.md"
 _README = _ROOT / "README.md"
 _PACKAGE = _ROOT / "equity_calculator" / "pyproject.toml"
+_PACKAGE_README = _ROOT / "equity_calculator" / "README.md"
+_REGISTRY_NAME = "io.github.BwL1289/equity-calculator"
 _SKILLS = sorted(path.parent.name for path in (_ROOT / "skills").glob("*/SKILL.md"))
 _ONES = "zero one two three four five six seven eight nine".split()
 _NUMBER_WORDS = {
@@ -152,41 +156,94 @@ def test_every_image_the_site_shows_is_served_from_its_own_folder() -> None:
         assert (_SITE.parent / source).is_file(), source
 
 
-def test_the_plugin_its_marketplace_entry_and_the_calculator_package_carry_the_same_version() -> None:
-    plugin = json.loads((_ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-    marketplace = json.loads((_ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
-    package = tomllib.loads(_PACKAGE.read_text(encoding="utf-8"))
-
-    assert marketplace["metadata"]["version"] == plugin["version"]
-    assert package["project"]["version"] == plugin["version"]
+def _json(*parts: str) -> dict[str, Any]:
+    return json.loads(_ROOT.joinpath(*parts).read_text(encoding="utf-8"))
 
 
-def test_the_plugin_starts_the_server_from_the_package_whose_version_it_carries() -> None:
-    """The version and cache keys checked here only matter if uvx builds this very package."""
-    plugin = json.loads((_ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+def _project() -> dict[str, Any]:
+    return tomllib.loads(_PACKAGE.read_text(encoding="utf-8"))["project"]
+
+
+def test_the_five_versions_a_release_moves_are_the_same() -> None:
+    plugin = _json(".claude-plugin", "plugin.json")
+    registry = _json("server.json")
+    started = plugin["mcpServers"]["equity_calculator"]["args"][3]
+
+    versions = {
+        "the plugin": plugin["version"],
+        "the marketplace": _json(".claude-plugin", "marketplace.json")["metadata"]["version"],
+        "the package": _project()["version"],
+        "server.json": registry["version"],
+        "server.json's package": registry["packages"][0]["version"],
+        "the version the plugin starts": started.removeprefix("equity_calculator=="),
+    }
+    assert set(versions.values()) == {plugin["version"]}, versions
+
+
+def test_the_plugin_starts_its_own_version_of_the_server_from_pypi() -> None:
+    plugin = _json(".claude-plugin", "plugin.json")
     server = plugin["mcpServers"]["equity_calculator"]
+    project = _project()
 
     assert server["command"] == "uvx"
     # uv starts a tool on the Python its own discovery finds, not one the package's requires-python names: where that
     # was 3.11, the server did not install, so the plugin asks for 3.12, as the README's `claude mcp add` line does.
-    # The MCP SDK is one of the package's dependencies, so the folder needs no extra, and `equity_calculator mcp`
-    # starts the same server as `equity_calculator_mcp`.
+    # `--from` and not a bare `equity_calculator==<version>`: uv 0.4.30 refused the bare form as a package name.
     assert server["args"] == [
         "--python",
         "3.12",
         "--from",
-        "${CLAUDE_PLUGIN_ROOT}/equity_calculator",
+        f"{project['name']}=={plugin['version']}",
         "equity_calculator",
         "mcp",
     ]
-    package = tomllib.loads(_PACKAGE.read_text(encoding="utf-8"))["project"]
-    assert package["requires-python"] == ">=3.12"
-    assert package["scripts"]["equity_calculator"] == "equity_calculator.__main__:main"
-    folder = server["args"][3].removeprefix("${CLAUDE_PLUGIN_ROOT}/")
-    assert _ROOT / folder / "pyproject.toml" == _PACKAGE
+    assert project["requires-python"] == ">=3.12"
+    assert project["scripts"]["equity_calculator"] == "equity_calculator.__main__:main"
 
 
-def test_an_edited_module_rebuilds_the_server_before_a_release() -> None:
+def test_the_registry_entry_starts_the_server_the_plugin_starts() -> None:
+    registry = _json("server.json")
+    package = registry["packages"][0]
+    project = _project()
+
+    assert registry["name"] == _REGISTRY_NAME
+    # The registry refuses a longer description.
+    assert len(registry["description"]) <= 100
+    assert len(registry["packages"]) == 1
+    assert (package["registryType"], package["runtimeHint"]) == ("pypi", "uvx")
+    assert package["transport"] == {"type": "stdio"}
+    # A client runs `uvx --python 3.12 <identifier>@<version> mcp`, and uvx looks for a command spelled like the
+    # identifier: PyPI takes `equity-calculator` for the same package, but the package has no command of that name.
+    assert package["identifier"] == project["name"]
+    assert package["identifier"] in project["scripts"]
+    assert package["runtimeArguments"] == [{"type": "named", "name": "--python", "value": "3.12"}]
+    assert package["packageArguments"] == [{"type": "positional", "value": "mcp"}]
+
+
+def test_the_package_readme_carries_the_registry_name_on_its_own_line() -> None:
+    """The registry looks for it, in this letter case, on the package's PyPI page before it lists the server."""
+    lines = _PACKAGE_README.read_text(encoding="utf-8").splitlines()
+
+    assert _project()["readme"] == _PACKAGE_README.name
+    assert [line for line in lines if "mcp-name:" in line] == [f"<!-- mcp-name: {_REGISTRY_NAME} -->"]
+
+
+def test_every_link_in_the_package_readme_works_on_pypi() -> None:
+    """PyPI shows the README away from the repository, so a relative link there leads nowhere."""
+    text = _PACKAGE_README.read_text(encoding="utf-8")
+    targets = re.findall(r"\]\(([^)\s]+)\)", text) + re.findall(r'(?:href|src)="([^"]+)"', text)
+
+    assert targets
+    assert [target for target in targets if not target.startswith(("https://", "#"))] == []
+
+
+def test_the_package_links_survive_a_rename_of_the_repository() -> None:
+    """A published version's links cannot be changed; GitHub redirects a renamed repository's own pages only."""
+    for label, url in _project()["urls"].items():
+        assert url.startswith("https://github.com/BwL1289/ai-vc-skills"), label
+
+
+def test_an_edited_module_rebuilds_a_server_started_from_the_folder() -> None:
     """uv rebuilds a local package when a cache-key file changes: the package's pyproject.toml and every module."""
     keys = tomllib.loads(_PACKAGE.read_text(encoding="utf-8"))["tool"]["uv"]["cache-keys"]
 
