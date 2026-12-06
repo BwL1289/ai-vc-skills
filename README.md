@@ -117,6 +117,85 @@ note shares, $12,000,000.00 in all. The recording keeps the rows below (`grep`) 
 
 </details>
 
+## See it review a deck
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/demo-deck-dark.gif">
+    <img src="assets/demo-deck-light.gif" alt="A terminal. The equity calculator checks a made-up seed deck, Company DV's. The ask on slides 11 to 13: the investors' 20% is consistent, but the founders keep 59.4954% where slide 12 says 72%, a difference of -12.5046% and the verdict mismatch, with an effective pre-money of $7,850,081.92 and the flags pool_in_pre_money_lowers_price and conversions_bought_by_pre_money; the runway and the use of funds are consistent. Slide 8's monthly recurring revenue gives an ARR of $540,000.00 against slide 12's $650,000.00, verdict mismatch. The cap table on slide 11 is consistent, with one flag, unconverted_instruments_present" width="820">
+  </picture>
+</p>
+
+<p align="center">
+  <sub>A made-up seed deck for a made-up company: its people and every number are fictional. Three problems are
+  planted in it. The calculator finds the two it can check, and every other figure it checks comes back
+  consistent.</sub>
+</p>
+
+[`examples/deck-demo/company-dv-seed-deck.md`](examples/deck-demo/company-dv-seed-deck.md) is a 14-slide seed deck
+for Company DV, which does not exist. Its ask says the investors get 20% and "Founders keep 72% after the round". The
+20% holds. The 72% does not: the $10M pre-money also pays for the pool topped up to 12% and for the shares two SAFEs
+convert into, so the effective pre-money is $7,850,081.92 and the founders keep 59.4954%, a difference of -12.5046%.
+Slide 8's "$45,000 in monthly recurring revenue in October" and slide 12's "We have $650k ARR" disagree: the
+calculator gives an ARR of $540,000.00. The third problem, a market sized only from an $86B analyst figure and "just
+1%" (slide 5), is one no calculator call can check. It is the review skills' to find: their steps flag a market with
+no bottom-up build and ask the founder who buys, how many there are and what each pays, and never look a count up.
+
+One real run of the `vc-deck-review` skill on this made-up deck (Claude Code 2.1.337, plugin 0.3.14, 2026-12-06;
+trimmed, [...] marks each cut) ranked its fixes like this:
+
+> | #   | Tier              | Slide  | The deck's line                                | Why a partner reads it that way                                                                                         | Fix                                                                                                      |
+> | --- | ----------------- | ------ | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+> | 1   | Computed mismatch | 12     | "Founders keep 72% after the round."           | Calculator: 59.4954%, a difference of -12.5046 points. The SAFEs and the pool top-up come out of the pre-round holders. | State the computed figure, or correct my inputs. [...]                                                   |
+> | 2   | Computed mismatch | 12, 8  | "We have $650k ARR."                           | ARR from the October month is 540000.00. The headline number sits on the ask slide with no definition or date.          | Use one figure in one form with its date, or state `[what the $650k counts and as of when]`.             |
+> | 3   | Weakens           | 5      | "If we capture just 1%, that is $860M a year." | Top-down, covers all veterinary software, and no count of buyers.                                                       | Rebuild bottom-up: `[number of independent clinics]`, `[how many you can serve today]`, at $375 a month. |
+> | 4   | Weakens           | 14, 12 | "Raising $2.5M at a $10M pre-money."           | The close gives the amount and the price, never what the money reaches.                                                 | Add `[the milestone the raise reaches, and by when]` to slides 12 and 14.                                |
+>
+> [...]
+
+Its first three fixes are the three planted problems, and for the market it asked the founder for the count of
+clinics rather than look one up. The 13 fixes cut after these four are tiered Weakens or Minor. The cut part of fix 1
+was wrong: it suggested a post-round table that left out the 400,000 granted options on slide 11, so its rows do not
+add up to 100%.
+
+<details>
+<summary>Run it yourself</summary>
+
+The inputs are in [`examples/deck-demo/`](examples/deck-demo/), one script per check, each quoting the slides its
+inputs come from. The ask's check, `sh examples/deck-demo/the-ask.sh`, runs this command:
+
+```sh
+equity_calculator deal_check --pre-money 10000000 --investment 2500000 \
+    --fully-diluted-shares 8000000 --unissued-pool-shares 400000 --target-pool-percent 12 \
+    --safe "250000 valuation-cap=6000000" --safe "250000 valuation-cap=8000000" \
+    --holder-percent 90 --stated-investor-percent 20 --stated-holder-percent 72 \
+    --cash-on-hand 300000 --planned-monthly-gross-burn 145000 --planned-monthly-revenue 45000 \
+    --stated-runway-months 28 --use-of-funds 45% --use-of-funds 30% --use-of-funds 15% --use-of-funds 10%
+```
+
+It needs the `equity_calculator` command on your PATH, as the trap above does. `sh examples/deck-demo/arr.sh` and
+`sh examples/deck-demo/cap-table.sh` run the other two checks, and
+[`examples/deck-demo/README.md`](examples/deck-demo/README.md) shows what each prints and what each planted problem is.
+The recording keeps the ask's rows below and cuts each after its figure; in full, they read:
+
+```text
+  Effective pre-money                                                        $7,850,081.92  (FD - U)·p: the pre-round holders' shares at the round price
+  After: holder group                                                             59.4954%  h·kept
+  After: investors                                                                20.0000%  N/T
+  Investors' percent: verdict                                                   consistent  within the tolerance, or rounding to the deck's, is consistent
+  Holder group's percent after: the deck says                                     72.0000%  given
+  Holder group's percent after: the calculator gives                              59.4954%  h·(share every pre-round share keeps)
+  Holder group's percent after: difference                                       -12.5046%  computed - stated
+  Holder group's percent after: verdict                                           mismatch  within the tolerance, or rounding to the deck's, is consistent
+  Runway: verdict                                                               consistent  within the tolerance, or rounding to the deck's, is consistent
+  Use of funds total: verdict                                                   consistent  within the tolerance is consistent
+  A VC is likely to ask                                     pool_in_pre_money_lowers_price  The new pool is paid for out of the pre-money, so the effective pre-money and the price per share are below the headline; a VC prices it this way
+  A VC is likely to ask                                    conversions_bought_by_pre_money  SAFE and note shares come out of the pre-round holders, not the new investor, so their stake falls by more than the percent sold; a VC reads the cap table this way
+  Overall verdict                                                                 mismatch  mismatch if any check is; consistent if all are; not_checked with none
+```
+
+</details>
+
 ## Install
 
 ```
@@ -445,7 +524,7 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/ai-vc-ski
 | [`template/`](template/)                   | `SKILL.md.template`, the starting point for a new skill: copy it into the new folder as `SKILL.md`.                                                                                                                                                                                                                   |
 | [`scripts/`](scripts/)                     | `validate_skills.py`, which checks every skill in CI, and that no file outside `skills/` is named `SKILL.md`; `build_playground_bundle.py`, which rebuilds the playground's copy of the calculator, and `playground_browser_check.py`, its opt-in browser check.                                                      |
 | [`docs/`](docs/)                           | [Install guide per client](docs/install.md), [how to write a skill](docs/writing-a-skill.md) and the [website](https://bwl1289.github.io/ai-vc-skills/)'s one page, `index.html`, and the [playground](https://bwl1289.github.io/ai-vc-skills/playground/) (`playground/`), which runs the calculator in the browser. |
-| [`examples/`](examples/)                   | Inputs for the README's recording, as a command anyone can rerun, and `recording/`, the script that records it.                                                                                                                                                                                                       |
+| [`examples/`](examples/)                   | Inputs for the README's recordings, as commands anyone can rerun (`option-pool-shuffle.sh`, and `deck-demo/`, a made-up seed deck with one script per calculator check), and `recording/`, the scripts that record them.                                                                                              |
 | [`AGENTS.md`](AGENTS.md)                   | Instructions for AI coding agents working on this repository.                                                                                                                                                                                                                                                         |
 
 ## Contributing

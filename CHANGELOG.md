@@ -6,6 +6,26 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- The README's "See it review a deck" section: a recording, dark and light, of the equity calculator checking a
+  made-up seed deck (Company DV, `examples/deck-demo/company-dv-seed-deck.md`) with three planted problems. The deck
+  says the founders keep 72% after the round; with the option pool topped up to 12% in the pre-money and two
+  post-money SAFEs converting, `deal_check` gives 59.4954% (effective pre-money $7,850,081.92) and the verdict
+  `mismatch`. Slide 12's "$650k ARR" against slide 8's $45,000 of monthly recurring revenue: `metrics_check` gives
+  $540,000.00, `mismatch`. The third, a market sized only from an analyst figure and "just 1%", has no calculator
+  check and is left to the review skills. The investors' 20%, the runway, the use of funds and the cap table come back
+  `consistent`. One script per check is in `examples/deck-demo/`, each quoting the slides its inputs come from, with
+  the folder's README as the answer key; `examples/recording/deck_demo.py` records the session to
+  `assets/demo-deck.cast` and renders both GIFs with `trap_demo.py`'s recorder and settings. The website's "See it
+  work" shows the same recording. A new test checks that each script's quotes are the deck's, that every command, row
+  and exact figure the demo shows is what the scripts print today, and that the recording shows the rows each script
+  prints today.
+- A live run of `vc-deck-review` on the made-up Company DV deck (Claude Code 2.1.337, plugin 0.3.14, 2026-12-06),
+  quoted, trimmed, in the "See it review a deck" section and in `examples/deck-demo/README.md`. Its ranked fix list put
+  the three planted problems first: the founders' 72% against the calculator's 59.4954% and the "$650k ARR" against
+  $540,000.00 a year from slide 8's monthly revenue, both from calculator calls, and the market sized only from the top
+  down, with the count of clinics asked of the founder rather than looked up. One sentence of its first fix, cut from
+  the quote, was wrong: it suggested a post-round table that left out the granted options, so its rows do not add up
+  to 100%.
 - A browser playground on the website (`docs/playground/`): the real calculator running in the page with Pyodide 314.0.8,
   no install and no API key, and nothing typed sent anywhere. Four tabs, each prefilled with a made-up example: "Catch
   the trap", the seed round of `examples/option-pool-shuffle.sh` (`deal_check`); "SAFEs in a priced round", the package
