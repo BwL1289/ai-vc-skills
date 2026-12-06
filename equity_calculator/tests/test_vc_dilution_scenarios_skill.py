@@ -151,6 +151,13 @@ def test_the_frontmatter_names_the_skill_and_the_founders_questions() -> None:
         "One round or one exit on its own goes to the equity-calculator skill, one term sheet to vc-term-sheet-review."
         in fields["description"]
     )
+    # "A priced seed or a note: what does each do if we sell for $10M?" matches the triggers that compare take-home at
+    # each exit, and live runs of that question loaded the wrong skill until a description named where it goes; two to
+    # four sheets for one round match them too. The description names both hand-offs.
+    assert (
+        "A priced round weighed against a convertible note goes to vc-deal-math, two to four sheets for one round to"
+        " vc-term-sheet-compare." in fields["description"]
+    )
     assert "founder" in fields["description"]
     assert "it never picks a path" in fields["description"]
     assert "not computed, set at the next priced round" in fields["description"]

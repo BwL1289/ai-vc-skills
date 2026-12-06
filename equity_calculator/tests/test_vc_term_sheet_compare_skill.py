@@ -124,6 +124,8 @@ def test_the_frontmatter_names_the_skill_and_the_founders_questions() -> None:
     # Two to four sheets, as every skill that routes here says; one sheet in depth is vc-term-sheet-review's.
     assert fields["description"].startswith("Helps a founder holding two to four priced term sheets")
     assert "One sheet in depth goes to vc-term-sheet-review." in fields["description"]
+    # Offers of different size or stage followed to a sale match the paths skill's triggers as well as this one's.
+    assert "Whole funding paths (later rounds, SAFEs, timing) go to vc-dilution-scenarios." in fields["description"]
     assert "founder" in fields["description"]
     assert "never ranked" in fields["description"]
     assert "it never says which sheet to sign" in fields["description"]

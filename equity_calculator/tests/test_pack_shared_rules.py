@@ -802,6 +802,22 @@ def test_every_skill_that_reads_a_term_sheet_sends_two_to_four_to_the_comparison
     assert "One sheet in depth goes to vc-term-sheet-review." in _description("vc-term-sheet-compare")
 
 
+def test_the_paths_description_and_its_overlapping_neighbours_each_send_the_other_s_question_on() -> None:
+    """The paths skill's triggers compare take-home at each exit, which a priced round weighed against a convertible
+    note also does ("what each option does if we sell for $3M, $10M or $40M"), and live runs of that question loaded the
+    wrong skill until a description named the hand-off. Deal math sent a SAFE to the paths skill, but the paths skill
+    sent no note back, and it and the term-sheet comparison named neither each other, though "what does each offer
+    leave us at a sale" matches both; each pair now points both ways in its descriptions."""
+    paths, deal_math, compare = (
+        _description(name) for name in ("vc-dilution-scenarios", "vc-deal-math", "vc-term-sheet-compare")
+    )
+
+    assert "A priced round weighed against a convertible note goes to vc-deal-math" in paths
+    assert "A SAFE weighed against a priced round goes to vc-dilution-scenarios" in deal_math
+    assert "two to four sheets for one round to vc-term-sheet-compare" in paths
+    assert "Whole funding paths (later rounds, SAFEs, timing) go to vc-dilution-scenarios." in compare
+
+
 def test_every_hand_off_to_the_term_sheet_comparison_says_two_to_four_sheets() -> None:
     """The comparison takes two to four sheets and its tool refuses a fifth: hand-offs that said "two or more" did
     not say so."""

@@ -19,7 +19,8 @@ All notable changes to this repository. Dates are UTC.
   `equity_term_sheet_compare` MCP tool, the `term_sheet_compare` command with its `--sheet` flag, and its "Term sheets"
   workbook sheet come with it; the `equity-calculator` skill sends two to four term sheets to the new skill from its
   description and its first paragraph, and `vc-term-sheet-review`, `vc-option-pool-plan`, `vc-deal-math` and
-  `vc-dilution-scenarios` hand off to it, the first two from their descriptions as well.
+  `vc-dilution-scenarios` hand off to it, all but `vc-deal-math` from their descriptions as well. The new skill's
+  description sends whole funding paths (later rounds, SAFEs, timing) to `vc-dilution-scenarios`.
 - `vc-dilution-scenarios` (preview) and the calculator's sixteenth scenario, `dilution_paths`: a founder sets up to
   four funding paths side by side from their own cap table (a seed then a Series A, one bigger round, a SAFE now that
   converts at the A, a SAFE alone) and sees the cash each raises, their ownership after every priced round and every
@@ -30,7 +31,9 @@ All notable changes to this repository. Dates are UTC.
   description and its first paragraph, and six skills (`vc-round-sizing`, `vc-deal-math`, `vc-cap-table-check`,
   `vc-term-sheet-review`, `vc-option-pool-plan`, `vc-term-sheet-compare`) hand off to it. Its description and
   `vc-round-sizing`'s each send the other's question on: runway and raise now or wait to `vc-round-sizing`, ownership
-  and take-home across paths to each exit to the new skill. A call that leaves `pool_at_exit` out is read as
+  and take-home across paths to each exit to the new skill. It also sends a priced round weighed against a convertible
+  note to `vc-deal-math`, whose description sends a SAFE weighed against a priced round here, and two to four sheets
+  for one round to `vc-term-sheet-compare`. A call that leaves `pool_at_exit` out is read as
   `as_common` and the result says it was not given; a round's pool timing left out is read as pre_money and marked not
   given, and a round with no pool says "no pool" there instead.
 - Plugin version 0.3.15 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
