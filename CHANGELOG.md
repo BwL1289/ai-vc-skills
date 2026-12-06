@@ -6,6 +6,8 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.5.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the two new skills and the calculator's new scenario below.
 - `vc-term-sheet-negotiation` (preview): founders work the counter they choose to a term sheet beside the sheet as
   offered on the calculator (`term_sheet_compare`, with `deal_check` checking each ownership percent their draft
   states), with the control terms quoted side by side, a partner's read that tests only whether their numbers and
@@ -403,6 +405,12 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- `vc-deal-math`'s description sends two to four term sheets to `vc-term-sheet-compare`, as the term sheet review's
+  and the pool plan's already do; to stay under the 1,024-character limit it no longer lists the one-scenario examples
+  beside its hand-off to `equity-calculator`. Step 2 now says where the priced round's side goes when a SAFE is weighed
+  against it and no next priced round is given: the SAFE's share stays "not computed", and the founders' stake after
+  the priced round runs in `equity_dilution`, on the founders' percent as they state it or as a tool printed it, never
+  one worked out by hand; its Limits say the same.
 - The `equity-calculator` skill's description now names each founder-question scenario by its bare name and points to
   its scenario table, which leaves room under the 1,024-character limit for the scenarios still to come; the routing
   sentence that sends a priced round weighed against a note to `vc-deal-math` is kept. Its routing paragraph sends

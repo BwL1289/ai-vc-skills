@@ -741,6 +741,18 @@ def test_the_deal_math_hub_sends_a_weighed_note_to_step_7_and_says_where_equity_
     assert "hand the choice to the vc-dilution-scenarios skill: its `equity_dilution_paths` sets two paths" in step_2
     assert "no side-by-side tool" not in steps
     assert "One SAFE or note on its own, with nothing to weigh it against, stays with `equity_round`" in step_2
+    # With no next round, the SAFE's side is not computed and the priced round's side runs in equity_dilution, on a
+    # percent the founder states or a tool printed, never one worked out by hand.
+    unwrapped_step_2 = " ".join(step_2.split())
+    assert (
+        "the priced round's side of that choice, the founders' stake after the priced round now, runs in"
+        " `equity_dilution` (the equity-calculator skill)"
+    ) in unwrapped_step_2
+    assert (
+        "`holder_percent` is the founders' percent of the fully diluted shares as the founder states it or as a tool"
+        " printed it"
+    ) in unwrapped_step_2
+    assert "never a percent worked out by hand from share counts" in unwrapped_step_2
     assert "a note weighed against a priced round now goes to `equity_instrument_compare`, step 7" in limits
     assert "a SAFE weighed against one, with the next priced round given, to the vc-dilution-scenarios skill" in limits
 
@@ -800,10 +812,13 @@ def test_the_paths_and_round_sizing_descriptions_each_send_the_other_s_question_
 
 def test_every_skill_that_reads_a_term_sheet_sends_two_to_four_to_the_comparison_in_its_description() -> None:
     """The comparison's description sent one sheet to the review, but the review's and the pool plan's sent nothing
-    back, so "review these two term sheets" could load either of them; both now name the comparison."""
+    back, so "review these two term sheets" could load either of them; both now name the comparison. The deal math's
+    description, whose triggers ("check my deck's numbers", "what does this round do to my ownership") also match a
+    founder holding several term sheets, names it too."""
     assert "Two to four sheets side by side go to vc-term-sheet-compare." in _description("vc-term-sheet-review")
     assert "two to four side by side to vc-term-sheet-compare" in _description("vc-option-pool-plan")
     assert "One sheet in depth goes to vc-term-sheet-review." in _description("vc-term-sheet-compare")
+    assert "two to four term sheets to vc-term-sheet-compare" in _description("vc-deal-math")
 
 
 def test_the_paths_description_and_its_overlapping_neighbours_each_send_the_other_s_question_on() -> None:

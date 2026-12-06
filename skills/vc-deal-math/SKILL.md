@@ -1,6 +1,6 @@
 ---
 name: vc-deal-math
-description: Helps a founder check the numbers in their own fundraising ask before a VC does, and weigh a priced round against a convertible note, with the equity calculator's deal_check and instrument_compare tools. It tests whether the pre-money, post-money and percent sold agree, the founders' ownership once SAFEs, notes and a pool top-up are counted, the effective pre-money after the option-pool shuffle, the raise's runway, and whether the use-of-funds lines add up. Use when a founder says should we raise a priced round or a note, check my deck's numbers, is our raise reasonable, what does this round do to my ownership, how much runway does this buy, will a VC question our valuation, or pastes their ask, SAFE stack or use-of-funds slide. Every figure comes from the calculator. Not investment, legal or tax advice. A SAFE weighed against a priced round goes to vc-dilution-scenarios, the story with the ask to vc-positioning, and one scenario on its own (an option pool, vesting, an exit waterfall) to equity-calculator.
+description: Helps a founder check the numbers in their own fundraising ask before a VC does, and weigh a priced round against a convertible note, with the equity calculator's deal_check and instrument_compare tools. It tests whether the pre-money, post-money and percent sold agree, the founders' ownership once SAFEs, notes and a pool top-up are counted, the effective pre-money after the option-pool shuffle, the raise's runway, and whether use-of-funds lines add up. Use when a founder says should we raise a priced round or a note, check my deck's numbers, is our raise reasonable, what does this round do to my ownership, how much runway does this buy, will a VC question our valuation, or pastes their ask, SAFE stack or use-of-funds slide. Every figure comes from the calculator. Not investment, legal or tax advice. A SAFE weighed against a priced round goes to vc-dilution-scenarios, two to four term sheets to vc-term-sheet-compare, the story with the ask to vc-positioning, and one scenario on its own to equity-calculator.
 ---
 
 # VC deal math
@@ -62,7 +62,13 @@ them. The aim is a deck whose numbers hold up, so the meeting is about the compa
      to it as one. With the next priced round the founder expects given (its size, pre-money and pool target), hand the
      choice to the vc-dilution-scenarios skill: its `equity_dilution_paths` sets two paths side by side, the SAFE now
      converting in that round, and the priced round now followed by the same round, each to that round and to every exit
-     the founder names. With no next round expected, the SAFE's share is "not computed: set at the next priced round".
+     the founder names. With no next round expected, the SAFE's share is "not computed: set at the next priced round",
+     and the priced round's side of that choice, the founders' stake after the priced round now, runs in
+     `equity_dilution` (the equity-calculator skill): `holder_percent` is the founders' percent of the fully diluted
+     shares as the founder states it or as a tool printed it (a `cap_table_check` holder line, say), never a percent
+     worked out by hand from share counts, and the round is the priced round's `pre_money` and `investment` (or the
+     founder's own `investor_percent`) with the `pool_percent` the founder gives. The SAFE's side stays "not computed",
+     so the two are never set side by side as figures.
      One SAFE or note on its own, with nothing to weigh it against, stays with `equity_round` on the next priced round,
      as above; with no next round expected `equity_round` cannot run (it needs that round): the SAFE's or note's share
      is "not computed: set at the next priced round". An uncapped note with that next round given still runs in
@@ -341,7 +347,8 @@ not.
 - It works the new money as a priced equity round. A raise on a SAFE or note is not modelled by `deal_check`; step 2
   routes its ownership to `equity_round` with the next priced round the founder expects (a note weighed against a priced
   round now goes to `equity_instrument_compare`, step 7, and a SAFE weighed against one, with the next priced round
-  given, to the vc-dilution-scenarios skill), and its runway and use-of-funds lines to `equity_runway_plan`.
+  given, to the vc-dilution-scenarios skill; with none given, only the priced round's side runs, in `equity_dilution`),
+  and its runway and use-of-funds lines to `equity_runway_plan`.
 - Benchmarks are common benchmarks, not rules. Quote one only as the tool's assumption rows give it, with the source
   they name, or as `unverified` when they name none.
 - It uses named public frameworks (Y Combinator's post-money SAFE user guide, the option-pool shuffle, runway on net
