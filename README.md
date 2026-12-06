@@ -64,6 +64,8 @@ Works with Claude Code (as a plugin), Claude Desktop, Cursor and any client that
   round sells 20%, which checks out, and the founders keep 68%; the calculator gives 60.0000%.</sub>
 </p>
 
+Run it yourself, no install: [the same round in your browser](https://bwl1289.github.io/ai-vc-skills/playground/#trap).
+
 The headline holds: the new investors get 20.0000%, so the deck's 20% is `consistent`. The founders' figure is not. The
 $12M pre-money buys more than the pre-round holders' shares: it also pays for the unissued pool already there, the new
 pool and the SAFEs' shares. So the effective pre-money, what the pre-round holders' shares are worth at the round price,
@@ -363,11 +365,15 @@ The calculator's part, for the investor test:
   traction metrics a16z's two startup-metrics posts, Bessemer's "Scaling to $100 Million", David Sacks's "The Burn
   Multiple" and David Skok's "SaaS Metrics 2.0", and for market size Y Combinator's "How to Pitch Your Company"), and
   marks the rest `unverified`.
-- **Four ways to run it.** The MCP server for agents, a command, an `.xlsx` workbook whose investor verdict re-works
-  when you change a cell (`--xlsx deal.xlsx`), and a Python package.
+- **Five ways to run it.** The MCP server for agents, a command, an `.xlsx` workbook whose investor verdict re-works
+  when you change a cell (`--xlsx deal.xlsx`), a Python package, and the website's
+  [playground](https://bwl1289.github.io/ai-vc-skills/playground/), in your browser.
 - **On your side.** You are always the founder. The skills never play an investor or speak as a named person or
   firm.
-- **Local.** The server runs on your machine and makes no network calls ([SECURITY.md](SECURITY.md)).
+- **Local.** The server runs on your machine and makes no network calls ([SECURITY.md](SECURITY.md)). The website's
+  [playground](https://bwl1289.github.io/ai-vc-skills/playground/) runs the same calculator in your browser: it
+  downloads Python (Pyodide) from a CDN, and your browser checks each file against a pinned hash (one too old to
+  check them all is told so and downloads nothing); nothing you type leaves the page.
 
 <p align="center">
   <img src="assets/demo-cli.gif" alt="The investor test in a terminal: selling 7% for a 10% gain says accept, for a 5% gain says reject" width="720">
@@ -430,17 +436,17 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/ai-vc-ski
 
 ## Project structure
 
-| Path                                       | What it is                                                                                                                                                                                                                                                                             |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`skills/`](skills/)                       | One folder per agent skill, each with its `SKILL.md`.                                                                                                                                                                                                                                  |
-| [`equity_calculator/`](equity_calculator/) | The calculator: a Python package with the command, the workbook, the MCP server and tests.                                                                                                                                                                                             |
-| [`.claude-plugin/`](.claude-plugin/)       | `marketplace.json` and `plugin.json`: the Claude Code marketplace and its one plugin.                                                                                                                                                                                                  |
-| [`evals/`](evals/)                         | Test prompts per skill: the prompt, the expected tool call and the expected answer. Calculator calls and excerpts are pasted from real output and re-checked by the tests; each file's first paragraph says whether it also holds a recorded answer from a live run, with its verdict. |
-| [`template/`](template/)                   | `SKILL.md.template`, the starting point for a new skill: copy it into the new folder as `SKILL.md`.                                                                                                                                                                                    |
-| [`scripts/`](scripts/)                     | `validate_skills.py`, which checks every skill in CI, and that no file outside `skills/` is named `SKILL.md`.                                                                                                                                                                          |
-| [`docs/`](docs/)                           | [Install guide per client](docs/install.md), [how to write a skill](docs/writing-a-skill.md) and the [website](https://bwl1289.github.io/ai-vc-skills/)'s one page, `index.html`.                                                                                                      |
-| [`examples/`](examples/)                   | Inputs for the README's recording, as a command anyone can rerun, and `recording/`, the script that records it.                                                                                                                                                                        |
-| [`AGENTS.md`](AGENTS.md)                   | Instructions for AI coding agents working on this repository.                                                                                                                                                                                                                          |
+| Path                                       | What it is                                                                                                                                                                                                                                                                                                            |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`skills/`](skills/)                       | One folder per agent skill, each with its `SKILL.md`.                                                                                                                                                                                                                                                                 |
+| [`equity_calculator/`](equity_calculator/) | The calculator: a Python package with the command, the workbook, the MCP server and tests.                                                                                                                                                                                                                            |
+| [`.claude-plugin/`](.claude-plugin/)       | `marketplace.json` and `plugin.json`: the Claude Code marketplace and its one plugin.                                                                                                                                                                                                                                 |
+| [`evals/`](evals/)                         | Test prompts per skill: the prompt, the expected tool call and the expected answer. Calculator calls and excerpts are pasted from real output and re-checked by the tests; each file's first paragraph says whether it also holds a recorded answer from a live run, with its verdict.                                |
+| [`template/`](template/)                   | `SKILL.md.template`, the starting point for a new skill: copy it into the new folder as `SKILL.md`.                                                                                                                                                                                                                   |
+| [`scripts/`](scripts/)                     | `validate_skills.py`, which checks every skill in CI, and that no file outside `skills/` is named `SKILL.md`; `build_playground_bundle.py`, which rebuilds the playground's copy of the calculator, and `playground_browser_check.py`, its opt-in browser check.                                                      |
+| [`docs/`](docs/)                           | [Install guide per client](docs/install.md), [how to write a skill](docs/writing-a-skill.md) and the [website](https://bwl1289.github.io/ai-vc-skills/)'s one page, `index.html`, and the [playground](https://bwl1289.github.io/ai-vc-skills/playground/) (`playground/`), which runs the calculator in the browser. |
+| [`examples/`](examples/)                   | Inputs for the README's recording, as a command anyone can rerun, and `recording/`, the script that records it.                                                                                                                                                                                                       |
+| [`AGENTS.md`](AGENTS.md)                   | Instructions for AI coding agents working on this repository.                                                                                                                                                                                                                                                         |
 
 ## Contributing
 

@@ -6,6 +6,20 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- A browser playground on the website (`docs/playground/`): the real calculator running in the page with Pyodide 314.0.8,
+  no install and no API key, and nothing typed sent anywhere. Four tabs, each prefilled with a made-up example: "Catch
+  the trap", the seed round of `examples/option-pool-shuffle.sh` (`deal_check`); "SAFEs in a priced round", the package
+  README's two-SAFE round (`round`); "Funding paths side by side", its Company DP paths (`dilution_paths`); and "Term
+  sheets side by side", its Company TA sheets (`term_sheet_compare`). Every field is editable, paths, rounds, sheets,
+  SAFEs and notes can be added and removed, the report prints as the command prints it, and "Copy result as image"
+  makes a PNG card of the run's inputs and the calculator's figures, ending with the pack's name and the site's address
+  (off while the form differs from the last run). Every Pyodide file is pinned with a Subresource Integrity hash; a
+  browser that does not check import-map hashes (older than Chrome or Edge 127, Firefox 138 or Safari 18) is told so
+  and downloads nothing; and the page's Content-Security-Policy allows only its own files and that CDN folder. The page
+  runs a copy of the package, `docs/playground/equity_calculator.zip`, which `scripts/build_playground_bundle.py`
+  rebuilds from src; `scripts/test_playground.py` fails when the copy differs from src, when the page's entry imports
+  openpyxl or the MCP SDK, when a field or choice is not its model's, or when a tab prints anything but what its command
+  prints. `scripts/playground_browser_check.py` checks the page in a real browser (opt-in: Playwright).
 - Plugin version 0.4.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the two new skills and the calculator's two new scenarios below.
 - `vc-term-sheet-compare` (preview) and the calculator's seventeenth scenario, `term_sheet_compare`: a founder holding

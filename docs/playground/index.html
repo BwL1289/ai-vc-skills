@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The page may load its own files and the pinned Pyodide folder only, and send requests nowhere else. The
+      script-src hash is the import map's below (scripts/test_playground.py checks it); 'wasm-unsafe-eval' lets the
+      browser compile Pyodide's WebAssembly.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/ 'wasm-unsafe-eval' 'sha256-SxFEnlH3Glfq5Cnaw6/YGpvk6DUuP0W6ca0vBmQc4SY='; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v314.0.8/full/; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>
+      Playground: the equity calculator in your browser · AI VC skills
+    </title>
+    <meta
+      name="description"
+      content="Run the AI VC skills equity calculator in your browser: catch the option-pool trap in a made-up seed round, see how SAFEs convert in a priced round, set funding paths side by side to each exit, or compare term sheets on one cap table. Nothing you type leaves the page."
+    />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <meta
+      name="theme-color"
+      content="#faf8f5"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0d1117"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="playground.css" />
+    <!--
+      Subresource Integrity for every Pyodide file the page loads, all from one pinned CDN folder. The two modules
+      are checked by the browser through this import map; the three files Pyodide fetches are checked by
+      playground.js, which passes each one's hash to fetch(); the packages (pydantic and its dependencies) are
+      checked by Pyodide against the hashes in the pinned pyodide-lock.json. Each hash was made from the file
+      itself (identical to the npm package pyodide@314.0.8):
+        curl -sSfL -o FILE https://cdn.jsdelivr.net/pyodide/v314.0.8/full/FILE
+        echo "sha384-$(openssl dgst -sha384 -binary FILE | openssl base64 -A)"
+      Browsers check import-map hashes from Chrome and Edge 127, Firefox 138 and Safari 18; older ones load the
+      modules unchecked. So the map also pins integrity-probe.mjs to the hash of an empty file, which it is not:
+      playground.js imports it first, and a browser that loads it is told so and downloads nothing.
+    -->
+    <script type="importmap">
+      {
+        "integrity": {
+          "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs": "sha384-VR+eYp8LZKGhhQ7Nql3TONJIMizM0VRxz87k6V7IyuQHElicjy7ULmkOuB2LFR3b",
+          "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.asm.mjs": "sha384-zZV4ZBUhsbFzcmaHqwfipWI/BS8YH7Duesu1Rrtyx1HRqFAyz+Mt/HRiMtNyWdwU",
+          "./integrity-probe.mjs": "sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb"
+        }
+      }
+    </script>
+    <script type="application/json" id="pyodide-pins">
+      {
+        "base": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/",
+        "files": {
+          "pyodide.asm.wasm": "sha384-L3e25SSwmf8Q0I8qcgGD/PNkK1wyivO8lWFSko3xXQZ8uLNcYkZXJlX8LU3oVH/o",
+          "python_stdlib.zip": "sha384-ShW1Tjb4ytDLumQGuwRa/PTLxHcN6agBzp2wIRZSJNK8tEt2QMRDnG69N58KhHqM",
+          "pyodide-lock.json": "sha384-o8SQQvpVlZnOl04+3dFTJipKxul9GbViVusA379wlOrfHSgxbzt0yPiqCTxOiYES"
+        }
+      }
+    </script>
+    <script type="module" src="playground.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../"
+          ><img src="../logo.svg" alt="" width="30" height="30" />AI VC
+          skills</a
+        >
+        <nav class="site-nav" aria-label="Site">
+          <a href="../">Home</a>
+          <a href="https://github.com/BwL1289/ai-vc-skills">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <div class="intro">
+          <p class="eyebrow">Playground</p>
+          <h1>Run the equity calculator in your browser</h1>
+          <p class="lede">
+            The pack's equity calculator, the same Python code the skills call,
+            running on this page: change any figure and run it again. No
+            install, no account, no API key. The examples are made up.
+          </p>
+          <p class="private">
+            <b>Nothing you type leaves this page.</b>
+            The calculator runs in your browser, in Python compiled to
+            WebAssembly (Pyodide). The first run downloads Pyodide 314.0.8 from
+            the jsDelivr CDN, and your browser checks each file against a hash
+            pinned in this page. A browser that cannot check them all (one older
+            than Chrome or Edge 127, Firefox 138 or Safari 18) is told so and
+            downloads nothing. The page sends what you type nowhere.
+          </p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Scenarios" id="tabs"></div>
+        <div id="panels">
+          <p class="status" id="page-status">Loading the scenarios…</p>
+        </div>
+        <noscript>
+          <p>
+            The playground needs JavaScript: it runs the calculator in your
+            browser.
+          </p>
+        </noscript>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          AI VC skills is open source under the
+          <a href="https://github.com/BwL1289/ai-vc-skills/blob/main/LICENSE"
+            >MIT license</a
+          >.
+        </p>
+        <p>
+          A calculator and a set of reviews, not investment, legal or tax
+          advice.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
