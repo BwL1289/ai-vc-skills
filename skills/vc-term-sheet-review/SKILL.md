@@ -48,6 +48,8 @@ the founder did not give. It always tells the founder to have a lawyer review th
     offered: the vc-term-sheet-negotiation skill (preview).
   - How the founders split their stock and what their own vesting does if one leaves: the vc-founder-split skill
     (preview).
+  - An acquisition LOI (a buyer for the whole company, not an investor buying new shares): the
+    vc-acquisition-loi-review skill (preview).
 
 ## Inputs
 

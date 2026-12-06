@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import get_args
 
 import pytest
+from equity_calculator.schemas.equity_acquisition_proceeds import AcquisitionFlag
 from equity_calculator.schemas.equity_cap_table_check import CapTableFlag
 from equity_calculator.schemas.equity_deal_check import DealFlag
 from equity_calculator.schemas.equity_dilution_paths import DilutionPathsFlag
@@ -36,6 +37,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 _SKILLS = _ROOT / "skills"
 # Every scenario that returns flags, and the codes its schema says it can return.
 _FLAGS: dict[str, frozenset[str]] = {
+    "acquisition_proceeds": frozenset(get_args(AcquisitionFlag)),
     "cap_table_check": frozenset(get_args(CapTableFlag)),
     "deal_check": frozenset(get_args(DealFlag)),
     "dilution_paths": frozenset(get_args(DilutionPathsFlag)),
@@ -97,6 +99,7 @@ _TABLES = (
     _Table("vc-diligence-questions/SKILL.md", "## Flags", "`equity_deal_check` flag", ("deal_check",)),
     _Table("vc-diligence-questions/SKILL.md", "## Flags", "`equity_runway_plan` flag", ("runway_plan",)),
     _Table("vc-dilution-scenarios/SKILL.md", "## Flags", "Flag", ("dilution_paths",)),
+    _Table("vc-acquisition-loi-review/SKILL.md", "## Flags", "Flag", ("acquisition_proceeds",)),
     _Table("vc-founder-split/SKILL.md", "## Flags", "Flag", ("founder_split",)),
     _Table("vc-investor-memo/references/flags.md", "## Flags", "Flag", ("deal_check", "runway_plan")),
     _Table("vc-market-sizing/SKILL.md", "## Flags", "Flag", ("market_sizing",)),

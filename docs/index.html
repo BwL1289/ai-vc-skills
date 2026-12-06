@@ -736,18 +736,19 @@
               meeting.
             </p>
             <p class="lede">
-              Twenty-five skills for Claude and any MCP client that work through
+              Twenty-six skills for Claude and any MCP client that work through
               the money and the story of a fundraise from the founder's side of
               the table: equity math done exactly, your founder stock split from
               your own split, your deck's ask checked against itself, your cap
               table tied out, your funding paths set side by side to each exit,
               your term sheets compared side by side, your own counter to one
-              worked beside the offer, your raise planned from your own investor
-              list, your intro emails drafted, your passes debriefed, your
-              option pool sized from your hiring plan, and skeptical reviews of
-              your deck, messaging, claims, competition, metrics, market size,
-              round, term sheet and investor updates that keep only the
-              objections your own material cannot answer.
+              worked beside the offer, an acquisition LOI read term by term with
+              what each holder takes home, your raise planned from your own
+              investor list, your intro emails drafted, your passes debriefed,
+              your option pool sized from your hiring plan, and skeptical
+              reviews of your deck, messaging, claims, competition, metrics,
+              market size, round, term sheet and investor updates that keep only
+              the objections your own material cannot answer.
             </p>
             <div class="cta">
               <a class="button primary" href="#install">Install the plugin</a>
@@ -931,7 +932,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 <span class="badge available">Available</span>
               </div>
               <p>
-                Works eighteen equity questions exactly: whether a stake is
+                Works nineteen equity questions exactly: whether a stake is
                 worth selling, what a hire's grant is worth, the option-pool
                 shuffle, SAFEs and notes converting in a priced round, dilution
                 over several rounds, vesting, exit waterfalls, a check of a
@@ -941,9 +942,10 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 needs beside a term sheet's ask, what is left of a round with
                 the term sheets a funnel is expected to give, a cap table tied
                 out against itself, up to four funding paths side by side to
-                each exit, one to four priced term sheets set side by side, and
-                the founders' own split of founder stock. You get the formula
-                and the source behind every line.
+                each exit, one to four priced term sheets set side by side, the
+                founders' own split of founder stock, and what each holder takes
+                home from an acquisition LOI. You get the formula and the source
+                behind every line.
               </p>
               <p class="asks-label">Try asking</p>
               <ul>
@@ -1594,6 +1596,31 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 >
               </p>
             </article>
+            <article class="card">
+              <div class="card-head">
+                <h3><code>vc-acquisition-loi-review</code></h3>
+                <span class="badge preview">Preview</span>
+              </div>
+              <p>
+                Reads an acquisition LOI term by term in plain words and shows
+                what each holder group takes home on the calculator: at close,
+                with the escrow released, at your own expected part of the
+                earn-out and at most. It marks the parts the LOI says bind and
+                never says whether to sign.
+              </p>
+              <p class="asks-label">Try asking</p>
+              <ul>
+                <li>We got an LOI. What do we actually take home?</li>
+                <li>How does the escrow work?</li>
+                <li>What does the carve-out cost us?</li>
+              </ul>
+              <p class="more">
+                <a
+                  href="https://github.com/BwL1289/ai-vc-skills/blob/main/skills/vc-acquisition-loi-review/SKILL.md"
+                  >Read the SKILL.md</a
+                >
+              </p>
+            </article>
           </div>
           <p class="preview-note">
             Preview means the skill has not yet been checked on real decks and
@@ -1925,10 +1952,11 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               <p>
                 In the reviews (every skill but the calculator, the deal check,
                 the cap table check, the dilution scenarios, the term sheet
-                comparison, the founder split, the raise plan, the intro emails,
-                the pass debrief and the pool plan), skeptical passes raise the
-                strongest objections, and a refute pass drops any that your own
-                material answers or that rest on an outside fact.
+                comparison, the founder split, the acquisition LOI review, the
+                raise plan, the intro emails, the pass debrief and the pool
+                plan), skeptical passes raise the strongest objections, and a
+                refute pass drops any that your own material answers or that
+                rest on an outside fact.
               </p>
             </li>
           </ol>
@@ -2134,6 +2162,12 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               <a
                 href="https://github.com/BwL1289/ai-vc-skills/blob/main/skills/vc-founder-split/SKILL.md"
                 >vc-founder-split<span>SKILL.md, preview</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/BwL1289/ai-vc-skills/blob/main/skills/vc-acquisition-loi-review/SKILL.md"
+                >vc-acquisition-loi-review<span>SKILL.md, preview</span></a
               >
             </li>
             <li>

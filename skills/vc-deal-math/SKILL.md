@@ -36,6 +36,8 @@ them. The aim is a deck whose numbers hold up, so the meeting is about the compa
 - Hand off how co-founders split their founder stock before any round to the vc-founder-split skill (preview).
 - Hand off a counter the founder has chosen to make to a term sheet they were offered to the vc-term-sheet-negotiation
   skill (preview).
+- Hand off an acquisition offer (a sale of the whole company, not a raise) to the vc-acquisition-loi-review skill
+  (preview).
 
 ## Steps
 

@@ -30,6 +30,8 @@ rules on whether a share, a grant or a transfer is legally valid.
   vc-dilution-scenarios skill (preview).
 - Hand off a split of founder stock not yet issued (each founder's shares from the founders' own split, vesting, a
   departure) to the vc-founder-split skill (preview), which works it with `equity_founder_split`.
+- Hand off an acquisition LOI, and what each holder takes home from it, to the vc-acquisition-loi-review skill
+  (preview).
 
 ## Steps
 

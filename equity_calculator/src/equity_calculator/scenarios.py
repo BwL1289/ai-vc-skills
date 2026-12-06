@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from typing import assert_never, overload
 
+from equity_calculator.acquisition_proceeds import compute_acquisition_proceeds
 from equity_calculator.cap_table_check import compute_cap_table_check
 from equity_calculator.deal_check import compute_deal_check
 from equity_calculator.dilution import compute_dilution
@@ -29,6 +30,8 @@ from equity_calculator.raise_pipeline import compute_raise_pipeline
 from equity_calculator.round import compute_round
 from equity_calculator.runway_plan import compute_runway_plan
 from equity_calculator.schemas.equity import (
+    AcquisitionProceedsInput,
+    AcquisitionProceedsResult,
     CapTableCheckInput,
     CapTableCheckResult,
     DealCheckInput,
@@ -163,6 +166,11 @@ def compute(inputs: FounderSplitInput) -> FounderSplitResult:
     ...
 
 
+@overload
+def compute(inputs: AcquisitionProceedsInput) -> AcquisitionProceedsResult:
+    ...
+
+
 def compute(inputs: ScenarioInput) -> ScenarioResult:
     """The worked result of ``inputs``' scenario.
 
@@ -171,7 +179,9 @@ def compute(inputs: ScenarioInput) -> ScenarioResult:
     (``RoundHasNoPrice``, ``ConversionDidNotSettle``; a cap table check's conversion preview too), or
     an exit waterfall (or a comparison's exit) whose convert-or-stay search finds no stable choice
     (``NoConversionEquilibrium``), or a dilution path whose round grants more from the pool than it carries in
-    (``PoolGrantsExceedPool``). A dilution path's round and exit errors name the path
+    (``PoolGrantsExceedPool``), or an acquisition LOI's convert-or-stay search that does not settle
+    (``NoConversionEquilibrium``) or whose payouts would fall from one point to the next
+    (``ProceedsFellBetweenPoints``). A dilution path's round and exit errors name the path
     (``path 2 (One bigger round), round 1: …``, ``…, exit 20000000: …``), and a term sheet comparison's name the
     sheet (and the exit).
     """
@@ -212,5 +222,7 @@ def compute(inputs: ScenarioInput) -> ScenarioResult:
             return compute_term_sheet_compare(inputs)
         case FounderSplitInput():
             return compute_founder_split(inputs)
+        case AcquisitionProceedsInput():
+            return compute_acquisition_proceeds(inputs)
         case _:
             assert_never(inputs)

@@ -6,6 +6,24 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.6.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the new skill and the calculator's new scenario below.
+- `vc-acquisition-loi-review` (preview) and the calculator's nineteenth scenario, `acquisition_proceeds`: a founder
+  reads an acquisition LOI term by term in plain words and sees what each holder group takes home (the founders, the
+  other common, each preferred series and each option line) at close, with the escrow released, at the founder's own
+  expected part of the earn-out and at most, under the escrow convention the charter states (the NVCA model charter's
+  contingent consideration or withheld pro rata, never assumed). Each point re-applies the waterfall to everything paid
+  by then, so a series can take its preference at close and convert later; option lines are cashed out at the spread
+  with the strikes added back; the other convention's at-close figures and what a carve-out from the price costs each
+  holder are shown beside them. When the founder does not know the escrow convention, the skill shows both, each
+  labelled, and picks neither. Outstanding SAFEs and notes are refused, with the question for the company's lawyer;
+  nothing estimates whether an earn-out will be earned, and nothing says whether to sign. The binding parts of the LOI
+  are marked, and tax, stock in the price and the founder's own retention package go to their accountant and lawyer as
+  questions. The `equity_acquisition_proceeds` MCP tool, the `acquisition_proceeds` command with its `--series` and
+  `--option` flags, and its "Acquisition proceeds" workbook sheet come with it; the `equity-calculator` skill routes an
+  acquisition LOI to the new skill, and `vc-term-sheet-review`, `vc-cap-table-check`, `vc-deal-math` and
+  `vc-option-pool-plan` hand off to it. The repository's scope widens from getting a raise ready to reading an offer to
+  buy the company.
 - Plugin version 0.5.1 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-term-sheet-review` change listed under Changed.
 - A dated eval, `evals/model-vs-calculator/`, of the model alone against the model with this pack: five cap-table
