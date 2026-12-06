@@ -382,6 +382,12 @@ All notable changes to this repository. Dates are UTC.
   sentence that sends a priced round weighed against a note to `vc-deal-math` is kept. Its routing paragraph sends
   funding paths to `vc-dilution-scenarios` and two to four priced term sheets to `vc-term-sheet-compare`, and says
   where `instrument_compare` ends and `dilution_paths` begins.
+- `vc-deal-math` step 2 no longer says a SAFE weighed against a priced round now has no side-by-side tool: with the
+  next priced round given, it hands that choice to `vc-dilution-scenarios`, whose `dilution_paths` follows the SAFE
+  converting in that round beside the priced round now to that round and each exit. A SAFE is still never passed to
+  `instrument_compare`, whose option B is a note, and one SAFE on its own stays with `equity_round`. The skill's
+  description now weighs a priced round against a convertible note, drops "or a SAFE" from that clause and sends a
+  SAFE weighed against a priced round to `vc-dilution-scenarios`; its "When to use it" and "Limits" say the same.
 - `vc-term-sheet-review` step 4: the baseline run leaves `cap_multiple` out for a capped class, since the tool takes
   a cap only with `capped`; read literally, "every other input the same" kept the cap, and the tool refused the call.
 - The calculator's cap-table helpers that `instrument_compare` kept private (round and exit terms with exact,

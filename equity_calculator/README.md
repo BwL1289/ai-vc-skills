@@ -1470,14 +1470,16 @@ converts it.
 **Funding paths side by side (Company DP, made up).** 8,000,000 founder shares, 1,000,000 for the team and a
 1,000,000-share unissued pool. Path 1 raises a $2,000,000 seed at an $8,000,000 pre-money with a new 10% pool, then a
 $10,000,000 Series A at $30,000,000 pre; path 2 raises one $5,000,000 round at a $20,000,000 post-money that tops the
-whole unissued pool up to 10%. Every series is standard, and the company sells for $20,000,000 or $100,000,000:
+whole unissued pool up to 10%. Every series is standard and rank 1, so the series are paid side by side, none before
+another; at a sale, whatever is left unissued in the pool counts as granted and exercised (`--pool-at-exit as_common`).
+The company sells for $20,000,000 or $100,000,000:
 
 ```
 equity_calculator dilution_paths --founder-shares 8,000,000 --team-shares 1,000,000 --unissued-pool-shares 1,000,000 \
-    --path "Seed then A" --path "One bigger round" \
-    --path-round "path=1 pre-money=8000000 investment=2000000 pool-percent=10 pool-definition=new_pool_share standard" \
-    --path-round "path=1 pre-money=30000000 investment=10000000 standard" \
-    --path-round "path=2 post-money=20000000 investment=5000000 pool-percent=10 pool-definition=unissued_pool_target standard" \
+    --pool-at-exit as_common --path "Seed then A" --path "One bigger round" \
+    --path-round "path=1 pre-money=8000000 investment=2000000 pool-percent=10 pool-definition=new_pool_share standard rank=1" \
+    --path-round "path=1 pre-money=30000000 investment=10000000 standard rank=1" \
+    --path-round "path=2 post-money=20000000 investment=5000000 pool-percent=10 pool-definition=unissued_pool_target standard rank=1" \
     --exit 20,000,000 --exit 100,000,000
   Summary: cash raised                                                                         $12,000,000.00                             $5,000,000.00  every round's investment + the path's own SAFEs and notes (today's left out)
   Summary: cash raised, path - path 1                                                                                                    $-7,000,000.00  path - path 1 of the exact values, rounded once
@@ -1502,8 +1504,9 @@ equity_calculator dilution_paths --founder-shares 8,000,000 --team-shares 1,000,
 
 Path 1 raises $12,000,000 and leaves the founders 56.0000% after the seed and 42.0000% after the A; path 2 raises
 $5,000,000, read as a $15,000,000 pre-money ($20,000,000 - $5,000,000), and leaves them 57.7778%. At a $20,000,000 sale
-the A's $10,000,000 preference is paid first in path 1, and the founders take $5,600,000.00 against $11,555,555.56 in
-path 2; at $100,000,000 every series converts and they take $42,000,000.00 against $57,777,777.78. Both paths are sold
+path 1 pays the seed's $2,000,000 and the A's $10,000,000 preferences side by side before common ($12,000,000.00 of
+preferences paid), and the founders take $5,600,000.00 against $11,555,555.56 in path 2, with the pool, counted as
+common, taking its share of what is left; at $100,000,000 every series converts and they take $42,000,000.00 against $57,777,777.78. Both paths are sold
 for the same amounts: the report does not assume that the path raising more sells for more, and never says which path
 to take. The pool flag says the top-up assumed no grants from today's pool before the round.
 

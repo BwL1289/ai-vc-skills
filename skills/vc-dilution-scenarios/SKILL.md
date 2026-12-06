@@ -18,6 +18,8 @@ founder answer is which kind of company they are building; it never says which p
 
 - "Compare our funding paths." "Should we raise a seed or go straight to an A?" "What would I own after each round on
   each path?" "How much dilution does each path cost us?" "Compare what I take home at a $50M sale across our paths."
+- "A SAFE now or a priced seed?", with the next priced round given: the SAFE converting in that round is one path, and
+  the priced seed followed by the same round is another (the vc-deal-math skill hands this choice here, its step 2).
 - One round or one exit on its own, with no second path to set beside it ("what do I take home if we sell for $50M?"
   on today's cap table or one term sheet), is not this skill: hand it off as below.
 - The founder's cap table and the rounds, SAFEs and term sheets each path would bring, typed in or as files. Any of

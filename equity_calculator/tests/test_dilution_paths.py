@@ -279,8 +279,12 @@ def test_a_pool_at_exit_left_out_is_read_as_common_and_marked_not_given() -> Non
     assert [exit_.founders_payout for exit_ in defaulted.paths[0].exits] == [
         exit_.founders_payout for exit_ in chosen.paths[0].exits
     ]
-    assert "as common (not given: read as as common)" in render_sheet(dilution_paths_sheet(defaulted))
-    assert "not given: read as as common" not in render_sheet(dilution_paths_sheet(chosen))
+    # The report's label is in the code's form, as the assumption row is: "read as as common" read like a typo.
+    assert "as common (not given: read as as_common)" in render_sheet(dilution_paths_sheet(defaulted))
+    assert "read as as common" not in render_sheet(dilution_paths_sheet(defaulted))
+    assert (
+        "not given" not in render_sheet(dilution_paths_sheet(chosen)).split("Pool at an exit", 1)[1].split("\n", 1)[0]
+    )
 
 
 def test_a_safe_only_path_returns_not_computed() -> None:

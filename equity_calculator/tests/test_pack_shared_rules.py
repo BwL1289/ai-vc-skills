@@ -730,9 +730,15 @@ def test_the_deal_math_hub_sends_a_weighed_note_to_step_7_and_says_where_equity_
     assert '"not computed: set at the next priced round"' in step_2
     # equity_round needs only a next round, not a cap: an uncapped note converts there at its discount price.
     assert "An uncapped note with that next round given still runs in `equity_round`" in step_2
-    # The comparison tool's option B is a note: a SAFE weighed against a priced round is worked in equity_round instead.
+    # The comparison tool's option B is a note, so a SAFE is never passed to it. A SAFE weighed against a priced round
+    # now goes, with the next priced round given, to vc-dilution-scenarios, whose dilution_paths sets the two paths side
+    # by side; the step no longer says no side-by-side tool exists, which sent such a founder nowhere.
     assert "never pass a SAFE to it as one" in step_2
+    assert "hand the choice to the vc-dilution-scenarios skill: its `equity_dilution_paths` sets two paths" in step_2
+    assert "no side-by-side tool" not in steps
+    assert "One SAFE or note on its own, with nothing to weigh it against, stays with `equity_round`" in step_2
     assert "a note weighed against a priced round now goes to `equity_instrument_compare`, step 7" in limits
+    assert "a SAFE weighed against one, with the next priced round given, to the vc-dilution-scenarios skill" in limits
 
 
 def test_both_skills_hand_a_priced_round_weighed_against_a_note_to_the_deal_math_skill_in_the_same_words() -> None:
@@ -750,10 +756,9 @@ def test_both_skills_hand_a_priced_round_weighed_against_a_note_to_the_deal_math
     opening = calculator_text.split(" # Equity calculator ", 1)[1].lstrip()
     answering = _section("vc-deal-math", "## Answering")
 
-    assert (
-        "weigh one way to raise against another (a priced round, a convertible note or a SAFE)"
-        in (deal_math.split(". ", 1)[0])
-    )
+    assert "weigh a priced round against a convertible note" in (deal_math.split(". ", 1)[0])
+    # A SAFE weighed against a priced round is set side by side by vc-dilution-scenarios, and the description says so.
+    assert "A SAFE weighed against a priced round goes to vc-dilution-scenarios" in deal_math
     assert "A priced round weighed against a convertible note goes to the vc-deal-math skill" in calculator
     assert opening.startswith(f"**{choice} goes to the vc-deal-math skill: load it and answer from its step 7")
     # Step 7 and the fallback copy both ask for each flag by its code, relayed in step 7's words; the deal-math

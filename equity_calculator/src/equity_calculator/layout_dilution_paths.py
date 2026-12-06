@@ -40,6 +40,8 @@ _SUMMARY = "Summary"
 _DIFFERENCE = "path - path 1"
 _DIFFERENCE_HOW = "path - path 1 of the exact values, rounded once"
 _NOT_GIVEN_TIMING = "pre_money (not given: read as pre_money)"
+# In the code's form, as the assumption row gives it: "read as as common" read like a typo.
+_NOT_GIVEN_POOL_AT_EXIT = "not given: read as as_common"
 _KIND_NAMES = {"safe": "SAFE", "note": "note"}
 _BASIS_NAMES = {"cap": "its cap price", "discount": "its discount price", "round_price": "the round price"}
 _STATUS_WORDS: dict[PathStatus, str] = {
@@ -237,7 +239,7 @@ def _today_lines(result: DilutionPathsResult) -> list[Line]:
     ]
     pool_at_exit = inputs.pool_at_exit.replace("_", " ")
     if not inputs.pool_at_exit_given():
-        pool_at_exit = f"{pool_at_exit} (not given: read as as common)"
+        pool_at_exit = f"{pool_at_exit} ({_NOT_GIVEN_POOL_AT_EXIT})"
     how = "as common: the unissued pool counted as granted and exercised; left out: it takes nothing"
     lines.append(_same("pool_at_exit", "Pool at an exit", pool_at_exit, count, how))
     return lines
