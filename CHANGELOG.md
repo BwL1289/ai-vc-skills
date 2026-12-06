@@ -64,7 +64,8 @@ All notable changes to this repository. Dates are UTC.
   address (off while the form differs from the last run). Every Pyodide file is pinned with a Subresource Integrity
   hash; a browser that does not check import-map hashes (older than Chrome or Edge 127, Firefox 138 or Safari 18) is
   told so and downloads nothing, as does any browser when the page cannot first fetch that check's own file as
-  JavaScript or cannot import a second module, pinned to its own hash, beside it; and the page's Content-Security-Policy
+  JavaScript or cannot import a second module, pinned to its own hash, beside it, but for one rare case SECURITY.md
+  describes; and the page's Content-Security-Policy
   allows only its own files and that CDN folder.
   The page runs a copy of the package, `docs/playground/equity_calculator.zip`, which
   `scripts/build_playground_bundle.py` rebuilds from src; `scripts/test_playground.py` fails when the copy differs from

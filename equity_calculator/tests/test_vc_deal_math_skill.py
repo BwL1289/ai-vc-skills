@@ -461,9 +461,16 @@ def test_a_founder_who_expects_no_next_round_is_asked_for_the_note_s_own_maturit
         "The same release added the vc-dilution-scenarios skill, whose description compares take-home at each exit"
         " across funding paths and sends a priced round weighed against a convertible note to this skill."
     ) in verdict
-    # The record claims only the runs it records: none it records has exercised these descriptions.
-    assert "No recorded run has exercised these descriptions either" in verdict
+    # The record claims only the runs an eval records, and names the two later 0.4.0 runs, ungraded and recorded
+    # nowhere, that loaded the skills these descriptions send their questions to: it never says no run exercised them.
+    assert "No run recorded in an eval has exercised these descriptions." in verdict
+    assert (
+        "Two later runs on 2026-12-06, on plugin 0.4.0, from prompts that named no skill, loaded the"
+        " vc-dilution-scenarios and vc-term-sheet-compare skills as their first calls (the Company DR and Company TC"
+        " evals); neither is graded or recorded yet."
+    ) in verdict
     assert "No run has exercised these descriptions" not in verdict
+    assert "No recorded run has exercised these descriptions" not in verdict
     # The later rewording of step 7 and Answering, made to land what the run missed, is named, and so are the later
     # runs that exercised it: the record never says the step 7 the run read is today's.
     assert (

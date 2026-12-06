@@ -318,8 +318,10 @@ and the `vc-deal-math` eval Company HC, a SAFE offer weighed against a priced ro
 (the pool's 7.5% from the founder's 750,000 of 10,000,000 shares, and its own long decimal for a tool's exact 1/6) and
 put the 7.5% in a table of its own. The same day, on plugin 0.3.15, a `vc-term-sheet-review` eval (Company AV) was run
 live and recorded: it passed in part (read strictly, a Fail, as its file says), because it worked out the founders' part
-of common's payout by hand, which no tool splits; the skill now says not to. An eval file whose first paragraph says a
-live run is recorded holds an excerpt of it with its verdict; every other eval states the expected behaviour only.
+of common's payout by hand, which no tool splits; the skill now says not to. Two more runs the same day, on plugin
+0.4.0, of the `vc-dilution-scenarios` eval Company DR and the `vc-term-sheet-compare` eval Company TC, are not yet
+graded or recorded. An eval file whose first paragraph says a live run is recorded holds an excerpt of it with its
+verdict; every other eval states the expected behaviour only.
 
 The `equity-calculator` skill covers seventeen scenarios:
 
@@ -470,7 +472,8 @@ The calculator's part, for the investor test:
 - **Local.** The server runs on your machine and makes no network calls ([SECURITY.md](SECURITY.md)). The website's
   [playground](https://bwl1289.github.io/ai-vc-skills/playground/) runs the same calculator in your browser: it
   downloads Python (Pyodide) from a CDN, and your browser checks each file against a pinned hash (one too old to
-  check them all is told so and downloads nothing); nothing you type leaves the page.
+  check them all is told so and downloads nothing, but for one rare case in SECURITY.md); nothing you type leaves the
+  page.
 
 <p align="center">
   <img src="assets/demo-cli.gif" alt="The investor test in a terminal: selling 7% for a 10% gain says accept, for a 5% gain says reject" width="720">
