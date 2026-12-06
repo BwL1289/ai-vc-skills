@@ -165,6 +165,7 @@ def test_the_comparison_s_hand_off_opens_the_skill_and_its_description_and_keeps
         "cap_table_check",
         "dilution_paths",
         "term_sheet_compare",
+        "founder_split",
         "Never do arithmetic by hand.",
     ):
         assert trigger in description, trigger

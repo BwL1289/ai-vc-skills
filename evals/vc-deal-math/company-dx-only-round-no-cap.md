@@ -170,7 +170,11 @@ note, drops "or a SAFE" from that clause and sends a SAFE weighed against a pric
 skill, as step 2 now does once the next priced round is given, a SAFE still never passed to `equity_instrument_compare`.
 The same release added the vc-dilution-scenarios skill, whose description compares take-home at each exit across
 funding paths and sends a priced round weighed against a convertible note to this skill. No run has exercised these
-descriptions either. The eval has not been run again.
+descriptions either. Plugin 0.5.0 changed both again: this skill's description also sends two to four term sheets to
+the vc-term-sheet-compare skill and a counter to the vc-term-sheet-negotiation skill, is trimmed to stay under the
+1,024-character limit and no longer lists the one-scenario examples beside its hand-off to the equity-calculator skill,
+and that skill's adds `founder_split` to its bare scenario names; the sentences that send a priced round weighed against
+a note to this skill are unchanged. The eval has not been run again.
 
 The third run, on plugin 0.3.7 the same day, passed with shortfalls against the expected answer; its session loaded the
 equity-calculator skill, never this one, as the first two runs' had, and answered from that skill's own copy of step 7's

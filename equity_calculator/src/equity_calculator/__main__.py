@@ -5,7 +5,8 @@ metrics checked against their parts, a founder's market size built bottom-up, a 
 convertible note now, the option pool a hiring plan needs set beside the pool a term sheet asks for, a raise's
 pipeline: the allocation left, the term sheets a founder's funnel is expected to give and when to start raising, a
 founder's cap table checked against itself, up to four funding paths side by side: the founders' ownership after
-each round and take-home at each exit, or up to four priced term sheets side by side on one cap table.
+each round and take-home at each exit, up to four priced term sheets side by side on one cap table, or the founders'
+own split of founder stock.
 
     equity_calculator investor (--equity-percent N | --pre-money V --investment I)
         (--outcome-multiplier M | --growth-percent G) [--holder-percent H]
@@ -82,6 +83,9 @@ each round and take-home at each exit, or up to four priced term sheets side by 
         --unissued-pool-shares U [--existing-series "TERMS"]... [--existing-safe "TERMS" | --existing-note "TERMS"]...
         (--sheet "TERMS")... (--exit E)... --pool-at-exit as_common|left_out
         [--granted-options-at-exit exercised|left_out] [--reference-sheet N]
+    equity_calculator founder_split (--founder "[ROLE:] TERMS")... [--founder-shares N | --fully-diluted-shares FD]
+        [--reserve-percent-of-fully-diluted R | --reserve-shares S] [--as-of-month M] [--change-of-control-month C]
+        [--departed-founder K --departure-month T [--departure-counts-as-trigger yes|no]]
 
 Every scenario also takes ``--json`` (print the whole result model, exact fractions included, instead of the
 report) and ``--xlsx PATH`` (also write the formatted workbook to PATH; the report then names it). The report is
@@ -97,9 +101,10 @@ file in the system's temporary folder (``TMPDIR`` if set), so that folder must b
 ``--note``, ``--round``, ``--class``, ``--use-of-funds``, ``--phase``, ``--raise``, ``--raise-use-of-funds``,
 ``--segment``, ``--top-down``, ``--sensitivity``, ``--priced-preference``, ``--next-round``, ``--hire``,
 ``--commitment``, ``--stage``, ``--share-class``, ``--holder``, ``--preview``, ``--planned-round``, ``--path``,
-``--path-round``, ``--path-safe``, ``--path-note`` or ``--sheet`` is one argument of terms
+``--path-round``, ``--path-safe``, ``--path-note``, ``--sheet`` or ``--founder`` is one argument of terms
 (``equity_calculator.cli_instruments``; a path's in ``equity_calculator.cli_dilution_paths``, a term sheet's in
-``equity_calculator.cli_term_sheet_compare``); a runway plan's flags become its cases and raises in
+``equity_calculator.cli_term_sheet_compare``, a founder's, with a founder split's other flags, in
+``equity_calculator.cli_founder_split``); a runway plan's flags become its cases and raises in
 ``equity_calculator.cli_runway_plan``, a raise pipeline's cash and burn flags its runway in
 ``equity_calculator.cli_raise_pipeline``, and a dilution path's flags its nested paths in
 ``equity_calculator.cli_dilution_paths``. A refusal names the flag, or a repeated flag's item as ``--note #2`` (the
@@ -134,6 +139,7 @@ from equity_calculator.cli_arguments import (
     waterfall_arguments,
 )
 from equity_calculator.cli_dilution_paths import dilution_paths_arguments, dilution_paths_fields
+from equity_calculator.cli_founder_split import founder_split_arguments
 from equity_calculator.cli_numbers import parse_workbook_path
 from equity_calculator.cli_raise_pipeline import raise_pipeline_fields
 from equity_calculator.cli_runway_plan import Places, runway_plan_fields
@@ -147,6 +153,7 @@ from equity_calculator.schemas.equity import (
     DilutionInput,
     DilutionPathsInput,
     EmployeeInput,
+    FounderSplitInput,
     InstrumentCompareInput,
     InvestorInput,
     MarketSizingInput,
@@ -186,6 +193,7 @@ _INPUT_MODELS: dict[str, type[ScenarioInput]] = {
     "cap_table_check": CapTableCheckInput,
     "dilution_paths": DilutionPathsInput,
     "term_sheet_compare": TermSheetCompareInput,
+    "founder_split": FounderSplitInput,
 }
 # A scenario whose flags do not map one to one onto its model's fields: the fields they make, and where each came from.
 _SHAPES: dict[str, Callable[[dict[str, Any]], tuple[dict[str, object], Places]]] = {
@@ -280,6 +288,13 @@ def _build_parser() -> argparse.ArgumentParser:
             "Up to four priced term sheets on your cap table, side by side: price, effective pre-money, who owns what "
             "and who gets what at each exit; never a ranking",
             term_sheet_compare_arguments,
+        ),
+        (
+            "founder_split",
+            "Split founder stock exactly: percents, points or share counts, whole shares, the fully diluted share with "
+            "a reserve, vesting at a month, a departed founder's shares returned; the equal split as a baseline, never "
+            "a recommendation",
+            founder_split_arguments,
         ),
     )
     for name, summary, add_arguments in scenarios_help:

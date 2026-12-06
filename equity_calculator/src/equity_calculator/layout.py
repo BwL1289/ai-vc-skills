@@ -3,8 +3,8 @@
 ``sheet_for`` picks the scenario's sheet builder (``layout_pg``, ``layout_pool``, …, ``layout_deal_check``,
 ``layout_runway_plan``, ``layout_metrics_check``, ``layout_market_sizing``, ``layout_instrument_compare``,
 ``layout_pool_plan``, ``layout_raise_pipeline``, ``layout_cap_table_check``, ``layout_dilution_paths``,
-``layout_term_sheet_compare``); the parts a sheet is built from (``Line``, ``Sheet``) live in ``sheet_parts`` and are
-re-exported here for callers that read a report.
+``layout_term_sheet_compare``, ``layout_founder_split``); the parts a sheet is built from (``Line``, ``Sheet``) live in
+``sheet_parts`` and are re-exported here for callers that read a report.
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from equity_calculator.layout_cap_table_check import cap_table_check_sheet
 from equity_calculator.layout_deal_check import deal_check_sheet
 from equity_calculator.layout_dilution import dilution_sheet
 from equity_calculator.layout_dilution_paths import dilution_paths_sheet
+from equity_calculator.layout_founder_split import founder_split_sheet
 from equity_calculator.layout_instrument_compare import instrument_compare_sheet
 from equity_calculator.layout_market_sizing import market_sizing_sheet
 from equity_calculator.layout_metrics_check import metrics_check_sheet
@@ -33,6 +34,7 @@ from equity_calculator.schemas.equity import (
     DilutionPathsResult,
     DilutionResult,
     EmployeeResult,
+    FounderSplitResult,
     InstrumentCompareResult,
     InvestorResult,
     MarketSizingResult,
@@ -89,5 +91,7 @@ def sheet_for(result: ScenarioResult) -> Sheet:
             return dilution_paths_sheet(result)
         case TermSheetCompareResult():
             return term_sheet_compare_sheet(result)
+        case FounderSplitResult():
+            return founder_split_sheet(result)
         case _:
             assert_never(result)
