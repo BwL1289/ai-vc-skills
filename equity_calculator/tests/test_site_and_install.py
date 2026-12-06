@@ -237,6 +237,13 @@ def test_every_link_in_the_package_readme_works_on_pypi() -> None:
     assert [target for target in targets if not target.startswith(("https://", "#"))] == []
 
 
+def test_the_package_readme_names_the_repository_only_in_github_addresses() -> None:
+    """A published page cannot be changed, and GitHub redirects a renamed repository's addresses, not install lines."""
+    text = _PACKAGE_README.read_text(encoding="utf-8")
+
+    assert "ai-vc-skills" not in re.sub(r"(?<=[(\"])https://github\.com/BwL1289/ai-vc-skills(?=[/#)\"])", "", text)
+
+
 def test_the_package_links_survive_a_rename_of_the_repository() -> None:
     """A published version's links cannot be changed; GitHub redirects a renamed repository's own pages only."""
     for label, url in _project()["urls"].items():

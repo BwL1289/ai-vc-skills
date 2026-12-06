@@ -53,15 +53,6 @@ and the option-pool shuffle.
 
 ## Install
 
-In Claude Code, as a plugin (every skill and the MCP server, started with [`uvx`](https://docs.astral.sh/uv/)):
-
-```
-/plugin install ai-vc-skills --marketplace BwL1289/ai-vc-skills
-```
-
-On Claude Code before 2.1.275, add the marketplace first: `/plugin marketplace add BwL1289/ai-vc-skills`, then
-`/plugin install ai-vc-skills@ai-vc-skills`.
-
 As a Python package from [PyPI](https://pypi.org/project/equity_calculator/), Python 3.12 or later, the MCP server
 included:
 
@@ -69,19 +60,12 @@ included:
 pip install equity_calculator
 ```
 
-Or from a clone:
-
-```
-git clone https://github.com/BwL1289/ai-vc-skills
-cd ai-vc-skills/equity_calculator
-python3.12 -m venv .venv
-. .venv/bin/activate
-pip install -e '.[dev]'
-```
+As a Claude Code plugin (every skill and the MCP server), in another client, or from a clone: the repository's
+[install guide](https://github.com/BwL1289/ai-vc-skills/blob/main/docs/install.md) has the steps for each.
 
 Every install includes the MCP server and the MCP SDK it runs on (`mcp`, a dependency), so `equity_calculator mcp`
 works with no extra named; the `mcp` extra is kept, empty, so install lines that name it (`equity_calculator[mcp]`)
-still work. `dev` adds the test tools. A scenario never loads the MCP SDK: the command and the library need only
+still work. The `dev` extra adds the test tools. A scenario never loads the MCP SDK: the command and the library need only
 Pydantic and openpyxl.
 
 ## Quick start

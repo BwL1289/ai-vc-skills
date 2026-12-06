@@ -49,6 +49,13 @@ jobs:
             echo "The files above do not belong in the package."
             exit 1
           fi
+      - name: The built wheel starts the server
+        # The tests ran on an editable install; the plugin downloads this wheel. With its input closed, the server starts
+        # and then stops with exit code 0.
+        run: |
+          python -m venv "$RUNNER_TEMP/wheel"
+          "$RUNNER_TEMP/wheel/bin/pip" install dist/*.whl
+          "$RUNNER_TEMP/wheel/bin/equity_calculator" mcp </dev/null
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist

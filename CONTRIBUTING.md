@@ -59,7 +59,9 @@ pytest
 claude plugin validate .
 ```
 
-CI runs the validator, the pre-commit hooks and pytest on every pull request.
+CI runs the validator, the pre-commit hooks and pytest on every pull request. A second check, **The plugin's server is on
+PyPI**, fails while the version the plugin starts is not on PyPI: on a release's pull request it fails until the upload
+(below), and on any other it should pass.
 
 ## Releasing
 
@@ -76,17 +78,20 @@ Every release moves five versions together, to the same number; a test fails whe
 downloads its server from PyPI at exactly the version it names, and the marketplace serves what is on `main`. Merged
 first, every new install would name a version PyPI does not have, and its server would not start. So, in this order:
 
-1. Open the release's pull request, with the five versions and the release's lines in [CHANGELOG.md](CHANGELOG.md), and
-   wait for CI to pass. Do not merge it yet.
+1. Open the release's pull request, with the five versions, higher than `main`'s, and the release's lines in
+   [CHANGELOG.md](CHANGELOG.md), and wait for CI. Every check must pass except **The plugin's server is on PyPI**, which fails until step 2 has uploaded
+   the version. Do not merge it yet, and merge nothing else until step 5: a conflict found after the upload is harder to
+   resolve.
 2. Publish a GitHub release tagged `v<version>` on the pull request's last commit:
    `gh release create v<version> --target <commit> --title v<version> --notes "See CHANGELOG.md."`. The
    [publishing workflow](.github/workflows/publish-pypi.yml) checks that the tag is the package's version, runs the
-   tests, builds the package and uploads it. PyPI never takes the same version twice: a mistake found after the upload
-   needs a new number.
-3. Start what the plugin will start:
-   `uvx --python 3.12 --from equity_calculator==<version> equity_calculator --help` must print the help.
-4. Merge the pull request with a merge commit, so the tagged commit is part of `main`.
-5. Update the [MCP Registry](https://registry.modelcontextprotocol.io) entry, in a checkout of the tag:
+   tests, builds the package, starts the server from the built wheel and uploads it. PyPI never takes the same version
+   twice: a mistake found after the upload needs a new number.
+3. Start what the plugin will start, with its input closed so that it stops again:
+   `uvx --python 3.12 --from equity_calculator==<version> equity_calculator mcp </dev/null; echo $?` must print `0`.
+4. Re-run the failed check, **The plugin's server is on PyPI**, from the pull request's checks. It must pass now.
+5. Merge the pull request with a merge commit, so the tagged commit is part of `main`.
+6. Update the [MCP Registry](https://registry.modelcontextprotocol.io) entry, in a checkout of the tag:
    `mcp-publisher login github`, then `mcp-publisher publish`. It reads `server.json`, and the registry checks that the
    package's page on PyPI carries the `mcp-name` line from the top of
    [`equity_calculator/README.md`](equity_calculator/README.md), in the same letter case as `name` in `server.json`.
@@ -100,7 +105,8 @@ The workflow uploads with PyPI's [Trusted Publishing](https://docs.pypi.org/trus
 repository's workflow, so there is no token to store. The owner sets it up once, before the first release:
 
 1. On GitHub, in the repository's Settings, Environments, create the environment `pypi`. Add yourself as a required
-   reviewer, so each upload waits for your approval, and allow deployments only from tags matching `v*`.
+   reviewer, so each upload waits for your approval, and allow deployments only from tags matching `v*`. Do this first:
+   GitHub creates a missing environment, with no rules, when a workflow first names it, and the upload would not wait.
 2. On [pypi.org](https://pypi.org/manage/account/publishing/), in your account's Publishing page, add a pending
    publisher for GitHub with these values. It creates the project at the first upload; it does not reserve the name
    before then.
@@ -115,7 +121,9 @@ repository's workflow, so there is no token to store. The owner sets it up once,
 
 PyPI matches the repository, the workflow's file name and the environment by name. If any of them is renamed, add a
 publisher with the new name on the project's Publishing page before the next release; GitHub's redirects do not cover
-it. The package's name and the registry's name, `io.github.BwL1289/equity-calculator`, never change.
+it. If the repository moves to another account, change the owner in the PyPI check in
+[ci.yml](.github/workflows/ci.yml) too. The package's name and the registry's name,
+`io.github.BwL1289/equity-calculator`, never change.
 
 ## Quality checklist for a skill
 

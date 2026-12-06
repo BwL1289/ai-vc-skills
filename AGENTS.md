@@ -38,6 +38,7 @@ skills call through its MCP server first, with its command as the fallback.
 - A release moves five versions together (CONTRIBUTING.md, "Releasing"): the plugin's, the marketplace's, the
   `equity_calculator` package's, `server.json`'s, and the PyPI version the plugin starts its server from. That version
   goes to PyPI before the pull request that names it is merged; merged first, every new install's server fails to start.
+  Never merge while CI's check "The plugin's server is on PyPI" fails.
 - The plugin runs the published server, not the folder's: to test a calculator change through MCP, start the server from
   the folder (CONTRIBUTING.md, "Changing the calculator").
 - Use underscores in Python names and hyphens only in skill names and command-line flags (README, "Names").
