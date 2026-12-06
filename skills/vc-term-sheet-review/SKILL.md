@@ -40,6 +40,8 @@ the founder did not give. It always tells the founder to have a lawyer review th
   - The pool the sheet asks for, set beside the pool the founder's own hiring plan needs until the next round: the
     vc-option-pool-plan skill (preview).
   - Diligence after the term sheet, with a data-room checklist: the vc-diligence-questions skill.
+  - This term sheet's round set beside other funding paths, ownership and take-home at each exit: the
+    vc-dilution-scenarios skill (preview).
 
 ## Inputs
 

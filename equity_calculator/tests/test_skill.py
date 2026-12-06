@@ -160,6 +160,7 @@ def test_the_comparison_s_hand_off_opens_the_skill_and_its_description_and_keeps
         "pool_plan",
         "raise_pipeline",
         "cap_table_check",
+        "dilution_paths",
         "Never do arithmetic by hand.",
     ):
         assert trigger in description, trigger

@@ -30,6 +30,7 @@ from equity_calculator.schemas.equity_common import (
 )
 from equity_calculator.schemas.equity_deal_check import DealCheckInput, DealCheckResult
 from equity_calculator.schemas.equity_dilution import DilutionInput, DilutionResult
+from equity_calculator.schemas.equity_dilution_paths import DilutionPathsInput, DilutionPathsResult
 from equity_calculator.schemas.equity_instrument_compare import InstrumentCompareInput, InstrumentCompareResult
 from equity_calculator.schemas.equity_market_sizing import MarketSizingInput, MarketSizingResult
 from equity_calculator.schemas.equity_metrics_check import MetricsCheckInput, MetricsCheckResult
@@ -55,6 +56,8 @@ __all__ = [
     "DealCheckInput",
     "DealCheckResult",
     "DilutionInput",
+    "DilutionPathsInput",
+    "DilutionPathsResult",
     "DilutionResult",
     "EmployeeInput",
     "EmployeeResult",
@@ -257,6 +260,7 @@ ScenarioInput = (
     | PoolPlanInput
     | RaisePipelineInput
     | CapTableCheckInput
+    | DilutionPathsInput
 )
 ScenarioResult = (
     InvestorResult
@@ -274,6 +278,7 @@ ScenarioResult = (
     | PoolPlanResult
     | RaisePipelineResult
     | CapTableCheckResult
+    | DilutionPathsResult
 )
 
 EquityInput = Annotated[ScenarioInput, Field(discriminator="scenario")]

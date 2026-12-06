@@ -28,6 +28,8 @@ the founder's answer. The skill never says which pool to accept.
     vc-deal-math skill.
   - One scenario on its own (a pool with the pool in the post-money, SAFEs and notes converting in the round, what one
     hire is worth): the equity-calculator skill (`equity_pool`, `equity_round`, `equity_employee`).
+  - A round's pool followed through later rounds and to each exit, path by path: the vc-dilution-scenarios skill
+    (preview).
 
 ## Inputs
 

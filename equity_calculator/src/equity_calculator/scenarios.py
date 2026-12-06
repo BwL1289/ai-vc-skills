@@ -3,7 +3,10 @@
 A new scenario adds its input and result models to ``ScenarioInput`` / ``ScenarioResult`` in
 ``equity_calculator.schemas.equity``, its own module here, and one overload and one ``case`` below; it also needs a
 ``case`` in ``layout.sheet_for``, entries in the CLI's ``_INPUT_MODELS`` and ``scenarios_help`` (``__main__``) and the
-MCP server's ``_SCENARIOS``, a row in the equity-calculator skill's field table, and the tests' sample lists.
+MCP server's ``_SCENARIOS``, a row in the equity-calculator skill's field table, and the tests' sample lists. The
+documentation then catches up with the code: the count words in both READMEs and the site, the flag-table registry
+(``test_flag_tables``), the calculator skill's description triggers (``test_skill``), and the MCP server's
+``_INSTRUCTIONS`` and workbook tool text.
 """
 
 from __future__ import annotations
@@ -13,6 +16,7 @@ from typing import assert_never, overload
 from equity_calculator.cap_table_check import compute_cap_table_check
 from equity_calculator.deal_check import compute_deal_check
 from equity_calculator.dilution import compute_dilution
+from equity_calculator.dilution_paths import compute_dilution_paths
 from equity_calculator.employee import compute_employee
 from equity_calculator.instrument_compare import compute_instrument_compare
 from equity_calculator.investor import compute_investor
@@ -29,6 +33,8 @@ from equity_calculator.schemas.equity import (
     DealCheckInput,
     DealCheckResult,
     DilutionInput,
+    DilutionPathsInput,
+    DilutionPathsResult,
     DilutionResult,
     EmployeeInput,
     EmployeeResult,
@@ -136,6 +142,11 @@ def compute(inputs: CapTableCheckInput) -> CapTableCheckResult:
     ...
 
 
+@overload
+def compute(inputs: DilutionPathsInput) -> DilutionPathsResult:
+    ...
+
+
 def compute(inputs: ScenarioInput) -> ScenarioResult:
     """The worked result of ``inputs``' scenario.
 
@@ -143,7 +154,9 @@ def compute(inputs: ScenarioInput) -> ScenarioResult:
     round (or a deal check's or comparison's nested round) with no positive price or whose conversions never settle
     (``RoundHasNoPrice``, ``ConversionDidNotSettle``; a cap table check's conversion preview too), or
     an exit waterfall (or a comparison's exit) whose convert-or-stay search finds no stable choice
-    (``NoConversionEquilibrium``).
+    (``NoConversionEquilibrium``), or a dilution path whose round grants more from the pool than it carries in
+    (``PoolGrantsExceedPool``). A dilution path's round and exit errors name the path
+    (``path 2 (One bigger round), round 1: …``, ``…, exit 20000000: …``).
     """
     match inputs:
         case InvestorInput():
@@ -176,5 +189,7 @@ def compute(inputs: ScenarioInput) -> ScenarioResult:
             return compute_raise_pipeline(inputs)
         case CapTableCheckInput():
             return compute_cap_table_check(inputs)
+        case DilutionPathsInput():
+            return compute_dilution_paths(inputs)
         case _:
             assert_never(inputs)

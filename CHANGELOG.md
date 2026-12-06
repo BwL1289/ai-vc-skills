@@ -6,6 +6,15 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- `vc-dilution-scenarios` (preview) and the calculator's sixteenth scenario, `dilution_paths`: a founder sets up to
+  four funding paths side by side from their own cap table (a seed then a Series A, one bigger round, a SAFE now that
+  converts at the A, a SAFE alone) and sees the cash each raises, their ownership after every priced round and every
+  holder's take-home at each exit through the preference waterfall, including a sale the preferences take whole. A
+  SAFE or note no priced round converts is "not computed: set at the next priced round", every exit is shown as if it
+  happens, and it never picks a path. The `equity_dilution_paths` MCP tool, the `dilution_paths` command and its
+  workbook sheet come with it; the `equity-calculator` skill routes funding paths to the new skill, and five skills
+  (`vc-round-sizing`, `vc-deal-math`, `vc-cap-table-check`, `vc-term-sheet-review`, `vc-option-pool-plan`) hand off
+  to it.
 - Plugin version 0.3.15 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-term-sheet-review` step 4 change for a capped class's baseline run, listed under Changed.
 - A sixth eval for `vc-term-sheet-review`, Company AV (made up, not yet run live): capped participation that stops at

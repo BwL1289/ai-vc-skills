@@ -1,7 +1,9 @@
 """Each scenario's CLI flags (``equity_calculator investor|employee|pool|round|dilution|vesting|waterfall|deal_check|``
-``runway_plan|metrics_check|market_sizing|instrument_compare|pool_plan|raise_pipeline|cap_table_check``).
+``runway_plan|metrics_check|market_sizing|instrument_compare|pool_plan|raise_pipeline|cap_table_check|``
+``dilution_paths``).
 
-The number readers are ``cli_numbers``; a repeated flag's one-argument terms are ``cli_instruments``.
+The number readers are ``cli_numbers``; a repeated flag's one-argument terms are ``cli_instruments``. A dilution
+path's flags live in ``cli_dilution_paths``, which reuses this module's cap-table-today flags.
 """
 
 from __future__ import annotations

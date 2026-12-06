@@ -33,6 +33,8 @@ adds a figure the founder did not give: no burn, growth rate, haircut, valuation
     what is left of the round): the vc-raise-plan skill (preview).
   - The option pool the hiring plan needs, beside the pool a term sheet asks for: the vc-option-pool-plan skill
     (preview).
+  - Ownership and take-home across up to four funding paths, round by round and at each exit: the
+    vc-dilution-scenarios skill (preview).
 
 ## Inputs
 

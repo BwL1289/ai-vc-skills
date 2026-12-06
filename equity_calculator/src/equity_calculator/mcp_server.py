@@ -5,11 +5,11 @@
 Each scenario is one tool, ``equity_<scenario>`` (``equity_investor``, ``equity_employee``, ``equity_pool``,
 ``equity_round``, ``equity_dilution``, ``equity_vesting``, ``equity_waterfall``, ``equity_deal_check``,
 ``equity_runway_plan``, ``equity_metrics_check``, ``equity_market_sizing``, ``equity_instrument_compare``,
-``equity_pool_plan``, ``equity_raise_pipeline``, ``equity_cap_table_check``). A tool takes one argument, ``inputs``:
-that scenario's input model (``equity_calculator.schemas``). It returns exactly the text ``equity_calculator <scenario>
---json`` prints: the result model as JSON, exact fractions and labelled assumptions included. An input the model
-refuses, or one it accepts that has no answer (``equity_calculator.errors``), comes back as a tool error that says
-why. The arithmetic runs on a worker thread, so a large round never stalls the server.
+``equity_pool_plan``, ``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``). A tool takes
+one argument, ``inputs``: that scenario's input model (``equity_calculator.schemas``). It returns exactly the text
+``equity_calculator <scenario> --json`` prints: the result model as JSON, exact fractions and labelled assumptions
+included. An input the model refuses, or one it accepts that has no answer (``equity_calculator.errors``), comes back
+as a tool error that says why. The arithmetic runs on a worker thread, so a large round never stalls the server.
 
 With ``--output-dir DIR`` the server adds one more tool, ``equity_workbook``: it works a scenario and writes its
 formatted workbook as a NEW ``.xlsx`` file inside DIR. The file name must be a bare name (no folder, no ``..``, no
@@ -56,6 +56,7 @@ from equity_calculator.schemas.equity import (
     CapTableCheckInput,
     DealCheckInput,
     DilutionInput,
+    DilutionPathsInput,
     EmployeeInput,
     EquityInput,
     InstrumentCompareInput,
@@ -345,6 +346,25 @@ _SCENARIOS: dict[str, tuple[type[ScenarioInput], str, str]] = {
         "departed holders' shares, a path from today without the instruments) are questions, some for the company's "
         "lawyer, never a ruling on legal validity. Every figure is the founder's: never assume one.",
     ),
+    "dilution_paths": (
+        DilutionPathsInput,
+        "Dilution paths: up to four funding paths side by side (never a pick)",
+        "A founder's cap table today (founder_shares, team_shares, unissued_pool_shares, existing_series each with its "
+        "own preference_multiple and participation, existing_instruments converting in each path's first priced round, "
+        "a note with months_outstanding as of today and its compounding) followed through up to four paths, each "
+        "{name, rounds, unconverted_instruments}. Each round gives pre_money or post_money (V = post_money - "
+        "investment), investment, pool_percent with pool_definition (new_pool_share: the new pool's share after the "
+        "round; unissued_pool_target: the whole unissued pool after it; never assumed), pool_timing (left out: read "
+        "as pre_money, and said so), preference ({standard: true} only when the founder says standard, else "
+        "preference_multiple and participation), its own instruments (each note with compounding), "
+        "months_after_today and pool_granted_before_round. unconverted_instruments are {kind, amount, valuation_cap, "
+        "discount_percent}, raised after the path's last priced round and never converted. Every path is sold at "
+        "each of exit_values through the liquidation-preference waterfall (pool_at_exit as_common or left_out): the "
+        "cash each path raises, the founders' ownership after every round and every group's take-home, each with "
+        "its difference from path 1. A path whose final ownership hangs on a SAFE or note no priced round converts "
+        'reads "not computed: set at the next priced round". No exit is weighted by a chance, and flags never pick '
+        "a path. Never assume a term.",
+    ),
 }
 
 _INSTRUCTIONS = (
@@ -365,7 +385,8 @@ _INSTRUCTIONS = (
     "rata, the term sheets their funnel is expected to give on their own rates, the targets needed, and when to "
     "start raising), equity_cap_table_check (a founder's cap table checked against itself: totals, each class's and "
     "holder's exact percent, authorised shares, SAFEs and notes outstanding, departed holders, never a ruling on "
-    "legal validity). Pass the "
+    "legal validity), equity_dilution_paths (up to four funding paths side by side: the founders' ownership after "
+    "each round and take-home at each exit, never a pick). Pass the "
     "scenario's fields in `inputs`; give money and percents as JSON strings to keep every digit. Quote the result's "
     "numbers and its labelled assumptions; never round them further without saying so. A value whose unit is "
     "fraction is a share of the whole: show it as a percent by moving the decimal point of its rounded value two "
@@ -537,7 +558,7 @@ def build_server(output_dir: Path | None = None) -> FastMCP:
                 f"existing file, a link or an answer too large for a workbook is refused. `inputs` is any "
                 f'scenario\'s input with its `scenario` tag set ("investor", "employee", "pool", "round", "dilution", '
                 f'"vesting", "waterfall", "deal_check", "runway_plan", "metrics_check", "market_sizing", '
-                f'"instrument_compare", "pool_plan", "raise_pipeline" or "cap_table_check"). Returns '
+                f'"instrument_compare", "pool_plan", "raise_pipeline", "cap_table_check" or "dilution_paths"). Returns '
                 f"the path written. {_DIGITS_ADVICE}"
             ),
             annotations=ToolAnnotations(

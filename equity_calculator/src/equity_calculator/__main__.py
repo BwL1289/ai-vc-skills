@@ -3,8 +3,9 @@
 a fundraising ask checked before a VC reads it, how long a raise lasts on a founder's plan, a founder's traction
 metrics checked against their parts, a founder's market size built bottom-up, a priced round now set beside a
 convertible note now, the option pool a hiring plan needs set beside the pool a term sheet asks for, a raise's
-pipeline: the allocation left, the term sheets a founder's funnel is expected to give and when to start raising, or a
-founder's cap table checked against itself.
+pipeline: the allocation left, the term sheets a founder's funnel is expected to give and when to start raising, a
+founder's cap table checked against itself, or up to four funding paths side by side: the founders' ownership after
+each round and take-home at each exit.
 
     equity_calculator investor (--equity-percent N | --pre-money V --investment I)
         (--outcome-multiplier M | --growth-percent G) [--holder-percent H]
@@ -71,6 +72,12 @@ founder's cap table checked against itself.
         [--stated-fully-diluted-shares S] [--stated-percent-basis fully_diluted|outstanding]
         [--option-plan-reserve R] [--safe "TERMS" | --note "TERMS"]... [--preview "TERMS"]
         [--planned-round "TERMS"]... [--tolerance-points P]
+    equity_calculator dilution_paths --founder-shares F --team-shares T --unissued-pool-shares U
+        [--existing-series "TERMS"]... [--existing-safe "TERMS" | --existing-note "TERMS"]...
+        (--path "NAME")... [--path-round "path=P TERMS"]...
+        [--path-safe "AMOUNT path=P (round=R TERMS | unconverted [LISTED TERMS])"]...
+        [--path-note "PRINCIPAL path=P (round=R TERMS | unconverted [LISTED TERMS])"]...
+        (--exit E)... [--pool-at-exit as_common|left_out]
 
 Every scenario also takes ``--json`` (print the whole result model, exact fractions included, instead of the
 report) and ``--xlsx PATH`` (also write the formatted workbook to PATH; the report then names it). The report is
@@ -85,11 +92,13 @@ file in the system's temporary folder (``TMPDIR`` if set), so that folder must b
 ``equity_calculator.cli_numbers``; each scenario's flags are ``equity_calculator.cli_arguments``; a ``--safe``,
 ``--note``, ``--round``, ``--class``, ``--use-of-funds``, ``--phase``, ``--raise``, ``--raise-use-of-funds``,
 ``--segment``, ``--top-down``, ``--sensitivity``, ``--priced-preference``, ``--next-round``, ``--hire``,
-``--commitment``, ``--stage``, ``--share-class``, ``--holder``, ``--preview`` or ``--planned-round`` is one argument of
-terms (``equity_calculator.cli_instruments``); a runway plan's flags become its cases and raises in
-``equity_calculator.cli_runway_plan``, and a raise pipeline's cash and burn flags its runway in
-``equity_calculator.cli_raise_pipeline``. A refusal names the flag,
-or a repeated flag's item as ``--note #2`` (the second instrument in the order given) and its term.
+``--commitment``, ``--stage``, ``--share-class``, ``--holder``, ``--preview``, ``--planned-round``, ``--path``,
+``--path-round``, ``--path-safe`` or ``--path-note`` is one argument of terms (``equity_calculator.cli_instruments``;
+a path's in ``equity_calculator.cli_dilution_paths``); a runway plan's flags become its cases and raises in
+``equity_calculator.cli_runway_plan``, a raise pipeline's cash and burn flags its runway in
+``equity_calculator.cli_raise_pipeline``, and a dilution path's flags its nested paths in
+``equity_calculator.cli_dilution_paths``. A refusal names the flag, or a repeated flag's item as ``--note #2`` (the
+second instrument in the order given) and its term.
 """
 
 from __future__ import annotations
@@ -119,6 +128,7 @@ from equity_calculator.cli_arguments import (
     vesting_arguments,
     waterfall_arguments,
 )
+from equity_calculator.cli_dilution_paths import dilution_paths_arguments, dilution_paths_fields
 from equity_calculator.cli_numbers import parse_workbook_path
 from equity_calculator.cli_raise_pipeline import raise_pipeline_fields
 from equity_calculator.cli_runway_plan import Places, runway_plan_fields
@@ -129,6 +139,7 @@ from equity_calculator.schemas.equity import (
     CapTableCheckInput,
     DealCheckInput,
     DilutionInput,
+    DilutionPathsInput,
     EmployeeInput,
     InstrumentCompareInput,
     InvestorInput,
@@ -166,11 +177,13 @@ _INPUT_MODELS: dict[str, type[ScenarioInput]] = {
     "pool_plan": PoolPlanInput,
     "raise_pipeline": RaisePipelineInput,
     "cap_table_check": CapTableCheckInput,
+    "dilution_paths": DilutionPathsInput,
 }
 # A scenario whose flags do not map one to one onto its model's fields: the fields they make, and where each came from.
 _SHAPES: dict[str, Callable[[dict[str, Any]], tuple[dict[str, object], Places]]] = {
     "runway_plan": runway_plan_fields,
     "raise_pipeline": raise_pipeline_fields,
+    "dilution_paths": dilution_paths_fields,
 }
 _OUTPUT_FLAGS = ("json", "xlsx")
 _FIRST = 0
@@ -247,6 +260,12 @@ def _build_parser() -> argparse.ArgumentParser:
             "Check your cap table before a VC does: totals, each class's and holder's exact percent, authorised "
             "shares, SAFEs and notes outstanding, departed holders; never a ruling on legal validity",
             cap_table_check_arguments,
+        ),
+        (
+            "dilution_paths",
+            "Funding paths side by side: your ownership after each round and your take-home at each exit, for up to "
+            "four paths; never a recommendation",
+            dilution_paths_arguments,
         ),
     )
     for name, summary, add_arguments in scenarios_help:

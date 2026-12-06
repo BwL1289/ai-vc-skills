@@ -26,6 +26,8 @@ rules on whether a share, a grant or a transfer is legally valid.
   (preview), which sizes it from the founder's own hiring plan (`equity_pool_plan`).
 - Hand off a term sheet to the vc-term-sheet-review skill (preview), and the diligence questions an investor is likely
   to ask about the company to the vc-diligence-questions skill.
+- Hand off alternative funding paths compared side by side to each exit, from the tied-out table, to the
+  vc-dilution-scenarios skill (preview).
 
 ## Steps
 

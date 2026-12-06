@@ -28,6 +28,8 @@ them. The aim is a deck whose numbers hold up, so the meeting is about the compa
   size to the vc-market-sizing skill, and a term sheet to the vc-term-sheet-review skill (preview).
 - Hand off a term sheet's pool ask, set beside the pool the founder's hiring plan needs, to the vc-option-pool-plan
   skill (preview).
+- Hand off two to four funding paths that differ in their rounds, amounts, timing or SAFEs, followed to each exit, to
+  the vc-dilution-scenarios skill (preview); one priced round now weighed against one note now stays here (step 7).
 
 ## Steps
 
