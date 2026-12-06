@@ -15,19 +15,20 @@ own figures raise.
 Nathan Blecharczyk, one of the company's co-founders, showed the original deck in a public talk at MIT Startup
 Bootcamp in September 2011. An attendee photographed the slides and posted the photos on 24 September 2011
 ([archived copy of the post][attendee]), and Business Insider published them on 27 September 2011 ([archived copy of
-the article][bi-2011]; [the article today][bi-now]). The slide words below were read from the same photos at a higher
-resolution, as Business Insider published them again on 28 March 2015 ([syndicated copy][bi-2015]), and the figures
-on slides 4, 5 and 7 were checked against the 2011 copy.
+the article][bi-2011]). The slide words below were read from the same photos at a higher resolution, as Business
+Insider published them again on 28 March 2015 ([syndicated copy][bi-2015]), and the figures on slides 4, 5 and 7 were
+checked against the 2011 copy.
 
-The slides carry no date. Outlets call it the company's 2008 deck; the only date on a slide is slide 7's "2008–2011".
-The published photos stop at slide 10, so whatever came after it is not read here. A longer version, with different
-figures on its slide 4, is also online; this exercise reads only the photographed copy.
+The slides do not say when the deck was made. Outlets call it the company's 2008 deck; the only years on a slide are
+slide 7's "2008–2011".
+The published photos stop at slide 10, so whatever came after it is not read here: this exercise reads those photos
+and no other version of the deck.
 
 ## What the slides say
 
-Every slide word this exercise quotes, with where it was read. **Both**: read in the 2015 copy and checked against the
-2011 one. **2015**: read in the 2015 copy only. Slides 1 to 3, 6, 9 and 10 state no figure, and the footnotes on
-slides 5 and 7 are too small to read in the published photos.
+Every slide word this exercise quotes, with where it was read. **Both**: read in the 2015 copy, its figures checked
+against the 2011 one. **2015**: read in the 2015 copy only. Slides 1 to 3, 6, 9 and 10 state no figure, and the
+footnotes on slides 5 and 7 are too small to read in the published photos.
 
 | Slide | Title on the slide       | The slide's words                                                                   | Read in |
 | ----- | ------------------------ | ----------------------------------------------------------------------------------- | ------- |
@@ -184,7 +185,9 @@ above and renders it, cutting each row after its figure.
 `equity_calculator/tests/test_airbnb_2008.py` keeps this file honest: each command above is the one its script runs,
 every row shown is in what the command prints today, every exact figure quoted is printed by one of the scripts, every
 slide word quoted here, in the scripts or in the recording is one the table above lists, and each row of the table
-says where it was read.
+says where it was read. Every amount, percent, large count and number of nights or months written here, in the
+scripts' comments or in the recording, quoted or not, is one in the table's words or one the scripts print, and every
+input a script passes is a figure in the table's words, except the 12 months a price covers.
 
 ## Now read your own deck this way
 
@@ -192,7 +195,6 @@ Every question above came from the slides' own words and figures. Before a partn
 way: run `vc-deck-review` on the whole deck and `vc-claims-check` on each claim, and let the calculator check every
 figure that can be worked from its parts.
 
-[attendee]: https://web.archive.org/web/20120101192428/http://tiffanyk.com/post/10611384492/honored-nathanblec-shared-original-airbnb
+[attendee]: https://web.archive.org/web/20120101011530/http://tiffanyk.com/post/10611384492/honored-nathanblec-shared-original-airbnb
 [bi-2011]: https://web.archive.org/web/20120101192428/http://www.businessinsider.com/airbnb-a-13-billion-dollar-startups-first-ever-pitch-deck-2011-9?op=1
-[bi-now]: https://www.businessinsider.com/airbnb-a-13-billion-dollar-startups-first-ever-pitch-deck-2011-9
 [bi-2015]: https://sg.finance.yahoo.com/news/20-billion-startup-looks-just-134559566.html
