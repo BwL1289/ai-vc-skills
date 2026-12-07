@@ -6,14 +6,46 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.6.2 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the skill changes listed under Changed: `vc-acquisition-loi-review`'s flags, assumptions and open asks after
+  its first live run, and `vc-founder-split`'s quote of what a cliff means.
+- A live run of the `vc-acquisition-loi-review` eval Company XD (Claude Code 2.1.337, 2026-12-07, plugin 0.6.0, $0.78),
+  recorded whole in its eval: Pass, with shortfalls against the expected answer noted. The session loaded the skill
+  with its first tool call and made the one expected call, every figure in the answer is the tool's or the founder's,
+  it marked the exclusivity binding because the LOI says so, put the escrow convention to the lawyer, estimated nothing
+  about the earn-out and did not say whether to sign. Short of the expected answer: no flags section and neither flag's
+  code named, no assumption's source quoted, three asks its one call did not need, and an escrow said to be held back
+  "usually" against the buyer's claims. The skill changes are listed under Changed.
+- Round 2 of the model-alone versus model-with-the-calculator eval, `evals/model-vs-calculator/round-2/`, run once
+  on 2026-12-07 for $6.85. It tied on everything it grades: in both arms all 22 figures fit a listed reading and every
+  answer named the reading each figure rests on, all 11 conventions were named and all 4 input problems pointed out.
+  Each arm took a reading other than the expected one on two conventions and said so; the pack cost about seven times
+  as much ($5.69 against $0.79). The script's first grading counted 12 silent assumptions (4 for the model alone, 8
+  with the pack); opened by eye, each answer stated its reading in wording the patterns missed, so the patterns and
+  their tests changed and every answer was graded again, as the README lists. The eval: five questions on made-up
+  companies written the way founders write, with the conventions left unsaid (a
+  SAFE's cap with no pre-money or post-money label, a note's interest with no word on compounding, a 10% option pool
+  without saying which options it counts, a valuation with no label, a burn with no basis), a pasted cap table whose
+  total is a typo, raise slides whose figures disagree, and a SAFE, a note, a pool top-up and a 1x participating
+  preference at a low sale. Other reasonable readings of each convention are worked out by the calculator, 41 readings
+  in all. `grade.py` reuses round 1's grader and grades each of the 22 figures right, right under its stated convention,
+  a silent assumption, wrong or missing, by whether the conventions the answer names pin its number down, records which
+  input problems each answer points out, and lists every convention, input problem and doubtful figure to open by eye.
+  A new test checks every reading against the calculator, that no prompt names a convention it leaves unsaid, that the
+  calculator's own fixed wording names no reading but the one used, the grading rule, and that every file holding a
+  distinctive figure of any reading is one a run with the pack is flagged for reading. Round 1's README links to it.
+  A review then narrowed two patterns, each with tests in other words: a cap measured on the shares before the round
+  together with the conversions, the post-money cap's base, no longer names pre-money caps, and words that leave the
+  bank out, joined to the raise by "and", no longer name the bank plus the raise. Graded again, no verdict changed.
 - Plugin version 0.6.1 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-founder-split` sources below and the skill changes listed under Changed: the acquisition hand-offs
   in `vc-term-sheet-compare`, `vc-term-sheet-negotiation` and `vc-claims-check`, and the `equity-calculator` skill's
   routing paragraph.
 - A second live run of the `vc-dilution-scenarios` eval Company DR (Claude Code 2.1.337, 2026-12-06, plugin 0.5.0 with
-  the skill as changed after the first run), recorded below the first: Partial. Both flags are named in their words, no
-  cause is given for the gap between the paths and no command is run on the saved result, the three faults the skill was
-  changed for; one cell of its table gives the SAFE path today's ownership where the calculator gives no figure.
+  the skill as changed after the first run), recorded below the first: Partial. None of the three faults the skill was
+  changed for came back: it names both flags in their words, gives no cause for the gap between the paths and runs no
+  command on the saved result. One cell of its table gives the SAFE path today's ownership where the calculator gives no
+  figure.
 - `vc-founder-split` cites sources for what vesting, a cliff, credit for time served and a single or double trigger mean
   (Cooley GO, Clerky), and behind its 83(b) and IP assignment questions (26 CFR 1.83-2, IRS Form 15620, Cooley GO's
   glossary), each read on 2026-12-07 and quoted word for word. It still states no 83(b) filing period (it points to the
@@ -513,6 +545,19 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- `vc-founder-split` quotes Cooley GO for what a cliff means without the length of the article's example, in two pieces
+  of the sentence read, and its tests catch a cliff's length in a year ("one-year", "for a year") anywhere in the skill.
+  The example sentence the filing-period test reads its spellings in no longer speaks of the election.
+- `vc-acquisition-loi-review`, after the Company XD run listed under Added: the flags come in a section of their own,
+  each code named in the table's words even when the escrow convention's section already gives its figures; the
+  assumptions in a section of their own, each with the source the result gives it and every `unverified` one said; the
+  open asks hold only an input the founder has not given, a term the founder leaves out is listed as "not stated", and
+  nothing else is asked once every call has run; and the skill never says what a term usually does or secures. Tests
+  pin each.
+- The README and the site add round 2 of the model-alone versus model-with-the-calculator eval beside round 1. Both
+  rounds tie: the model alone got as many figures right as the model with the pack, and the pack cost more (about six
+  times as much in round 1, about seven in round 2). What the pack adds is work that is shown and can be run again, and
+  the reviews, not more accurate figures.
 - The playground's funding-paths and term-sheets tabs start an added note's compounding and an added existing series'
   participation at "not given", since the calculator never assumes either there: left untouched, each is refused with
   the command's own words, as the command refuses it left out. An existing series' preference multiple no longer says

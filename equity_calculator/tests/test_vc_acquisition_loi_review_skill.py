@@ -102,7 +102,14 @@ _NO_CALL = "## Expected tool call\n\nNone: no `equity_acquisition_proceeds` call
 _ONE_CALL = "## Expected tool call\n\n`equity_acquisition_proceeds`, once:"
 _CALL_EVALS = [path for path in _EVALS if _ONE_CALL in path.read_text(encoding="utf-8")]
 _NO_CALL_EVALS = [path for path in _EVALS if _NO_CALL in path.read_text(encoding="utf-8")]
-_EVAL_OPENING = ("The company is made up", "A run passes when", "this eval has not been run in a live session.")
+_EVAL_OPENING = ("The company is made up", "A run passes when")
+# An eval with no recorded run says it has not been run; one with a recorded run says so and holds the run's answer
+# after the expected answer, opening with its verdict.
+_UNRECORDED = "this eval has not been run in a live session."
+_RECORDED = "## Recorded answer"
+_RECORDED_OPENING = '"Recorded answer" is an excerpt of a recorded run'
+_RECORDED_EVALS = ("xd",)
+_VERDICT_LINE = re.compile(r"\*\*(?:Pass|Partial|Fail)\b[^*]*\*\*")
 
 
 def _section(heading: str, text: str = _TEXT) -> str:
@@ -306,7 +313,10 @@ def test_the_steps_mark_binding_parts_and_never_call_a_term_usual() -> None:
 
     assert "**binding (the LOI says so)**" in steps
     assert 'a term the LOI does not state is listed as "not stated", never filled in' in steps
-    assert "Never call a term usual, standard or market, and never say what an acquirer typically does" in steps
+    assert (
+        "Never call a term usual, standard or market, never say what a term usually does or secures, and never say"
+        " what an acquirer typically does" in steps
+    )
     assert "never read a figure between two runs or scale one by hand" in steps
 
 
@@ -342,7 +352,14 @@ def test_there_are_five_evals_one_per_made_up_company() -> None:
         for words in _EVAL_OPENING:
             assert words in opening, (path.name, words)
         assert "## Prompt" in text and "## Expected answer" in text
-        assert "\n## Recorded answer\n" not in text
+        recorded = f"\n{_RECORDED}\n" in text
+        assert recorded is (companies[number - 1] in _RECORDED_EVALS), path.name
+        assert (_UNRECORDED in opening) is not recorded and (_RECORDED_OPENING in opening) is recorded, path.name
+        if recorded:
+            section = _section(_RECORDED, text)
+            assert text.index(f"\n{_RECORDED}\n") > text.index("\n## Expected answer\n"), path.name
+            assert _VERDICT_LINE.match(section.strip("\n").split("\n\n")[1]), path.name
+            assert "Since this run" in _unwrapped(section), path.name
 
 
 def test_two_evals_call_the_tool_and_three_ask_decline_or_refuse_with_no_call() -> None:
@@ -410,3 +427,32 @@ def test_the_safe_eval_makes_no_call_and_names_the_refusal() -> None:
 
     assert "`safes_or_notes_outstanding`" in text
     assert "It works out no SAFE payout, conversion or founders' figure by hand" in _unwrapped(text)
+
+
+def test_the_company_xd_run_is_recorded_as_a_pass_and_the_skill_asks_for_what_it_left_out() -> None:
+    """The first live run passed, but gave no flags section, quoted no assumption's source, asked for more once its
+    call had run and said what an escrow usually secures."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-xd-"))
+    recorded = _unwrapped(_section(_RECORDED, path.read_text(encoding="utf-8"))).strip()
+    steps = _unwrapped(_section("## Steps"))
+    answering = _unwrapped(_section("## Answering"))
+
+    assert recorded.startswith("Recorded with Claude Code 2.1.337 on 2026-12-07, with plugin 0.6.0")
+    assert "**Pass, with shortfalls against the expected answer.**" in recorded
+    assert "its input the same as the expected call's" in recorded
+    assert "I have not estimated whether any of it will be earned." in recorded
+    assert "It does not say whether to sign or whether the price is fair." in recorded
+    # The four shortfalls the skill now covers.
+    assert "it has no flags section and names neither flag's code" in recorded
+    assert "**Flags,** a section of their own: one line per code in `flags`, the code named" in answering
+    assert "Leave none out, and never fold one into another line in its place" in answering
+    assert "quotes no source for any" in recorded
+    assert "**Assumptions** the answer leans on, a section of their own" in answering
+    assert "with the source the result gives it, never the key and setting alone" in answering
+    assert "every one the result marks so" in answering
+    assert 'three asks under "Needs from you"' in recorded
+    assert "**Open asks:** every bracketed gap still open: an input above that the founder has not given" in answering
+    assert 'is listed under the terms as "not stated" (step 1), not asked for' in answering
+    assert "nothing else is asked once every call has run" in answering
+    assert '"usually against the buyer\'s claims"' in recorded
+    assert "never say what a term usually does or secures" in steps

@@ -254,8 +254,9 @@ The two arms tie: each got 28 of the 28 figures right.
 - **What is not tested.** The prompts state every convention (how a post-money SAFE converts, what the pre-money
   covers, simple interest, which preference is paid first, how runway is counted), so this measures arithmetic, not
   knowing the conventions. A founder's real question rarely states them; the pack's skills are written to ask for what
-  is missing instead of assuming it, and this eval does not test that. Nor does it test harder questions, such as
-  longer cap tables or more instruments and rounds in one question.
+  is missing instead of assuming it, and this eval does not test that. [Round 2](round-2/README.md) asks questions that
+  leave the conventions unsaid. Nor does this eval test harder questions, such as longer cap tables or more instruments
+  and rounds in one question.
 - The model alone has no tools at all, not even a code interpreter. A model that writes and runs code may get the
   arithmetic exact too; this eval does not test that.
 - Only question 5's run with the pack loaded a skill (`vc-deal-math`); the other four called the calculator's tools

@@ -330,7 +330,10 @@ ones, read strictly, each a Partial, as their files say), and the `vc-dilution-s
 strictly, a Fail, as its file says): it named neither of its two flags and left one flag's meaning out, and it put the
 gap between the two paths down mainly to the seed's pool, which the calculator does not bear out. The skill was changed
 and the same eval run again that day on plugin 0.5.0: those faults did not come back, and the run passed in part once
-more, as one cell of its table gives a figure where the calculator gives none. Both runs are recorded in its file. An
+more, as one cell of its table gives a figure where the calculator gives none. Both runs are recorded in its file. On
+2026-12-07, on plugin 0.6.0, the first eval of `vc-acquisition-loi-review` (Company XD) was run live and recorded: it
+passed, with shortfalls against its expected answer noted: it gave no flags section, quoted no assumption's source,
+asked for three things its one call did not need and said what an escrow usually secures; the skill now covers each. An
 eval file whose first paragraph says a live run is recorded holds an excerpt of it with its verdict; every other eval
 states the expected behaviour only.
 
@@ -458,7 +461,9 @@ Once the plugin is installed, ask in plain words.
    deck's wrong ones. With the pack every graded figure matched a calculator result, though four of the five answers
    also showed some working of their own while saying their figures came from the calculator. The calculator gives the
    same exact answer for the same inputs; the eval does not grade that, and the answers did not give the calculator's
-   command or its report.
+   command or its report. A [second round](evals/model-vs-calculator/round-2/README.md) left the conventions unsaid,
+   the way founders write, and tied again: both arms got all 22 figures right and said which reading each rests on,
+   and both pointed out all 4 problems in the inputs, the pack at about seven times the cost.
 3. **A review attacks, then refutes.** In every review (each skill but `equity-calculator`, the six that check or work
    figures on the calculator, `vc-deal-math`, `vc-cap-table-check`, `vc-dilution-scenarios`, `vc-term-sheet-compare`,
    `vc-founder-split` and `vc-acquisition-loi-review`, and the four that plan or draft: `vc-raise-plan`,

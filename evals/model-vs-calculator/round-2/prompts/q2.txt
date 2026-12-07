@@ -1,0 +1,18 @@
+We're pricing our Series A and I need to know what our SAFE and our convertible note turn into.
+
+The round is $4M of new money at a $16M pre-money, and the pre-money includes the SAFE and the note converting. No change to the option pool.
+
+Before the round we have 8,000,000 shares fully diluted: 7,500,000 issued to the founders and the team, and 500,000 unallocated options.
+
+- A $400K SAFE with a 20% discount and no cap.
+- A $750K convertible note with 8% interest, a 20% discount and a $15M cap. The note will be exactly two years old at the closing, and its interest converts along with the principal.
+
+How much of the note converts, what's the round's price per share, what does the note convert at, and what will the note holder and our existing shareholders (the 7,500,000 issued shares) own right after the round, fully diluted?
+
+I can't answer questions before I need this, so give me your numbers in one go. Shares need not be whole numbers; keep every working value unrounded and round only the figures you report. Give money to the cent, prices per share to 6 decimal places and percents to 4 decimal places, and end your answer with exactly these lines, filled in:
+
+Note amount converting: $
+Round price per share: $
+Note conversion price: $
+Note ownership after the round: %
+Existing holders ownership after the round: %
