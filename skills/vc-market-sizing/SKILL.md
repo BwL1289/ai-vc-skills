@@ -373,8 +373,9 @@ Signals, not rules. A row marked unverified has no public source this skill's au
 
 ## Flags
 
-The result's `flags` holds codes only; over MCP no sentence comes with them (the command line prints one beside each),
-so this table is what each means. A flag is a question to prepare for and never changes a verdict.
+The result's `flags` holds codes; over MCP a What each flag means text gives each one raised the words the command
+line prints beside it, and this table is what each means for the founder. A flag is a question to prepare for and never
+changes a verdict.
 
 | Flag                         | What it means for the founder                                                                  | Tier             |
 | ---------------------------- | ---------------------------------------------------------------------------------------------- | ---------------- |

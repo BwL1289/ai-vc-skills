@@ -294,8 +294,8 @@ def test_every_refusal_has_what_to_do_and_the_calculators_limits_give_no_figure(
 
 
 def test_the_flag_table_points_only_at_fields_the_tools_result_has() -> None:
-    """The MCP result carries flag codes only, so a cell that sends the founder to the text report's lines points at
-    nothing; every field a cell names is one of the result's own."""
+    """The MCP result's JSON carries flag codes only, so a cell that sends the founder to the text report's lines
+    points at nothing; every field a cell names is one of the result's own."""
     rows = [line for line in _section("## Flags").splitlines() if line.startswith("| `")]
     fields = {name for model in _RESULT_MODELS for name in model.model_fields}
     codes = set(get_args(AcquisitionFlag))

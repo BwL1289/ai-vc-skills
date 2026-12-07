@@ -525,7 +525,7 @@ def test_one_eval_turns_a_mismatch_under_one_reading_into_a_fix_to_label_the_val
 
 
 def test_every_flag_code_has_its_meaning_in_the_skill() -> None:
-    """The MCP tool returns flag codes only, so the skill carries each meaning itself (a live run made one up)."""
+    """The JSON gives flag codes only, so the skill carries each meaning itself (a live run made one up)."""
     table = _section("## Calculator flags")
     deal, runway = table.split("\n| `equity_runway_plan` flag", 1)
     prose = _unwrapped(table.split("\n|", 1)[0])

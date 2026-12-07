@@ -463,9 +463,9 @@ Lead with the biggest fixes, then the memo, then the full fix list.
 
 ## Flags
 
-A tool's `flags` holds codes only; over MCP no sentence comes with them. What each code means for the founder (a
-question a partner is likely to ask, never an error, and never a change to a verdict) is the flag table in
-[`references/flags.md`](references/flags.md); read it when a tool returns a flag.
+A tool's `flags` holds codes; over MCP a What each flag means text gives each raised one the report's words. What each
+code means for the founder (a question a partner is likely to ask, never an error, and never a change to a verdict) is
+the flag table in [`references/flags.md`](references/flags.md); read it when a tool returns a flag.
 
 ## Sources
 

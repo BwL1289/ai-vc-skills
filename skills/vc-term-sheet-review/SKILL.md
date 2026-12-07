@@ -391,8 +391,9 @@ Lead with the reminder, then the terms, then the money, then what a later reader
 
 ## Flags
 
-`equity_deal_check`'s `flags` holds codes only; over MCP no sentence comes with them (the command line prints one
-beside each). This is what each means for the founder: a question a later reader is likely to ask, never an error.
+`equity_deal_check`'s `flags` holds codes; over MCP a What each flag means text gives each one raised the words the
+command line prints beside it. This is what each means for the founder: a question a later reader is likely to ask,
+never an error.
 
 | Flag                                  | What it means for the founder                                                                                   |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------- |

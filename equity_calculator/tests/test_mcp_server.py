@@ -313,9 +313,7 @@ _LIVE_RUN_DEAL: dict[str, object] = {
     "pool_timing": "pre_money",
     "holder_shares": 8_000_000,
 }
-_LIVE_RUN_POOL: dict[str, object] = {
-    key: value for key, value in _LIVE_RUN_DEAL.items() if key != "holder_shares"
-}
+_LIVE_RUN_POOL: dict[str, object] = {key: value for key, value in _LIVE_RUN_DEAL.items() if key != "holder_shares"}
 
 
 def _raising(scenario: str, code: str) -> Any:
@@ -392,7 +390,7 @@ def test_the_samples_raise_a_flag_in_every_scenario_that_has_flags_but_the_found
     quiet = [
         scenario
         for scenario in _FLAGGED
-        if not getattr(compute(_INPUT_MODELS[scenario].model_validate(_SAMPLES[scenario])), "flags")
+        if not compute(_INPUT_MODELS[scenario].model_validate(_SAMPLES[scenario])).flags
     ]
 
     assert quiet == ["founder_split"]

@@ -1,7 +1,8 @@
 # Flag meanings
 
 The vc-investor-memo skill reads this file when a tool returns a flag; its own "Flags" section links here. A tool's
-`flags` holds codes only; over MCP no sentence comes with them. This is what each means for the founder: a question a
+`flags` holds codes; over MCP a What each flag means text gives each one raised the words the command line prints
+beside it. This is what each means for the founder: a question a
 partner is likely to ask, never an error, and never a change to a verdict. The skill's test checks that every code
 the deal check and the runway plan return has a row here.
 

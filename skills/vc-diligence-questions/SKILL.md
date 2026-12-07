@@ -390,7 +390,8 @@ it never says whether something is legally sufficient.
 
 ## Flags
 
-A tool's `flags` holds codes only; over MCP no sentence comes with them (the command line prints one beside each).
+A tool's `flags` holds codes; over MCP a What each flag means text gives each one raised the words the command line
+prints beside it.
 These tables are what each code means for the founder. A flag is a question to prepare for, never an error, and
 never changes a verdict. `equity_round` returns no flags.
 

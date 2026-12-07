@@ -330,7 +330,7 @@ def test_the_answer_names_every_break_even_outcome_and_how_the_lenses_ran() -> N
         _section("## Steps")
     )
     flags = _unwrapped(_section("## Flags"))
-    assert "over MCP no sentence comes with them" in flags
+    assert "over MCP a What each flag means text gives each one raised the words the command line prints" in flags
     assert "Then the one line on each other row's kind and swing (step 7)" in answering
     assert "no reason for a top-down gap is offered except as a question" in _unwrapped(_section("## Steps"))
     assert "`[the number of <buyers> you plan to win]`" in flags and "`[the year you expect to win them]`" in flags

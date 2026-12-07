@@ -219,8 +219,8 @@ The paths hold exactly the founder's rounds: no round, valuation, pool or exit i
 ## Flags
 
 The result's `flags` holds codes only; this table is what each one means for the founder. The text report prints the
-same meaning beside each flag, in the column of every path it holds for; the MCP result lists the codes on each path
-and their union. None picks a path.
+tool's words beside each flag, in the column of every path it holds for; the MCP result lists the codes on each path and
+their union, and gives the same words in its What each flag means text. None picks a path.
 
 | Flag                                  | What it means for the founder                                                                                                                                                                                                                                                                                                                   | What to prepare                                                                                 |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |

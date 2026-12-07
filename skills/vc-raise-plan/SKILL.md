@@ -200,7 +200,8 @@ offer.
 ## Flags
 
 The result's `flags` holds codes only; this table is what each one means for the founder. The text report prints the
-same meaning beside each flag; the MCP result does not. None says which investor to pick.
+tool's words beside each flag, and the MCP result gives the same words in its What each flag means text. None says which
+investor to pick.
 
 | Flag                           | What it means for the founder                                                                                 | What to prepare                                                                                |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |

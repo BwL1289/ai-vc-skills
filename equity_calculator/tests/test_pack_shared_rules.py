@@ -816,10 +816,14 @@ def test_both_skills_hand_a_priced_round_weighed_against_a_note_to_the_deal_math
     assert opening.startswith(f"**{choice} goes to the vc-deal-math skill: load it and answer from its step 7")
     # Step 7 and the fallback copy both ask for each flag by its code, relayed in step 7's words; the deal-math
     # Answering and the fallback copy both ask for each assumption by its key, marked unverified where the result says.
-    assert "The MCP result gives flag codes only; name each flag by its code and relay it in these words:" in step_7
     assert (
-        "the MCP result gives flag codes only, so name each flag by its code and relay it in vc-deal-math step 7's"
-        " words"
+        "Name each flag by its code with the words the MCP result's What each flag means text gives for it, quoted;"
+        " with no such text (the command's `--json` prints codes only), name each flag by its code and relay it in"
+        " these words:"
+    ) in step_7
+    assert (
+        "name each flag by its code with the words the tool's What each flag means text gives for it (step 5), and"
+        " with no such text relay it in vc-deal-math step 7's words"
     ) in calculator_text
     assumptions = "by its name (the result's `key`) with its source, marking it `unverified` where the result says so"
     assert f"6. **Assumptions:** quote each assumption the answer leans on {assumptions}" in answering
@@ -921,7 +925,7 @@ def _instrument_flag_meanings(name: str) -> str:
 
 
 def test_the_calculator_skill_carries_step_7_s_flag_meanings_word_for_word() -> None:
-    """The MCP result gives ``instrument_compare``'s flag codes only. The calculator skill installed on its own, with no
+    """The MCP result gave ``instrument_compare``'s flag codes only. The calculator skill installed on its own, with no
     vc-deal-math to read, had only the codes and said each meaning was not read; it now carries step 7's meanings,
     copied word for word, and this fails when one copy changes without the other."""
     step_7 = _instrument_flag_meanings("vc-deal-math")

@@ -406,7 +406,7 @@ def test_step_4_asks_which_way_the_founders_fully_diluted_total_counts_safes_and
 
 
 def test_every_flag_code_has_its_meaning_in_the_skill() -> None:
-    """The MCP tool returns flag codes only, so the skill carries each flag's meaning itself."""
+    """The JSON gives flag codes only, so the skill carries each flag's meaning itself."""
     table = _section("## Calculator flags")
     deal, runway = table.split("\n| `equity_runway_plan` flag", 1)
     prose = _unwrapped(table.split("\n|", 1)[0])

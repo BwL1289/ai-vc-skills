@@ -131,8 +131,12 @@ def test_a_priced_round_against_a_note_goes_to_the_deal_math_skill_and_its_answe
         " sale, where two exits cross) is not given"
     ) in text
     assert (
-        "Name each flag by its code with its meaning from the table of the skill built on that tool, loading that skill"
-        " to read it"
+        "Name each flag by its code and quote those words; never say a flag's meaning could not be read, and never give"
+        " one of your own."
+    ) in text
+    assert (
+        "What a flag means for the founder, and what to do about it, is in the table of the skill built on that tool,"
+        " loading that skill to read it"
     ) in text
     assert "vc-deal-math's step 7 for `instrument_compare`" in text
 
@@ -213,15 +217,18 @@ def test_funding_paths_and_term_sheets_hand_off_in_the_description_and_the_first
 def test_its_own_copy_of_step_7_s_rules_names_the_flag_codes_and_marks_the_unverified_assumptions() -> None:
     """The live run that answered from this skill named no flag by its code and marked no assumption ``unverified``.
     Installed alone, this skill could not read step 7's words and said each flag's meaning was not read, so it now
-    carries them itself (the pack test keeps that copy identical to step 7's): each flag is named by its code and
-    relayed in those words, and a code they do not hold is said to be unread, never given a meaning of the agent's own.
+    carries them itself (the pack test keeps that copy identical to step 7's). Each flag is named by its code with the
+    words the tool's What each flag means text gives (a live run of plugin 0.6.3, given the code alone, said it could
+    not read the meaning), in step 7's words with no such text, and never said to be unread or given a meaning of the
+    agent's own.
     """
     text = " ".join(line.strip() for line in _TEXT.splitlines())
     rules = (
-        "and never say which option to take. Then give the flags and the assumptions the answer leans on: the MCP"
-        " result gives flag codes only, so name each flag by its code and relay it in vc-deal-math step 7's words,"
-        ' which this skill carries under "What each `instrument_compare` flag means"; for a code not there, give the'
-        " code and say its meaning was not read, never a meaning of your own. Quote each assumption by its name (the"
+        "and never say which option to take. Then give the flags and the assumptions the answer leans on: name each"
+        " flag by its code with the words the tool's What each flag means text gives for it (step 5), and with no"
+        " such text relay it in vc-deal-math step 7's words, which this skill carries under \"What each"
+        ' `instrument_compare` flag means"; never say a meaning could not be read, and never give one of your own.'
+        " Quote each assumption by its name (the"
         " result's `key`) with its source, marking it `unverified` where the result says so. For `pool_plan`"
     )
 

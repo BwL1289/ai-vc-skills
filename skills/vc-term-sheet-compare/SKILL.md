@@ -171,8 +171,8 @@ run: say so and ask for the valuation or the percent the sheet states.
 ## Flags
 
 The result's `flags` holds codes only; this table is what each one means for the founder. The text report prints the
-same meaning beside each flag, naming the sheets it holds on; over MCP each sheet's `flags` says which. None ranks the
-sheets or says which to sign.
+tool's words beside each flag, naming the sheets it holds on, and the MCP result gives the same words in its What each
+flag means text; over MCP each sheet's `flags` also says which. None ranks the sheets or says which to sign.
 
 | Flag                                  | What it means for the founder                                                                                                                                            | What to ask or prepare                                                            |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |

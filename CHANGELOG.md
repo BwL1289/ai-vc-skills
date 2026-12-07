@@ -6,6 +6,23 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Each calculator MCP tool now gives every flag its result raises with that flag's meaning. A result that raises a
+  flag returns three texts: the JSON as before, then What each flag means, each code with the words the command line's
+  report prints beside it, then Check it yourself. A result with no flag still returns two. The words are read from the
+  report's own flag lines (`equity_calculator.layout.flag_meanings`), so there is no second table of meanings and the
+  tool and the report cannot word a flag differently. The server's instructions ask an answer to quote those words by
+  the flag's code and never to say a meaning could not be read. Tests give every code each of the twelve scenarios with
+  flags can raise, 165 in all, and check that the tool returns non-empty words for it equal to the printed report's
+  line; that each tool's flag words are what its Check it yourself command prints; and that the live run's two calls
+  below now give the pool flag's meaning, and two texts for the pool call.
+- A live run of plugin 0.6.3 (Claude Code 2.1.337, 2026-12-07, $1.05) on a general calculator question: a $3,000,000
+  seed at a $12,000,000 pre-money with a 10% pool made in the pre-money, asking what the founders own, the price per
+  share and the effective pre-money. It loaded the `equity-calculator` skill, called `equity_deal_check` and
+  `equity_pool`, and every figure was the calculator's and right (the founders 70%, $1.3125 a share, an effective
+  pre-money of $10,500,000). It is the first recorded answer to end with the **Check it yourself** part: both exact
+  commands at version 0.6.3 and a playground link for the deal check. It named the flag
+  `pool_in_pre_money_lowers_price` by its code only and said it could not read the flag's wording, which the change
+  above answers. Kept in no eval file: the question was written for this run, with no pass sentence before it.
 - Plugin version 0.6.4, the first release uploaded to PyPI. Five versions move to it together: the plugin's, the
   marketplace's, the `equity_calculator` package's (its `pyproject.toml` and its `__version__`), `server.json`'s and
   the one the plugin starts, so an installed copy starts the calculator's server from PyPI as
@@ -591,6 +608,13 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The skills say what an MCP result now gives for a flag. `equity-calculator` names each flag by its code with the
+  words the tool's What each flag means text gives, and with the command line points to the report without `--json`;
+  it no longer says a meaning was not read for a code its copy of `vc-deal-math` step 7 lacks, and reads that copy only
+  for a flag the result gave no words for. `vc-deal-math` step 7 quotes the tool's words and keeps its own for a result
+  with none (the command's `--json`). Every skill that said the MCP result gives flag codes only, or that no sentence
+  comes with them, now says it gives the report's words; each flag table still says what a flag means for the founder
+  and what to do, in the skill's own words.
 - The calculator's MCP server starts from PyPI, as `equity_calculator mcp`, and no install line names the `mcp` extra:
   - The plugin starts it at exactly the plugin's own version
     (`uvx --python 3.12 --from equity_calculator==<version> equity_calculator mcp`), and the `claude mcp add` line in the
