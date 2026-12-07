@@ -35,7 +35,8 @@ jobs:
   server_on_pypi:
     # The plugin downloads its server from PyPI at the version plugin.json names, so a merge that names a version PyPI
     # does not have breaks every new install. On a release's pull request this job fails until the publishing workflow
-    # has uploaded that version: then re-run it, and merge only once it passes (CONTRIBUTING.md, "Releasing"). It is not
+    # has uploaded that version: then re-run it, and merge only once it passes (CONTRIBUTING.md, "Releasing"). No branch
+    # rule requires it, so a release's pull request stays a draft, which GitHub refuses to merge, until then. It is not
     # one of the tests, because the publishing workflow runs those before the upload.
     name: The plugin's server is on PyPI
     runs-on: ubuntu-latest

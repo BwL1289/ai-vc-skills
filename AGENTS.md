@@ -43,7 +43,8 @@ skills call through its MCP server first, with its command as the fallback.
   `equity_calculator` package's (its `pyproject.toml` and its `__version__`), `server.json`'s, and the PyPI version the
   plugin starts its server from. That version goes to PyPI before the pull request that names it is merged; merged
   first, every new install's server fails to start.
-  Never merge while CI's check "The plugin's server is on PyPI" fails.
+  Never merge while CI's check "The plugin's server is on PyPI" fails, and open a release's pull request as a draft:
+  GitHub refuses to merge a draft, and no branch rule requires that check.
 - The plugin runs the published server, not the folder's: to test a calculator change through MCP, start the server from
   the folder (CONTRIBUTING.md, "Changing the calculator").
 - Use underscores in Python names and hyphens only in skill names and command-line flags (README, "Names").

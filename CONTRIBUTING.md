@@ -124,9 +124,9 @@ pytest
 claude plugin validate .
 ```
 
-CI runs the validator, the pre-commit hooks and pytest on every pull request. A second check, **The plugin's server is on
-PyPI**, fails while the version the plugin starts is not on PyPI: on a release's pull request it fails until the upload
-(below), and on any other it should pass.
+CI runs the validator, the pre-commit hooks and pytest on every pull request. A second check, **The plugin's server is
+on PyPI**, fails while the version the plugin starts is not on PyPI: on a release's pull request it fails until the
+upload (below), and on any other it should pass.
 
 ## Releasing
 
@@ -146,19 +146,29 @@ Every release moves five versions together, to the same number; a test fails whe
 downloads its server from PyPI at exactly the version it names, and the marketplace serves what is on `main`. Merged
 first, every new install would name a version PyPI does not have, and its server would not start. So, in this order:
 
-1. Open the release's pull request, with the five versions, higher than `main`'s, and the release's lines in
-   [CHANGELOG.md](CHANGELOG.md), and wait for CI. Every check must pass except **The plugin's server is on PyPI**, which fails until step 2 has uploaded
-   the version. Do not merge it yet, and merge nothing else until step 5: a conflict found after the upload is harder to
-   resolve.
+1. Open the release's pull request as a draft (`gh pr create --draft`), with the five versions, higher than `main`'s,
+   and the release's lines in [CHANGELOG.md](CHANGELOG.md), and wait for CI. Every check must pass except **The
+   plugin's server is on PyPI**, which fails until step 2 has uploaded the version. The draft is what stops an early
+   merge: GitHub refuses to merge a draft, from the web page and from `gh`, and CI runs on it all the same. Merge
+   nothing else until step 5: a conflict found after the upload is harder to resolve.
 2. Publish a GitHub release tagged `v<version>` on the pull request's last commit:
    `gh release create v<version> --target <commit> --title v<version> --notes "See CHANGELOG.md."`. The
    [publishing workflow](.github/workflows/publish-pypi.yml) checks that the tag is the package's version, runs the
    tests, builds the package, starts the server from the built wheel and uploads it. PyPI never takes the same version
    twice: a mistake found after the upload needs a new number.
-3. Start what the plugin will start, with its input closed so that it stops again:
-   `uvx --python 3.12 --from equity_calculator==<version> equity_calculator mcp </dev/null; echo $?` must print `0`.
+3. Start what the plugin will start, with its input closed so that it stops again. This must print `0`:
+
+   ```
+   uvx --refresh-package equity_calculator --python 3.12 \
+     --from equity_calculator==<version> equity_calculator mcp </dev/null; echo $?
+   ```
+
+   `--refresh-package` makes uv ask PyPI again: without it, uv can reuse the package list it saved before the upload
+   and report that the version does not exist.
+
 4. Re-run the failed check, **The plugin's server is on PyPI**, from the pull request's checks. It must pass now.
-5. Merge the pull request with a merge commit, so the tagged commit is part of `main`.
+5. Mark the pull request ready (`gh pr ready <number>`), then merge it with a merge commit, so the tagged commit is part
+   of `main`.
 6. Update the [MCP Registry](https://registry.modelcontextprotocol.io) entry, in a checkout of the tag:
    `mcp-publisher login github`, then `mcp-publisher publish`. It reads `server.json`, and the registry checks that the
    package's page on PyPI carries the `mcp-name` line from the top of
