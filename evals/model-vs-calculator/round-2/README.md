@@ -168,6 +168,10 @@ the figure's label and reads the number on it, as [round 1 says](../README.md#ho
    - What an answer says of another term is left out (a convention's `leave_out` patterns): that the note's cap is
      pre-money says nothing about the SAFE's, and leaving the unallocated pool out of the effective pre-money says
      nothing about the sale.
+   - Words that say otherwise take a match away when they run into it (an option's `unless` patterns): "the $250K in
+     the bank is left out and the runway is the raise alone" joins the bank and the raise with "and", and names the
+     raise alone, not the bank plus the raise. A later clause does not: "the bank plus the raise, not the raise alone"
+     still names the bank plus the raise.
 
    An answer may name more than one option of a convention, as one that gives another reading's figure beside its own
    does.
@@ -238,6 +242,12 @@ changed, each with tests written in other words (never the answers' own), and ev
 Every other verdict stood. Where an answer names more than one option of a convention (questions 1 and 2 in both arms,
 question 3 with the pack, question 4 in both arms, question 5 with the pack), it says which one it took, and each
 figure's verdict uses that one; the others are alternatives it works out or asks the founder to check.
+
+A review then found two patterns that read too much, and both were narrowed, each with tests in other words: a cap
+measured on the shares before the round together with the conversions, the post-money cap's base ("before the round
+and the conversions", "the conversions included"), no longer names pre-money caps; and words that leave the bank out,
+joined to the raise by "and", no longer name the bank plus the raise. Every answer was graded again, and no verdict and
+no named convention changed.
 
 ## How it is run
 

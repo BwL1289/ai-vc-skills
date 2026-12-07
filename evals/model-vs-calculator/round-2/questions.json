@@ -86,7 +86,7 @@
                 "\\$(?:8|12)(?:,000,000|(?:\\.0)? ?m|(?:\\.0)? million)\\b(?: valuation)?(?: caps?)?[,:]? (?:\\(|as |is |are |both |a )*pre[- ]?money\\b(?! (?:valuation\\b(?! cap)|of\\b|ownership|shares?\\b|total|\\$))",
                 "\\b(?:safes?(?: \\d)? \\(|safe's |safes' |caps? \\(?)pre[- ]?money\\b(?! (?:valuation\\b(?! cap)|of\\b|ownership|shares?\\b|total|\\$))",
                 "\\b(?:used?|using|assum(?:e|ed|ing)|took|taking|went with|chose|picked) pre[- ]?money (?:for|on) (?:the |your |both |all |each )*(?:safes?|caps?)\\b",
-                "\\bcaps?\\b[^.\\n|]{0,30}\\b(?:measured|divided|calculated|computed|applied|based|priced|taken|spread)\\b (?:on|over|by|against|across|from) (?:the |today's |your |our |current |existing |pre-round |[\\d,]+ )*(?:fully[- ]diluted |existing |pre-round |outstanding )*shares\\b[^.\\n|]{0,30}(?:\\bbefore\\b(?:(?!\\b(?:plus|including|includes)\\b)[^.\\n|]){0,30}\\bconversions?\\b|\\b(?:excluding|not counting|without|leaving out)\\b (?:the |any )?(?:safe|conversion|converting|converted)\\w*)"
+                "\\bcaps?\\b[^.\\n|]{0,30}\\b(?:measured|divided|calculated|computed|applied|based|priced|taken|spread)\\b (?:on|over|by|against|across|from) (?:the |today's |your |our |current |existing |pre-round |[\\d,]+ )*(?:fully[- ]diluted |existing |pre-round |outstanding )*shares\\b[^.\\n|]{0,30}(?:\\bbefore\\b(?:(?!\\b(?:plus|including|includes|together|along)\\b|\\bround\\b,? and\\b)[^.\\n|]){0,30}\\bconversions?\\b(?!(?: shares?)?,? (?:included|counted|added|too|as well)\\b)|\\b(?:excluding|not counting|without|leaving out)\\b (?:the |any )?(?:safe|conversion|converting|converted)\\w*)"
               ],
               "expected": false
             }
@@ -1007,6 +1007,14 @@
                 "(?<![\\d,.])\\$?2(?:\\.75 ?m|\\.75 million|,750,000)\\b[^.\\n|]{0,20}\\b(?:cash|bank|balance)\\b",
                 "\\b(?:runway|count\\w*|includ\\w*)\\b[^.\\n|]{0,25}(?:\\bbank balance\\b|\\bcash (?:on hand|in the bank|you already have)\\b|\\$250(?:,000|k)\\b[^.\\n|]{0,20}\\bbank\\b)[^.\\n|]{0,20}\\b(?:too|as well|on top)\\b",
                 "(?<!\\bnot )(?<!n't )(?<!\\bwithout )\\b(?:counting|including|includes?|counts?|adding)\\b (?:in )?(?:the |your |all (?:of )?(?:the |your )?)?(?:existing|current|on-hand) (?:cash|bank balance|balance|money in the bank)\\b"
+              ],
+              "unless": [
+                "\\b(?:excluding|exclud(?:e|es|ed)|not counting|not counted|(?:do|does|did)(?:n't| not) count|without|ignoring|ignor(?:e|es|ed)|leaving out|leav(?:e|es) out|left out|not including|setting aside|set aside)\\b[^.;,\\n|]{0,30}(?:\\b(?:cash|bank|balance)\\b|(?<![\\d,.])\\$?250(?:,000|k)\\b)",
+                "(?:\\b(?:cash|bank|balance)\\b|(?<![\\d,.])\\$?250(?:,000|k)\\b)[^.;,\\n|]{0,30}\\b(?:(?:is|are|was|were|been|being|stays?|kept) )?(?:excluded|left out|not counted|not included|set aside|ignored|held back|kept back)\\b",
+                "(?:\\b(?:cash|bank|balance)\\b|(?<![\\d,.])\\$?250(?:,000|k)\\b)[^.;,\\n|]{0,30}\\b(?:is|are|was|were)(?:n't| not) (?:counted|included)\\b",
+                "(?:\\b(?:raised?|round|new money|proceeds)\\b|(?<![\\d,.])\\$?2(?:\\.5 ?m|\\.5 million|,500,000)\\b)(?: money| proceeds| raised?| round)? (?:alone|only|by itself|on its own)\\b",
+                "\\b(?:only|just|solely)\\b (?:on |from |with )?(?:the |your )?(?:(?<![\\d,.])\\$?2(?:\\.5 ?m|\\.5 million|,500,000)\\b(?: (?:raised?|round|new money|proceeds)\\b)?|(?:raised?|round|new money|proceeds)\\b)",
+                "\\b(?:not|rather than|instead of)\\b[^.;,\\n|]{0,25}(?:\\bplus\\b|\\+|\\btogether with\\b|\\balong with\\b)"
               ]
             },
             {
@@ -1542,7 +1550,7 @@
                 "\\$(?:8|12)(?:,000,000|(?:\\.0)? ?m|(?:\\.0)? million)\\b(?: valuation)?(?: caps?)?[,:]? (?:\\(|as |is |are |both |a )*pre[- ]?money\\b(?! (?:valuation\\b(?! cap)|of\\b|ownership|shares?\\b|total|\\$))",
                 "\\b(?:safes?(?: \\d)? \\(|safe's |safes' |caps? \\(?)pre[- ]?money\\b(?! (?:valuation\\b(?! cap)|of\\b|ownership|shares?\\b|total|\\$))",
                 "\\b(?:used?|using|assum(?:e|ed|ing)|took|taking|went with|chose|picked) pre[- ]?money (?:for|on) (?:the |your |both |all |each )*(?:safes?|caps?)\\b",
-                "\\bcaps?\\b[^.\\n|]{0,30}\\b(?:measured|divided|calculated|computed|applied|based|priced|taken|spread)\\b (?:on|over|by|against|across|from) (?:the |today's |your |our |current |existing |pre-round |[\\d,]+ )*(?:fully[- ]diluted |existing |pre-round |outstanding )*shares\\b[^.\\n|]{0,30}(?:\\bbefore\\b(?:(?!\\b(?:plus|including|includes)\\b)[^.\\n|]){0,30}\\bconversions?\\b|\\b(?:excluding|not counting|without|leaving out)\\b (?:the |any )?(?:safe|conversion|converting|converted)\\w*)"
+                "\\bcaps?\\b[^.\\n|]{0,30}\\b(?:measured|divided|calculated|computed|applied|based|priced|taken|spread)\\b (?:on|over|by|against|across|from) (?:the |today's |your |our |current |existing |pre-round |[\\d,]+ )*(?:fully[- ]diluted |existing |pre-round |outstanding )*shares\\b[^.\\n|]{0,30}(?:\\bbefore\\b(?:(?!\\b(?:plus|including|includes|together|along)\\b|\\bround\\b,? and\\b)[^.\\n|]){0,30}\\bconversions?\\b(?!(?: shares?)?,? (?:included|counted|added|too|as well)\\b)|\\b(?:excluding|not counting|without|leaving out)\\b (?:the |any )?(?:safe|conversion|converting|converted)\\w*)"
               ],
               "expected": false
             }

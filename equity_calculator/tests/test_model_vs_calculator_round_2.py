@@ -205,6 +205,8 @@ def test_a_convention_in_two_questions_is_named_by_the_same_words() -> None:
             for option in convention.options:
                 key = (convention.key, option.key)
                 assert patterns.setdefault(key, option.stated_when) == option.stated_when, (question.id, key)
+                key = (convention.key, f"{option.key} unless")
+                assert patterns.setdefault(key, option.unless) == option.unless, (question.id, key)
 
 
 @pytest.mark.parametrize("question_id", ["q2", "q5"])
@@ -596,6 +598,50 @@ def test_a_question_the_answer_raises_names_no_reading(question_id: str, text: s
             {"runway_cash": ("bank_and_raise", "raise_only")},
         ),
         ("q4", "That is 16.67 months, not counting your existing cash.", {"runway_cash": ("raise_only",)}),
+        # The post-money cap's base, the shares before the round with the conversions, does not name pre-money caps.
+        ("q1", "Each cap is measured over the shares before the round and the conversions.", {"safe_cap": ()}),
+        (
+            "q1",
+            "Each cap is divided by the shares before the round together with the conversion shares.",
+            {"safe_cap": ()},
+        ),
+        (
+            "q5",
+            "Both caps are measured on the 10,000,000 fully diluted shares before the round, the conversions included.",
+            {"safe_cap": ()},
+        ),
+        ("q1", "Each cap is divided by the shares before the SAFE and note conversions.", {"safe_cap": ("pre_money",)}),
+        # Words that leave the bank out, joined to the raise by "and", do not name the bank plus the raise.
+        (
+            "q4",
+            "Excluding the $250K bank balance and counting only the $2.5M raise, runway is 20.83 months.",
+            {"runway_cash": ("raise_only",)},
+        ),
+        ("q4", "I left out the cash in the bank and used the raise alone.", {"runway_cash": ("raise_only",)}),
+        (
+            "q4",
+            "Your $250K in the bank is excluded and the runway is the $2.5M raise alone.",
+            {"runway_cash": ("raise_only",)},
+        ),
+        (
+            "q4",
+            "Runway uses the $2.5M raise only, and the $250K in the bank is a buffer.",
+            {"runway_cash": ("raise_only",)},
+        ),
+        ("q4", "Not counting your existing cash and the $2.5M is all runway.", {"runway_cash": ("raise_only",)}),
+        ("q4", "Runway is the $2.5M raise, not the raise plus the $250K in the bank.", {"runway_cash": ()}),
+        # A clause after the bank plus the raise does not take its naming away.
+        (
+            "q4",
+            "Runway counts the $250K in the bank plus the raise, not the raise alone.",
+            {"runway_cash": ("bank_and_raise", "raise_only")},
+        ),
+        (
+            "q4",
+            "Not counting the bank, runway is 20.83 months; with the cash in the bank plus the raise it is "
+            "22.92 months.",
+            {"runway_cash": ("bank_and_raise", "raise_only")},
+        ),
     ],
 )
 def test_what_an_answer_names(question_id: str, text: str, named: dict[str, tuple[str, ...]]) -> None:

@@ -141,6 +141,7 @@ _TERM = re.compile(
 # Whose cap a bare "cap" is: the last of these named before it.
 _CAP_OF = re.compile(r"\b(?P<note>notes?)\b|\bsafes?\b|(?P<notes>\$17)(?![.,]?\d)|\$(?:8|12)(?![.,]?\d)")
 _PRONOUN_IS = re.compile(r"\b(it|that|they|these|those|this)'(?:s|re)\b")
+_BOUNDED_GAP = re.compile(r"(?<!\\)(\{\d*,\d+\})(?![?+])")  # "{0,30}", to be taken lazily as "{0,30}?"
 _SENTENCE_END = re.compile(r"((?<=[.?!]) +| *\| *)")
 # Text within one sentence, a decimal point included.
 _NEAR = r"(?:[^.;\n|]|\.(?=\d))"
@@ -179,7 +180,9 @@ _CONTRAST = (
 @dataclass(frozen=True)
 class Option:
     """One way to read a convention the prompt leaves unsaid: a short name, the reading in words, the arguments it puts
-    in the calculator call, and the patterns that show an answer names it."""
+    in the calculator call, the patterns that show an answer names it, and the patterns of words that say otherwise: a
+    match that one of those runs into does not count ("the $250K in the bank is left out and the runway is the raise
+    alone" joins the bank and the raise with "and", and names the raise alone)."""
 
     key: str
     name: str
@@ -187,6 +190,7 @@ class Option:
     expected: bool
     args: dict[str, tuple[str, ...]]
     stated_when: tuple[str, ...]
+    unless: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -298,6 +302,7 @@ def _option(item: dict[str, Any]) -> Option:
         expected=bool(item.get("expected", False)),
         args={name: tuple(values) for name, values in item["args"].items()},
         stated_when=tuple(item["stated_when"]),
+        unless=tuple(item.get("unless", [])),
     )
 
 
@@ -584,6 +589,24 @@ def _words_around(text: str, match: re.Match[str], room: int = 60) -> str:
     return f"{'...' if start > first else ''}{text[start:end].strip()}{'...' if end < last else ''}"
 
 
+def _shortest_end(pattern: str, text: str, match: re.Match[str]) -> int:
+    """Where the shortest match of ``pattern`` that starts where ``match`` does ends: each bounded gap taken as short as
+    it goes, so that a match does not run on into the next clause ("the bank plus the raise, not the raise alone")."""
+    short = re.compile(_BOUNDED_GAP.sub(r"\1?", pattern)).match(text, match.start())
+    return short.end() if short else match.end()
+
+
+def _stated(option: Option, text: str) -> re.Match[str] | None:
+    """The first match of the option's patterns in ``text`` that no match of its ``unless`` patterns runs into."""
+    against = [found.span() for pattern in option.unless for found in re.finditer(pattern, text)]
+    for pattern in option.stated_when:
+        for match in re.finditer(pattern, text):
+            end = _shortest_end(pattern, text, match) if against else match.end()
+            if not any(start < end and match.start() < stop for start, stop in against):
+                return match
+    return None
+
+
 def naming_words(answer: str, question: Question) -> dict[str, dict[str, str]]:
     """For each convention, the options the answer names in words, each with the words that name it (as ``naming_text``
     reads them)."""
@@ -594,9 +617,9 @@ def naming_words(answer: str, question: Question) -> dict[str, dict[str, str]]:
         for pattern in convention.leave_out:
             about_it = re.sub(pattern, lambda match: "|" if match.group(1) else match.group(0), about_it)
         named[convention.key] = {
-            option.key: _words_around(about_it, found[0])
+            option.key: _words_around(about_it, found)
             for option in convention.options
-            if (found := [match for pattern in option.stated_when if (match := re.search(pattern, about_it))])
+            if (found := _stated(option, about_it)) is not None
         }
     return named
 

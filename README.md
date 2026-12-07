@@ -458,7 +458,9 @@ Once the plugin is installed, ask in plain words.
    deck's wrong ones. With the pack every graded figure matched a calculator result, though four of the five answers
    also showed some working of their own while saying their figures came from the calculator. The calculator gives the
    same exact answer for the same inputs; the eval does not grade that, and the answers did not give the calculator's
-   command or its report.
+   command or its report. A [second round](evals/model-vs-calculator/round-2/README.md) left the conventions unsaid,
+   the way founders write, and tied again: both arms got all 22 figures right and said which reading each rests on,
+   and both pointed out all 4 problems in the inputs, the pack at about seven times the cost.
 3. **A review attacks, then refutes.** In every review (each skill but `equity-calculator`, the six that check or work
    figures on the calculator, `vc-deal-math`, `vc-cap-table-check`, `vc-dilution-scenarios`, `vc-term-sheet-compare`,
    `vc-founder-split` and `vc-acquisition-loi-review`, and the four that plan or draft: `vc-raise-plan`,

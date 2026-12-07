@@ -24,6 +24,9 @@ All notable changes to this repository. Dates are UTC.
   A new test checks every reading against the calculator, that no prompt names a convention it leaves unsaid, that the
   calculator's own fixed wording names no reading but the one used, the grading rule, and that every file holding a
   distinctive figure of any reading is one a run with the pack is flagged for reading. Round 1's README links to it.
+  A review then narrowed two patterns, each with tests in other words: a cap measured on the shares before the round
+  together with the conversions, the post-money cap's base, no longer names pre-money caps, and words that leave the
+  bank out, joined to the raise by "and", no longer name the bank plus the raise. Graded again, no verdict changed.
 - Plugin version 0.6.1 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-founder-split` sources below and the skill changes listed under Changed: the acquisition hand-offs
   in `vc-term-sheet-compare`, `vc-term-sheet-negotiation` and `vc-claims-check`, and the `equity-calculator` skill's
@@ -531,6 +534,10 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The README and the site add round 2 of the model-alone versus model-with-the-calculator eval beside round 1. Both
+  rounds tie: the model alone got as many figures right as the model with the pack, and the pack cost more (about six
+  times as much in round 1, about seven in round 2). What the pack adds is work that is shown and can be run again, and
+  the reviews, not more accurate figures.
 - The playground's funding-paths and term-sheets tabs start an added note's compounding and an added existing series'
   participation at "not given", since the calculator never assumes either there: left untouched, each is refused with
   the command's own words, as the command refuses it left out. An existing series' preference multiple no longer says
