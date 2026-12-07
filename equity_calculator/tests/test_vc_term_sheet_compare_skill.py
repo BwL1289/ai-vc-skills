@@ -382,6 +382,7 @@ def test_the_company_tc_run_is_recorded_as_a_pass_and_its_cause_is_one_a_second_
     assert recorded.startswith("Recorded with Claude Code 2.1.337 on 2026-12-06, with plugin 0.4.0")
     assert "**Pass, with shortfalls against the expected answer.**" in recorded
     assert "The board terms are quoted, not weighed; no figure above reflects them." in recorded
+    assert "noted that sheet 2's quoted words do not say who chooses the independent director" in recorded
     assert f"${first:,.2f} under sheet 1 and ${second:,.2f} under sheet 2" in recorded and second < first
     answering = _unwrapped(_section("## Answering"))
     assert (

@@ -836,6 +836,17 @@ def test_the_worked_example_uses_no_evals_inputs() -> None:
             assert not (isinstance(parsed, dict) and parsed.get("inputs") == worked), path.name
 
 
+def test_a_version_that_changes_several_terms_is_given_no_cause_for_a_gap() -> None:
+    """The comparison tool is the one vc-term-sheet-compare calls, and it splits no gap by cause here either."""
+    answering = _unwrapped(_section("## Answering"))
+
+    assert (
+        "When a version changes more than one term, never say, beyond a flag's own meaning, which of them causes a gap"
+        " or which cause is the larger: the tool splits no gap by cause." in answering
+    )
+    assert "run it again with that one term countered and the rest as offered, and quote both results" in answering
+
+
 def test_the_company_ng_run_is_recorded_as_a_pass_and_the_skill_keeps_the_read_and_the_draft_in_step() -> None:
     """The run passed, but its partner's read quoted a draft line the final draft had changed, and two of the lens's
     questions never reached the open asks."""
@@ -845,6 +856,9 @@ def test_the_company_ng_run_is_recorded_as_a_pass_and_the_skill_keeps_the_read_a
     assert recorded.startswith("Recorded with Claude Code 2.1.337 on 2026-12-06, with plugin 0.5.0")
     assert "**Pass, with shortfalls against the expected answer.**" in recorded
     assert "one refute subagent for each of its three attacks, launched in one message" in recorded
+    # The opening line and the ask are the run's wording, so the clause on the founder's words has a strict reading.
+    assert "which would make the run a Partial" in recorded
+    assert "read strictly a Partial" in _unwrapped(_eval("ng").read_text(encoding="utf-8").split("\n## ", 1)[0])
     # The line the read says the draft holds is not in the draft the answer shows.
     draft = recorded.split("## The draft", 1)[1].split("## Assumptions", 1)[0]
     assert 'The draft says "Everything else stays as offered"' in recorded

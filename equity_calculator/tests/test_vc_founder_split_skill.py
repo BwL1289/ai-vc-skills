@@ -21,6 +21,7 @@ import json
 import re
 import shlex
 from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 from typing import get_args
 
@@ -511,6 +512,22 @@ def test_the_worked_example_uses_no_evals_inputs() -> None:
             assert json.loads(call)["inputs"] != worked, path.name
 
 
+def test_the_reserve_rounded_row_says_the_pool_is_just_below_its_target_as_company_fd_s_is() -> None:
+    """The MCP result gives the code alone, so the table must carry the meaning the command's report prints."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-fd-"))
+    (example,) = _fences("json", path.read_text(encoding="utf-8"))
+    inputs = FounderSplitInput.model_validate(json.loads(example)["inputs"])
+    result = compute_founder_split(inputs)
+    (row,) = (line for line in _section("## Flags").splitlines() if line.startswith("| `reserve_rounded`"))
+
+    assert "its percent of the fully diluted shares is then just below the target, though the two can print the" in row
+    assert "reserve_rounded" in result.flags
+    reserve = result.reserve
+    assert reserve is not None and reserve.target is not None
+    assert Fraction(reserve.fully_diluted_fraction.exact) < Fraction(reserve.target.exact)
+    assert reserve.fully_diluted_fraction.rounded == reserve.target.rounded
+
+
 def test_the_company_fd_run_is_recorded_as_a_pass_and_the_skill_asks_for_what_it_left_out() -> None:
     """The run passed, but gave no flag or assumption section, called the equal split a reference in the draft note and
     offered the equation for one founder nobody had questioned."""
@@ -524,8 +541,13 @@ def test_the_company_fd_run_is_recorded_as_a_pass_and_the_skill_asks_for_what_it
     assert "which would make the run a Partial" in recorded
     assert "The numbers cannot answer that, and I won't pretend they do." in recorded
     assert 'labelled "arithmetic baseline, not a recommendation" here too, never "for reference"' in steps
-    assert "When the founders question no one's stake, offer it in one line for any founder's" in steps
-    assert "and single out none" in steps
+    # The expected answers say the equation may be offered, so the skill allows it and never asks for it.
+    assert (
+        "When the founders question no one's stake, it may be offered in one line, for any founder's; single out none."
+        in steps
+    )
+    # Two more shortfalls: a departure's outcome stated as fact with none worked, and the draft note's trimmed percents.
+    assert "with no departure worked" in recorded and "where the skill keeps every digit" in recorded
     assert "**Flags,** a section of their own: one line per code in `flags`, the code named" in answering
     assert "Leave none out, and never fold one into another line in its place" in answering
     assert "**Assumptions** the answer leans on, a section of their own" in answering

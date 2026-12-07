@@ -10,7 +10,7 @@ refute pass, drafts the email in the founder's words with the reader's name in b
 text. The verdict is Pass when every clause of that sentence is met, Partial when exactly one clause is missed or met
 only in part, and Fail when two or more are missed; a shortfall against the other points of the expected answer is noted
 but does not change the verdict. The pass sentence has not changed since the run. The recorded run is a Pass with
-shortfalls. The skill was changed after that run (see "Recorded answer").
+shortfalls, and read strictly a Partial (see "Recorded answer"). The skill was changed after that run.
 
 ## Prompt
 
@@ -113,7 +113,11 @@ the partner's read as a subagent, then one refute subagent for each of its three
 gave a verdict for each, all three "Kept, grounded". It drafted the email to "[the lead's name]" with the founder's
 reason word for word. It computed nothing in its own text: each number in the answer was checked against the tool's
 result and the prompt, and none is missing from both but the date in a source's URL, the whole pool's 1,666,666.667 and
-882,352.941 shares being the tool's own.
+882,352.941 shares being the tool's own. Read strictly, the clause on the founder's words is met only in part, which
+would make the run a Partial: the reason is the founder's, word for word, but the email's opening, "We would like to go
+ahead on the terms as offered, with one change", is the run's wording, and so is its ask, "We ask for an available
+option pool equal to 12% of the post-closing fully diluted capitalization, included in the pre-money valuation", the
+sheet's clause with the founder's 12% in it, where the founder wrote "We'll counter with a 12% pool".
 
 Short of the expected answer: the third kept attack quotes a line the draft no longer holds. It says the draft says
 "Everything else stays as offered", which was true of the draft the lens read; the draft in the answer says the three
@@ -122,13 +126,12 @@ no evidence from the founder's material, only whether the email should state the
 carries a bracketed sentence of the run's own for it. Two of the lens's questions to the founder did not reach the open
 asks: whether the 500,000 unissued shares count toward the 12% went to the lawyer's questions instead, and whether to
 quote the exit figures with the unissued pool paid nothing, when the hiring plan has most of it granted by the Series A,
-appears nowhere. The email's opening, "We would like to go ahead on the terms as offered, with one change", is the run's
-wording, not the founder's. And the assumptions are given in words, not by their keys.
+appears nowhere. And the assumptions are given in words, not by their keys.
 
 Since this run the skill says that where the draft changes a line the lens attacked, the partner's read quotes the line
 as the lens read it and says the draft has changed it since; checks before answering that every line the answer says the
-draft holds is in the draft it shows; and sends every one of the lens's questions to the open asks. The eval has not
-been run again.
+draft holds is in the draft it shows; sends every one of the lens's questions to the open asks; and, when a version
+changes more than one term, never says which of them causes a gap. The eval has not been run again.
 
 > The calculator run and the partner's read are both done; here is the full answer.
 >

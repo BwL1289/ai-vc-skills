@@ -382,8 +382,10 @@ report prints. That is a change of notation, not a calculation.
    column the tool did not print and never mark a cell as the better one. Where `amounts_differ` holds, say beside the
    payouts that the versions raise different amounts and their payouts are not like for like; quote "not compared"
    where the tool prints it.
-4. **The exits:** for each exit, each group's payout under the offer and each version, and each preferred class's
-   choice (converts or stays), as printed.
+4. **The exits:** for each exit, each group's payout under the offer and each version, and each preferred class's choice
+   (converts or stays), as printed. When a version changes more than one term, never say, beyond a flag's own meaning,
+   which of them causes a gap or which cause is the larger: the tool splits no gap by cause. When the founder asks, run
+   it again with that one term countered and the rest as offered, and quote both results.
 5. **Figures your draft states:** each `equity_deal_check` check and each stated price's `price_check`, the founder's
    figure beside the tool's, with its verdict as printed; each whole share count from step 5; and every other figure
    "not checked" with its reason: "`equity_deal_check` counts the pool target on the unissued pool alone" (only for a

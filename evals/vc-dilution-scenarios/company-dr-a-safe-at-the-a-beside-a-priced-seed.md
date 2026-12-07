@@ -151,8 +151,9 @@ not bear it out: the same call with no new pool at the seed still leaves the fou
 not give the SAFE's 1,142,857.143 shares, and it frames neither path in a line as the company it builds; it says the
 Series A's preference at $40M "is exactly what converting would pay it", which no line of the result says; it names no
 assumption by its key, marks the waterfall and pool rules `unverified` in one line for all of them, and leaves out that
-no exit is weighted by a chance and that each pool is counted in the pre-money; and it does not offer to run the
-unissued pool at a sale the other way.
+no exit is weighted by a chance and that each pool is counted in the pre-money; it trims two prices to $1.75 and $1.10 a
+share, where the tool returned $1.750000 and $1.100000; and it does not offer to run the unissued pool at a sale the
+other way.
 
 The tool's result was too long for the client to show, so the client saved it to a file. The run first asked to run a
 short script that would print that file compactly; the session's permissions refused it, so nothing ran and nothing

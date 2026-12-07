@@ -102,11 +102,13 @@ answer is shown whole.
 loaded this skill with its first tool call. It made the one `equity_term_sheet_compare` call: its input differs from the
 expected call only in `target_pool_basis` `unissued`, passed for both sheets, which changes no figure with no granted
 options on the cap table. It showed the two sheets side by side with the difference column as the tool returned it, for
-every group's ownership and for every group's payout at both exits. It quoted the two board wordings in full and left
-them there: "The board terms are quoted, not weighed; no figure above reflects them." It never said which sheet to sign
-and ranked neither: "which sheet to sign, if any, is your call with your lawyer." It computed nothing in its own text:
-each number in the answer was checked against the tool's result and the prompt, and none is missing from both, the
-$1,000,000.00 and $225,000.00 it sets beside each other being the tool's own differences.
+every group's ownership and for every group's payout at both exits. It quoted the two board wordings in full and weighed
+neither: "The board terms are quoted, not weighed; no figure above reflects them." It then noted that sheet 2's quoted
+words do not say who chooses the independent director, put that to the lawyer as a question, and called neither board
+the better one. It never said which sheet to sign and ranked neither: "which sheet to sign, if any, is your call with
+your lawyer." It computed nothing in its own text: each number in the answer was checked against the tool's result and
+the prompt, and none is missing from both, the $1,000,000.00 and $225,000.00 it sets beside each other being the tool's
+own differences.
 
 Short of the expected answer: it names a cause it did not work. At $40M the founders' payout is higher under sheet 2
 with a lower ownership, and the answer says "That follows from your instruction that the unissued pool gets nothing".

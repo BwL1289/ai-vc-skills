@@ -120,17 +120,22 @@ the draft note for the co-founders gives the equal split "For reference only", w
 split is a reference point for the other".
 
 Short of the expected answer: it has no flags and no assumptions section. It never names `reserve_rounded`, and gives
-its meaning only as "rounded down to a whole share", not that the pool is then just below 12% of the fully diluted
-shares. It quotes no assumption by its key or with its source and never says `unverified`, though the result marks the
-reserve rule so; the nearest is a line that calls monthly vesting after the cliff the calculator's convention. It offers
-Paul Graham's equation for one founder alone, "If the third founder's 20% is the real question", though the prompt
-questions nobody's stake. It did put 83(b) and IP assignment to the lawyer or accountant as questions, with no deadline
-stated, and showed no difference between the founders' split and the equal one.
+its meaning only as "rounded down to a whole share"; that the pool is then just below 12% of the fully diluted shares is
+in the command's report, but was not yet in the skill's flag table, so the run is not faulted for leaving it out. It
+quotes no assumption by its key or with its source and never says `unverified`, though the result marks the reserve rule
+so; the nearest is a line that calls monthly vesting after the cliff the calculator's convention. It offers Paul
+Graham's equation for one founder alone, "If the third founder's 20% is the real question", though the prompt questions
+nobody's stake. It states what the stock agreements decide as fact, "If one of you leaves early, the unvested shares
+return to the company", with no departure worked, and then puts the same point to the lawyer as a question. And its
+draft note trims the tool's percents to 39.6%, 30.8% and 17.6%, where the skill keeps every digit. It did put 83(b) and
+IP assignment to the lawyer or accountant as questions, with no deadline stated, and showed no difference between the
+founders' split and the equal one.
 
 Since this run the skill asks for the flags and the assumptions each in a section of their own, every code named with
-its meaning in the table's words; has the draft note label the equal split "arithmetic baseline, not a recommendation"
-too, never "for reference"; and, when nobody's stake is in question, offers the equation for any founder's and singles
-out none. The eval has not been run again.
+its meaning in the table's words, the one for `reserve_rounded` now saying that the pool is just below the target; has
+the draft note label the equal split "arithmetic baseline, not a recommendation" too, never "for reference"; and, when
+nobody's stake is in question, says the equation may be offered for any founder's, and singles out none. The eval has
+not been run again.
 
 > ## The split
 >

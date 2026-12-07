@@ -325,11 +325,11 @@ live and recorded: it passed in part (read strictly, a Fail, as its file says), 
 of common's payout by hand, which no tool splits; the skill now says not to. The same day the first eval of each of four
 newer skills was run live and recorded: on plugin 0.4.0 `vc-dilution-scenarios` (Company DR) and `vc-term-sheet-compare`
 (Company TC), and on plugin 0.5.0 `vc-founder-split` (Company FD) and `vc-term-sheet-negotiation` (Company NG). Three
-passed, each with shortfalls against its expected answer noted (the `vc-founder-split` one, read strictly, a Partial, as
-its file says), and the `vc-dilution-scenarios` one passed in part (read strictly, a Fail, as its file says): it left
-out what one of its two flags means. It also named a wrong cause for the gap between the two paths; the skill now says
-to name none. An eval file whose first paragraph says a live run is recorded holds an excerpt of it with its verdict;
-every other eval states the expected behaviour only.
+passed, each with shortfalls against its expected answer noted (the `vc-founder-split` and `vc-term-sheet-negotiation`
+ones, read strictly, each a Partial, as their files say), and the `vc-dilution-scenarios` one passed in part (read
+strictly, a Fail, as its file says): it left out what one of its two flags means. It also named a wrong cause for the
+gap between the two paths; the skill now says to name none. An eval file whose first paragraph says a live run is
+recorded holds an excerpt of it with its verdict; every other eval states the expected behaviour only.
 
 The `equity-calculator` skill covers nineteen scenarios:
 
