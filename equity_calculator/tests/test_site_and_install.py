@@ -10,8 +10,8 @@ The plugin starts the calculator's server with uvx from PyPI, at exactly the ver
 entry (server.json) names the same package. So a release moves five versions together: the plugin's, the marketplace's,
 the package's (its pyproject.toml's and its own __version__), server.json's and the one the plugin starts. The registry
 lists the server only if the package's README, which is its page on PyPI, carries the server's name, and a version on
-PyPI can never be changed, so that line and the README's links are checked here. A server started from the package's own folder, as when working on it, is rebuilt when
-a module changes: uv's cache keys name the package's source.
+PyPI can never be changed, so that line and the README's links are checked here. A server started from the package's own
+folder, as when working on it, is rebuilt when a module changes: uv's cache keys name the package's source.
 
 Directories that list the repository read two things here. Glama reads glama.json at the root, whose maintainers are
 the GitHub accounts that may claim the server's listing, so it names the repository's owner. A skills directory listed
