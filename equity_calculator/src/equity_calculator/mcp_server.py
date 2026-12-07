@@ -6,11 +6,11 @@ Each scenario is one tool, ``equity_<scenario>`` (``equity_investor``, ``equity_
 ``equity_round``, ``equity_dilution``, ``equity_vesting``, ``equity_waterfall``, ``equity_deal_check``,
 ``equity_runway_plan``, ``equity_metrics_check``, ``equity_market_sizing``, ``equity_instrument_compare``,
 ``equity_pool_plan``, ``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``,
-``equity_term_sheet_compare``, ``equity_founder_split``). A tool takes one argument, ``inputs``: that scenario's input
-model (``equity_calculator.schemas``). It returns exactly the text ``equity_calculator <scenario> --json`` prints: the
-result model as JSON, exact fractions and labelled assumptions included. An input the model refuses, or one it accepts
-that has no answer (``equity_calculator.errors``), comes back as a tool error that says why. The arithmetic runs on a
-worker thread, so a large round never stalls the server.
+``equity_term_sheet_compare``, ``equity_founder_split``, ``equity_acquisition_proceeds``). A tool takes one argument,
+``inputs``: that scenario's input model (``equity_calculator.schemas``). It returns exactly the text
+``equity_calculator <scenario> --json`` prints: the result model as JSON, exact fractions and labelled assumptions
+included. An input the model refuses, or one it accepts that has no answer (``equity_calculator.errors``), comes back
+as a tool error that says why. The arithmetic runs on a worker thread, so a large round never stalls the server.
 
 With ``--output-dir DIR`` the server adds one more tool, ``equity_workbook``: it works a scenario and writes its
 formatted workbook as a NEW ``.xlsx`` file inside DIR. The file name must be a bare name (no folder, no ``..``, no
@@ -54,6 +54,7 @@ from equity_calculator.errors import EquityComputeError
 from equity_calculator.layout import sheet_for
 from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity import (
+    AcquisitionProceedsInput,
     CapTableCheckInput,
     DealCheckInput,
     DilutionInput,
@@ -414,6 +415,27 @@ _SCENARIOS: dict[str, tuple[type[ScenarioInput], str, str]] = {
         "stock agreement (departure_trigger_missing otherwise). No factor (role, time, capital, idea) is scored. Every "
         "figure and term is the founders': never assume one.",
     ),
+    "acquisition_proceeds": (
+        AcquisitionProceedsInput,
+        "Acquisition proceeds (who takes home what from an LOI)",
+        "What each holder group takes home from an acquisition LOI, from the founder's own terms and cap table. "
+        "headline_price (H, escrow included, read as the price before debt_repaid_at_close comes off: an LOI price "
+        "already net of debt goes in with the debt 0), transaction_fees, escrow_amount (X; with escrow_allocation "
+        "contingent_consideration or pro_rata_withheld, the founder's word from the charter and the merger agreement, "
+        "refused when missing: escrow_allocation_missing), earn_out_max (E, with earn_out_basis on_top_of_price or "
+        "inside_price, and the founder's own part as earn_out_partial_percent or earn_out_partial_amount, never "
+        "picked), carve_out_amount (with carve_out_source from_price or on_top). Closing cash N = H - debt - fees - "
+        "carve-out from the price - earn-out inside the price - X. The founders, the other common, each of series "
+        "(the waterfall's preferred classes, each stating preference_multiple and participation, and rank when two or "
+        "more) and each of options ({shares, strike_price} lines cashed out at the spread, the strikes added back) "
+        "are paid at close, with the escrow released, at the founder's part and at most, each point the waterfall "
+        "re-applied to everything paid by then (NVCA model charter, Allocation of Escrow and Contingent "
+        "Consideration); under pro_rata_withheld the at-close payouts are the escrow-released ones times N/(N + X). "
+        "The other convention's at-close payouts and, for a carve-out from the price, what it costs each holder are "
+        "shown too. outstanding_safes_and_notes above 0 is refused (safes_or_notes_outstanding), as are deductions "
+        "above the price. The result opens with summary. Flags never say whether to sign, and nothing estimates "
+        "whether an earn-out will be earned. Every term is the founder's: never assume one.",
+    ),
 }
 
 _INSTRUCTIONS = (
@@ -439,7 +461,9 @@ _INSTRUCTIONS = (
     "on one cap table side by side: price, effective pre-money, who owns what and each exit's payouts; never a "
     "ranking, and who is paid as common at an exit is never assumed), equity_founder_split (the founders' split in "
     "whole shares, the fully diluted share with a reserve, vesting at a month, a departed founder's shares returned; "
-    "the equal split as a baseline, never a pick). Pass the "
+    "the equal split as a baseline, never a pick), equity_acquisition_proceeds (what each holder group takes home "
+    "from an acquisition LOI: at close, with the escrow released, and with the earn-out earned, never a "
+    "recommendation). Pass the "
     "scenario's fields in `inputs`; give money and percents as JSON strings to keep every digit. Quote the result's "
     "numbers and its labelled assumptions; never round them further without saying so. A value whose unit is "
     "fraction is a share of the whole: show it as a percent by moving the decimal point of its rounded value two "
@@ -612,7 +636,7 @@ def build_server(output_dir: Path | None = None) -> FastMCP:
                 f'scenario\'s input with its `scenario` tag set ("investor", "employee", "pool", "round", "dilution", '
                 f'"vesting", "waterfall", "deal_check", "runway_plan", "metrics_check", "market_sizing", '
                 f'"instrument_compare", "pool_plan", "raise_pipeline", "cap_table_check", "dilution_paths", '
-                f'"term_sheet_compare" or "founder_split"). Returns '
+                f'"term_sheet_compare", "founder_split" or "acquisition_proceeds"). Returns '
                 f"the path written. {_DIGITS_ADVICE}"
             ),
             annotations=ToolAnnotations(

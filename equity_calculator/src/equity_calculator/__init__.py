@@ -7,7 +7,7 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
 ``equity_dilution``, ``equity_vesting``, ``equity_waterfall``, ``equity_deal_check``, ``equity_runway_plan``,
 ``equity_metrics_check``, ``equity_market_sizing``, ``equity_instrument_compare``, ``equity_pool_plan``,
 ``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``, ``equity_term_sheet_compare``,
-``equity_founder_split``).
+``equity_founder_split``, ``equity_acquisition_proceeds``).
 
   - ``exact``       — exact arithmetic, display rounding, the money split that adds up to the cent;
   - ``equation``    — PG's test, R = (1 - n)·m, and its inverse for a hire, n = (i - 1)/i;
@@ -71,6 +71,11 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
     share with a reserve, vesting at a month, a departure, the equal split as a baseline;
   - ``assumptions_founder_split`` — the split's labelled assumptions (Altman's fully diluted measure, the vesting
     scenario's acceleration rows reused, the rest unverified);
+  - ``acquisition_proceeds`` — what each holder group takes home from an acquisition LOI at close, with the escrow
+    released, at the founder's part of the earn-out and at most, under the charter's escrow convention, option lines
+    cashed out at the spread;
+  - ``assumptions_acquisition_proceeds`` — the acquisition's labelled assumptions (the NVCA model charter's escrow
+    conventions and one merger agreement's option cash-out quoted, the waterfall's rows reused, the rest unverified);
   - ``scenarios``   — ``compute``: any scenario's input to its result;
   - ``result_range`` — the size limit on an answer: no value a spreadsheet cell cannot hold reaches a workbook;
   - ``sheet_parts`` — ``Line`` and ``Sheet``, the parts every report is built from;
@@ -92,6 +97,8 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
   - ``layout_dilution_paths`` — the report lines of funding paths side by side (the Dilution paths sheet);
   - ``layout_term_sheet_compare`` — the report lines of term sheets side by side (the Term sheets sheet);
   - ``layout_founder_split`` — the report lines of a founder split (the Founder split sheet);
+  - ``layout_acquisition_proceeds`` — the report lines of an acquisition LOI's proceeds (the Acquisition proceeds
+    sheet);
   - ``text``        — the CLI's printed report;
   - ``workbook``    — the formatted Excel workbook (real formulas, number formats, verdict colours);
   - ``cli_numbers`` — the CLI's number readers (amounts, percents, whole counts, customers, investors, the workbook
@@ -106,9 +113,10 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
     gathered into its nested paths, and where each came from;
   - ``cli_term_sheet_compare`` — a term sheet comparison's flags and ``--sheet``'s terms;
   - ``cli_founder_split`` — a founder split's flags and ``--founder``'s terms;
+  - ``cli_acquisition_proceeds`` — an acquisition LOI's flags and ``--option``'s terms (``--series`` is ``--class``'s);
   - ``__main__``    — the CLI, ``equity_calculator investor|employee|pool|round|dilution|vesting|waterfall|deal_check|
     runway_plan|metrics_check|market_sizing|instrument_compare|pool_plan|raise_pipeline|cap_table_check|
-    dilution_paths|term_sheet_compare|founder_split [--json] [--xlsx PATH]``;
+    dilution_paths|term_sheet_compare|founder_split|acquisition_proceeds [--json] [--xlsx PATH]``;
   - ``mcp_server``  — the MCP server, ``equity_calculator_mcp [--output-dir DIR]``: one tool per scenario over stdio.
 
 Nothing here reads the network or a database; it is pure arithmetic plus the workbook writes: the CLI's ``--xlsx``

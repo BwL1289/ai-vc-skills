@@ -9,17 +9,18 @@
 
 The first of the [AI VC skills](../README.md).
 
-Should we trade stock for this, and what does a round do to the cap table? Eighteen scenarios, worked with exact
+Should we trade stock for this, and what does a round do to the cap table? Nineteen scenarios, worked with exact
 arithmetic, printed as a report, as JSON, or as a formatted Excel workbook with live formulas. It comes three ways: a
 command, `equity_calculator`; an MCP server, `equity_calculator_mcp`, that gives an AI assistant one tool per
 scenario; and a Python package, `equity_calculator`. An agent skill in
 [`skills/equity-calculator/`](../skills/equity-calculator/SKILL.md), at the repository root, tells an assistant when and
-how to use it. The twenty-four founder skills in the root README's [skills table](../README.md#skills), fifteen of
-them in preview, take every figure they work out from these scenarios; ten were built around one:
+how to use it. The twenty-five founder skills in the root README's [skills table](../README.md#skills), sixteen of
+them in preview, take every figure they work out from these scenarios; eleven were built around one:
 `deal_check` for `vc-deal-math`, `runway_plan` for `vc-round-sizing`, `metrics_check` for `vc-metrics-readiness`,
 `market_sizing` for `vc-market-sizing`, `pool_plan` for `vc-option-pool-plan`, `raise_pipeline` for `vc-raise-plan`,
 `cap_table_check` for `vc-cap-table-check`, `dilution_paths` for `vc-dilution-scenarios`, `term_sheet_compare` for
-`vc-term-sheet-compare` and `founder_split` for `vc-founder-split`.
+`vc-term-sheet-compare`, `founder_split` for `vc-founder-split` and `acquisition_proceeds` for
+`vc-acquisition-loi-review`.
 
 Built from the original `equity_equation` script this repository started with (it is in the git history, at
 [`src/equity_equation/` in commit 8748071](https://github.com/BwL1289/ai-vc-skills/tree/87480719db0871c6b467a16437919d1df84055ed/src/equity_equation))
@@ -27,26 +28,27 @@ and the essay it implements. That script's own TODO
 list asked for Pydantic models and cell formatting (percent, numbers); both are here, along with the employee formula
 and the option-pool shuffle.
 
-| Scenario             | The question it answers                                                                                                                                                                                                                                                                                                                                                                                    |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `investor`           | An investor wants n of the company. Is the deal worth it, given what it does to the company's average outcome?                                                                                                                                                                                                                                                                                             |
-| `employee`           | How much of the company is a hire worth at most, and what would Paul Graham's rule of thumb offer?                                                                                                                                                                                                                                                                                                         |
-| `pool`               | A priced round asks for a bigger option pool. What is the real price per share, how many new shares are made, and who owns what afterwards?                                                                                                                                                                                                                                                                |
-| `round`              | A priced round converts post-money SAFEs and convertible notes. At what price does each convert, what is the round price, and who owns what afterwards?                                                                                                                                                                                                                                                    |
-| `dilution`           | A holder owns h of the company. What is left after a series of rounds, each selling a stake and adding a pool?                                                                                                                                                                                                                                                                                             |
-| `vesting`            | How much of a grant has vested at a given month, with a cliff, a termination and acceleration, and what is it worth above the strike?                                                                                                                                                                                                                                                                      |
-| `waterfall`          | A company is sold. Who gets what, with preferences paid by rank and each preferred class choosing to convert or not?                                                                                                                                                                                                                                                                                       |
-| `deal_check`         | A founder's raise as a VC will read it: do the valuation, percent sold, ownership after the round and runway the deck states agree with the arithmetic?                                                                                                                                                                                                                                                    |
-| `runway_plan`        | How long does each raise last on a founder's phased plan and a downside, which milestones does it reach with time to raise the next round, and how much is needed to get there?                                                                                                                                                                                                                            |
-| `metrics_check`      | A founder's traction metrics as a VC will recompute them: do the ARR, retention, churn, CAC payback, burn multiple, LTV, Rule of 40 and magic number the deck states agree with their parts?                                                                                                                                                                                                               |
-| `market_sizing`      | A founder's market built bottom-up: TAM, SAM and SOM from customers and price, the deck's figures checked, a top-down cross-check, and which assumption moves it most?                                                                                                                                                                                                                                     |
-| `instrument_compare` | A founder choosing between a priced round now and a convertible note now: who owns what after today and after each next round (or, with none, the note at its maturity), and who gets what at each exit, A beside B with B - A, never a pick?                                                                                                                                                              |
-| `pool_plan`          | A term sheet asks for an option pool. How big a pool does the founder's hiring plan to the next round need, and what does each pool do to the price, the effective pre-money and who owns what, side by side, never a pick?                                                                                                                                                                                |
-| `raise_pipeline`     | A founder planning a raise: how much of the round is left after the lead, the firm commitments and pro rata, how many term sheets the funnel is expected to give on the founder's own rates, and when to start raising?                                                                                                                                                                                    |
-| `cap_table_check`    | A founder's cap table as an investor's counsel will tie it out: do the classes add up to the fully diluted shares, does each stated percent match its shares, is any class past its authorised shares, which SAFEs and notes are still outstanding, and how much do departed holders hold? It never rules on legal validity.                                                                               |
-| `dilution_paths`     | Up to four funding paths side by side from a founder's own cap table: the cash each raises, the founders' ownership after every priced round and every holder's take-home at each exit through the preference waterfall. A SAFE no priced round converts is not computed; it never picks a path.                                                                                                           |
-| `term_sheet_compare` | One to four priced term sheets on one cap table: what does each do to the price per share, the effective pre-money, who owns what after the round and who gets what at each exit, side by side, in the founder's order and never ranked?                                                                                                                                                                   |
-| `founder_split`      | Co-founders' own split of founder stock, from their percents, points or share counts: each founder's whole shares, their share of the founder stock and of the fully diluted shares with the option-pool reserve, vesting at a month on each founder's own terms, and what returns to the company if one leaves, shown two ways, beside the equal split as an arithmetic baseline. It never picks a split. |
+| Scenario               | The question it answers                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `investor`             | An investor wants n of the company. Is the deal worth it, given what it does to the company's average outcome?                                                                                                                                                                                                                                                                                                                                                    |
+| `employee`             | How much of the company is a hire worth at most, and what would Paul Graham's rule of thumb offer?                                                                                                                                                                                                                                                                                                                                                                |
+| `pool`                 | A priced round asks for a bigger option pool. What is the real price per share, how many new shares are made, and who owns what afterwards?                                                                                                                                                                                                                                                                                                                       |
+| `round`                | A priced round converts post-money SAFEs and convertible notes. At what price does each convert, what is the round price, and who owns what afterwards?                                                                                                                                                                                                                                                                                                           |
+| `dilution`             | A holder owns h of the company. What is left after a series of rounds, each selling a stake and adding a pool?                                                                                                                                                                                                                                                                                                                                                    |
+| `vesting`              | How much of a grant has vested at a given month, with a cliff, a termination and acceleration, and what is it worth above the strike?                                                                                                                                                                                                                                                                                                                             |
+| `waterfall`            | A company is sold. Who gets what, with preferences paid by rank and each preferred class choosing to convert or not?                                                                                                                                                                                                                                                                                                                                              |
+| `deal_check`           | A founder's raise as a VC will read it: do the valuation, percent sold, ownership after the round and runway the deck states agree with the arithmetic?                                                                                                                                                                                                                                                                                                           |
+| `runway_plan`          | How long does each raise last on a founder's phased plan and a downside, which milestones does it reach with time to raise the next round, and how much is needed to get there?                                                                                                                                                                                                                                                                                   |
+| `metrics_check`        | A founder's traction metrics as a VC will recompute them: do the ARR, retention, churn, CAC payback, burn multiple, LTV, Rule of 40 and magic number the deck states agree with their parts?                                                                                                                                                                                                                                                                      |
+| `market_sizing`        | A founder's market built bottom-up: TAM, SAM and SOM from customers and price, the deck's figures checked, a top-down cross-check, and which assumption moves it most?                                                                                                                                                                                                                                                                                            |
+| `instrument_compare`   | A founder choosing between a priced round now and a convertible note now: who owns what after today and after each next round (or, with none, the note at its maturity), and who gets what at each exit, A beside B with B - A, never a pick?                                                                                                                                                                                                                     |
+| `pool_plan`            | A term sheet asks for an option pool. How big a pool does the founder's hiring plan to the next round need, and what does each pool do to the price, the effective pre-money and who owns what, side by side, never a pick?                                                                                                                                                                                                                                       |
+| `raise_pipeline`       | A founder planning a raise: how much of the round is left after the lead, the firm commitments and pro rata, how many term sheets the funnel is expected to give on the founder's own rates, and when to start raising?                                                                                                                                                                                                                                           |
+| `cap_table_check`      | A founder's cap table as an investor's counsel will tie it out: do the classes add up to the fully diluted shares, does each stated percent match its shares, is any class past its authorised shares, which SAFEs and notes are still outstanding, and how much do departed holders hold? It never rules on legal validity.                                                                                                                                      |
+| `dilution_paths`       | Up to four funding paths side by side from a founder's own cap table: the cash each raises, the founders' ownership after every priced round and every holder's take-home at each exit through the preference waterfall. A SAFE no priced round converts is not computed; it never picks a path.                                                                                                                                                                  |
+| `term_sheet_compare`   | One to four priced term sheets on one cap table: what does each do to the price per share, the effective pre-money, who owns what after the round and who gets what at each exit, side by side, in the founder's order and never ranked?                                                                                                                                                                                                                          |
+| `founder_split`        | Co-founders' own split of founder stock, from their percents, points or share counts: each founder's whole shares, their share of the founder stock and of the fully diluted shares with the option-pool reserve, vesting at a month on each founder's own terms, and what returns to the company if one leaves, shown two ways, beside the equal split as an arithmetic baseline. It never picks a split.                                                        |
+| `acquisition_proceeds` | An acquisition LOI from the founder's own terms and cap table: what each holder group (the founders, the other common, each preferred series, each option line) takes home at close, with the escrow released, at the founder's own expected part of the earn-out and at most, under the escrow convention the charter states, with the other convention's at-close figures and what a carve-out from the price costs each holder. It never says whether to sign. |
 
 ## Install
 
@@ -114,10 +116,10 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000
 `equity_calculator_mcp` serves the calculator over MCP on stdio, so an AI assistant can work a scenario exactly
 instead of doing the arithmetic itself.
 
-| Tool                                                                                                                                                                                                                                                                                                                                                                                                      | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `equity_investor`, `equity_employee`, `equity_pool`, `equity_round`, `equity_dilution`, `equity_vesting`, `equity_waterfall`, `equity_deal_check`, `equity_runway_plan`, `equity_metrics_check`, `equity_market_sizing`, `equity_instrument_compare`, `equity_pool_plan`, `equity_raise_pipeline`, `equity_cap_table_check`, `equity_dilution_paths`, `equity_term_sheet_compare`, `equity_founder_split` | One per scenario, read-only. It takes one argument, `inputs`, holding that scenario's fields (the names `--json` shows under `inputs`), and returns exactly the text `equity_calculator <scenario> --json` prints.                                                                                                                                                                                                                                                                                                                                                  |
-| `equity_workbook`                                                                                                                                                                                                                                                                                                                                                                                         | Only when the server runs with `--output-dir DIR`. It works any scenario (`inputs` with its `scenario` tag) and writes the workbook as a new `.xlsx` file in DIR. `file_name` must be a bare name with no control, format or surrogate character; a name that would land outside DIR, an existing file and a link are refused, and so is an answer too large for a workbook cell (no file is made). While saving, the Excel library also writes and deletes a short-lived file in the system's temporary folder (`TMPDIR` if set), so that folder must be writable. |
+| Tool                                                                                                                                                                                                                                                                                                                                                                                                                                     | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `equity_investor`, `equity_employee`, `equity_pool`, `equity_round`, `equity_dilution`, `equity_vesting`, `equity_waterfall`, `equity_deal_check`, `equity_runway_plan`, `equity_metrics_check`, `equity_market_sizing`, `equity_instrument_compare`, `equity_pool_plan`, `equity_raise_pipeline`, `equity_cap_table_check`, `equity_dilution_paths`, `equity_term_sheet_compare`, `equity_founder_split`, `equity_acquisition_proceeds` | One per scenario, read-only. It takes one argument, `inputs`, holding that scenario's fields (the names `--json` shows under `inputs`), and returns exactly the text `equity_calculator <scenario> --json` prints.                                                                                                                                                                                                                                                                                                                                                  |
+| `equity_workbook`                                                                                                                                                                                                                                                                                                                                                                                                                        | Only when the server runs with `--output-dir DIR`. It works any scenario (`inputs` with its `scenario` tag) and writes the workbook as a new `.xlsx` file in DIR. `file_name` must be a bare name with no control, format or surrogate character; a name that would land outside DIR, an existing file and a link are refused, and so is an answer too large for a workbook cell (no file is made). While saving, the Excel library also writes and deletes a short-lived file in the system's temporary folder (`TMPDIR` if set), so that folder must be writable. |
 
 An input the model refuses, or a valid one with no answer (a round with no positive price, say), comes back as a tool
 error that says why. The SDK checks the arguments itself and passes the validation library's text through
@@ -222,6 +224,25 @@ preview until it has been checked on real decks and meetings; the table marks th
   those rules, the population check, the sensitivity and break-even rule, the straight-line year (price × 12 / the
   months covered: the pitch guide gives the two-year lifecycle, not the division), the straight-line path to SOM and
   the tolerance are unverified. No figure comes from the calculator: every count, price and share is the founder's.
+- **Acquisitions**: the acquisition proceeds scenario quotes four documents word for word in its assumptions. The
+  National Venture Capital Association's model "Amended and Restated Certificate of Incorporation"
+  ([nvca.org](https://nvca.org/document/certificate-of-incorporation-fall-2026/), Last Updated November 2026, read
+  6 December 2026), Section 2.3.4, "Allocation of Escrow and Contingent Consideration", and its footnote, for the two
+  escrow conventions and the waterfall re-applied to everything paid by then. One public merger agreement, RBS Global,
+  Inc.'s "Agreement and Plan of Merger" dated as of May 24, 2006
+  ([Exhibit 2.1 to a Form 8-K](https://www.sec.gov/Archives/edgar/data/1213336/000110465906049270/a06-16747_2ex2d1.htm)),
+  Sections 2.1(c) and 2.1(d), for debt and fees taken off the price and options cashed out at the spread with the
+  aggregate exercise price added back: one deal's definitions, quoted as an example, not a standard. Fenwick & West
+  with Practical Law, ["Carving Up the Pie"](https://assets.fenwick.com/legacy/FenwickDocuments/Carving-Up-the-Pie.pdf)
+  (2017), for a carve-out paid as a company debt, ahead of the stockholders; and Lowenstein Sandler,
+  ["Acqui-Hires for Growth: Planning for Success"](https://www.lowenstein.com/media/4480/ey-venture_capital_review.pdf)
+  (Venture Capital Review, Issue 28, 2012), for a carve-out the buyer pays on top. Unverified, and marked so in each
+  result that uses them: the headline's basis, the escrow released in full, paying a carve-out in full at close, scaling
+  an option line's part of a pro-rata escrow on its net payout, sharing the strikes added back with converted or
+  participating series, leaving out option lines at the money or underwater, which option lines take part, and the
+  charter's waterfall governing the sale. With a preferred series, the waterfall's own rows are marked as they are in
+  that scenario. The remaining rows are definitions, methods or display conventions, as the assumptions table marks
+  them.
 - **Pre-money SAFEs are not supported.** YC's page has no current pre-money SAFE form; the user guide works one
   pre-money Safe Price only as an example, not as a form's definitions, so they are left out.
 - **Unverified**: neither essay covers option pools, convertible notes, preferred stock or the finer vesting terms,
@@ -1035,6 +1056,70 @@ percents, points or share counts are the founders' own.
    `departure_after_as_of_month` and `departure_not_worked`. The report prints each one's meaning beside it; the
    vc-founder-split skill's flag table gives the same meanings for an MCP result.
 
+### Acquisition proceeds (NVCA model charter for the escrow conventions; one merger agreement for the option cash-out; the rest unverified)
+
+What each holder group takes home from an acquisition LOI: the founders, the other common, each preferred series and
+each option line, at close, with the escrow released, at the founder's own expected part of the earn-out and at most.
+Every term is the founder's own: the escrow convention, whether the earn-out is on top of the price or inside it, a
+carve-out's source, each series' terms and rank. Nothing estimates whether an earn-out will be earned, and nothing says
+whether to sign.
+
+| Symbol | Meaning                                                                                      |
+| ------ | -------------------------------------------------------------------------------------------- |
+| H      | the headline price, escrow included, read as the price before the debt given comes off       |
+| D, F   | the debt repaid at close and the transaction fees                                            |
+| X      | the escrow or holdback (0 for none)                                                          |
+| E      | the earn-out at most (0 for none): E_in when it is inside the price, E_top when on top of it |
+| q      | the founder's own part of the earn-out: the partial percent / 100, or the partial amount / E |
+| C      | the carve-out (0 for none): C_p when it comes from the price                                 |
+| W(S)   | each holder group's payout when the charter's waterfall splits the amount S (step 6)         |
+
+1. **Closing cash** the holders share: N = H - D - F - C_p - E_in - X. A definition. One public merger agreement takes
+   debt and fees off its price the same way (RBS Global, Section 2.1(c), quoted in the assumptions): one deal's
+   definition, not a standard; the LOI's own definition of its price governs.
+2. **Points.** S_close = N; S_none = N + X (the escrow released, none of the earn-out earned); S_part = N + X + qE (only
+   with the founder's part); S_most = N + X + E. A definition.
+3. **The escrow convention.** Contingent consideration: P_close = W(S_close) and P_none = W(S_none), so the closing
+   cash is split as if it were all there is and the released escrow on top of it. Withheld pro rata: P_none = W(S_none)
+   and P_close = P_none × S_close / S_none, so the escrow is split with the closing proceeds and withheld from each
+   holder in proportion. NVCA model charter, Section 2.3.4, with its Additional Consideration and Initial Consideration
+   brackets. An option line is scaled like every holder, on its payout net of the strike: unverified, since the
+   footnote speaks only of stockholders. P_none, P_part and P_most are the same under both conventions; only P_close
+   differs.
+4. **The earn-out.** P_part = W(S_part) and P_most = W(S_most): the waterfall re-applied to everything paid by then
+   (the NVCA footnote: "re-applied to ensure that the aggregate consideration is allocated as it would have been as if
+   the closing and post-closing payments were made at a single time"), so a series can take its preference at close
+   and convert at a later point.
+5. **What is at stake**, per holder: escrow at risk = P_none - P_close (adding up to X), earn-out at stake = P_most -
+   P_none (adding up to E), and earned at the founder's part = P_part - P_none. A definition.
+6. **Option lines, cheapest first.** With p the common's per-share part of a waterfall run, line i takes n_i·(p - k_i)
+   when its strike k_i is below p, else nothing, and the strikes of the lines in the money are added back to the
+   amount (RBS Global, Section 2.1(d): "minus (ii) the aggregate cash exercise price"). W(S) runs the waterfall with no
+   option in, then, while the next line by strike has k below p, adds n·k to the amount and n to the common and runs
+   it again. A line brought in lowers p but leaves it above its own strike, so every line in stays in the money and the
+   scan takes at most one run more than there are lines. A line at the money or underwater takes nothing. Net exercise
+   pays the same dollars: the holder keeps n·(1 - k/p) shares, worth n·(p - k), and p solves the same equation,
+   p = (R + K) / (C' + Σ n), with R what is left after the preferences, C' the other takers' shares and K the strikes
+   added back (a definition).
+7. **Convert or stay.** Each series converts exactly when that pays it strictly more, the others' choices held fixed:
+   the waterfall's own search, from none converting, with the option scan inside each choice. A search that does not
+   settle is refused (`NoConversionEquilibrium`), and so is a payout that would fall from one point to the next
+   (`ProceedsFellBetweenPoints`): the terms may have more than one stable choice.
+8. **A carve-out.** On top of the price, it is its own line, outside every total (Lowenstein Sandler). From the price,
+   it comes out of the closing cash, paid in full at close ahead of every holder (Fenwick & West: "treated as a company
+   debt"; paying all of it at close is unverified), and what it costs each holder is shown at close and at most: the
+   holder's payout with C_p added back to the amount, less its payout as given. At each point the costs add up to C_p.
+9. **The founders' share of the price:** at close, the founders' P_close / H; at most, their P_most / (H + E_top). An
+   on-top carve-out is in neither. A definition.
+10. **The other convention:** with an escrow, every holder's at-close payout under the convention not given is shown
+    too, so the founder sees what the charter's word is worth.
+11. **Flags**, never a recommendation: `nothing_paid_at_close`, `common_paid_nothing_at_close`,
+    `common_paid_nothing_at_most`, `escrow_borne_below_paid_preferences`, `escrow_convention_changes_payouts`,
+    `conversion_changes_between_points`, `options_not_in_the_money_at_close`, `options_not_in_the_money_at_most`,
+    `partial_earn_out_not_given`, `headline_counts_earn_out`, `carve_out_comes_from_price`, `carve_out_paid_by_buyer`,
+    `stock_consideration`, `no_series_given` and `no_option_lines_given`. The report prints each one's meaning beside
+    it; the vc-acquisition-loi-review skill's flag table gives the same meanings for an MCP result.
+
 </details>
 
 ## Worked examples
@@ -1759,6 +1844,66 @@ The sale fires founder 3's single trigger: 750,000 shares on schedule at month 3
 937,500 in all. Founder 1 has not left, and a sale alone never fires a double trigger; founder 2's departure is one the
 founders say does not count, so they keep the 2,062,500 shares vested by month 33 and 937,500 return to the company.
 
+**The NVCA footnote's own example (Company XA, made up).** 100 preferred shares owed $1.00 each (1x,
+non-participating) and 100 common shares, a $150 price with $15 of it in escrow for 12 months, and the charter stating
+the escrow as contingent consideration:
+
+```
+equity_calculator acquisition_proceeds --headline-price 150 --debt-repaid-at-close 0 --transaction-fees 0 \
+    --escrow-amount 15 --escrow-months 12 --escrow-allocation contingent_consideration --consideration-form cash \
+    --founder-shares 100 --other-common-shares 0 \
+    --series "shares=100 invested=100 preference-multiple=1 participation=none" --outstanding-safes-and-notes 0
+  Founders take home                                                                                         $35.00                        $50.00    $50.00  the founders' row below
+  Closing cash the holders share (N)                                                                        $135.00                                          headline - debt - fees - carve-out from the price - earn-out inside the price - escrow
+  Amount the holders share                                                                                  $135.00                       $150.00   $150.00  closing cash; + escrow; + the founder's part of the earn-out; + all of it
+  Founders: payout                                                                                           $35.00                        $50.00    $50.00  the waterfall at each point's amount
+  Founders: escrow at risk                                                                                   $15.00                                          none earned - at close
+  Founders: at close under pro_rata_withheld                                                                 $45.00                                          the same LOI under the convention not given
+  Series 1: payout                                                                                          $100.00                       $100.00   $100.00  the waterfall at each point's amount
+  Series 1: at close under pro_rata_withheld                                                                 $90.00                                          the same LOI under the convention not given
+  Flag                                                                          escrow_borne_below_paid_preferences                                          Under the contingent-consideration convention the closing cash pays series 1's preference in full, so if the escrow is lost, all of the loss falls on founders, as the NVCA model charter's footnote shows
+```
+
+The closing cash is $135. Under contingent consideration the series' $100 preference comes out of it first, so the
+founders take $35 at close and $50 once the escrow is released: the whole $15 escrow is theirs to lose. Under pro rata,
+the same LOI pays them $45 at close and the series $90. Which applies is the charter's word, never assumed.
+
+**Debt, fees, a carve-out, an escrow, an earn-out and an option line (Company XB, made up).** A $40M headline, $2M of
+debt and $1M of fees repaid out of it, a $1M carve-out from the price, $4M in escrow (contingent consideration), and an
+earn-out of up to $15M on top of the price, of which the founder expects 50%; 6,000,000 founder shares, 1,000,000 other
+common, a 1x non-participating series of 2,000,000 shares that invested $10M, and 1,000,000 options at a $1.00 strike:
+
+```
+equity_calculator acquisition_proceeds --headline-price 40000000 --debt-repaid-at-close 2000000 \
+    --transaction-fees 1000000 --escrow-amount 4000000 --escrow-months 12 \
+    --escrow-allocation contingent_consideration --earn-out-max 15000000 --earn-out-basis on_top_of_price \
+    --earn-out-partial-percent 50 --carve-out-amount 1000000 --carve-out-source from_price \
+    --consideration-form cash --founder-shares 6000000 --other-common-shares 1000000 \
+    --series "shares=2000000 invested=10000000 preference-multiple=1 participation=none" \
+    --option "shares=1000000 strike-price=1.00" --option-treatment cash_out --outstanding-safes-and-notes 0
+  Founders take home                                                                                 $17,250,000.00                $20,250,000.00  $25,875,000.00  $31,200,000.00  the founders' row below
+  Founders' share of the headline                                                                          43.1250%                                                                founders at close / headline
+  Founders' share of the most the price can reach (headline + earn-out on top)                                                                                           56.7273%  founders at most / (headline + earn-out on top)
+  Closing cash the holders share (N)                                                                 $32,000,000.00                                                                headline - debt - fees - carve-out from the price - earn-out inside the price - escrow
+  What the holders share at most                                                                     $51,000,000.00                                                                closing cash + escrow + earn-out
+  Amount the holders share                                                                           $32,000,000.00                $36,000,000.00  $43,500,000.00  $51,000,000.00  closing cash; + escrow; + the founder's part of the earn-out; + all of it
+  Founders: escrow at risk                                                                            $3,000,000.00                                                                none earned - at close
+  Founders: earn-out at stake                                                                        $10,950,000.00                                                                at most - none earned
+  Founders: earned at the founder's part                                                              $5,625,000.00                                                                the founder's part earned - none earned
+  Founders: carve-out cost                                                                              $750,000.00                                                   $600,000.00  the payout with the carve-out added back to the price, less the payout as given
+  Series 1: payout                                                                                   $10,000,000.00                $10,000,000.00  $10,000,000.00  $10,400,000.00  the waterfall at each point's amount
+  Series 1: at close under pro_rata_withheld                                                          $8,888,888.89                                                                the same LOI under the convention not given
+  Option line 1: payout                                                                               $1,875,000.00                 $2,375,000.00   $3,312,500.00   $4,200,000.00  shares × (the common's per-share part - strike), when the strike is below it
+  Series 1: choice                                                                                            stays                         stays           stays        converts  converts only when that pays strictly more, at each point's amount
+  Option line 1: against the strike                                                                    in_the_money                  in_the_money    in_the_money    in_the_money  the strike against the common's per-share part (waterfall)
+  Total paid to the holders                                                                          $32,000,000.00                $36,000,000.00  $43,500,000.00  $51,000,000.00  every payout, cents by largest remainder (= the amount shared)
+```
+
+The founders take $17,250,000.00 at close, $20,250,000.00 with the escrow released, $25,875,000.00 at their own 50% of
+the earn-out and $31,200,000.00 at most: 43.1250% of the headline at close. The series takes its $10,000,000.00
+preference at close, with the escrow released and at the founder's 50%, and converts at most. The carve-out costs the founders $750,000.00 at
+close. The report never says whether to sign or whether the earn-out will be earned.
+
 ## Using it
 
 ```
@@ -1839,6 +1984,13 @@ equity_calculator term_sheet_compare --founder-shares F --team-common-shares C -
 equity_calculator founder_split (--founder "[ROLE:] TERMS")... [--founder-shares N | --fully-diluted-shares FD]
     [--reserve-percent-of-fully-diluted R | --reserve-shares S] [--as-of-month M] [--change-of-control-month C]
     [--departed-founder K --departure-month T [--departure-counts-as-trigger yes|no]]
+equity_calculator acquisition_proceeds --headline-price H --debt-repaid-at-close D --transaction-fees F
+    --escrow-amount X [--escrow-months M] [--escrow-allocation contingent_consideration|pro_rata_withheld]
+    [--earn-out-max E --earn-out-basis on_top_of_price|inside_price
+        [--earn-out-partial-percent Q | --earn-out-partial-amount A]]
+    [--carve-out-amount C --carve-out-source from_price|on_top] [--consideration-form cash|stock|mixed]
+    --founder-shares S --other-common-shares O [--series "TERMS"]... [--option "TERMS"]...
+    [--option-treatment cash_out|net_exercise] --outstanding-safes-and-notes N
 ```
 
 `deal_check` needs `--investment` and at least one of `--pre-money`, `--post-money` and `--stated-investor-percent`.
@@ -1967,6 +2119,21 @@ more than one departure, no holder other than the founders and the reserve, stoc
 start offset in whole months, one acceleration term per founder (a single or a double trigger, not both), no reserve
 as a percent of the founder stock, and no fully diluted total beside share counts.
 
+`acquisition_proceeds` needs the LOI's `--headline-price`, `--debt-repaid-at-close`, `--transaction-fees` and
+`--escrow-amount` (each `0` for none), `--founder-shares`, `--other-common-shares` and `--outstanding-safes-and-notes`.
+The headline is read as the price before the debt given comes off: an LOI price already net of debt goes in with
+`--debt-repaid-at-close 0`. An escrow needs `--escrow-allocation`, an earn-out `--earn-out-basis` and a carve-out
+`--carve-out-source`, each the founder's word from the charter and the LOI, never assumed; the founder's own expected
+part of the earn-out is `--earn-out-partial-percent` or `--earn-out-partial-amount`, never picked. Each `--series` takes
+`--class`'s terms and must state its `preference-multiple=` and `participation=` (and `rank=` when two or more are
+given); each `--option` is one line of options vested or accelerated at close, `shares=S strike-price=K`.
+`--escrow-months`, `--consideration-form` and `--option-treatment` are labels. Outstanding SAFEs or notes are refused:
+what each is paid at a sale is in its own terms, a question for the company's lawyer. Every term is in dollars. This
+version takes no cash the company holds at close, one escrow released in full at one time, one part of the earn-out per
+run (an earn-out in milestones is one run per milestone but the last, with `--earn-out-max` the whole earn-out and the
+part the total paid by then), no options or preferred held by the founders, and leaves the founders' own part of a
+carve-out out of their row.
+
 `round` needs at least one `--safe` or `--note`, `dilution` at least one `--round` and `waterfall` at least one
 `--class`. Each repeated flag is one instrument, round, class, phase, raise, segment, top-down figure, sensitivity
 row, hire, commitment, stage or founder, given as one quoted string of `key=value` terms and bare flags in any order,
@@ -2061,7 +2228,8 @@ its runway takes the runway plan's limits. Dilution paths take at most 6 existin
 4 paths of at most 6 rounds each (4 SAFEs and notes in a round, 4 raised after the last), 6 exit values and 12
 preferred classes at a path's exits; a path's name is at most 40 characters. A term sheet comparison takes at most 4
 sheets, 6 existing series, 4 existing SAFEs and notes and 6 exits. A founder split takes at most 10 founders, a start
-offset within 120 months either side and one departure; it holds no holder but the founders and the reserve.
+offset within 120 months either side and one departure; it holds no holder but the founders and the reserve. An
+acquisition takes at most 12 series and 10 option lines, and an escrow released within 120 months.
 A note runs at most 600 months, or at most 18,262 days (about 50 years) between its dates; a vesting schedule, its
 cliff and every month asked about are at most 600 months. These limits keep every exact step small: the largest
 inputs compute in well under a second, and a value like `1e999999999` is refused at once instead of tying up the
@@ -2079,7 +2247,7 @@ tools do not check it.
 
 There is one sheet per scenario (`Investor`, `Employee`, `Pool`, `Convertibles` for the round, `Dilution`, `Vesting`,
 `Waterfall`, `Deal check`, `Runway plan`, `Metrics check`, `Market sizing`, `Priced vs note`, `Pool plan`,
-`Raise pipeline`, `Cap table check`, `Dilution paths`, `Term sheets` or `Founder split`):
+`Raise pipeline`, `Cap table check`, `Dilution paths`, `Term sheets`, `Founder split` or `Acquisition proceeds`):
 
 - Row 1 is a bold header, frozen in place: `Line`, one value column (two for the pool, one per timing) and
   `How it is computed`.
@@ -2103,7 +2271,7 @@ There is one sheet per scenario (`Investor`, `Employee`, `Pool`, `Convertibles` 
   does not calculate, such as a file preview or openpyxl's `data_only` read, shows them empty.
 - Totals are live `=SUM` formulas, so editing a part re-totals: the investor's post-money, total shares, total
   ownership and post-money (pool and round), the stake lost in all (dilution), vested in all and the grant (vesting), the total paid out
-  (waterfall), the pre-money split and use-of-funds totals (deal check), each raise's use-of-funds total (runway plan), a market size's totals across its segments (customers, gross spend, TAM, SAM and SOM), the firm, soft and pro rata totals (raise pipeline), and a cap table's fully diluted shares and its SAFE and note amounts, and a founder split's founder stock (each founder's whole shares) and fully diluted shares (the founder stock and the reserve). A line worked from a total is still a value: a raise pipeline's room after the lead and the firm commitments and its allocation left keep the figures of the run when a commitment is edited, and their how-column says so. A live total adds the rounded cells, so it can differ from the model's exact total in the last place
+  (waterfall), the pre-money split and use-of-funds totals (deal check), each raise's use-of-funds total (runway plan), a market size's totals across its segments (customers, gross spend, TAM, SAM and SOM), the firm, soft and pro rata totals (raise pipeline), and a cap table's fully diluted shares and its SAFE and note amounts, and a founder split's founder stock (each founder's whole shares) and fully diluted shares (the founder stock and the reserve), and an acquisition's total paid to the holders at each point. A line worked from a total is still a value: a raise pipeline's room after the lead and the firm commitments and its allocation left keep the figures of the run when a commitment is edited, and their how-column says so. A live total adds the rounded cells, so it can differ from the model's exact total in the last place
   kept: a cent on the investor's post-money, a thousandth of a share on the pool's total shares, 0.000001 on its total
   ownership. The number formats hide that difference.
 - The pool's and the round's value rows, the waterfall's payouts, a deal check's pre-money split and percent
@@ -2115,7 +2283,8 @@ There is one sheet per scenario (`Investor`, `Employee`, `Pool`, `Convertibles` 
   even and at the money, red for reject, no grant and underwater. A deal check's, a runway plan's, a metrics check's, a market size's and a cap table check's verdicts are
   green for consistent, red for mismatch and amber for not checked; a runway plan's milestones are green when covered and red
   when short. A waterfall choice is blue when the class converts
-  and grey when it stays: neither is good or bad. The investor verdict recolours itself when an input changes;
+  and grey when it stays: neither is good or bad; an acquisition's series choices are coloured the same way, and its
+  option lines are green in the money, amber at the money and red underwater. The investor verdict recolours itself when an input changes;
   elsewhere, typing a different verdict recolours the cell.
 - The assumptions follow two rows below, under their own bold header: `Assumption`, `Setting`, `Statement` and
   `Source`.
@@ -2154,6 +2323,13 @@ place shown: in the report, a thousandth of a share or 0.0001% beside a total li
 rows, the waterfall's payouts and a deal check's pre-money split and percent use-of-funds lines are the exception,
 split to the cent by largest remainder, and so are a founder split's whole shares, split by largest remainder so they
 add up to the founder stock exactly.
+
+An acquisition's payouts at each point, and the other convention's at-close payouts, are split to the cent by largest
+remainder, so each column adds up to its amount. Every other money figure (escrow at risk, earn-out at stake, earned at
+the founder's part, a carve-out's cost) is its exact value rounded once, so it can be up to 2 cents off the difference
+of the two rounded payouts beside it, and the rounded carve-out costs may miss the carve-out by a cent or so. Largest
+remainder is not monotone: a rounded payout can show a cent below the same holder's payout at an earlier point when
+the two exact values are equal or within a cent. The exact values in the JSON decide.
 
 ## Assumptions
 
@@ -2457,6 +2633,34 @@ worked, the trigger rows when a sale is worked with a trigger, the departure row
 | `departure_rule`        | the departure month is on the company's clock                                          | `--departure-month`                                      | unverified (the stock agreements decide; a question for the company's lawyer)                                               |
 | `returned_shares`       | two views, neither the result                                                          | fixed                                                    | unverified (the stock agreement and the board decide)                                                                       |
 | `legal_and_tax`         | not checked                                                                            | fixed                                                    | method                                                                                                                      |
+
+The `acquisition_proceeds` scenario lists these, each only when its input is used (`price_uses` and `headline_basis`
+in every run, the escrow rows with an escrow, the earn-out rows with an earn-out, the carve-out rows with a carve-out,
+the option rows with an option line), and with a series the waterfall's `preference_order`,
+`conversion_one_to_one`, `convert_when_strictly_better` and `best_response_search` rows word for word; `price_uses`
+takes the place of the waterfall's `exit_is_shared_amount`:
+
+| Key                          | Default                                                                                               | How to change it                                            | Source                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `price_uses`                 | headline - debt - fees - carve-out from the price - earn-out inside the price - escrow = closing cash | each deduction's flag                                       | definition; RBS Global, Section 2.1(c), one deal's example                   |
+| `headline_basis`             | the price before the debt given comes off                                                             | `--debt-repaid-at-close 0` for a price already net of debt  | unverified (the LOI's own definition of its price governs)                   |
+| `escrow_allocation`          | the founder's word: `contingent_consideration` or `pro_rata_withheld`                                 | `--escrow-allocation`                                       | NVCA model charter, Section 2.3.4 and its footnote                           |
+| `escrow_released_in_full`    | released in full after close                                                                          | fixed                                                       | unverified (a modelling choice)                                              |
+| `earn_out_reapplied`         | the waterfall re-applied to all paid by then                                                          | fixed                                                       | NVCA model charter, the footnote to Section 2.3.4                            |
+| `earn_out_points`            | 0%, the founder's part and 100%                                                                       | `--earn-out-partial-percent` or `--earn-out-partial-amount` | method                                                                       |
+| `earn_out_basis`             | the founder's word: `on_top_of_price` or `inside_price`                                               | `--earn-out-basis`                                          | method                                                                       |
+| `earn_out_after_lost_escrow` | not modelled                                                                                          | fixed                                                       | NVCA model charter, the footnote to Section 2.3.4, which raises the question |
+| `carve_out`                  | the founder's word: `from_price` or `on_top`                                                          | `--carve-out-source`                                        | Fenwick & West (from the price); Lowenstein Sandler (on top)                 |
+| `carve_out_timing`           | paid in full at close                                                                                 | fixed                                                       | unverified; Fenwick & West                                                   |
+| `consideration_form`         | a label: `cash`, `stock`, `mixed` or not given                                                        | `--consideration-form`                                      | NVCA model charter, Section 2.3.3                                            |
+| `options_deemed_exercised`   | aggregate strike added back; lines at the money or underwater take nothing                            | each `--option`                                             | RBS Global, Section 2.1(d), one deal's definition                            |
+| `options_escrow_withheld`    | each line scaled on its payout net of the strike                                                      | fixed                                                       | unverified (the NVCA footnote speaks only of stockholders)                   |
+| `option_treatment`           | a label: `cash_out` or `net_exercise`, the same dollars                                               | `--option-treatment`                                        | definition; the pro-rata close on that reading unverified                    |
+| `options_taking_part`        | the lines given                                                                                       | each `--option`                                             | unverified (the plan and the merger agreement decide)                        |
+| `deemed_liquidation_event`   | the charter's waterfall governs the sale                                                              | fixed                                                       | unverified                                                                   |
+| `before_tax`                 | before tax and withholding                                                                            | fixed                                                       | definition                                                                   |
+| `money_split`                | largest remainder per point; differences rounded once                                                 | fixed                                                       | display convention                                                           |
+| `no_safes_or_notes`          | 0 outstanding, as the founder says; any other count is refused                                        | `--outstanding-safes-and-notes`                             | method                                                                       |
 
 </details>
 

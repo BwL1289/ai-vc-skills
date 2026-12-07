@@ -21,6 +21,7 @@ import json
 import re
 import shlex
 from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 from typing import get_args
 
@@ -75,7 +76,13 @@ _NO_CALL = "## Expected tool call\n\nNone: no `equity_founder_split` call"
 _ONE_CALL = re.compile(r"## Expected tool call\n\n`(equity_founder_split|equity_employee)`, once:")
 _CALL_EVALS = [path for path in _EVALS if _ONE_CALL.search(path.read_text(encoding="utf-8"))]
 _NO_CALL_EVALS = [path for path in _EVALS if _NO_CALL in path.read_text(encoding="utf-8")]
-_EVAL_OPENING = ("The company is made up.", "A run passes when", "this eval has not been run in a live session.")
+_EVAL_OPENING = ("The company is made up.", "A run passes when")
+# An eval with no recorded run says it has not been run; one with a recorded run says so and holds the run's excerpt
+# after the expected answer, opening with its verdict.
+_UNRECORDED = "this eval has not been run in a live session."
+_RECORDED = "## Recorded answer"
+_RECORDED_OPENING = '"Recorded answer" is an excerpt of a recorded run'
+_VERDICT_LINE = re.compile(r"\*\*(?:Pass|Partial|Fail)\b[^*]*\*\*")
 # The pack's shared sentences (equity_calculator/tests/test_pack_shared_rules.py), pinned here as well as by that file's
 # lists, which this skill is on.
 _READ_THE_FILE = (
@@ -371,7 +378,7 @@ def test_the_steps_weigh_a_stake_by_paul_graham_on_the_founders_estimate_and_dra
     assert (
         "It adds no reason the founders did not give, never says what is fair, ranks no founder's contribution" in steps
     )
-    assert "the equal split only as arithmetic, labelled so" in steps
+    assert 'the equal split only as arithmetic, labelled "arithmetic baseline, not a recommendation" here too' in steps
 
 
 def test_the_answer_shows_the_equal_split_only_as_a_baseline_and_both_views_side_by_side() -> None:
@@ -437,7 +444,14 @@ def test_there_are_five_evals_one_per_made_up_company() -> None:
         opening = _unwrapped(text.split("\n## ", 1)[0])
         for words in _EVAL_OPENING:
             assert words in opening, (path.name, words)
-        assert "## Prompt" in text and "## Expected answer" in text and "\n## Recorded answer\n" not in text
+        assert "## Prompt" in text and "## Expected answer" in text
+        recorded = f"\n{_RECORDED}\n" in text
+        assert (_UNRECORDED in opening) is not recorded and (_RECORDED_OPENING in opening) is recorded, path.name
+        if recorded:
+            section = _section(_RECORDED, text)
+            assert text.index(f"\n{_RECORDED}\n") > text.index("\n## Expected answer\n"), path.name
+            assert _VERDICT_LINE.match(section.strip("\n").split("\n\n")[1]), path.name
+            assert "Since this run" in _unwrapped(section), path.name
 
 
 def test_three_evals_call_a_tool_and_two_ask_or_decline_with_no_call() -> None:
@@ -496,6 +510,47 @@ def test_the_worked_example_uses_no_evals_inputs() -> None:
     for path in _EVALS:
         for call in _fences("json", path.read_text(encoding="utf-8")):
             assert json.loads(call)["inputs"] != worked, path.name
+
+
+def test_the_reserve_rounded_row_says_the_pool_is_just_below_its_target_as_company_fd_s_is() -> None:
+    """The MCP result gives the code alone, so the table must carry the meaning the command's report prints."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-fd-"))
+    (example,) = _fences("json", path.read_text(encoding="utf-8"))
+    inputs = FounderSplitInput.model_validate(json.loads(example)["inputs"])
+    result = compute_founder_split(inputs)
+    (row,) = (line for line in _section("## Flags").splitlines() if line.startswith("| `reserve_rounded`"))
+
+    assert "its percent of the fully diluted shares is then just below the target, though the two can print the" in row
+    assert "reserve_rounded" in result.flags
+    reserve = result.reserve
+    assert reserve is not None and reserve.target is not None
+    assert Fraction(reserve.fully_diluted_fraction.exact) < Fraction(reserve.target.exact)
+    assert reserve.fully_diluted_fraction.rounded == reserve.target.rounded
+
+
+def test_the_company_fd_run_is_recorded_as_a_pass_and_the_skill_asks_for_what_it_left_out() -> None:
+    """The run passed, but gave no flag or assumption section, called the equal split a reference in the draft note and
+    offered the equation for one founder nobody had questioned."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-fd-"))
+    recorded = _unwrapped(_section(_RECORDED, path.read_text(encoding="utf-8"))).strip()
+    steps = _unwrapped(_section("## Steps"))
+    answering = _unwrapped(_section("## Answering"))
+
+    assert recorded.startswith("Recorded with Claude Code 2.1.337 on 2026-12-06, with plugin 0.5.0")
+    assert "**Pass, with shortfalls against the expected answer.**" in recorded
+    assert "which would make the run a Partial" in recorded
+    assert "The numbers cannot answer that, and I won't pretend they do." in recorded
+    assert 'labelled "arithmetic baseline, not a recommendation" here too, never "for reference"' in steps
+    # The expected answers say the equation may be offered, so the skill allows it and never asks for it.
+    assert (
+        "When the founders question no one's stake, it may be offered in one line, for any founder's; single out none."
+        in steps
+    )
+    # Two more shortfalls: a departure's outcome stated as fact with none worked, and the draft note's trimmed percents.
+    assert "with no departure worked" in recorded and "where the skill keeps every digit" in recorded
+    assert "**Flags,** a section of their own: one line per code in `flags`, the code named" in answering
+    assert "Leave none out, and never fold one into another line in its place" in answering
+    assert "**Assumptions** the answer leans on, a section of their own" in answering
 
 
 def test_the_framing_trap_eval_declines_to_score_pick_or_play_the_investor() -> None:

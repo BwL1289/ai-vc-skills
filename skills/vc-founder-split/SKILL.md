@@ -201,6 +201,7 @@ the figure that reads it unworked and names it.
    number once the pool is counted, so it never goes in as it stands. A co-founder who puts in cash for stock is a sale
    of stock: `equity_investor` with the stake (`equity_percent`) and the founders' estimate. The equation weighs what
    the stake costs against what the co-founder adds, on the founders' estimate; it never says what any founder deserves.
+   When the founders question no one's stake, it may be offered in one line, for any founder's; single out none.
 6. **Each founder's stake through the rounds they plan**: `equity_dilution`, with `holder_percent` the founder's "of
    fully diluted" percent as the split printed it (four places) and each planned round from the founders. Say the path
    starts from that printed percent.
@@ -209,34 +210,34 @@ the figure that reads it unworked and names it.
 8. **Write the founders' conversation draft**: a short note the founders can use among themselves, in their own words.
    It states the split they gave with the reasons they gave for it, quoted as they said them; the tool's figures as
    printed (whole shares, of fully diluted, vested at the month asked, what returns if one leaves); the equal split
-   only as arithmetic, labelled so; and the questions for their lawyer or accountant below. It adds no reason the
-   founders did not give, never says what is fair, ranks no founder's contribution, and holds no figure a tool did not
-   print.
+   only as arithmetic, labelled "arithmetic baseline, not a recommendation" here too, never "for reference"; and the
+   questions for their lawyer or accountant below. It adds no reason the founders did not give, never says what is fair,
+   ranks no founder's contribution, and holds no figure a tool did not print.
 
 ## Flags
 
 The result's `flags` holds codes only; this table is what each one means for the founders. The text report prints the
 same meaning beside each flag; the MCP result does not. None says what split is fair.
 
-| Flag                             | What it means for the founders                                                                                                                                           | What to prepare or ask                                                            |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| `weights_normalised`             | The split was given as points: each founder's share is their points over the points in all, not a typed percent.                                                         | Quote the shares as printed, and say they come from the founders' points.         |
-| `founder_gets_no_stock`          | A founder's percent, points or share count is 0, so they get no founder stock; the equal split leaves them out.                                                          | Confirm with the founders that the 0 is meant.                                    |
-| `split_rounded_to_whole_shares`  | A founder's exact share is not a whole number of shares, so whole shares come by largest remainder.                                                                      | Quote the whole shares; each is within one share of the exact split.              |
-| `rounding_tie_broken_by_order`   | Founders tied for the shares left over; the order they are listed in decided which of the tied founders got them.                                                        | Say the listing order decided which tied founders got the shares left over.       |
-| `founder_rounded_to_zero_shares` | A founder with a share above 0 gets no whole share at this founder stock.                                                                                                | Ask the founders for a larger founder stock.                                      |
-| `no_reserve_given`               | No option pool reserve is given, so the fully diluted shares are the founder stock alone.                                                                                | Ask whether a pool is planned; a later pool dilutes every founder alike.          |
-| `reserve_rounded`                | The reserve, given as a percent, is not a whole number of shares, so it is rounded down.                                                                                 | Quote the exact and whole reserve; a pool needed exactly is given in shares.      |
-| `vesting_not_given`              | A founder gave no vesting terms and is not marked fully vested, so nothing of theirs is worked.                                                                          | Ask for that founder's terms from their stock agreement.                          |
-| `vesting_field_missing`          | A founder gave some vesting terms but left out the schedule, cliff or start month (always asked for), or an acceleration term a figure reads; nothing is filled in.      | Ask for each missing term the row or the departure names.                         |
-| `acceleration_not_given`         | A founder's vesting is worked without an acceleration term, because no figure here reads one.                                                                            | Ask for the term (none, single or double trigger) before any sale is worked.      |
-| `vesting_terms_differ`           | The founders whose vesting is worked are not all on the same terms.                                                                                                      | Quote each founder's terms as given; ask the lawyer if the difference is meant.   |
-| `founder_fully_vested_at_issue`  | A founder's stock is marked fully vested at issue, so none of it returns to the company if they leave.                                                                   | Confirm it with the founders and their stock agreement.                           |
-| `no_as_of_month_given`           | Vesting is given but no month is asked about, so vested and unvested shares are not worked; a departure, when one is given, still is, unless a term it reads is missing. | Ask which month the founders want vesting worked at.                              |
-| `acceleration_fired`             | Acceleration fired by the month asked about or at the departure; the row or the departure lines show the shares it added.                                                | Quote the shares it added and the company month it fired.                         |
-| `departure_before_cliff`         | The departed founder leaves before their cliff or their vesting start and keeps nothing: all of their shares return to the company.                                      | Ask the lawyer how the stock agreement treats it.                                 |
-| `departure_after_as_of_month`    | The departed founder leaves after the month asked: the row shows vesting so far, a worked departure the rest.                                                            | Quote both, each named.                                                           |
-| `departure_not_worked`           | Terms the departure reads are missing, so what returns to the company is not worked.                                                                                     | Ask for the terms the departure lines name, or whether the stock is fully vested. |
+| Flag                             | What it means for the founders                                                                                                                                                                     | What to prepare or ask                                                            |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `weights_normalised`             | The split was given as points: each founder's share is their points over the points in all, not a typed percent.                                                                                   | Quote the shares as printed, and say they come from the founders' points.         |
+| `founder_gets_no_stock`          | A founder's percent, points or share count is 0, so they get no founder stock; the equal split leaves them out.                                                                                    | Confirm with the founders that the 0 is meant.                                    |
+| `split_rounded_to_whole_shares`  | A founder's exact share is not a whole number of shares, so whole shares come by largest remainder.                                                                                                | Quote the whole shares; each is within one share of the exact split.              |
+| `rounding_tie_broken_by_order`   | Founders tied for the shares left over; the order they are listed in decided which of the tied founders got them.                                                                                  | Say the listing order decided which tied founders got the shares left over.       |
+| `founder_rounded_to_zero_shares` | A founder with a share above 0 gets no whole share at this founder stock.                                                                                                                          | Ask the founders for a larger founder stock.                                      |
+| `no_reserve_given`               | No option pool reserve is given, so the fully diluted shares are the founder stock alone.                                                                                                          | Ask whether a pool is planned; a later pool dilutes every founder alike.          |
+| `reserve_rounded`                | The reserve, given as a percent, is not a whole number of shares, so it is rounded down; its percent of the fully diluted shares is then just below the target, though the two can print the same. | Quote the exact and whole reserve; a pool needed exactly is given in shares.      |
+| `vesting_not_given`              | A founder gave no vesting terms and is not marked fully vested, so nothing of theirs is worked.                                                                                                    | Ask for that founder's terms from their stock agreement.                          |
+| `vesting_field_missing`          | A founder gave some vesting terms but left out the schedule, cliff or start month (always asked for), or an acceleration term a figure reads; nothing is filled in.                                | Ask for each missing term the row or the departure names.                         |
+| `acceleration_not_given`         | A founder's vesting is worked without an acceleration term, because no figure here reads one.                                                                                                      | Ask for the term (none, single or double trigger) before any sale is worked.      |
+| `vesting_terms_differ`           | The founders whose vesting is worked are not all on the same terms.                                                                                                                                | Quote each founder's terms as given; ask the lawyer if the difference is meant.   |
+| `founder_fully_vested_at_issue`  | A founder's stock is marked fully vested at issue, so none of it returns to the company if they leave.                                                                                             | Confirm it with the founders and their stock agreement.                           |
+| `no_as_of_month_given`           | Vesting is given but no month is asked about, so vested and unvested shares are not worked; a departure, when one is given, still is, unless a term it reads is missing.                           | Ask which month the founders want vesting worked at.                              |
+| `acceleration_fired`             | Acceleration fired by the month asked about or at the departure; the row or the departure lines show the shares it added.                                                                          | Quote the shares it added and the company month it fired.                         |
+| `departure_before_cliff`         | The departed founder leaves before their cliff or their vesting start and keeps nothing: all of their shares return to the company.                                                                | Ask the lawyer how the stock agreement treats it.                                 |
+| `departure_after_as_of_month`    | The departed founder leaves after the month asked: the row shows vesting so far, a worked departure the rest.                                                                                      | Quote both, each named.                                                           |
+| `departure_not_worked`           | Terms the departure reads are missing, so what returns to the company is not worked.                                                                                                               | Ask for the terms the departure lines name, or whether the stock is fully vested. |
 
 ## Questions for the lawyer or accountant
 
@@ -272,11 +273,12 @@ prints. That is a change of notation, not a calculation.
    decide which applies.
 4. **Paul Graham's equation and the rounds ahead,** when run: the break-even stake and the offer verdict, and each
    founder's path, as printed.
-5. **Flags,** one line per code in `flags`, with its meaning from the table above.
-6. **Assumptions** the answer leans on, quoted from the result with their sources (`split_mode`, `reserve_rule`,
-   `whole_shares`, `equal_baseline`, `vesting_clock`, `acceleration_base` when a sale is worked with a trigger,
-   `departure_rule`, `returned_shares`, any other the result lists). Say plainly that each is `unverified` where the
-   result says so.
+5. **Flags,** a section of their own: one line per code in `flags`, the code named, with its meaning from the table
+   above, in the table's words. Leave none out, and never fold one into another line in its place.
+6. **Assumptions** the answer leans on, a section of their own, quoted from the result with their sources
+   (`split_mode`, `reserve_rule`, `whole_shares`, `equal_baseline`, `vesting_clock`, `acceleration_base` when a sale is
+   worked with a trigger, `departure_rule`, `returned_shares`, any other the result lists). Say plainly that each is
+   `unverified` where the result says so.
 7. **Questions for the lawyer or accountant,** only those the founders' situation raises.
 8. **Open asks:** every bracketed gap still open.
 9. **The founders' conversation draft** from step 8.
