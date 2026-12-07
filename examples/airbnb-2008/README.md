@@ -15,7 +15,7 @@ own figures raise.
 Nathan Blecharczyk, one of the company's co-founders, showed the original deck in a public talk at MIT Startup
 Bootcamp on 24 September 2011. Two attendees wrote about it: one posted photos of the slides that day ([archived copy
 of the post][attendee], which keeps its words but not its photos), and another's notes on the talk, posted the next
-day, say so ([the notes][notes]). Business Insider published photos of the slides on 27 September 2011 ([the
+day, say so ([the notes][notes]). Business Insider published photos of the slides on 27 September 2011, the date its archived 2011 page shows ([the
 article][bi-2011]; [archived copy of the 2011 page][bi-2011-archived]). The article was updated in 2021 under a new
 headline, and its page still shows the photos under the image ids Business Insider gave them on 27 September 2011.
 Every slide word below was read in those photos, as that page served them on 7 December 2026. The article's
@@ -30,8 +30,9 @@ and no other version of the deck.
 
 Every slide word this exercise quotes, with where it was read. **2011**: read in the slide photos Business Insider
 published on 27 September 2011, on the article's page. Slide 4's captions and slide 8's "with listing widget" are
-faint in the photos, and are quoted as they read enlarged. Slides 1 to 3, 6, 9 and 10 state no figure, and the
-footnotes on slides 5 and 7 are too small to read in the published photos.
+faint in the photos, and are quoted as they read enlarged. Slides 1 to 3, 9 and 10 state no figure this exercise
+uses, slide 6's website screenshots show sample listing prices it does not use, and the footnotes on slides 5 and 7
+are too small to read in the published photos.
 
 | Slide | Title on the slide       | The slide's words                                                                   | Read in |
 | ----- | ------------------------ | ----------------------------------------------------------------------------------- | ------- |
