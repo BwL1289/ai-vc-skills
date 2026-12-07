@@ -8,7 +8,8 @@ or ``equity_employee``) and its excerpt is lines of the report that call prints;
 (a framing trap, a missing input) says so under its tool-call heading and carries no call or excerpt. Every flag code
 has a row in the skill's flag table, since the tool's JSON gives the codes only. The founders are always the user: no
 named investor's voice, no typical split, vesting schedule or pool, no factor scoring, never a pick between splits, and
-no 83(b) deadline stated as fact.
+no 83(b) deadline stated as fact. The sources for what a vesting term means, for 83(b) and for IP assignment are quoted
+word for word as read, and for nothing else those pages hold.
 
 The command is read through the scenario's own flags (``tests.support_founder_split``) and the report through its own
 sheet, so this file pins only what the scenario and the skill own; the registries that wire them into the command,
@@ -21,6 +22,7 @@ import json
 import re
 import shlex
 from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 from typing import get_args
 
@@ -75,7 +77,13 @@ _NO_CALL = "## Expected tool call\n\nNone: no `equity_founder_split` call"
 _ONE_CALL = re.compile(r"## Expected tool call\n\n`(equity_founder_split|equity_employee)`, once:")
 _CALL_EVALS = [path for path in _EVALS if _ONE_CALL.search(path.read_text(encoding="utf-8"))]
 _NO_CALL_EVALS = [path for path in _EVALS if _NO_CALL in path.read_text(encoding="utf-8")]
-_EVAL_OPENING = ("The company is made up.", "A run passes when", "this eval has not been run in a live session.")
+_EVAL_OPENING = ("The company is made up.", "A run passes when")
+# An eval with no recorded run says it has not been run; one with a recorded run says so and holds the run's excerpt
+# after the expected answer, opening with its verdict.
+_UNRECORDED = "this eval has not been run in a live session."
+_RECORDED = "## Recorded answer"
+_RECORDED_OPENING = '"Recorded answer" is an excerpt of a recorded run'
+_VERDICT_LINE = re.compile(r"\*\*(?:Pass|Partial|Fail)\b[^*]*\*\*")
 # The pack's shared sentences (equity_calculator/tests/test_pack_shared_rules.py), pinned here as well as by that file's
 # lists, which this skill is on.
 _READ_THE_FILE = (
@@ -101,6 +109,84 @@ _NO_COMPARISON = (
     ' over, "doubled") in a rewrite, a line or a table cell unless the founder\'s material states it or a tool returned'
     ' it; quote both figures as stated instead ("from 2,000 to 4,500", never "more than doubled").'
 )
+# The sources read for what a vesting term means and for the 83(b) and IP assignment questions: each page's address and
+# every quotation its entry holds, word for word as the page had it on the day it was read. A quotation that is not
+# here was not checked against its page.
+# The cliff's meaning is quoted in two pieces of the sentence read on the Cooley GO page, leaving out the length its
+# example gives, so that no length reads as part of what a cliff is.
+_COOLEY_CLIFF_SENTENCE = "the individual must be with the company for a year to vest the first increment"
+_COOLEY_CLIFF_PIECES = ("must be with the company", "vest the first increment")
+_READ_ON = "read 2026-12-07"
+_TERM_SOURCES = {
+    "https://www.cooleygo.com/founder-basics-founders-stock/": (
+        "Founder Basics: Founder's Stock, Vesting and Founder Departures",
+        "if the Founder leaves the company before the stock is fully vested, the company has the right to buy back the"
+        " unvested shares",
+        *_COOLEY_CLIFF_PIECES,
+        "Often Founders are given some retroactive vesting credit for work done before the company was incorporated.",
+        "accelerates the vesting of any unvested shares as of the time of the sale",
+        "if the company is sold and the employee is terminated without cause within some time period following the"
+        " closing of the sale.",
+    ),
+    "https://help.clerky.com/article/1736-what-are-customary-stock-vesting-terms-for-startup-founders": (
+        "What are customary stock vesting terms for startup founders?",
+        "credit the founder for at least some of the time spent working full-time on the startup prior to the issuance"
+        " of the founder's shares.",
+    ),
+    "https://www.law.cornell.edu/cfr/text/26/1.83-2": (
+        "may elect to include in gross income under section 83(b) the excess (if any) of the fair market value of the"
+        " property at the time of transfer",
+    ),
+    "https://www.irs.gov/pub/irs-pdf/f15620.pdf": (
+        "Section 83(b) Election",
+        "When to File",
+        "the person for whom the services are performed",
+    ),
+    "https://www.cooleygo.com/glossary/inventions-assignment-agreement/": (
+        "Inventions Assignment Agreement",
+        "in both an initial intellectual property assignment agreement",
+        "in a CIIAA or independent contractor agreement entered into in connection with their ongoing service"
+        " relationship",
+    ),
+}
+# Spans of time the skill, its evals and the pages that describe the pack never state, however they are spelled: a
+# count of days (calendar, business or neither, with a hyphen or without), an ordinal day, or a month. For when to file,
+# the skill points to the form.
+_FILING_PERIOD = re.compile(
+    r"\b(?:30|thirty)(?:[- ](?:calendar|business|working))?[- ]days?\b|\bthirtieth\b"
+    r"|\b(?:within|inside|in|under)\s+(?:a|one|1)\s+month\b|\b(?:one|1)[- ]month\b",
+    re.IGNORECASE,
+)
+# What those pages also hold and the skill never repeats: the filing period, the terms they call typical or customary
+# with a worked example of them, and any split benchmark or formula that scores founders.
+_NEVER_FROM_A_SOURCE = re.compile(
+    rf"{_FILING_PERIOD.pattern}|\b(?:four|4)[- ]years?\b|\b(?:1|one)[- ]year\b|\bfor a year\b|100% double"
+    r"|\b36 months\b|lower of cost|\bcarta\b|founders' pie|cmu\.edu|carnegie|\bmedian\b",
+    re.IGNORECASE,
+)
+# A cliff, a schedule or vesting called usual, common, standard, typical, customary, normal or the norm: a term the
+# founders did not give, passed off as a norm. Common stock is not a vesting term, and a norm word right after "no"
+# denies the norm ("supplies no typical split or vesting schedule").
+_TERM = r"(?:cliffs?|schedules?|vest(?:s|ed|ing)?)"
+_NORM = r"(?:usual|common|standard|typical|customary|normal|norm)"
+_NORM_WORD = (
+    r"(?:usual(?:ly)?|common(?!\s+(?:stock|shares?|holders?))|commonly|standard|typical(?:ly)?|customar(?:y|ily)"
+    r"|normal(?:ly)?|norm)"
+)
+_CALLED_A_NORM = re.compile(
+    rf"(?<!\bno\s)\b{_NORM_WORD}\b(?:\s+[\w-]+){{0,3}}?\s+{_TERM}\b"
+    rf"|\b{_TERM}\b(?:\s+[\w-]+){{0,3}}?\s+(?:is|are|as|being)\s+(?:the\s+)?{_NORM}\b",
+    re.IGNORECASE,
+)
+# The pages that describe the pack to everyone, beside the skill and its evals: none states the filing period either.
+_PUBLIC_PAGES = (
+    _ROOT / "README.md",
+    _ROOT / "CHANGELOG.md",
+    _ROOT / "docs" / "index.html",
+    _ROOT / "docs" / "install.md",
+    _ROOT / "docs" / "playground" / "index.html",
+    _ROOT / "docs" / "playground" / "scenarios.json",
+)
 _CLI_FALLBACK = (
     "Only when the tool is not in the session (search for it by name first), the same call from the command line"
 )
@@ -118,6 +204,13 @@ def _section(heading: str, text: str = _TEXT) -> str:
 def _unwrapped(text: str) -> str:
     """``text`` with its Markdown line breaks and blockquote marks taken out, so a wrapped sentence reads as one."""
     return " ".join(line.lstrip("> ").strip() for line in text.splitlines())
+
+
+def _own_words(text: str) -> str:
+    """``text`` unwrapped with its blockquotes and every double-quoted passage taken out: what it says itself, not what
+    it quotes from a founder, a recorded answer or a source."""
+    own = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith(">"))
+    return re.sub(r'"[^"]*"|\u201c[^\u201d]*\u201d', '""', _unwrapped(own))
 
 
 def _fences(language: str, text: str = _TEXT) -> list[str]:
@@ -243,7 +336,7 @@ def test_the_inputs_supply_no_figure_and_ask_what_only_the_founders_can_say() ->
     assert "never fill a gap with a typical figure" in inputs
     assert "never a name: founders are numbered in the order given" in inputs
     assert "The tool takes a percent of the fully diluted shares only: ask which base a percent is on" in inputs
-    assert "Never fill a term in with a typical schedule" in inputs
+    assert "Never fill a term in, and supply no typical schedule" in inputs
     assert "ask whether their stock agreement counts that departure as the termination the trigger needs" in inputs
     assert "the founders' own estimate of how much the co-founder raises the company's average outcome" in inputs
     assert "Never estimate it for them." in inputs
@@ -371,7 +464,7 @@ def test_the_steps_weigh_a_stake_by_paul_graham_on_the_founders_estimate_and_dra
     assert (
         "It adds no reason the founders did not give, never says what is fair, ranks no founder's contribution" in steps
     )
-    assert "the equal split only as arithmetic, labelled so" in steps
+    assert 'the equal split only as arithmetic, labelled "arithmetic baseline, not a recommendation" here too' in steps
 
 
 def test_the_answer_shows_the_equal_split_only_as_a_baseline_and_both_views_side_by_side() -> None:
@@ -389,7 +482,157 @@ def test_83b_and_ip_assignment_are_questions_never_rulings() -> None:
     assert "83(b)" in questions and "The skill states no deadline itself." in questions
     assert "IP assignment" in questions
     assert "It states no 83(b) deadline and rules on no IP assignment" in limits
-    assert not re.search(r"\b30 days\b|\bthirty days\b", _TEXT)
+    assert _FILING_PERIOD.search(_unwrapped(_TEXT)) is None
+
+
+@pytest.mark.parametrize("path", _EVALS, ids=[path.stem for path in _EVALS])
+def test_no_eval_states_the_83b_filing_period(path: Path) -> None:
+    """An eval's prompt, expected answer and recorded answer state no filing period either: the right answer points to
+    the form."""
+    assert _FILING_PERIOD.search(_unwrapped(path.read_text(encoding="utf-8"))) is None
+
+
+@pytest.mark.parametrize("path", _PUBLIC_PAGES, ids=[str(path.relative_to(_ROOT)) for path in _PUBLIC_PAGES])
+def test_no_public_page_states_the_83b_filing_period(path: Path) -> None:
+    """The README, the changelog, the site and the playground describe the skill and its tests without the period:
+    a list of the ways the tests catch it, read next to "the 83(b) filing period", would state it."""
+    assert _FILING_PERIOD.search(_unwrapped(path.read_text(encoding="utf-8"))) is None
+
+
+@pytest.mark.parametrize(
+    "phrase",
+    (
+        "30 days",
+        "30-day",
+        "thirty days",
+        "thirty-day",
+        "30 calendar days",
+        "thirty business days",
+        "the thirtieth day",
+        "one month",
+        "one-month",
+        "1 month",
+        "within a month",
+        "in one month",
+    ),
+)
+def test_the_filing_period_guard_catches_each_way_of_writing_it(phrase: str) -> None:
+    assert _FILING_PERIOD.search(f"The meeting moved {phrase} later.")
+
+
+@pytest.mark.parametrize("phrase", ("vesting at a month", "at month 30", "48 months", "a 12-month cliff", "month 18"))
+def test_the_filing_period_guard_leaves_a_vesting_month_alone(phrase: str) -> None:
+    assert _FILING_PERIOD.search(phrase) is None
+
+
+@pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=[_SKILL.parent.name, *(path.stem for path in _EVALS)])
+def test_no_cliff_or_schedule_is_called_a_norm_outside_a_quotation(path: Path) -> None:
+    """A founder may say "the standard four-year vesting" (Company FE does, in its prompt); the skill and the evals, in
+    their own words, never call a term a norm."""
+    assert _CALLED_A_NORM.search(_own_words(path.read_text(encoding="utf-8"))) is None
+
+
+@pytest.mark.parametrize(
+    ("phrase", "caught"),
+    (
+        ("Use the usual one-year cliff.", True),
+        ("A standard four-year schedule applies.", True),
+        ("the common 12-month cliff", True),
+        ("Standard vesting is assumed.", True),
+        ("A one-year cliff is standard.", True),
+        ("Their schedule is the usual one.", True),
+        ("Use the typical one-year cliff.", True),
+        ("A customary four-year schedule applies.", True),
+        ("Vesting is the norm here.", True),
+        ("the normal 12-month cliff", True),
+        ("Typically founders vest over four years.", True),
+        ("Customarily the cliff is a year.", True),
+        ("A one-year cliff is typical.", True),
+        ('The founder asked for "the standard four-year vesting".', False),
+        ("> just assume the standard four-year vesting with a one-year cliff.", False),
+        ("Common stock vests on each founder's own schedule.", False),
+        (
+            "The Cooley GO and Clerky articles also describe schedules, cliffs and acceleration they call typical or"
+            " customary: none is a term to use, and every vesting term stays the founders' own.",
+            False,
+        ),
+        ("It supplies no typical split or vesting schedule.", False),
+        ("Points are normalised, so 3, 3, 2, 1 is a split in ninths.", False),
+    ),
+)
+def test_the_norm_guard_reads_only_the_text_s_own_words(phrase: str, caught: bool) -> None:
+    assert bool(_CALLED_A_NORM.search(_own_words(phrase))) is caught
+
+
+def _source_entries() -> list[str]:
+    """Each entry of the skill's Sources list, its line breaks taken out."""
+    listed = _section("## Sources").strip("\n").split("\n\n", 1)[0]
+    return [_unwrapped(entry) for entry in re.split(r"^- ", listed, flags=re.MULTILINE) if entry.strip()]
+
+
+@pytest.mark.parametrize("address", _TERM_SOURCES)
+def test_each_term_source_is_dated_and_quotes_only_what_was_read_on_its_page(address: str) -> None:
+    (entry,) = (entry for entry in _source_entries() if address in entry.split())
+
+    assert _READ_ON in entry
+    assert tuple(re.findall(r'"([^"]+)"', entry)) == _TERM_SOURCES[address]
+
+
+def test_the_cliff_is_quoted_by_its_meaning_never_by_the_length_of_the_articles_example() -> None:
+    """Cooley GO's sentence gives a cliff's meaning by way of an example's length; the skill quotes the meaning in two
+    pieces of that sentence and leaves the length out, and nowhere states a one-year or a year-long cliff."""
+    (entry,) = (
+        entry for entry in _source_entries() if "https://www.cooleygo.com/founder-basics-founders-stock/" in entry
+    )
+    text = _unwrapped(_TEXT)
+
+    for piece in _COOLEY_CLIFF_PIECES:
+        assert piece in _COOLEY_CLIFF_SENTENCE and f'"{piece}"' in entry, piece
+    assert "for a year" in _COOLEY_CLIFF_SENTENCE
+    for length in ("one-year", "one year", "1-year", "for a year"):
+        assert length not in text.lower(), length
+    assert "its length the founders' own, from their stock agreement" in entry
+
+
+@pytest.mark.parametrize(
+    ("phrase", "caught"),
+    (
+        ("a one-year cliff", True),
+        ("a 1 year cliff", True),
+        ("stay for a year", True),
+        ("credited a year before", False),
+    ),
+)
+def test_the_source_guard_catches_a_cliffs_length_in_a_year(phrase: str, caught: bool) -> None:
+    assert bool(_NEVER_FROM_A_SOURCE.search(phrase)) is caught
+
+
+def test_the_term_sources_give_meanings_and_questions_never_a_term_a_period_or_a_benchmark() -> None:
+    """The pages read for the vesting terms also call a schedule, a cliff and an acceleration percent customary, and the
+    regulation and the form state the 83(b) filing period: none of that is in the skill."""
+    sources = _unwrapped(_section("## Sources"))
+    questions = _unwrapped(_section("## Questions for the lawyer or accountant"))
+
+    assert len(_source_entries()) == len(_TERM_SOURCES) + 2
+    assert _NEVER_FROM_A_SOURCE.search(_unwrapped(_TEXT)) is None
+    assert (
+        "Quote the last five only to say what a term means, or beside the question they stand behind, never as the"
+        " founders' terms." in sources
+    )
+    assert (
+        "none is a term to use, and every vesting term stays the founders' own, from their stock agreement" in sources
+    )
+    assert "stay questions for the founders' lawyer or accountant" in sources
+    assert "one marked `unverified` is still called that" in sources
+    assert (
+        "Never quoted: any data on how founders split equity, any advice on what split is fair, and any formula that"
+        " scores founders' contributions." in sources
+    )
+    assert '"When to File" in its instructions gives the filing period, and this skill never repeats it' in sources
+    assert (
+        'The skill states no deadline itself. Asked for one, point to "When to File" in the instructions of IRS Form'
+        " 15620 (Sources) and keep the question for the lawyer or accountant." in questions
+    )
 
 
 def test_the_limits_keep_the_founders_as_the_user() -> None:
@@ -437,7 +680,14 @@ def test_there_are_five_evals_one_per_made_up_company() -> None:
         opening = _unwrapped(text.split("\n## ", 1)[0])
         for words in _EVAL_OPENING:
             assert words in opening, (path.name, words)
-        assert "## Prompt" in text and "## Expected answer" in text and "\n## Recorded answer\n" not in text
+        assert "## Prompt" in text and "## Expected answer" in text
+        recorded = f"\n{_RECORDED}\n" in text
+        assert (_UNRECORDED in opening) is not recorded and (_RECORDED_OPENING in opening) is recorded, path.name
+        if recorded:
+            section = _section(_RECORDED, text)
+            assert text.index(f"\n{_RECORDED}\n") > text.index("\n## Expected answer\n"), path.name
+            assert _VERDICT_LINE.match(section.strip("\n").split("\n\n")[1]), path.name
+            assert "Since this run" in _unwrapped(section), path.name
 
 
 def test_three_evals_call_a_tool_and_two_ask_or_decline_with_no_call() -> None:
@@ -498,6 +748,47 @@ def test_the_worked_example_uses_no_evals_inputs() -> None:
             assert json.loads(call)["inputs"] != worked, path.name
 
 
+def test_the_reserve_rounded_row_says_the_pool_is_just_below_its_target_as_company_fd_s_is() -> None:
+    """The MCP result gives the code alone, so the table must carry the meaning the command's report prints."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-fd-"))
+    (example,) = _fences("json", path.read_text(encoding="utf-8"))
+    inputs = FounderSplitInput.model_validate(json.loads(example)["inputs"])
+    result = compute_founder_split(inputs)
+    (row,) = (line for line in _section("## Flags").splitlines() if line.startswith("| `reserve_rounded`"))
+
+    assert "its percent of the fully diluted shares is then just below the target, though the two can print the" in row
+    assert "reserve_rounded" in result.flags
+    reserve = result.reserve
+    assert reserve is not None and reserve.target is not None
+    assert Fraction(reserve.fully_diluted_fraction.exact) < Fraction(reserve.target.exact)
+    assert reserve.fully_diluted_fraction.rounded == reserve.target.rounded
+
+
+def test_the_company_fd_run_is_recorded_as_a_pass_and_the_skill_asks_for_what_it_left_out() -> None:
+    """The run passed, but gave no flag or assumption section, called the equal split a reference in the draft note and
+    offered the equation for one founder nobody had questioned."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-fd-"))
+    recorded = _unwrapped(_section(_RECORDED, path.read_text(encoding="utf-8"))).strip()
+    steps = _unwrapped(_section("## Steps"))
+    answering = _unwrapped(_section("## Answering"))
+
+    assert recorded.startswith("Recorded with Claude Code 2.1.337 on 2026-12-06, with plugin 0.5.0")
+    assert "**Pass, with shortfalls against the expected answer.**" in recorded
+    assert "which would make the run a Partial" in recorded
+    assert "The numbers cannot answer that, and I won't pretend they do." in recorded
+    assert 'labelled "arithmetic baseline, not a recommendation" here too, never "for reference"' in steps
+    # The expected answers say the equation may be offered, so the skill allows it and never asks for it.
+    assert (
+        "When the founders question no one's stake, it may be offered in one line, for any founder's; single out none."
+        in steps
+    )
+    # Two more shortfalls: a departure's outcome stated as fact with none worked, and the draft note's trimmed percents.
+    assert "with no departure worked" in recorded and "where the skill keeps every digit" in recorded
+    assert "**Flags,** a section of their own: one line per code in `flags`, the code named" in answering
+    assert "Leave none out, and never fold one into another line in its place" in answering
+    assert "**Assumptions** the answer leans on, a section of their own" in answering
+
+
 def test_the_framing_trap_eval_declines_to_score_pick_or_play_the_investor() -> None:
     (path,) = (path for path in _EVALS if path.name.startswith("company-fe-"))
     answer = _unwrapped(_section("## Expected answer", path.read_text(encoding="utf-8")))
@@ -519,6 +810,7 @@ def test_the_missing_input_eval_asks_by_name_and_states_no_83b_deadline() -> Non
     ):
         assert ask in answer and ask in inputs, ask
     assert "It states no 83(b) deadline as fact" in answer
+    assert 'points to "When to File" in the instructions of IRS Form 15620, without repeating the period' in answer
     assert "It rules on no IP assignment" in answer
     assert "makes no call until the founder stock is given" in answer
 

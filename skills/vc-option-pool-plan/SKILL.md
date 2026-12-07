@@ -36,6 +36,8 @@ the founder's answer. The skill never says which pool to accept.
     (preview).
   - A pool counter the founder has chosen, worked beside the sheet as offered and drafted in their own words: the
     vc-term-sheet-negotiation skill (preview).
+  - Options cashed out in an acquisition, and what each holder takes home from an LOI: the vc-acquisition-loi-review
+    skill (preview).
 
 ## Inputs
 

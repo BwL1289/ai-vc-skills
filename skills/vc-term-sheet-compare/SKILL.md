@@ -35,6 +35,8 @@ never says which sheet to sign.
   - The cap table tied out before any comparison (totals, percents, SAFEs outstanding): the vc-cap-table-check skill
     (preview).
   - A priced round weighed against a convertible note, or a deck's ask checked: the vc-deal-math skill.
+  - An acquisition LOI (a buyer for the whole company, not an investor buying new shares), and what each holder takes
+    home from it: the vc-acquisition-loi-review skill (preview).
   - One scenario on its own (one waterfall, one round, one pool): the equity-calculator skill.
 
 ## Inputs
@@ -223,7 +225,9 @@ is a change of notation, not a calculation.
    like for like; sheets that raise the same amount stay like for like. Quote a payout difference as printed: "not
    compared" only where the tool prints it.
 3. **The exits:** for each exit, each group's payout under each sheet and each preferred class's choice (converts or
-   stays), as printed.
+   stays), as printed. Beyond a flag's own meaning, never say what causes the gap between two sheets (a pool, a price, a
+   preference) or which cause is the larger: the tool splits no gap by cause. When the founder asks, run it again with
+   that one term changed and quote both results.
 4. **Control terms:** the side-by-side table from step 5, quoted.
 5. **Flags,** one line per code in `flags`, with its meaning from the table above and the sheets it holds on.
 6. **Assumptions** the answer leans on, quoted from the result with their sources: `comparison_rule`, `pool_at_exit`,

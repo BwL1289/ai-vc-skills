@@ -5,8 +5,9 @@ metrics checked against their parts, a founder's market size built bottom-up, a 
 convertible note now, the option pool a hiring plan needs set beside the pool a term sheet asks for, a raise's
 pipeline: the allocation left, the term sheets a founder's funnel is expected to give and when to start raising, a
 founder's cap table checked against itself, up to four funding paths side by side: the founders' ownership after
-each round and take-home at each exit, up to four priced term sheets side by side on one cap table, or the founders'
-own split of founder stock. Or, with ``mcp``, it starts the calculator's MCP server.
+each round and take-home at each exit, up to four priced term sheets side by side on one cap table, the founders'
+own split of founder stock, or what each holder takes home from an acquisition LOI. Or, with ``mcp``, it starts the
+calculator's MCP server.
 
     equity_calculator investor (--equity-percent N | --pre-money V --investment I)
         (--outcome-multiplier M | --growth-percent G) [--holder-percent H]
@@ -86,6 +87,13 @@ own split of founder stock. Or, with ``mcp``, it starts the calculator's MCP ser
     equity_calculator founder_split (--founder "[ROLE:] TERMS")... [--founder-shares N | --fully-diluted-shares FD]
         [--reserve-percent-of-fully-diluted R | --reserve-shares S] [--as-of-month M] [--change-of-control-month C]
         [--departed-founder K --departure-month T [--departure-counts-as-trigger yes|no]]
+    equity_calculator acquisition_proceeds --headline-price H --debt-repaid-at-close D --transaction-fees F
+        --escrow-amount X [--escrow-months M] [--escrow-allocation contingent_consideration|pro_rata_withheld]
+        [--earn-out-max E --earn-out-basis on_top_of_price|inside_price
+            [--earn-out-partial-percent Q | --earn-out-partial-amount A]]
+        [--carve-out-amount C --carve-out-source from_price|on_top] [--consideration-form cash|stock|mixed]
+        --founder-shares S --other-common-shares O [--series "TERMS"]... [--option "TERMS"]...
+        [--option-treatment cash_out|net_exercise] --outstanding-safes-and-notes N
     equity_calculator mcp [--output-dir DIR]
 
 ``mcp`` is not a scenario: it starts the MCP server over stdio, the same server ``equity_calculator_mcp`` starts, with
@@ -106,10 +114,11 @@ file in the system's temporary folder (``TMPDIR`` if set), so that folder must b
 ``--note``, ``--round``, ``--class``, ``--use-of-funds``, ``--phase``, ``--raise``, ``--raise-use-of-funds``,
 ``--segment``, ``--top-down``, ``--sensitivity``, ``--priced-preference``, ``--next-round``, ``--hire``,
 ``--commitment``, ``--stage``, ``--share-class``, ``--holder``, ``--preview``, ``--planned-round``, ``--path``,
-``--path-round``, ``--path-safe``, ``--path-note``, ``--sheet`` or ``--founder`` is one argument of terms
-(``equity_calculator.cli_instruments``; a path's in ``equity_calculator.cli_dilution_paths``, a term sheet's in
-``equity_calculator.cli_term_sheet_compare``, a founder's, with a founder split's other flags, in
-``equity_calculator.cli_founder_split``); a runway plan's flags become its cases and raises in
+``--path-round``, ``--path-safe``, ``--path-note``, ``--sheet``, ``--founder``, ``--series`` or ``--option`` is one
+argument of terms (``equity_calculator.cli_instruments``; a path's in ``equity_calculator.cli_dilution_paths``, a term
+sheet's in ``equity_calculator.cli_term_sheet_compare``, a founder's, with a founder split's other flags, in
+``equity_calculator.cli_founder_split``, and an acquisition's ``--option``, with its other flags, in
+``equity_calculator.cli_acquisition_proceeds``); a runway plan's flags become its cases and raises in
 ``equity_calculator.cli_runway_plan``, a raise pipeline's cash and burn flags its runway in
 ``equity_calculator.cli_raise_pipeline``, and a dilution path's flags its nested paths in
 ``equity_calculator.cli_dilution_paths``. A refusal names the flag, or a repeated flag's item as ``--note #2`` (the
@@ -126,6 +135,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any, get_args
 
+from equity_calculator.cli_acquisition_proceeds import acquisition_proceeds_arguments
 from equity_calculator.cli_arguments import (
     cap_table_check_arguments,
     deal_check_arguments,
@@ -154,6 +164,7 @@ from equity_calculator.errors import EquityComputeError
 from equity_calculator.layout import sheet_for
 from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity import (
+    AcquisitionProceedsInput,
     CapTableCheckInput,
     DealCheckInput,
     DilutionInput,
@@ -205,6 +216,7 @@ _INPUT_MODELS: dict[str, type[ScenarioInput]] = {
     "dilution_paths": DilutionPathsInput,
     "term_sheet_compare": TermSheetCompareInput,
     "founder_split": FounderSplitInput,
+    "acquisition_proceeds": AcquisitionProceedsInput,
 }
 # A scenario whose flags do not map one to one onto its model's fields: the fields they make, and where each came from.
 _SHAPES: dict[str, Callable[[dict[str, Any]], tuple[dict[str, object], Places]]] = {
@@ -306,6 +318,12 @@ def _build_parser() -> argparse.ArgumentParser:
             "a reserve, vesting at a month, a departed founder's shares returned; the equal split as a baseline, never "
             "a recommendation",
             founder_split_arguments,
+        ),
+        (
+            "acquisition_proceeds",
+            "What each holder takes home from an acquisition LOI: at close, with the escrow released and with the "
+            "earn-out earned, under the charter's escrow convention; never a recommendation",
+            acquisition_proceeds_arguments,
         ),
     )
     for name, summary, add_arguments in scenarios_help:

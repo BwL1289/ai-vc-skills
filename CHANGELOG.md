@@ -24,6 +24,146 @@ All notable changes to this repository. Dates are UTC.
   loads the MCP SDK only when it runs, so a scenario never does. Tests check the listing, that it reaches the same
   entry point as `equity_calculator_mcp` (with a stand-in server, so nothing waits on stdin), and one real round trip
   over stdio through each command.
+- Plugin version 0.6.2 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the skill changes listed under Changed: `vc-acquisition-loi-review`'s flags, assumptions and open asks after
+  its first live run, and `vc-founder-split`'s quote of what a cliff means.
+- A live run of the `vc-acquisition-loi-review` eval Company XD (Claude Code 2.1.337, 2026-12-07, plugin 0.6.0, $0.78),
+  recorded whole in its eval: Pass, with shortfalls against the expected answer noted. The session loaded the skill
+  with its first tool call and made the one expected call, every figure in the answer is the tool's or the founder's,
+  it marked the exclusivity binding because the LOI says so, put the escrow convention to the lawyer, estimated nothing
+  about the earn-out and did not say whether to sign. Short of the expected answer: no flags section and neither flag's
+  code named, no assumption's source quoted, three asks its one call did not need, and an escrow said to be held back
+  "usually" against the buyer's claims. The skill changes are listed under Changed.
+- Round 2 of the model-alone versus model-with-the-calculator eval, `evals/model-vs-calculator/round-2/`, run once
+  on 2026-12-07 for $6.85. It tied on everything it grades: in both arms all 22 figures fit a listed reading and every
+  answer named the reading each figure rests on, all 11 conventions were named and all 4 input problems pointed out.
+  Each arm took a reading other than the expected one on two conventions and said so; the pack cost about seven times
+  as much ($5.69 against $0.79). The script's first grading counted 12 silent assumptions (4 for the model alone, 8
+  with the pack); opened by eye, each answer stated its reading in wording the patterns missed, so the patterns and
+  their tests changed and every answer was graded again, as the README lists. The eval: five questions on made-up
+  companies written the way founders write, with the conventions left unsaid (a
+  SAFE's cap with no pre-money or post-money label, a note's interest with no word on compounding, a 10% option pool
+  without saying which options it counts, a valuation with no label, a burn with no basis), a pasted cap table whose
+  total is a typo, raise slides whose figures disagree, and a SAFE, a note, a pool top-up and a 1x participating
+  preference at a low sale. Other reasonable readings of each convention are worked out by the calculator, 41 readings
+  in all. `grade.py` reuses round 1's grader and grades each of the 22 figures right, right under its stated convention,
+  a silent assumption, wrong or missing, by whether the conventions the answer names pin its number down, records which
+  input problems each answer points out, and lists every convention, input problem and doubtful figure to open by eye.
+  A new test checks every reading against the calculator, that no prompt names a convention it leaves unsaid, that the
+  calculator's own fixed wording names no reading but the one used, the grading rule, and that every file holding a
+  distinctive figure of any reading is one a run with the pack is flagged for reading. Round 1's README links to it.
+  A review then narrowed two patterns, each with tests in other words: a cap measured on the shares before the round
+  together with the conversions, the post-money cap's base, no longer names pre-money caps, and words that leave the
+  bank out, joined to the raise by "and", no longer name the bank plus the raise. Graded again, no verdict changed.
+- Plugin version 0.6.1 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the `vc-founder-split` sources below and the skill changes listed under Changed: the acquisition hand-offs
+  in `vc-term-sheet-compare`, `vc-term-sheet-negotiation` and `vc-claims-check`, and the `equity-calculator` skill's
+  routing paragraph.
+- A second live run of the `vc-dilution-scenarios` eval Company DR (Claude Code 2.1.337, 2026-12-06, plugin 0.5.0 with
+  the skill as changed after the first run), recorded below the first: Partial. None of the three faults the skill was
+  changed for came back: it names both flags in their words, gives no cause for the gap between the paths and runs no
+  command on the saved result. One cell of its table gives the SAFE path today's ownership where the calculator gives no
+  figure.
+- `vc-founder-split` cites sources for what vesting, a cliff, credit for time served and a single or double trigger mean
+  (Cooley GO, Clerky), and behind its 83(b) and IP assignment questions (26 CFR 1.83-2, IRS Form 15620, Cooley GO's
+  glossary), each read on 2026-12-07 and quoted word for word. It still states no 83(b) filing period (it points to the
+  form), no split benchmark and no schedule to use; every vesting term is the founders' own.
+- Plugin version 0.6.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the new skill and the calculator's new scenario below, and the skill fixes from the 2026-12-06 live runs
+  listed under Changed.
+- `vc-acquisition-loi-review` (preview) and the calculator's nineteenth scenario, `acquisition_proceeds`: a founder
+  reads an acquisition LOI term by term in plain words and sees what each holder group takes home (the founders, the
+  other common, each preferred series and each option line) at close, with the escrow released, at the founder's own
+  expected part of the earn-out and at most, under the escrow convention the charter states (the NVCA model charter's
+  contingent consideration or withheld pro rata, never assumed). Each point re-applies the waterfall to everything paid
+  by then, so a series can take its preference at close and convert later; option lines are cashed out at the spread
+  with the strikes added back; the other convention's at-close figures and what a carve-out from the price costs each
+  holder are shown beside them. When the founder does not know the escrow convention, the skill shows both, each
+  labelled, and picks neither. Outstanding SAFEs and notes are refused, with the question for the company's lawyer;
+  nothing estimates whether an earn-out will be earned, and nothing says whether to sign. The binding parts of the LOI
+  are marked, and tax, stock in the price and the founder's own retention package go to their accountant and lawyer as
+  questions. The `equity_acquisition_proceeds` MCP tool, the `acquisition_proceeds` command with its `--series` and
+  `--option` flags, and its "Acquisition proceeds" workbook sheet come with it; the `equity-calculator` skill routes an
+  acquisition LOI to the new skill, and `vc-term-sheet-review`, `vc-cap-table-check`, `vc-deal-math` and
+  `vc-option-pool-plan` hand off to it, and it hands a customer's letter of intent to `vc-claims-check`. The
+  repository's scope widens from getting a raise ready to reading an offer to buy the company.
+- Live runs of the first eval of four newer skills (Claude Code 2.1.337, 2026-12-06), each recorded whole in its eval:
+  `vc-dilution-scenarios` (Company DR, plugin 0.4.0) Partial, and read strictly a Fail; `vc-term-sheet-compare` (Company
+  TC, plugin 0.4.0), `vc-founder-split` (Company FD, plugin 0.5.0; read strictly, a Partial) and
+  `vc-term-sheet-negotiation` (Company NG, plugin 0.5.0; read strictly, a Partial) Pass, each with shortfalls noted.
+  Every session loaded its skill with its first tool call and made the one expected call, and every figure in the four
+  answers is the tool's or the founder's. Company DR named neither flag, left one flag's meaning out, and put the gap
+  between the paths down mainly to the seed's pool, which the calculator does not bear out. The skill changes are listed
+  under Changed.
+- `glama.json` at the repository root, which names the repository's owner as its maintainer, so the owner can claim
+  the calculator's MCP server on Glama's directory of MCP servers. A test checks that it parses and names the owner.
+- Plugin version 0.5.1 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the `vc-term-sheet-review` change listed under Changed.
+- A dated eval, `evals/model-vs-calculator/`, of the model alone against the model with this pack: five cap-table
+  questions on made-up companies (an option-pool shuffle with post-money SAFEs, a SAFE and a note converting with a
+  discount and interest, a 1x participating preference capped at 3x at a low exit, a stake through three rounds with
+  new options, and a deck whose percent sold, founders' stake and runway disagree with its terms), each asked of
+  claude-fable-5-2 once with no tools and once with the plugin, and 28 figures graded mechanically by `grade.py` against
+  the calculator's exact values. The results, the run date, the model, Claude Code and plugin versions and the cost are
+  in its README; a test checks the expected figures against the calculator, that the committed results are what the
+  grader makes of the stored answers, and that every file in the checkout holding a distinctive expected figure (a
+  coverage report, pytest's cache and the playground's tests included) is one a run with the pack is flagged for
+  reading.
+- A live run of the `vc-term-sheet-review` eval for Company AV on plugin 0.3.15 (Claude Code 2.1.337), recorded in its
+  eval: Partial, one clause missed. It made the twelve calls, put the founders' 56.25% as a mismatch with the pool as
+  the reason, passed `common_shares` 9,000,000 (the `existing_holders` figure), ran the capped class and the 1x
+  non-participating baseline at every exit with no difference computed, launched the four lens subagents in one message
+  with a refute verdict per objection, and said nothing about whether to sign. It missed by working out the founders'
+  part of common's payout (common's per-share part times their shares, after a command to do it was refused) in two
+  columns of its own, which took the place of common's payout under the baseline at three exits. Read strictly it is a
+  Fail, as its file says: the not-modelled string is reworded in the plural, and common's payout under the baseline is
+  shown only at one exit. The skill change it led to is listed under Changed.
+- Two `vc-deal-math` evals, each with its recorded live run (Claude Code 2.1.337, plugin 0.3.14, 2026-12-06): Company
+  HA, a priced round or a note asked through the `equity-calculator` skill (its opening line hands the comparison to
+  `vc-deal-math`), which passed, with shortfalls noted; and Company HC, a SAFE offer weighed against a priced round
+  (step 2 as worded in 0.3.14: no side-by-side tool, the SAFE on `equity_round`), which failed, as it worked out two
+  tool inputs itself. Company HC tests step 2 as 0.3.14 worded it; 0.4.0 hands the same question to
+  `vc-dilution-scenarios`, and its first paragraph says so. A third run, with only the `equity-calculator` skill
+  installed, passed in part and is cited in the README, kept in no eval file. The Company DX record now names the runs
+  that exercised the `equity-calculator` skill's opening line and its fallback copy of step 7's rules. A new test checks
+  the SAFE-offer eval's two calls and that it never passes the SAFE to `equity_instrument_compare`.
+- The README's "See it review a deck" section: a recording, dark and light, of the equity calculator checking a
+  made-up seed deck (Company DV, `examples/deck-demo/company-dv-seed-deck.md`) with three planted problems. The deck
+  says the founders keep 72% after the round; with the option pool topped up to 12% in the pre-money and two
+  post-money SAFEs converting, `deal_check` gives 59.4954% (effective pre-money $7,850,081.92) and the verdict
+  `mismatch`. Slide 12's "$650k ARR" against slide 8's $45,000 of monthly recurring revenue: `metrics_check` gives
+  $540,000.00, `mismatch`. The third, a market sized only from an analyst figure and "just 1%", has no calculator
+  check and is left to the review skills. The investors' 20%, the runway, the use of funds and the cap table come back
+  `consistent`. One script per check is in `examples/deck-demo/`, each quoting the slides its inputs come from, with
+  the folder's README as the answer key; `examples/recording/deck_demo.py` records the session to
+  `assets/demo-deck.cast` and renders both GIFs with `trap_demo.py`'s recorder and settings. The website's "See it
+  work" shows the same recording. A new test checks that each script's quotes are the deck's, that every command, row
+  and exact figure the demo shows is what the scripts print today, and that the recording shows the rows each script
+  prints today.
+- A live run of `vc-deck-review` on the made-up Company DV deck (Claude Code 2.1.337, plugin 0.3.14, 2026-12-06),
+  quoted, trimmed, in the "See it review a deck" section and in `examples/deck-demo/README.md`. Its ranked fix list put
+  the three planted problems first: the founders' 72% against the calculator's 59.4954% and the "$650k ARR" against
+  $540,000.00 a year from slide 8's monthly revenue, both from calculator calls, and the market sized only from the top
+  down, with the count of clinics asked of the founder rather than looked up. One sentence of its first fix, cut from
+  the quote, was wrong: it suggested a post-round table that left out the granted options, so its rows do not add up
+  to 100%.
+- A browser playground on the website (`docs/playground/`): the real calculator running in the page with Pyodide
+  314.0.8, no install and no API key, and nothing typed sent anywhere. Five tabs, each prefilled with a made-up example:
+  "Catch the trap", the seed round of `examples/option-pool-shuffle.sh` (`deal_check`); "SAFEs in a priced round", the
+  package README's two-SAFE round (`round`); "Funding paths side by side", its Company DP paths (`dilution_paths`);
+  "Term sheets side by side", its Company TA sheets (`term_sheet_compare`); and "Splitting founder stock", its Company
+  FA split, without the founder who leaves (`founder_split`). Every field is editable, paths, rounds, sheets, founders,
+  SAFEs and notes can be added and removed, the report prints as the command prints it, and "Copy result as image" makes
+  a PNG card of the run's inputs and the calculator's figures, ending with the pack's name and the site's address (off
+  while the form differs from the last run). Every Pyodide file is pinned with a Subresource Integrity hash; a browser
+  that does not check import-map hashes (older than Chrome or Edge 127, Firefox 138 or Safari 18) is told so and
+  downloads nothing, as does any browser when the page cannot first fetch that check's own file as JavaScript or cannot
+  import a second module, pinned to its own hash, beside it, but for one rare case SECURITY.md describes; and the page's
+  Content-Security-Policy allows only its own files and that CDN folder. The page runs a copy of the package,
+  `docs/playground/equity_calculator.zip`, which `scripts/build_playground_bundle.py` rebuilds from src;
+  `scripts/test_playground.py` fails when the copy differs from src, when the page's entry imports openpyxl or the MCP
+  SDK, when a field or choice is not its model's, or when a tab prints anything but what its command prints.
+  `scripts/playground_browser_check.py` checks the page in a real browser (opt-in: Playwright).
 - Plugin version 0.5.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the two new skills and the calculator's new scenario below.
 - `vc-term-sheet-negotiation` (preview): founders work the counter they choose to a term sheet beside the sheet as
@@ -78,9 +218,9 @@ All notable changes to this repository. Dates are UTC.
   given, and a round with no pool says "no pool" there instead.
 - Plugin version 0.3.15 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-term-sheet-review` step 4 change for a capped class's baseline run, listed under Changed.
-- A sixth eval for `vc-term-sheet-review`, Company AV (made up, not yet run live): capped participation that stops at
-  its cap at a $70M exit and converts at $120M, an option pool topped up in the pre-money over granted options the
-  founder counts as exercised (so common comes from the `existing_holders` row and common's payout is not the
+- A sixth eval for `vc-term-sheet-review`, Company AV (made up; its live run is listed above): capped participation that
+  stops at its cap at a $70M exit and converts at $120M, an option pool topped up in the pre-money over granted options
+  the founder counts as exercised (so common comes from the `existing_holders` row and common's payout is not the
   founders' alone), and a low exit between the preference and the post-money, with twelve calculator calls.
 - Plugin version 0.3.14 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the calculator's new `holder_groups` module, listed under Changed; no result it gives changes.
@@ -438,6 +578,60 @@ All notable changes to this repository. Dates are UTC.
     the MCP SDK", and an `--output-dir` that cannot be used is refused without the `equity_calculator_mcp:` prefix.
 - The package README works away from the repository, as its PyPI page: its links are full addresses, and it links to the
   install guide for the plugin, the other clients and a clone.
+- `vc-founder-split` quotes Cooley GO for what a cliff means without the length of the article's example, in two pieces
+  of the sentence read, and its tests catch a cliff's length in a year ("one-year", "for a year") anywhere in the skill.
+  The example sentence the filing-period test reads its spellings in no longer speaks of the election.
+- `vc-acquisition-loi-review`, after the Company XD run listed under Added: the flags come in a section of their own,
+  each code named in the table's words even when the escrow convention's section already gives its figures; the
+  assumptions in a section of their own, each with the source the result gives it and every `unverified` one said; the
+  open asks hold only an input the founder has not given, a term the founder leaves out is listed as "not stated", and
+  nothing else is asked once every call has run; and the skill never says what a term usually does or secures. Tests
+  pin each.
+- The README and the site add round 2 of the model-alone versus model-with-the-calculator eval beside round 1. Both
+  rounds tie: the model alone got as many figures right as the model with the pack, and the pack cost more (about six
+  times as much in round 1, about seven in round 2). What the pack adds is work that is shown and can be run again, and
+  the reviews, not more accurate figures.
+- The playground's funding-paths and term-sheets tabs start an added note's compounding and an added existing series'
+  participation at "not given", since the calculator never assumes either there: left untouched, each is refused with
+  the command's own words, as the command refuses it left out. An existing series' preference multiple no longer says
+  an empty one means 1 (it is refused). A card says a month's unit once ("vesting, months 48" on the founder split,
+  where it said "48 months" after the label) and the month asked about as "month 18"; the founder-split card has a
+  heading of its own naming what it shows, as the report's heading names vesting, a departure and the equal split,
+  which the card leaves out. Tests cover each.
+- `vc-term-sheet-compare`, `vc-term-sheet-negotiation` and `vc-claims-check` hand an acquisition LOI (a buyer for the
+  whole company) to `vc-acquisition-loi-review`; `vc-claims-check` keeps a customer's or partner's letter of intent as a
+  claim. Tests pin each hand-off.
+- The site's opening paragraph and the `equity-calculator` skill's routing paragraph name an offer to buy the company
+  beside a fundraise, so reading an acquisition LOI is no longer called part of a raise. Tests pin both.
+- The README and the site describe the first live run of Company DR in its record's words: it named neither flag, left
+  one flag's meaning out, and put the gap between the paths down mainly to the seed's pool, which the calculator does
+  not bear out.
+- `vc-founder-split`'s tests catch a stated 83(b) filing period in any spelling, in the skill, in each of its evals and
+  on the pages that describe the pack (the README, this changelog, the site, the install guide and the playground), and
+  fail when the skill or an eval, in its own words, calls a cliff, a schedule or vesting usual, common, standard,
+  typical, customary, normal or the norm; a founder's prompt may still say it.
+- Skill fixes from the 2026-12-06 live runs of the four newer skills, each pinned by a test. `vc-dilution-scenarios` and
+  `vc-term-sheet-compare` never name the cause of a gap between two paths or sheets beyond a flag's own meaning, and run
+  the tool again with that one term changed when the founder asks; `vc-term-sheet-negotiation` does the same when a
+  version changes more than one term. `vc-dilution-scenarios` and `vc-founder-split` give the flags a section of their
+  own, every code named in the table's words and none left out; `vc-founder-split` gives the assumptions one too.
+  `vc-dilution-scenarios` reads a result the client saved to a file with the file reader and runs no command on it.
+  `vc-founder-split`'s draft note labels the equal split "arithmetic baseline, not a recommendation"; when nobody's
+  stake is in question the skill may offer Paul Graham's equation for any founder's, and singles out none; and its flag
+  table says that a `reserve_rounded` pool is just below its target. `vc-term-sheet-negotiation` quotes a draft line the
+  lens attacked as the lens read it and says when the draft has changed it since, and sends every question the lens
+  raises to the open asks.
+- The guide to writing a skill is now a section of CONTRIBUTING.md, "Writing the SKILL.md" at the end of "Adding a
+  skill", instead of a page of its own, `docs/writing-a-skill.md`: Skills Directory was reported to list that page as
+  a skill named Docs. Every rule it stated is kept. CONTRIBUTING.md's step 2, the README's Contributing section and
+  AGENTS.md point to the section, and a test checks that the old page is gone and that the links find the new one.
+- The README's roadmap adds `vc-investor-fit-check` (planned): founders weigh whether a fund has the time and reserves
+  to follow on and what conflicts a strategic investor brings.
+- `vc-term-sheet-review`, after the Company AV run listed under Added: when others share common, step 4 now says to
+  work out no founders' part even when the founder asks what they get, never multiplying the per-share part by their
+  shares by hand or in code, and the exit table takes no founders' column but both common columns at every exit. A
+  mismatch from `equity_deal_check` is quoted with no reckoning of how the founder reached their figure. New tests pin
+  each change and the recording.
 - `vc-deal-math`'s description sends two to four term sheets to `vc-term-sheet-compare`, as the term sheet review's
   and the pool plan's already do; to stay under the 1,024-character limit it no longer lists the one-scenario examples
   beside its hand-off to `equity-calculator`. Step 2 now says where the priced round's side goes when a SAFE is weighed

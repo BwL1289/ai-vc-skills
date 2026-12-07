@@ -48,6 +48,8 @@ the founder did not give. It always tells the founder to have a lawyer review th
     offered: the vc-term-sheet-negotiation skill (preview).
   - How the founders split their stock and what their own vesting does if one leaves: the vc-founder-split skill
     (preview).
+  - An acquisition LOI (a buyer for the whole company, not an investor buying new shares): the
+    vc-acquisition-loi-review skill (preview).
 
 ## Inputs
 
@@ -224,7 +226,9 @@ the labels given in parentheses.
    - Read each result: every row's `converts` (true: it converts; false: it stays), its `payout`, and
      `common_payout` ("Common stock's payout"). When the founders hold every common share that takes part, the
      common payout is the founders' payout; otherwise give the common payout and its per-share part and say "not
-     checked: no tool splits the common payout by holder".
+     checked: no tool splits the common payout by holder". In that case work out no founders' part, even when the
+     founder asks what they get: never multiply the per-share part by their shares, by hand or in code, and add no
+     founders' column to the exit table.
    - Explain participation only with the row's own fields (`preference_paid`, `residual_share`, `payout`). Never set
      the round's ownership percent beside the waterfall's `residual`: the unissued pool takes nothing in a sale, so a
      class's share of the rest is not its cap-table percent.
@@ -288,7 +292,8 @@ brief, and never revise an earlier list. Lenses run this way are less independen
 then judges them, so the answer says so.
 
 **The calculator's mismatches** from step 3 do not go through the lenses: each heads the survivors, ahead of the
-tiers, quoting the founder's belief with the tool's value and difference. It is computed, not argued, and not refuted.
+tiers, quoting the founder's belief with the tool's value and difference, and never a reckoning of your own of how
+the founder reached their figure. It is computed, not argued, and not refuted.
 It carries no tier: how much a gap hurts depends on its size and on the term, which the founder weighs. It leads
 because the founder's own figure for the round is wrong, which matters before anything else; it is not a prediction
 about a later deal. A question to label the valuation (a mismatch under one reading only) is not a calculator
@@ -365,7 +370,8 @@ Lead with the reminder, then the terms, then the money, then what a later reader
    - The pool counted in the pre-money beside the post-money, from `equity_pool`, when it ran: the what-if column's
      investor ownership with its own price and post-money, saying it holds the pre-money fixed.
    - **Exit table:** Exit value, Where it comes from, the new series' choice, its payout, the common payout under the
-     sheet, the common payout under the baseline (when run). Compute no difference between columns.
+     sheet, the common payout under the baseline (when run), at every exit. Compute no difference between columns,
+     and add no founders' column when others share common (step 4).
    - When the founder asked: the founders' stake after the later round they named, from `equity_dilution`, and the
      shares vested at the month they named, from `equity_vesting`, each in the tool's values.
    - Every not-modelled term with its string, and the waterfall's assumptions the table leans on.

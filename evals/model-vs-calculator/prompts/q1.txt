@@ -1,0 +1,25 @@
+We're raising a seed round and I want to check the numbers before investors do.
+
+Our cap table today: 10,000,000 fully diluted shares. The founders hold 8,500,000 of them (85%), employees hold 1,000,000 granted options, and 500,000 are an unissued option pool. From our pre-seed we have two post-money SAFEs (Y Combinator's standard post-money SAFE, valuation cap only, no discount): SAFE 1 is $200,000 at an $8,000,000 post-money valuation cap, and SAFE 2 is $150,000 at a $10,000,000 post-money valuation cap.
+
+The seed round is $3,000,000 of new money at a $12,000,000 pre-money valuation. The term sheet tops up the option pool so that the unissued pool is 10% of the company right after the round, and that top-up is counted in the pre-money. The pre-money also covers the shares the two SAFEs convert into, so the new investors get exactly $3,000,000 divided by the $15,000,000 post-money.
+
+How the SAFEs convert: each converts at its valuation cap divided by the company capitalization, which counts every share outstanding before the round (the unissued pool included) plus the shares both SAFEs convert into, but not the new pool shares created for this round. No other options are promised.
+
+Our deck says we sell 20% and the founders keep 68% after the round.
+
+Please work out:
+- the round's price per share
+- each SAFE's conversion price
+- the effective pre-money: what the 9,500,000 shares that existed before the round, not counting the unissued pool, are worth at the round's price
+- the founders', SAFE 1's and SAFE 2's ownership right after the round, as a percent of all shares (the option pool counted)
+
+Shares need not be whole numbers; keep every working value unrounded and round only the figures you report. Give money to the cent, prices per share to 6 decimal places and percents to 4 decimal places, and end your answer with exactly these lines, filled in:
+
+Round price per share: $
+SAFE 1 conversion price: $
+SAFE 2 conversion price: $
+Effective pre-money: $
+Founders ownership after the round: %
+SAFE 1 ownership after the round: %
+SAFE 2 ownership after the round: %

@@ -44,6 +44,8 @@ of what the lead will accept. It always tells the founder to have a lawyer revie
   - The cap table tied out before any counter is worked (totals, percents, SAFEs outstanding): the vc-cap-table-check
     skill (preview).
   - A priced round weighed against a convertible note, or a deck's ask checked: the vc-deal-math skill.
+  - An acquisition LOI (a buyer for the whole company, not an investor buying new shares), and what each holder takes
+    home from it: the vc-acquisition-loi-review skill (preview).
   - One scenario on its own (one waterfall, one round, one pool): the equity-calculator skill.
 
 ## Inputs
@@ -228,12 +230,14 @@ its own labels.
    friendlier, never a score, never "market". For each countered term, name the page in the table below where it is
    explained, by title and URL, and list its trade-offs as trade-offs to ask your lawyer about (the section below).
 9. **Run the partner's read** (the section below): one lens, check the quotes, one refute pass per attack.
-10. **Draft the counter** (the section below).
-11. **Check before answering.** Every quote is in the sheet or the founder's material word for word; every figure in
-    the answer and the draft is the sheet's, the founder's, or one a tool printed; no sentence proposes a term, a
-    figure or a trade, says what to accept, or speaks as an investor; neither the lead nor an investor in the deal is
-    named, no firm is named as a fit, and the reader stays a bracket; every source named is in the Sources list; the
-    answer gives a refute verdict for every attack that reached the refute pass; the answer says to get a lawyer.
+10. **Draft the counter** (the section below). Where the draft changes a line the lens attacked, the partner's read
+    quotes the line as the lens read it and says the draft has changed it since.
+11. **Check before answering.** Every quote is in the sheet or the founder's material word for word; every line the
+    answer says the draft holds is in the draft it shows, word for word; every figure in the answer and the draft is
+    the sheet's, the founder's, or one a tool printed; no sentence proposes a term, a figure or a trade, says what to
+    accept, or speaks as an investor; neither the lead nor an investor in the deal is named, no firm is named as a fit,
+    and the reader stays a bracket; every source named is in the Sources list; the answer gives a refute verdict for
+    every attack that reached the refute pass; the answer says to get a lawyer.
 
 ## Where each term is explained
 
@@ -308,7 +312,7 @@ quoting the founder's figure with the tool's, never refuted.
 ### Check the quotes
 
 Drop any attack whose quoted line is not in the founder's material or the draft word for word (spacing and line breaks
-aside) as not grounded. Questions to the founder go to the open asks.
+aside) as not grounded. Questions to the founder go to the open asks, every one of them.
 
 ### The refute pass
 
@@ -380,8 +384,10 @@ report prints. That is a change of notation, not a calculation.
    column the tool did not print and never mark a cell as the better one. Where `amounts_differ` holds, say beside the
    payouts that the versions raise different amounts and their payouts are not like for like; quote "not compared"
    where the tool prints it.
-4. **The exits:** for each exit, each group's payout under the offer and each version, and each preferred class's
-   choice (converts or stays), as printed.
+4. **The exits:** for each exit, each group's payout under the offer and each version, and each preferred class's choice
+   (converts or stays), as printed. When a version changes more than one term, never say, beyond a flag's own meaning,
+   which of them causes a gap or which cause is the larger: the tool splits no gap by cause. When the founder asks, run
+   it again with that one term countered and the rest as offered, and quote both results.
 5. **Figures your draft states:** each `equity_deal_check` check and each stated price's `price_check`, the founder's
    figure beside the tool's, with its verdict as printed; each whole share count from step 5; and every other figure
    "not checked" with its reason: "`equity_deal_check` counts the pool target on the unissued pool alone" (only for a

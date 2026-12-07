@@ -89,7 +89,14 @@ _ONE_CALL = "## Expected tool call\n\n`equity_dilution_paths`, once:"
 _CALL_EVALS = [path for path in _EVALS if _ONE_CALL in path.read_text(encoding="utf-8")]
 _NO_CALL_EVALS = [path for path in _EVALS if _NO_CALL in path.read_text(encoding="utf-8")]
 _EVAL_OPENING = ("The company is made up.", "A run passes when")
+# An eval with no recorded run says it has not been run; one with a recorded run says so and holds the run's excerpt
+# after the expected answer, opening with its verdict.
 _UNRECORDED = "this eval has not been run in a live session."
+_RECORDED = "## Recorded answer"
+_RECORDED_OPENING = '"Recorded answer" is an excerpt of a recorded run'
+_VERDICT_LINE = re.compile(r"\*\*(?:Pass|Partial|Fail)\b[^*]*\*\*")
+# Company DR was run again after the skill was changed; the first run stays on record above the second.
+_SECOND_RUN = "## Recorded answer, second run"
 # A figure in an eval's expected answer: money (``$-1,503,678.93``), a percent (``-3.7592%``), a price (``$1.750000``)
 # or a share count (``1,142,857.143``); a round figure such as ``$40M`` names an input, not a result.
 _RESULT_FIGURE = re.compile(r"\$?-?\d[\d,]*\.\d+%?")
@@ -338,6 +345,23 @@ def test_the_steps_frame_the_paths_and_never_pick_one() -> None:
     assert "most of the exit" not in steps
     assert "usually shows the founders less of the same sale" in steps
     assert "never fill it in from a cap, a guess at the next round or another path's figures" in steps
+    # The Company DR run said the priced path's extra dilution came mainly from its pool; the tool does not bear it out.
+    assert (
+        "Beyond a flag's own meaning, never say what causes the gap between two paths (a pool, a price, a cap) or which"
+        " cause is the larger: the tool splits no gap by cause." in steps
+    )
+    assert "run it again with that one term changed and quote both results" in steps
+    # The same run asked to run a script over the long result its client had saved to a file.
+    assert "read that whole file with the client's own file reader, and run no command on it" in steps
+
+
+def test_the_answer_names_every_flag_in_a_section_of_its_own() -> None:
+    """The Company DR run told one flag in its own words inside another line and left the other's meaning out."""
+    answering = _unwrapped(_section("## Answering"))
+
+    assert "**Flags,** a section of their own: one line per code in `flags`, the code named" in answering
+    assert "in the table's words, and the paths it holds for" in answering
+    assert "Leave none out, and never fold one into another line in its place" in answering
 
 
 def test_the_skill_mentions_no_benchmark_and_weights_no_exit() -> None:
@@ -371,8 +395,14 @@ def test_there_are_four_evals_one_per_made_up_company() -> None:
         opening = _unwrapped(text.split("\n## ", 1)[0])
         for words in _EVAL_OPENING:
             assert words in opening, (path.name, words)
-        assert _UNRECORDED in opening, path.name
         assert "## Prompt" in text and "## Expected answer" in text
+        recorded = f"\n{_RECORDED}\n" in text
+        assert (_UNRECORDED in opening) is not recorded and (_RECORDED_OPENING in opening) is recorded, path.name
+        if recorded:
+            section = _section(_RECORDED, text)
+            assert text.index(f"\n{_RECORDED}\n") > text.index("\n## Expected answer\n"), path.name
+            assert _VERDICT_LINE.match(section.strip("\n").split("\n\n")[1]), path.name
+            assert "Since this run" in _unwrapped(section), path.name
 
 
 def test_two_evals_call_the_tool_and_two_ask_or_decline_with_no_call() -> None:
@@ -481,6 +511,94 @@ def test_the_preferences_eval_shows_the_founders_paid_nothing_and_the_safe_bridg
     assert "shared pro rata because the founder puts the A beside the seed" in answer
     assert '"not computed: set at the next priced round" (`safe_only_path`)' in answer
     assert "it never works them from the $12M cap or another path" in answer
+
+
+def test_the_company_dr_run_is_recorded_as_partial_for_the_flags_and_its_wrong_cause_is_checked() -> None:
+    """The record says the calculator does not bear out the run's cause for the gap: the same call with no new pool at
+    the seed must give the figures it quotes, and leave more than half of the gap."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-dr-"))
+    text = path.read_text(encoding="utf-8")
+    recorded = _unwrapped(_section(_RECORDED, text)).strip()
+    (example,) = _fences("json", text)
+    inputs = json.loads(example)["inputs"]
+    with_pool = compute_dilution_paths(DilutionPathsInput.model_validate(inputs))
+    seed = inputs["paths"][1]["rounds"][0]
+    seed["pool_percent"] = "0"
+    del seed["pool_definition"], seed["pool_timing"]
+    no_pool = compute_dilution_paths(DilutionPathsInput.model_validate(inputs))
+
+    assert recorded.startswith("Recorded with Claude Code 2.1.337 on 2026-12-06, with plugin 0.4.0")
+    assert "**Partial: one clause met only in part.**" in recorded
+    assert "which would make the run a Fail" in recorded
+    assert "the session's permissions refused it, so nothing ran and nothing changed" in recorded
+    assert "The seed path's extra dilution comes mainly from that larger pool" in recorded
+    gaps = []
+    for result in (with_pool, no_pool):
+        final = result.summary.founders_ownership[-1]
+        assert final.point == "final"
+        gap = final.cells[1].difference_from_first
+        assert gap is not None and f"{Decimal(gap.rounded) * 100:.4f}%" in recorded
+        gaps.append(Fraction(gap.exact))
+    priced = no_pool.summary.founders_ownership[-1].cells[1].value
+    assert priced is not None and f"{Decimal(priced.rounded) * 100:.4f}%" in recorded
+    assert gaps[1] / gaps[0] > Fraction(1, 2)
+
+
+def _quoted_answer(section: str) -> str:
+    """The recorded answer in ``section``: its blockquote lines, with the mark taken off."""
+    return "\n".join(line.removeprefix(">").strip() for line in section.splitlines() if line.startswith(">"))
+
+
+def test_the_company_dr_second_run_is_recorded_below_the_first_with_each_fixed_fault_checked() -> None:
+    """The second run is a Partial for one cell: a figure in a row where the tool prints none for that path. Its record
+    says the three faults the skill was changed for did not come back, which its own words must show."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-dr-"))
+    text = path.read_text(encoding="utf-8")
+    second = _section(_SECOND_RUN, text)
+    record = _unwrapped(second.split("\n> ", 1)[0]).strip()
+    answer = _quoted_answer(second)
+
+    assert text.index(f"\n{_RECORDED}\n") < text.index(f"\n{_SECOND_RUN}\n")
+    assert record.startswith("Recorded with Claude Code 2.1.337 on 2026-12-06, with plugin 0.5.0")
+    assert _VERDICT_LINE.match(second.strip("\n").split("\n\n")[1])
+    assert "**Partial: one clause met only in part.**" in record
+    assert "The three faults the skill was changed for after the first run did not come back" in record
+    assert "The ownership rows, the other point to check, did come back" in record
+    flags = answer.split("**Flags**", 1)[1].split("\n**", 1)[0]
+    for code in ("conversions_bought_by_pre_money", "pool_already_large_enough"):
+        assert f"- `{code}` (" in flags, code
+    assert "dilutes the holders before the round, not the A's new money" in flags
+    assert "the unissued pool already met its 12% target, so no new pool was made" in flags
+    for cause in ("drives the gap", "comes mainly from", "extra dilution"):
+        assert cause in _quoted_answer(_section(_RECORDED, text)) and cause not in answer, cause
+
+
+def test_the_company_dr_second_run_s_figures_are_the_calculator_s_and_the_seed_step_cell_is_not() -> None:
+    """Every result figure in the second answer is in the report for the eval's call, its closing zeros aside; the SAFE
+    path's 75.0000% after the seed is today's, as the tool gives that path no figure between today and the A."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-dr-"))
+    text = path.read_text(encoding="utf-8")
+    (example,) = _fences("json", text)
+    inputs = json.loads(example)["inputs"]
+    printed = {
+        (figure.strip("$%").replace(",", "").rstrip("0"), figure.endswith("%"))
+        for figure in _RESULT_FIGURE.findall("\n".join(_report(inputs)))
+    }
+    answer = _quoted_answer(_section(_SECOND_RUN, text)).replace("\N{MINUS SIGN}", "-").replace("-$", "$-")
+    figures = _RESULT_FIGURE.findall(answer.replace("-3.7592 points", "-3.7592%"))
+    ownership = compute_dilution_paths(DilutionPathsInput.model_validate(inputs)).summary.founders_ownership
+
+    assert len(figures) >= _MIN_ANSWER_FIGURES
+    for figure in figures:
+        assert (figure.strip("$%").replace(",", "").rstrip("0"), figure.endswith("%")) in printed, figure
+    assert re.search(r"\| After the seed step +\| 75\.0000% \(the SAFE holds no shares until the A\) +\|", answer)
+    safe_path = [(row.point, row.cells[0].value, row.cells[0].note) for row in ownership]
+    assert [(point, value and f"{Decimal(value.rounded) * 100:.4f}%", note) for point, value, note in safe_path] == [
+        ("today", "75.0000%", None),
+        ("after_round", "47.7592%", None),
+        ("after_round", None, "no such round in this path"),
+        ("final", "47.7592%", None),
+    ]
 
 
 def test_the_tool_it_calls_is_a_calculator_scenario() -> None:

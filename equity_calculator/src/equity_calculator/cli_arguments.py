@@ -1,11 +1,12 @@
 """Each scenario's CLI flags (``equity_calculator investor|employee|pool|round|dilution|vesting|waterfall|deal_check|``
 ``runway_plan|metrics_check|market_sizing|instrument_compare|pool_plan|raise_pipeline|cap_table_check|``
-``dilution_paths|term_sheet_compare|founder_split``), and the MCP server's (``equity_calculator mcp`` and
-``equity_calculator_mcp`` both read them from ``server_arguments``).
+``dilution_paths|term_sheet_compare|founder_split|acquisition_proceeds``), and the MCP server's
+(``equity_calculator mcp`` and ``equity_calculator_mcp`` both read them from ``server_arguments``).
 
 The number readers are ``cli_numbers``; a repeated flag's one-argument terms are ``cli_instruments``. A dilution
 path's flags live in ``cli_dilution_paths``, which reuses this module's cap-table-today flags, a term sheet
-comparison's in ``cli_term_sheet_compare``, and a founder split's in ``cli_founder_split``.
+comparison's in ``cli_term_sheet_compare``, a founder split's in ``cli_founder_split``, and an acquisition LOI's in
+``cli_acquisition_proceeds``.
 """
 
 from __future__ import annotations

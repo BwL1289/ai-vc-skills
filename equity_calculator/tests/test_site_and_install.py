@@ -12,6 +12,11 @@ the package's, server.json's and the one the plugin starts. The registry lists t
 which is its page on PyPI, carries the server's name, and a version on PyPI can never be changed, so that line and the
 README's links are checked here. A server started from the package's own folder, as when working on it, is rebuilt when
 a module changes: uv's cache keys name the package's source.
+
+Directories that list the repository read two things here. Glama reads glama.json at the root, whose maintainers are
+the GitHub accounts that may claim the server's listing, so it names the repository's owner. A skills directory listed
+the separate page on writing a skill as a skill of its own, so that guide is a section of CONTRIBUTING.md, and the links
+to it point there.
 """
 
 from __future__ import annotations
@@ -34,6 +39,14 @@ _README = _ROOT / "README.md"
 _PACKAGE = _ROOT / "equity_calculator" / "pyproject.toml"
 _PACKAGE_README = _ROOT / "equity_calculator" / "README.md"
 _REGISTRY_NAME = "io.github.BwL1289/equity-calculator"
+_PLUGIN = _ROOT / ".claude-plugin" / "plugin.json"
+_GLAMA = _ROOT / "glama.json"
+_GLAMA_SCHEMA = "https://glama.ai/mcp/schemas/server.json"
+_CONTRIBUTING = _ROOT / "CONTRIBUTING.md"
+_GUIDE_HEADING = "### Writing the SKILL.md"
+_OLD_GUIDE = "docs/writing-a-skill.md"
+_PAGE_SUFFIXES = frozenset({".html", ".json", ".md", ".template", ".toml", ".yaml", ".yml"})
+_BUILD_FOLDERS = frozenset({".git", ".pytest_cache", ".venv", "htmlcov", "node_modules"})
 _SKILLS = sorted(path.parent.name for path in (_ROOT / "skills").glob("*/SKILL.md"))
 _ONES = "zero one two three four five six seven eight nine".split()
 _NUMBER_WORDS = {
@@ -111,6 +124,16 @@ def test_the_site_counts_the_scenarios_as_the_readme_does() -> None:
 
     assert site is not None and readme is not None
     assert _number(site.group(1)) == _number(readme.group(1))
+
+
+def test_the_site_s_lede_names_an_offer_to_buy_the_company_beside_a_fundraise() -> None:
+    """The lede lists reading an acquisition LOI, which is not part of a fundraise, so it names both."""
+    match = re.search(r'<p class="lede">(.*?)</p>', _site(), re.DOTALL)
+
+    assert match is not None
+    lede = " ".join(match.group(1).split())
+    assert "the money and the story of a fundraise, and of an offer to buy the company, from the founder's side" in lede
+    assert "an acquisition LOI read term by term" in lede
 
 
 def test_the_site_has_its_two_calculator_examples() -> None:
@@ -256,3 +279,42 @@ def test_an_edited_module_rebuilds_a_server_started_from_the_folder() -> None:
 
     assert {"file": "pyproject.toml"} in keys
     assert {"file": "src/**/*.py"} in keys
+
+
+def test_the_glama_file_at_the_root_names_the_repository_owner_as_its_maintainer() -> None:
+    glama = json.loads(_GLAMA.read_text(encoding="utf-8"))
+    owner = (
+        json.loads(_PLUGIN.read_text(encoding="utf-8"))["repository"].removeprefix("https://github.com/").split("/")[0]
+    )
+
+    assert owner == "BwL1289"
+    assert glama == {"$schema": _GLAMA_SCHEMA, "maintainers": [owner]}
+
+
+def _text_pages() -> set[Path]:
+    """Every page, template and metadata file in the checkout that could link to another, build output left out."""
+    return {
+        path
+        for path in _ROOT.rglob("*")
+        if path.suffix in _PAGE_SUFFIXES
+        and not _BUILD_FOLDERS.intersection(path.relative_to(_ROOT).parts)
+        and path.is_file()
+    }
+
+
+def test_the_guide_to_writing_a_skill_is_a_section_of_contributing_and_every_link_finds_it() -> None:
+    """GitHub's anchor for a heading: lowercase, punctuation but hyphens dropped, each space a hyphen."""
+    contributing = _CONTRIBUTING.read_text(encoding="utf-8")
+    title = _GUIDE_HEADING.removeprefix("### ")
+    anchor = "#" + re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
+
+    assert anchor == "#writing-the-skillmd"
+    assert contributing.splitlines().count(_GUIDE_HEADING) == 1
+    assert not (_ROOT / _OLD_GUIDE).exists()
+    assert f"]({anchor})" in contributing
+    assert f"](CONTRIBUTING.md{anchor})" in _README.read_text(encoding="utf-8")
+    assert f"](CONTRIBUTING.md{anchor})" in (_ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    pages = _text_pages()
+    assert {_README, _CONTRIBUTING, _INSTALL, _SITE, _ROOT / "template" / "SKILL.md.template"} <= pages
+    for page in pages - {_ROOT / "CHANGELOG.md"}:  # which records the move by the old page's name
+        assert _OLD_GUIDE.removeprefix("docs/") not in page.read_text(encoding="utf-8"), page

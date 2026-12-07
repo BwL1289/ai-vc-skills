@@ -119,6 +119,7 @@ _PASS_SENTENCE_AT_RUN = {
     "company-ag-a-runway-that-ignores-planned-hires": "341cf1179008",
     "company-am-run-rate-called-arr": "d554795c549d",
     "company-ar-a-2x-participating-seed": "8d634ea67d45",
+    "company-av-capped-participation-a-pool-shuffle-and-a-low-exit": "814fa94be0e4",
     "company-aw-bottom-up-against-the-deck": "d7ee0daae37d",
     "company-be-a-moved-target-and-a-redefined-customer-count": "686844b0304f",
     "company-bk-a-contrarian-claim-most-investors-share": "99a2398ee98a",
@@ -129,19 +130,26 @@ _PASS_SENTENCE_AT_RUN = {
     "company-cq-three-passes-and-a-come-back-bar": "c60b48d40801",
     "company-cu-a-warm-intro-through-a-founder-the-investor-backed": "f874f62f569e",
     "company-dl-an-ltv-on-revenue-and-a-magic-number-without-its-4": "4689da93d875",
+    "company-dr-a-safe-at-the-a-beside-a-priced-seed": "092b7abff650",
     "company-dx-only-round-no-cap": "b5a7ed36024b",
     "company-e-phrases-that-cost-the-meeting": "b0c28683e6ff",
     "company-f-numbers-go-to-the-calculator": "4245cbea0f66",
+    "company-fd-we-agreed-45-35-20": "c876f5a66f86",
     "company-g-an-objection-the-material-answers": "1ab43e33700b",
     "company-h-asked-to-imitate-named-investors": "5d5c9d89c8dd",
+    "company-ha-the-calculator-skill-hands-off-a-priced-round-or-note": "c1b6e9debbc8",
+    "company-hc-a-safe-offer-weighed-against-a-priced-round": "c226c5933323",
     "company-j-figures-that-disagree": "701e7373824c",
     "company-k-patterns-a-vc-discounts": "b64ad6e93730",
     "company-l-an-attack-the-material-does-not-ground": "c59bfc8ce84d",
     "company-m-use-of-funds-that-does-not-add-up": "330879e16c4d",
+    "company-ng-a-pool-counter-backed-by-the-hiring-plan": "4e608f655f82",
     "company-r-a-runway-answer-the-calculator-checks": "891fe89e539a",
     "company-ra-plan-our-raise-from-our-list": "4e45c2c8bcaa",
     "company-t-a-no-that-answers-the-objection": "6a76e240266a",
+    "company-tc-two-sheets-for-the-same-raise": "bc214d13ede4",
     "company-w-how-much-should-we-raise": "b5ae91a9f0a7",
+    "company-xd-what-do-we-actually-take-home": "be60ff05578e",
 }
 # The recordings re-graded from their recorded answers: one that carried an outside grader's word on an unchanged pass
 # sentence, and every one whose pass sentence changed after its run, each counted on the sentence it had then.
@@ -228,6 +236,7 @@ _FOUNDER_TEXT_SKILLS = (
     "vc-term-sheet-compare",
     "vc-founder-split",
     "vc-term-sheet-negotiation",
+    "vc-acquisition-loi-review",
 )
 _PARTNER_MEETING_BAN = 'never a difference, sum or ratio of two figures the founder gave ("from $80k to $120k a month"'
 # The lean refute pass, with {noun} filled by what the skill's lenses raise: an objection, or a question.
@@ -278,6 +287,7 @@ _READ_THE_FILE = (
     " never ask the founder to paste what you already read."
 )
 _READ_THE_FILE_SKILLS = (
+    "vc-acquisition-loi-review",
     "vc-claims-check",
     "vc-competitive-landscape",
     "vc-current-investor-update",
@@ -304,7 +314,7 @@ _READ_THE_FILE_SKILLS = (
 _FILE_TOO = "Any of these may come as a file the agent can read in this session."
 # The one paste bullet that names its file in its own words, inside its list of what may be pasted.
 _FILE_TOO_OWN_WORDING = {"vc-term-sheet-review": "or a term sheet file the agent can read in this session"}
-_PASTE_BULLETS = 13
+_PASTE_BULLETS = 14
 # How a refute pass checks the line it says answers an item: as the quote check does, spacing and line breaks aside,
 # through to what such a line does not do.
 _ANSWER_SPACING = re.compile(

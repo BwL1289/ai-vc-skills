@@ -715,6 +715,7 @@
         >
         <nav class="site-nav" aria-label="Sections">
           <a href="#demo">Demo</a>
+          <a href="playground/">Playground</a>
           <a href="#install">Install</a>
           <a href="#skills">Skills</a>
           <a href="#examples">Examples</a>
@@ -735,18 +736,20 @@
               meeting.
             </p>
             <p class="lede">
-              Twenty-five skills for Claude and any MCP client that work through
-              the money and the story of a fundraise from the founder's side of
-              the table: equity math done exactly, your founder stock split from
-              your own split, your deck's ask checked against itself, your cap
-              table tied out, your funding paths set side by side to each exit,
-              your term sheets compared side by side, your own counter to one
-              worked beside the offer, your raise planned from your own investor
-              list, your intro emails drafted, your passes debriefed, your
-              option pool sized from your hiring plan, and skeptical reviews of
-              your deck, messaging, claims, competition, metrics, market size,
-              round, term sheet and investor updates that keep only the
-              objections your own material cannot answer.
+              Twenty-six skills for Claude and any MCP client that work through
+              the money and the story of a fundraise, and of an offer to buy the
+              company, from the founder's side of the table: equity math done
+              exactly, your founder stock split from your own split, your deck's
+              ask checked against itself, your cap table tied out, your funding
+              paths set side by side to each exit, your term sheets compared
+              side by side, your own counter to one worked beside the offer, an
+              acquisition LOI read term by term with what each holder takes
+              home, your raise planned from your own investor list, your intro
+              emails drafted, your passes debriefed, your option pool sized from
+              your hiring plan, and skeptical reviews of your deck, messaging,
+              claims, competition, metrics, market size, round, term sheet and
+              investor updates that keep only the objections your own material
+              cannot answer.
             </p>
             <div class="cta">
               <a class="button primary" href="#install">Install the plugin</a>
@@ -754,6 +757,9 @@
                 class="button secondary"
                 href="https://github.com/BwL1289/ai-vc-skills"
                 >View on GitHub</a
+              >
+              <a class="button secondary" href="playground/"
+                >Try it in your browser</a
               >
             </div>
           </div>
@@ -771,7 +777,7 @@
         <div class="wrap">
           <h2 id="demo-title">See it work</h2>
           <p class="section-intro">
-            Two recorded runs: one in Claude Code, one in a terminal.
+            Three recordings: one in Claude Code, two in a terminal.
           </p>
           <div class="demos">
             <figure>
@@ -798,6 +804,25 @@
                 reject for a 5% gain.
               </figcaption>
             </figure>
+            <figure>
+              <picture>
+                <source
+                  media="(prefers-color-scheme: dark)"
+                  srcset="demo-deck-dark.gif"
+                />
+                <img
+                  src="demo-deck-light.gif"
+                  alt="A terminal: the equity calculator checks a made-up seed deck. The founders keep 59.4954%, not the 72% the deck says, a mismatch; the ARR is $540,000.00, not the deck's $650,000.00; the investors' 20%, the runway, the use of funds and the cap table are consistent"
+                  width="820"
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>
+                In a terminal: a made-up seed deck checked. The founders keep
+                59.4954%, not 72%, once the pool and the SAFEs are paid out of
+                the pre-money, and two slides disagree on revenue.
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -806,9 +831,9 @@
         <div class="wrap">
           <h2 id="install-title">Install</h2>
           <p class="section-intro">
-            The skills are plain instructions; every number comes from the
-            <code>equity_calculator</code> MCP server, which runs on your own
-            machine and makes no network calls.
+            The skills are plain instructions; they tell the model to take every
+            number from the <code>equity_calculator</code> MCP server, which
+            runs on your own machine and makes no network calls.
           </p>
           <div class="install-grid">
             <div class="panel">
@@ -908,7 +933,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 <span class="badge available">Available</span>
               </div>
               <p>
-                Works eighteen equity questions exactly: whether a stake is
+                Works nineteen equity questions exactly: whether a stake is
                 worth selling, what a hire's grant is worth, the option-pool
                 shuffle, SAFEs and notes converting in a priced round, dilution
                 over several rounds, vesting, exit waterfalls, a check of a
@@ -918,9 +943,10 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 needs beside a term sheet's ask, what is left of a round with
                 the term sheets a funnel is expected to give, a cap table tied
                 out against itself, up to four funding paths side by side to
-                each exit, one to four priced term sheets set side by side, and
-                the founders' own split of founder stock. You get the formula
-                and the source behind every line.
+                each exit, one to four priced term sheets set side by side, the
+                founders' own split of founder stock, and what each holder takes
+                home from an acquisition LOI. You get the formula and the source
+                behind every line.
               </p>
               <p class="asks-label">Try asking</p>
               <ul>
@@ -1111,9 +1137,9 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 Sizes your raise on your own plan: how long each amount lasts on
                 plan and in a downside, which milestone month its cash reaches
                 with time to raise the next round, the smallest raise that gets
-                there, and raise-now against wait side by side. Every number
-                comes from the calculator or your plan, and it gives no
-                recommendation.
+                there, and raise-now against wait side by side. Every figure is
+                worked on the calculator or taken from your plan, and it gives
+                no recommendation.
               </p>
               <p class="asks-label">Try asking</p>
               <ul>
@@ -1212,7 +1238,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 Checks your traction metrics before a VC does: ARR against
                 run-rate, gross and net retention, logo and revenue churn, CAC
                 payback, burn multiple, LTV and LTV/CAC, the Rule of 40 and the
-                magic number, each ratio from the calculator; whether the deck,
+                magic number, each ratio on the calculator; whether the deck,
                 model and update agree; which metrics your stage expects; and a
                 ranked fix list from an adversarial review. No score.
               </p>
@@ -1261,7 +1287,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               <p>
                 Builds your market size bottom-up: who buys, how many there are,
                 what each pays and how many you can win, every assumption with
-                your source and every total from the calculator, checked against
+                your source and every total on the calculator, checked against
                 the deck and any top-down figure, with sensitivity on the
                 shakiest assumption and an adversarial review.
               </p>
@@ -1445,7 +1471,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 class added up to the fully diluted shares, each class's and
                 holder's percent beside the shares behind it, issued against
                 authorised shares, the SAFEs and notes not yet converted and the
-                share held by people who have left, every figure from the
+                share held by people who have left, every figure on the
                 calculator. It never rules on legal validity; it lists the
                 questions for your lawyer.
               </p>
@@ -1472,7 +1498,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 table: the cash each raises, your ownership after every priced
                 round and your take-home at each exit through the preference
                 waterfall, including a sale the preferences take whole, every
-                figure from the calculator. A SAFE no round converts is not
+                figure on the calculator. A SAFE no round converts is not
                 computed, and it never picks a path.
               </p>
               <p class="asks-label">Try asking</p>
@@ -1502,7 +1528,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 Sets two to four priced term sheets side by side on your own cap
                 table: the price per share, the effective pre-money, who owns
                 what after each round and who gets what at each exit you name,
-                every figure from the calculator, in your order. It never ranks
+                every figure on the calculator, in your order. It never ranks
                 the sheets or says which to sign; it quotes the control terms
                 and lists the questions for your lawyer.
               </p>
@@ -1571,6 +1597,31 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 >
               </p>
             </article>
+            <article class="card">
+              <div class="card-head">
+                <h3><code>vc-acquisition-loi-review</code></h3>
+                <span class="badge preview">Preview</span>
+              </div>
+              <p>
+                Reads an acquisition LOI term by term in plain words and shows
+                what each holder group takes home on the calculator: at close,
+                with the escrow released, at your own expected part of the
+                earn-out and at most. It marks the parts the LOI says bind and
+                never says whether to sign.
+              </p>
+              <p class="asks-label">Try asking</p>
+              <ul>
+                <li>We got an LOI. What do we actually take home?</li>
+                <li>How does the escrow work?</li>
+                <li>What does the carve-out cost us?</li>
+              </ul>
+              <p class="more">
+                <a
+                  href="https://github.com/BwL1289/ai-vc-skills/blob/main/skills/vc-acquisition-loi-review/SKILL.md"
+                  >Read the SKILL.md</a
+                >
+              </p>
+            </article>
           </div>
           <p class="preview-note">
             Preview means the skill has not yet been checked on real decks and
@@ -1590,9 +1641,54 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
             vc-deal-math eval passed, though its session again loaded that skill
             rather than vc-deal-math. Run once more after a fix to the hand-off
             between the two skills, it passed again, and its session loaded
-            vc-deal-math for the first time. An eval file whose first paragraph
-            says a live run is recorded holds an excerpt of it with its verdict.
-            One run each is a small sample.
+            vc-deal-math for the first time. On 2026-12-06 three more live runs
+            reached what no earlier run had: a vc-deal-math eval asked through
+            the equity-calculator skill passed, with shortfalls, and its session
+            loaded vc-deal-math by that skill's opening line; a comparison run
+            with only the equity-calculator skill installed, kept in no eval
+            file, passed in part: it named all four flags, but relayed only two
+            word for word in that skill's copy of their meanings; and a
+            vc-deal-math eval weighing a SAFE offer against a priced round
+            failed: it passed no SAFE to the comparison tool as a note, but
+            worked out two tool inputs itself. The same day a
+            vc-term-sheet-review eval was run live: it passed in part (read
+            strictly, a Fail, as its file says), because it worked out the
+            founders' part of common's payout by hand, which no tool splits; the
+            skill now says not to. The same day one eval each of
+            vc-dilution-scenarios, vc-term-sheet-compare, vc-founder-split and
+            vc-term-sheet-negotiation was run live: three passed, with
+            shortfalls (the vc-founder-split and vc-term-sheet-negotiation ones,
+            read strictly, each in part), and the vc-dilution-scenarios one
+            passed in part (read strictly, a Fail, as its file says): it named
+            neither of its two flags and left one flag's meaning out, and it put
+            the gap between two funding paths down mainly to the seed's pool,
+            which the calculator does not bear out. After a change to the skill
+            the same eval was run again: those faults did not come back, and it
+            passed in part once more, for one table cell that gives a figure
+            where the calculator gives none. On 2026-12-07 the first
+            vc-acquisition-loi-review eval was run live: it passed, with
+            shortfalls: it gave no flags section, quoted no assumption's source
+            and asked for three things its one call did not need; the skill now
+            covers each. A
+            <a
+              href="https://github.com/BwL1289/ai-vc-skills/blob/main/evals/model-vs-calculator/README.md"
+              >dated eval</a
+            >
+            put five cap-table questions, every convention stated, to the same
+            model alone and with the pack: it was a tie, both got all 28 figures
+            right, the pack at about six times the cost, and on the two
+            questions that give a deck's figures the model alone also named the
+            deck's wrong ones. A
+            <a
+              href="https://github.com/BwL1289/ai-vc-skills/blob/main/evals/model-vs-calculator/round-2/README.md"
+              >second round</a
+            >
+            left the conventions unsaid, the way founders write, and tied again:
+            both got all 22 figures right and said which reading each rests on,
+            and both pointed out all 4 problems in the inputs, the pack at about
+            seven times the cost. An eval file whose first paragraph says a live
+            run is recorded holds an excerpt of it with its verdict. One run
+            each is a small sample.
           </p>
         </div>
       </section>
@@ -1718,6 +1814,11 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               pre-money, the founders' shares are priced at an effective $10.5M,
               not the headline $12M. A partner will price it that way, so it is
               better to know before the meeting.
+            </p>
+            <p class="note">
+              Run a deal check in your browser on a made-up round, with SAFEs
+              and the option-pool shuffle, and change any figure:
+              <a href="playground/#trap">the playground</a>.
             </p>
           </div>
 
@@ -1845,8 +1946,9 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
         <div class="wrap">
           <h2 id="how-title">How it works</h2>
           <p class="section-intro">
-            The model reads, asks and writes. It never does the arithmetic, and
-            it never argues against you with facts you did not give it.
+            The model reads, asks and writes. The skills tell it never to do the
+            arithmetic itself, and it never argues against you with facts you
+            did not give it.
           </p>
           <ol class="steps">
             <li>
@@ -1860,10 +1962,11 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
             <li>
               <h3>The calculator does the math</h3>
               <p>
-                Every number comes from the exact calculator, worked in
-                fractions and rounded once for display (the one marked exception
-                is a note's interest over part of a period). Each line shows its
-                formula; each result lists its assumptions and their sources.
+                Every number is meant to come from the exact calculator, worked
+                in fractions and rounded once for display (the one marked
+                exception is a note's interest over part of a period). Each line
+                shows its formula; each result lists its assumptions and their
+                sources.
               </p>
             </li>
             <li>
@@ -1871,10 +1974,11 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               <p>
                 In the reviews (every skill but the calculator, the deal check,
                 the cap table check, the dilution scenarios, the term sheet
-                comparison, the founder split, the raise plan, the intro emails,
-                the pass debrief and the pool plan), skeptical passes raise the
-                strongest objections, and a refute pass drops any that your own
-                material answers or that rest on an outside fact.
+                comparison, the founder split, the acquisition LOI review, the
+                raise plan, the intro emails, the pass debrief and the pool
+                plan), skeptical passes raise the strongest objections, and a
+                refute pass drops any that your own material answers or that
+                rest on an outside fact.
               </p>
             </li>
           </ol>
@@ -2080,6 +2184,12 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               <a
                 href="https://github.com/BwL1289/ai-vc-skills/blob/main/skills/vc-founder-split/SKILL.md"
                 >vc-founder-split<span>SKILL.md, preview</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/BwL1289/ai-vc-skills/blob/main/skills/vc-acquisition-loi-review/SKILL.md"
+                >vc-acquisition-loi-review<span>SKILL.md, preview</span></a
               >
             </li>
             <li>

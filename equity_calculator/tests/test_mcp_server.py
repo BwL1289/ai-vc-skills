@@ -12,6 +12,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import shlex
 import subprocess
 import sys
 import tomllib
@@ -46,6 +47,7 @@ from tests.support import (
     WATERFALL_COMMON,
     sliver_round,
 )
+from tests.support_acquisition import ACQUISITION_BARE, ACQUISITION_XB, XB_COMMAND
 from tests.support_dilution_paths import DILUTION_PATHS_DP
 from tests.support_founder_split import FOUNDER_SPLIT_FA, FOUNDER_SPLIT_FC
 from tests.support_term_sheets import TERM_SHEETS_TA
@@ -148,6 +150,7 @@ _SAMPLES: dict[str, dict[str, object]] = {
     "dilution_paths": DILUTION_PATHS_DP,
     "term_sheet_compare": TERM_SHEETS_TA,
     "founder_split": FOUNDER_SPLIT_FA,
+    "acquisition_proceeds": ACQUISITION_XB,
 }
 # $1M in at a $1M pre-money with a 25% pre-money pool target and a $250k SAFE at a 50% discount: the pooled price is
 # exactly zero, so the round has no price (the same case as test_round_pool.py).
@@ -194,7 +197,7 @@ async def test_one_read_only_tool_per_scenario_and_no_workbook_tool_without_a_fo
     tools = await _tools(mcp_server.build_server())
 
     assert sorted(tool.name for tool in tools) == sorted(f"equity_{scenario}" for scenario in _INPUT_MODELS)
-    assert len(tools) == len(_SAMPLES) == 18
+    assert len(tools) == len(_SAMPLES) == 19
     for tool in tools:
         assert tool.annotations.readOnlyHint is True
         assert tool.annotations.openWorldHint is False
@@ -298,6 +301,31 @@ async def test_the_founder_split_tool_schema_names_its_fields_and_a_trigger_answ
     )
     assert as_text.isError is True
     assert "departure_counts_as_trigger" in _text(as_text)
+
+
+async def test_the_acquisition_tool_names_its_choices_refuses_safes_and_matches_the_command() -> None:
+    """The tool's input schema carries the LOI's fields and the escrow convention's and the carve-out's choices; an
+    outstanding SAFE or note is a tool error whose refusal opens with its code; and the tool's text is exactly what the
+    command prints with --json for the same LOI."""
+    tools = await _tools(mcp_server.build_server())
+    tool = next(tool for tool in tools if tool.name == "equity_acquisition_proceeds")
+    schema = json.dumps(tool.inputSchema)
+
+    for field in ("headline_price", "escrow_allocation", "earn_out_basis", "carve_out_source", "series", "options"):
+        assert f'"{field}"' in schema, field
+    for choice in ("contingent_consideration", "pro_rata_withheld", "from_price", "on_top"):
+        assert f'"{choice}"' in schema, choice
+    refused = await _call(
+        mcp_server.build_server(),
+        "equity_acquisition_proceeds",
+        {"inputs": {**ACQUISITION_BARE, "outstanding_safes_and_notes": 2}},
+    )
+    assert refused.isError is True
+    assert "Value error, safes_or_notes_outstanding: 2 SAFE(s) or note(s) are still outstanding" in _text(refused)
+    given = await _call(mcp_server.build_server(), "equity_acquisition_proceeds", {"inputs": ACQUISITION_XB})
+    printed = await run([*shlex.split(XB_COMMAND)[1:], "--json"])
+    assert given.isError is False
+    assert _text(given) == printed
 
 
 @pytest.mark.parametrize(("segment", "flagged"), [({}, True), ({"price_period_months": 12}, False)])
