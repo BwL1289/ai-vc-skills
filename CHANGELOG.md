@@ -6,6 +6,9 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.6.2 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the skill changes listed under Changed: `vc-acquisition-loi-review`'s flags, assumptions and open asks after
+  its first live run, and `vc-founder-split`'s quote of what a cliff means.
 - A live run of the `vc-acquisition-loi-review` eval Company XD (Claude Code 2.1.337, 2026-12-07, plugin 0.6.0, $0.78),
   recorded whole in its eval: Pass, with shortfalls against the expected answer noted. The session loaded the skill
   with its first tool call and made the one expected call, every figure in the answer is the tool's or the founder's,
