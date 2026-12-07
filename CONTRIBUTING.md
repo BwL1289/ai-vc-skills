@@ -182,9 +182,10 @@ a calculator change therefore goes out in the same release as the change, never 
 The workflow uploads with PyPI's [Trusted Publishing](https://docs.pypi.org/trusted-publishers/): PyPI trusts this
 repository's workflow, so there is no token to store. The owner sets it up once, before the first release:
 
-1. On GitHub, in the repository's Settings, Environments, create the environment `pypi`. Add yourself as a required
-   reviewer, so each upload waits for your approval, and allow deployments only from tags matching `v*`. Do this first:
-   GitHub creates a missing environment, with no rules, when a workflow first names it, and the upload would not wait.
+1. On GitHub, in the repository's Settings, Environments, create the environment `pypi` and allow deployments only from
+   tags matching `v*`. Do this first: GitHub creates a missing environment, with no rules, when a workflow first names
+   it, and any branch could then upload. Publishing a GitHub release starts the upload at once, so the release is the
+   step to check before; a required reviewer on the environment is optional and adds an approval click.
 2. On [pypi.org](https://pypi.org/manage/account/publishing/), in your account's Publishing page, add a pending
    publisher for GitHub with these values. It creates the project at the first upload; it does not reserve the name
    before then.
