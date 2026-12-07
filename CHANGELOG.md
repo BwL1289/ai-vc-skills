@@ -6,6 +6,10 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.6.4, the first release uploaded to PyPI. Five versions move to it together: the plugin's, the
+  marketplace's, the `equity_calculator` package's (its `pyproject.toml` and its `__version__`), `server.json`'s and
+  the one the plugin starts, so an installed copy starts the calculator's server from PyPI as
+  `equity_calculator==0.6.4`, with the PyPI changes below.
 - The calculator is on [PyPI](https://pypi.org/project/equity_calculator/) as `equity_calculator`:
   `pip install equity_calculator` replaces the long GitHub address in every install line, and
   `uvx --python 3.12 equity_calculator@latest mcp` starts its MCP server with nothing installed first. The package page
@@ -602,6 +606,9 @@ All notable changes to this repository. Dates are UTC.
     the MCP SDK", and an `--output-dir` that cannot be used is refused without the `equity_calculator_mcp:` prefix.
 - The package README works away from the repository, as its PyPI page: its links are full addresses, and it links to the
   install guide for the plugin, the other clients and a clone.
+- Each tool's Check it yourself text gives `pip install equity_calculator` as the install line for the command, in
+  place of the GitHub address, and `equity_calculator mcp --inputs ...` is refused as any other flag the server does
+  not take.
 - Every skill that calls the calculator carries, in its Limits right after the sentence for a session without the
   calculator, one more sentence word for word: end the answer, after any Close, with a short Check it yourself part,
   quoting exactly the command line and version each call's result gives for the figures used (with the command-line

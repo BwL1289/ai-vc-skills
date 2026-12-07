@@ -2,20 +2,20 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BwL1289/equity-calculator",
   "title": "Equity Calculator",
-  "description": "Exact startup equity math, 18+ tools: rounds, SAFEs, notes, dilution, option pools, vesting, exits.",
+  "description": "Exact startup equity math, 19+ tools: rounds, SAFEs, notes, dilution, option pools, vesting, exits.",
   "repository": {
     "url": "https://github.com/BwL1289/ai-vc-skills",
     "source": "github",
     "id": "854250702",
     "subfolder": "equity_calculator"
   },
-  "version": "0.5.0",
+  "version": "0.6.4",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "equity_calculator",
-      "version": "0.5.0",
+      "version": "0.6.4",
       "runtimeHint": "uvx",
       "runtimeArguments": [
         { "type": "named", "name": "--python", "value": "3.12" }
