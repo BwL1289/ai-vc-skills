@@ -203,7 +203,7 @@ The recording keeps the ask's rows below and cuts each after its figure; in full
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/demo-airbnb-2008-dark.gif">
-    <img src="assets/demo-airbnb-2008-light.gif" alt="A terminal. The equity calculator checks slide 7 of AirBed&Breakfast's early deck, as a co-founder showed it at MIT Startup Bootcamp in 2011. 10.6M trips at the slide's $20 fee give a SOM of $212,000,000.00 against the slide's $200,000,000.00, a difference of $12,000,000.00 and the verdict mismatch at a tolerance of 2.0000%, with the flag no_horizon_given. The fee worked from its caption, $70 a night for 3 nights at a 10% commission, is $21.00 a trip" width="820">
+    <img src="assets/demo-airbnb-2008-light.gif" alt="A terminal. The equity calculator checks slide 7 of AirBed&Breakfast's early deck. 10.6M trips at the slide's $20 fee give a SOM of $212,000,000.00 against the slide's $200,000,000.00, a difference of $12,000,000.00 and the verdict mismatch at a tolerance of 2.0000%, with the flag no_horizon_given. The fee worked from its caption, $70 a night for 3 nights at a 10% commission, is $21.00 a trip" width="820">
   </picture>
 </p>
 
