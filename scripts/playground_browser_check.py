@@ -24,7 +24,8 @@ It serves ``docs/`` from a local static server, opens ``/playground/`` and check
   does not arrive as JavaScript (a 404, the wrong type, a failed download) or when its plain fetch arrives but the
   module imports fail (a blocker scoped to script requests, which refuses ``integrity-ok.mjs`` too), either of which
   would otherwise read as a check;
-- the page fits a 375px-wide screen, follows dark mode, and copies the result card as a PNG image.
+- the page fits a 375px-wide screen (the trap and the exit tab), follows dark mode, and copies the result card as a
+  PNG image.
 
     python scripts/playground_browser_check.py [--cli-python PYTHON] [--shots DIR] [--chromium BINARY]
 
@@ -49,6 +50,7 @@ import time
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -123,6 +125,8 @@ CARD_SOURCE = "ai-vc-skills"
 EXIT_PRICE = "$465,000,000"
 EXIT_COMMON = ("Common stock's payout", "$0.00")
 EDITED_EXIT_PRICE = "1000000000"
+# Inputs a link can carry that the calculator refuses inside the exit tab's folded cap table (no common shares).
+REFUSED_EXIT_INPUTS = {"exit_amount": "465000000", "common_shares": "0", "classes": []}
 
 
 class _QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -174,7 +178,8 @@ def _run_tab(page: Any, tab_id: str, timeout: int) -> str:
 
 def _copy_card(page: Any, panel: Any) -> list[str]:
     """Press Copy result as image, wait for its status line, and return every string the card's canvas drew."""
-    status = panel.locator("section.result p.status")
+    # The card's own status line, a child of the result (the Check it yourself part has one of its own).
+    status = panel.locator("section.result > p.status")
     status.evaluate("(node) => { node.textContent = ''; }")
     page.evaluate("() => { window.__drawn = []; }")
     panel.get_by_role("button", name="Copy result as image").click()
@@ -272,16 +277,21 @@ def _exit_checks(page: Any, cli: Callable[[Sequence[str]], str], checks: _Checks
     checks.check("exit: an edited sale price prints what the edited command prints", shown_report == cli(edited))
 
     panel.get_by_role("button", name="Reset to the example").click()
-    panel.get_by_label("Shares", exact=True).first.fill("lots")
-    panel.get_by_role("button", name="Run the calculator").click()
-    refusal = panel.locator(".field-error:not([hidden])").first
+
+    # A link fills the folded fields too: one whose common shares the calculator refuses opens the fold on Run.
+    refused = page.context.new_page()
+    refused.goto(link.split("#")[0] + "#exit?inputs=" + quote(json.dumps(REFUSED_EXIT_INPUTS), safe=",:"))
+    fold = refused.locator("#panel-exit details.more").first
+    closed_before = not fold.evaluate("(node) => node.open")
+    refused.locator("#panel-exit").get_by_role("button", name="Run the calculator").click()
+    refusal = refused.locator("#panel-exit .field-error:not([hidden])").first
     refusal.wait_for(timeout=RUN_TIMEOUT_MS)
     checks.check(
         "exit: a refusal inside the folded cap table opens it, so the field it names shows",
-        folded.evaluate("(node) => node.open") and refusal.is_visible(),
+        closed_before and fold.evaluate("(node) => node.open") and refusal.is_visible(),
         refusal.text_content() or "",
     )
-    panel.get_by_role("button", name="Reset to the example").click()
+    refused.close()
 
 
 def _main_page_checks(
@@ -550,13 +560,14 @@ def _mobile_and_dark_checks(browser: Any, base: str, checks: _Checks, shots: Pat
         )
         page = context.new_page()
         page.goto(f"{base}/playground/")
-        _run_tab(page, "trap", FIRST_RUN_TIMEOUT_MS)
-        overflow = page.evaluate("() => document.documentElement.scrollWidth")
-        checks.check(
-            f"{MOBILE_WIDTH}px wide, {scheme}: the page does not scroll sideways",
-            overflow <= MOBILE_WIDTH,
-            f"{overflow}px",
-        )
+        for index, tab_id in enumerate(("trap", "exit")):
+            _run_tab(page, tab_id, RUN_TIMEOUT_MS if index else FIRST_RUN_TIMEOUT_MS)
+            overflow = page.evaluate("() => document.documentElement.scrollWidth")
+            checks.check(
+                f"{MOBILE_WIDTH}px wide, {scheme}, {tab_id}: the page does not scroll sideways",
+                overflow <= MOBILE_WIDTH,
+                f"{overflow}px",
+            )
         if scheme == "dark":
             background = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
             checks.check("dark mode uses the site's dark background", background == DARK_BACKGROUND, background)
