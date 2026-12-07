@@ -18,13 +18,15 @@ It serves ``docs/`` from a local static server, opens ``/playground/`` and check
   preferences start folded and open on a refusal inside them; an edited sale price prints what the edited command
   prints; its Check it yourself command prints the report it shows, and its link opens the tab again with the same
   inputs and the same report;
-- every request the page makes goes to the page's own server or to the pinned Pyodide folder, none sends a body, a
-  CDN file whose bytes do not match its pinned hash is refused (``pyodide.asm.wasm`` through fetch, ``pyodide.mjs``
-  through the import map), a browser that ignores import-map hashes is refused before anything is downloaded
-  (simulated by serving ``integrity-probe.mjs`` empty, which matches its pin), and so is any browser when the probe
-  does not arrive as JavaScript (a 404, the wrong type, a failed download) or when its plain fetch arrives but the
-  module imports fail (a blocker scoped to script requests, which refuses ``integrity-ok.mjs`` too), either of which
-  would otherwise read as a check;
+- the visit counter's pinned script loads, and the address it would count for a link carrying inputs is the fixed
+  path, with nothing after the #;
+- every request the page makes goes to the page's own server, the pinned Pyodide folder or GoatCounter's pinned counter
+  script (it counts nothing from 127.0.0.1), none sends a body, a CDN file whose bytes do not match its pinned hash is
+  refused (``pyodide.asm.wasm`` through fetch, ``pyodide.mjs`` through the import map), a browser that ignores
+  import-map hashes is refused before anything is downloaded (simulated by serving ``integrity-probe.mjs`` empty, which
+  matches its pin), and so is any browser when the probe does not arrive as JavaScript (a 404, the wrong type, a failed
+  download) or when its plain fetch arrives but the module imports fail (a blocker scoped to script requests, which
+  refuses ``integrity-ok.mjs`` too), either of which would otherwise read as a check;
 - the page fits a 375px-wide screen (the trap and the exit tab), follows dark mode, and copies the result card as a
   PNG image.
 
@@ -51,12 +53,17 @@ import time
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import parse_qs, quote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 SPECS = json.loads((DOCS / "playground" / "scenarios.json").read_text(encoding="utf-8"))
 CDN = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/"
+# GoatCounter's visit counter: its pinned script, the one address it sends a visit to, and the fixed path it counts.
+# It counts nothing from 127.0.0.1, so this check sees the script load but never a count.
+COUNTER_SCRIPT = "https://gc.zgo.at/count.v5.js"
+COUNTER_ENDPOINT = "https://eugoinc.goatcounter.com/count"
+COUNTER_PATH = "/ai-vc-skills/playground/"
 FIRST_RUN_TIMEOUT_MS = 180_000
 RUN_TIMEOUT_MS = 30_000
 MOBILE_WIDTH = 375
@@ -305,6 +312,27 @@ def _exit_checks(page: Any, cli: Callable[[Sequence[str]], str], checks: _Checks
     refused.close()
 
 
+def _counter_checks(context: Any, base: str, checks: _Checks) -> None:
+    """The counter's script runs (its bytes matched the pinned hash, the policy let it in), and the address it would
+    count for a link carrying inputs is the fixed path, with nothing of what follows the #."""
+    page = context.new_page()
+    inputs = json.dumps({"investment": "3000000", "pre_money": "12000000"})
+    # An async script runs before the load event goto waits for; one refused by its hash or the policy never runs.
+    page.goto(f"{base}/playground/#trap?inputs=" + quote(inputs, safe=",:"))
+    loaded = page.evaluate("() => typeof window.goatcounter?.url === 'function'")
+    checks.check("the visit counter's pinned script loaded and ran", loaded)
+    counted = page.evaluate("() => window.goatcounter?.url?.() ?? ''") if loaded else ""
+    query = parse_qs(urlsplit(counted).query)
+    checks.check(
+        "the visit counter would count the fixed path alone, never the inputs after the #",
+        counted.startswith(f"{COUNTER_ENDPOINT}?")
+        and query.get("p") == [COUNTER_PATH]
+        and not [part for part in ("inputs", "%23", "3000000", "trap") if part in counted],
+        counted,
+    )
+    page.close()
+
+
 def _main_page_checks(
     browser: Any, base: str, cli: Callable[[Sequence[str]], str], checks: _Checks, shots: Path | None
 ) -> None:
@@ -431,11 +459,21 @@ def _main_page_checks(
         trap.locator("section.result").is_hidden(),
     )
 
-    foreign = [request.url for request in requests if not (request.url.startswith(base) or request.url.startswith(CDN))]
+    foreign = [
+        request.url
+        for request in requests
+        if not (
+            request.url.startswith((base, CDN, f"{COUNTER_ENDPOINT}?"))
+            or request.url == COUNTER_SCRIPT
+        )
+    ]
     with_body = [request.url for request in requests if request.post_data]
     checks.check(
-        "every request goes to the page's own server or the pinned Pyodide folder", not foreign, ", ".join(foreign)
+        "every request goes to the page's own server, the pinned Pyodide folder or GoatCounter's pinned counter",
+        not foreign,
+        ", ".join(foreign),
     )
+    _counter_checks(context, base, checks)
     checks.check("no request sends a body", not with_body, ", ".join(with_body))
     cdn_files = sorted({request.url.removeprefix(CDN) for request in requests if request.url.startswith(CDN)})
     print(f"      CDN files loaded: {', '.join(cdn_files)}")

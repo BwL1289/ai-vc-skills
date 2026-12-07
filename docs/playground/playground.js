@@ -1,6 +1,7 @@
 // The playground: each tab's form comes from scenarios.json; the first Run loads Pyodide and the calculator
 // (equity_calculator.zip, run_scenario.py) and every Run after that calls run_scenario.run in the browser.
-// Nothing typed is sent anywhere: the page fetches only its own files and the pinned Pyodide folder.
+// Nothing typed is sent anywhere: the page fetches only its own files and the pinned Pyodide folder. The visit counter
+// (GoatCounter's pinned count.v5.js, in index.html) counts the visit by a fixed path, never what follows the #.
 //
 // A new tab is one object in scenarios.json's "tabs": its scenario, its fields (each a model field with a kind:
 // money, decimal, percent, shares, months, count, text, choice, flag, list, object or values), its made-up example,

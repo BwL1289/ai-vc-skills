@@ -12,7 +12,9 @@ the card's rows and word a refusal are run too, and so is its reading of a Check
 skill or an eval writes out whose text names a tab, the link opens that tab with exactly the call's inputs (none of
 the made-up example's), and the form then prints the tool's report. The page loads Pyodide from one pinned CDN folder only, with a Subresource Integrity hash for each file, refuses a browser that would not
 check the import map's hashes (``integrity-probe.mjs``, beside ``integrity-ok.mjs``, pinned to its own hash), allows
-exactly the sources its policy lists, and uses the site's colours.
+exactly the sources its policy lists, and uses the site's colours. Its one other script is GoatCounter's visit counter,
+pinned to one version and its hash, which counts a fixed path, never anything after the # where a link's inputs ride;
+the counter's two addresses are the only others the page names, and the site's main page has no counter.
 
 Every answer carries its Check it yourself parts from the package's own ``reproduce``: the command, run, prints the
 page's report, and the link the page makes from the answer's inputs opens the tab with exactly them and prints it again.
@@ -40,9 +42,10 @@ import sys
 import zipfile
 from collections.abc import Sequence
 from decimal import Decimal
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Literal, get_args, get_origin
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 import playground_browser_check
 import pytest
@@ -132,6 +135,15 @@ _PROMOTION = re.compile(r"https?:|www\.|\.io\b|github|powered by|\bstars?\b|\bfo
 _PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
 _CANONICAL = re.compile(r'<link rel="canonical" href="https://([^"]+?)/?" />')
 _NOTHING_LEAVES = "Nothing you type leaves this page"
+# GoatCounter's visit counter: its versioned script, pinned to the hash GoatCounter publishes for count.v5.js (equal to
+# the sha384 of the file it serves), and the one address it sends a visit to.
+_COUNTER_SCRIPT = "https://gc.zgo.at/count.v5.js"
+_COUNTER_INTEGRITY = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+_COUNTER_ENDPOINT = "https://eugoinc.goatcounter.com/count"
+_COUNTER_DISCLOSED = (
+    "It counts visits with GoatCounter, with no cookies: the page's address without the inputs after the #, the page"
+    " you came from and your screen's size."
+)
 
 # Run in a fresh interpreter: unpack the zip, block both libraries, run the entry on each form, report the modules.
 _DRIVER = r"""
@@ -733,13 +745,13 @@ def test_the_page_allows_exactly_the_sources_it_needs() -> None:
         assert name not in directives, name
         directives[name] = sources
     base = json.loads(pins.group(1))["base"]
-    script_sources = ["'self'", base, "'wasm-unsafe-eval'", f"'sha256-{digest}'"]
+    script_sources = ["'self'", base, _COUNTER_SCRIPT, "'wasm-unsafe-eval'", f"'sha256-{digest}'"]
 
     assert sorted(directives["script-src"]) == sorted(script_sources), "script-src: the import map's hash may be stale"
     assert directives == {
         "default-src": ["'none'"],
         "script-src": directives["script-src"],
-        "connect-src": ["'self'", base],
+        "connect-src": ["'self'", base, _COUNTER_ENDPOINT],
         "style-src": ["'self'"],
         "img-src": ["'self'", "blob:", "data:"],
         "base-uri": ["'none'"],
@@ -747,13 +759,71 @@ def test_the_page_allows_exactly_the_sources_it_needs() -> None:
     }
 
 
-def test_every_url_the_page_loads_is_its_own_or_the_pinned_cdn() -> None:
+def test_every_url_the_page_loads_is_its_own_the_pinned_cdn_or_the_visit_counter() -> None:
+    counter = {_COUNTER_SCRIPT, _COUNTER_ENDPOINT}
     for path in (_PAGE, _SCRIPT, _STYLES):
         for url in _URL.findall(path.read_text(encoding="utf-8")):
-            assert url.startswith(_CDN) or url.rstrip("/") == _CDN.rstrip("/") or url.startswith(_REPOSITORY), (
-                path.name,
-                url,
-            )
+            assert (
+                url.startswith(_CDN)
+                or url.rstrip("/") == _CDN.rstrip("/")
+                or url.startswith(_REPOSITORY)
+                or url.removesuffix(";") in counter  # a policy source ends at its directive's semicolon
+            ), (path.name, url)
+    # The counter's two addresses appear in the page alone: once in the policy, once on its script tag.
+    page = _page()
+    assert [page.count(url) for url in sorted(counter)] == [2, 2]
+    assert not [url for url in counter if url in _SCRIPT.read_text(encoding="utf-8") + _STYLES.read_text(encoding="utf-8")]
+
+
+class _ScriptTags(HTMLParser):
+    """Every script tag's attributes, as the browser reads them."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.scripts: list[dict[str, str | None]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "script":
+            self.scripts.append(dict(attrs))
+
+
+def _scripts(page: str) -> list[dict[str, str | None]]:
+    parser = _ScriptTags()
+    parser.feed(page)
+    return parser.scripts
+
+
+def test_the_visit_counter_is_pinned_and_counts_a_fixed_path_never_the_inputs_after_the_hash() -> None:
+    """The counter is GoatCounter's versioned script, run only when its bytes match the pinned hash. Its settings fix
+    the path it counts to the playground's own (the site's canonical path), so the address after the #, where a link
+    carries its inputs, is never read for the count, and turn off its click counting; it still counts once on load."""
+    counters = [script for script in _scripts(_page()) if "data-goatcounter" in script]
+    assert len(counters) == 1
+    counter = counters[0]
+    site = _CANONICAL.search(_SITE.read_text(encoding="utf-8"))
+    assert site is not None
+    settings = json.loads(counter["data-goatcounter-settings"] or "")
+
+    assert counter["src"] == _COUNTER_SCRIPT
+    assert counter["integrity"] == _COUNTER_INTEGRITY and _SHA384.match(_COUNTER_INTEGRITY)
+    assert counter["crossorigin"] == "anonymous"
+    assert "async" in counter
+    assert counter["data-goatcounter"] == _COUNTER_ENDPOINT
+    assert settings == {"path": urlsplit(f"https://{site.group(1)}/").path + "playground/", "no_events": True}
+    assert not [part for part in ("#", "?", "inputs") if part in settings["path"]]
+
+
+def test_the_page_writes_its_inputs_only_after_the_hash_and_no_other_page_counts_visits() -> None:
+    """The counter sends any query string the address has, so the page never writes one: its own links and its tab
+    changes write only the part after the #. The site's main page loads no counter and no script from elsewhere."""
+    script = _SCRIPT.read_text(encoding="utf-8")
+    replaced = re.findall(r"history\.replaceState\(([^;]*?)\);", script, re.DOTALL)
+
+    assert "location.search" not in script and "pushState" not in script
+    assert replaced and all(re.fullmatch(r'null,\s*"",\s*`#\$\{[\w.]+\}`', call.strip()) for call in replaced), replaced
+    site = _SITE.read_text(encoding="utf-8")
+    assert "goatcounter" not in site.lower()
+    assert not [script for script in _scripts(site) if script.get("src")]
 
 
 def _variables(css: str) -> tuple[dict[str, str], dict[str, str]]:
@@ -777,7 +847,12 @@ def test_the_page_uses_the_sites_colours_and_fonts() -> None:
 
 
 def test_the_page_says_nothing_leaves_it_and_the_card_says_it_is_not_advice() -> None:
-    assert _NOTHING_LEAVES in _page()
+    private = re.search(r'<p class="private">(.*?)</p>', _page(), re.DOTALL)
+    assert private is not None
+    said = " ".join(re.sub(r"<[^>]+>", " ", private.group(1)).split())
+
+    assert _NOTHING_LEAVES in said
+    assert _COUNTER_DISCLOSED in said
     assert _CARD_LINE in _SCRIPT.read_text(encoding="utf-8")
 
 

@@ -590,9 +590,10 @@ The calculator's part, for the investor test:
   firm.
 - **Local.** The server runs on your machine and makes no network calls ([SECURITY.md](SECURITY.md)). The website's
   [playground](https://bwl1289.github.io/ai-vc-skills/playground/) runs the same calculator in your browser: it
-  downloads Python (Pyodide) from a CDN, and your browser checks each file against a pinned hash (one too old to
-  check them all is told so and downloads nothing, but for one rare case in SECURITY.md); nothing you type leaves the
-  page.
+  downloads Python (Pyodide) from a CDN, and your browser checks each file against a pinned hash (one too old to check
+  them all is told so and downloads nothing, but for one rare case in SECURITY.md); nothing you type leaves your
+  browser. The playground counts visits with GoatCounter, with no cookies: the page's address without the inputs after
+  the #.
 
 <p align="center">
   <img src="assets/demo-cli.gif" alt="The investor test in a terminal: selling 7% for a 10% gain says accept, for a 5% gain says reject" width="720">

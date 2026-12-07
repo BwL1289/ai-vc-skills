@@ -21,8 +21,8 @@ All notable changes to this repository. Dates are UTC.
   same against what a client lists. The README and the website show M8ven's verified badge (`?variant=verified`, the
   verified mark without a grade) in place of its score badge, with alt text that says what it shows. It also adds the
   playground's "What do I take home at this exit?" tab, ends every playground answer with its Check it yourself part,
-  leads the README and the site with term sheets and adds the README's "See it read a real deck" section, each described
-  below.
+  counts the playground's visits with GoatCounter, leads the README and the site with term sheets and adds the README's
+  "See it read a real deck" section, each described below.
 - The playground's "What do I take home at this exit?" tab (`playground/#exit`), linked from a new button on the site,
   beside "Try it in your browser": type a sale price and the waterfall scenario shows what each holder takes home, the
   common stock (the founders') first, with the cap table and the preferences folded below to change. It opens on Company
@@ -38,6 +38,17 @@ All notable changes to this repository. Dates are UTC.
   opt-in browser check covers the new tab. The calculator's own Check it yourself text does not link this tab yet: its
   table of tabs is package source, and this release leaves it as it was. Part of 0.6.5: it changes the website, not what
   an installed copy runs.
+- A visit counter on the playground page alone: GoatCounter's versioned script, `count.v5.js`, pinned to the hash
+  GoatCounter publishes for it (the same as the hash of the file it serves), counts each visit, with no cookies. Its
+  settings fix the path it counts to `/ai-vc-skills/playground/` and turn off its click counting, so it never sends what
+  follows the #, where a link carries a calculator answer's inputs; it does send any query string the address has (the
+  playground writes none), the page the visitor came from, the page's title and the screen's size. The page's
+  Content-Security-Policy adds exactly that script and the count address, `https://eugoinc.goatcounter.com/count`. The
+  playground page, the README, SECURITY.md and AGENTS.md now say so, where they said the page sends nothing; the site's
+  main page has no counter. Tests hold the policy and every address the page names to those two besides its own, the
+  script tag to its pin and its fixed path (no #, ? or inputs), the page to writing its inputs only after the #, and the
+  main page to having no counter; the opt-in browser check sees the pinned script run and the address it would count for
+  a link carrying inputs. Part of 0.6.5: it changes the website, not what an installed copy runs.
 - The README's opening and the site's hero now lead with term sheets. First, work you can check: the calculator's
   option-pool shuffle, SAFEs and notes stacked into a priced round, and a priced round set beside a convertible note,
   each calculator call with the command line that prints the same result, which the skills ask every calculator answer
