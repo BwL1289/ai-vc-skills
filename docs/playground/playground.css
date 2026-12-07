@@ -473,9 +473,15 @@ details.json summary {
   color: var(--text);
   font-size: 15px;
 }
-/* A tab's own summary of its card's rows, above the report: the exit tab's take-home by holder, founders first. */
+/* A tab's own summary of its card's rows, above the report: the exit tab's take-home by holder, founders first, under
+   the card's note and closed by its total row. */
 .summary {
   margin: 14px 0 0;
+}
+.summary-note {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 15px;
 }
 .summary table {
   margin-top: 8px;
@@ -496,10 +502,16 @@ details.json summary {
   font-weight: 700;
   white-space: nowrap;
 }
-.summary tr:first-child th,
-.summary tr:first-child td {
+.summary tbody tr:first-child th,
+.summary tbody tr:first-child td {
   font-weight: 750;
   color: var(--accent);
+}
+.summary tfoot th,
+.summary tfoot td {
+  border-top: 2px solid var(--border);
+  border-bottom: none;
+  font-weight: 750;
 }
 /* Check it yourself: the command that prints the same report, and a link to these inputs. */
 .check {

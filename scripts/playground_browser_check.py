@@ -13,10 +13,11 @@ It serves ``docs/`` from a local static server, opens ``/playground/`` and check
   pack's name (what the canvas draws is recorded), and a founder split with a role changed, a role cleared and a
   founder added still shows every founder's figures; after an edit without a new run the Copy buttons are off until
   the form matches the run again or the calculator runs again;
-- the exit tab shows what each holder takes home, the common stock (the founders') first, with $0.00 at the made-up
-  $465,000,000 sale; its cap table and preferences start folded and open on a refusal inside them; an edited sale price
-  prints what the edited command prints; its Check it yourself command prints the report it shows, and its link opens
-  the tab again with the same inputs and the same report;
+- the exit tab shows what each holder takes home, under the card's note that the common stock is the founders', the
+  common stock first, with $0.00 at the made-up $465,000,000 sale, and the total paid out last; its cap table and
+  preferences start folded and open on a refusal inside them; an edited sale price prints what the edited command
+  prints; its Check it yourself command prints the report it shows, and its link opens the tab again with the same
+  inputs and the same report;
 - every request the page makes goes to the page's own server or to the pinned Pyodide folder, none sends a body, a
   CDN file whose bytes do not match its pinned hash is refused (``pyodide.asm.wasm`` through fetch, ``pyodide.mjs``
   through the import map), a browser that ignores import-map hashes is refused before anything is downloaded
@@ -124,6 +125,7 @@ CARD_SOURCE = "ai-vc-skills"
 # The exit tab: its made-up sale, the founders' (the common stock's) take-home there, and an edited price.
 EXIT_PRICE = "$465,000,000"
 EXIT_COMMON = ("Common stock's payout", "$0.00")
+EXIT_TOTAL = ("Total paid out", "$465,000,000.00")
 EDITED_EXIT_PRICE = "1000000000"
 # Inputs a link can carry that the calculator refuses inside the exit tab's folded cap table (no common shares).
 REFUSED_EXIT_INPUTS = {"exit_amount": "465000000", "common_shares": "0", "classes": []}
@@ -238,15 +240,24 @@ def _exit_checks(page: Any, cli: Callable[[Sequence[str]], str], checks: _Checks
         not folded.evaluate("(node) => node.open")
         and (folded.locator("summary").text_content() or "") == tab["more_label"],
     )
-    first = panel.locator(".summary tr").first
+    first = panel.locator(".summary tbody tr").first
     shown = ((first.locator("th").text_content() or ""), (first.locator("td").text_content() or ""))
     checks.check(
         "exit: the take-home table leads with the common stock, the founders'", shown == EXIT_COMMON, str(shown)
     )
+    note = panel.locator(".summary .summary-note").text_content() or ""
+    total = panel.locator(".summary tfoot tr")
+    totals = [(total.nth(index).locator("th").text_content(), total.nth(index).locator("td").text_content())
+              for index in range(total.count())]
+    checks.check(
+        "exit: the card's note (common stock = the founders) sits above the table, which ends on its total",
+        note == tab["card_note"] and totals == [EXIT_TOTAL],
+        f"{note[:60]} | {totals}",
+    )
 
     drawn = _copy_card(page, panel)
     joined = " ".join(drawn)
-    wanted = [EXIT_PRICE, *EXIT_COMMON, "1. Preferred class", "Preferences paid in all", "$465,000,000.00"]
+    wanted = [EXIT_PRICE, *EXIT_COMMON, "1. Preferred class", "non-participating", *EXIT_TOTAL]
     checks.check(
         "exit: the card draws the made-up sale and what each holder takes home",
         all(text in joined for text in wanted),

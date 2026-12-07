@@ -11,7 +11,10 @@
 // matches its "pattern": a row whose label holds something typed (a founder's number and role) needs the pattern.
 // A tab whose card shows only part of the report gives the card a "card_heading" of its own, naming that part.
 // A tab may name its folded inputs ("more_label", else "More inputs (optional)") and show its card's rows on the page
-// too, above the report, under a "summary_heading" of its own (the exit tab: what each holder takes home).
+// too, above the report, under a "summary_heading" of its own (the exit tab: what each holder takes home), with its
+// "card_note" above them; a card entry marked "total" closes that table as its total row.
+// A choice field marked "card_alone" shows its chosen words alone on the card, since they name the term themselves
+// ("non-participating", not "participation non-participating").
 //
 // Every answer ends with its Check it yourself parts, as an MCP tool writes them: the command that prints the same
 // report, and a link that opens the tab with exactly the inputs run.
@@ -437,8 +440,9 @@ function objectControl(spec, onChange) {
   };
 }
 
-/** The card's words for one item's fields: "label value" for each one given, a ticked box by its label alone, an
- * object's own parts in brackets. A nested list is left out here: listControl puts its items on rows of their own. */
+/** The card's words for one item's fields: "label value" for each one given, a ticked box by its label alone, a choice
+ * marked "card_alone" by its chosen words alone ("non-participating"), an object's own parts in brackets. A nested
+ * list is left out here: listControl puts its items on rows of their own. */
 function cardParts(controls) {
   const parts = [];
   for (const each of controls) {
@@ -447,6 +451,7 @@ function cardParts(controls) {
     if (value === "") continue;
     const name = each.spec.label.toLowerCase();
     if (each.spec.kind === "flag") parts.push(name);
+    else if (each.spec.card_alone) parts.push(value);
     else if (each.spec.kind === "object") parts.push(`${name} (${value})`);
     else parts.push(`${name} ${value}`);
   }
@@ -784,12 +789,16 @@ function buildTab(tab, tabButton, panel) {
   });
   const json = element("pre", { class: "json", tabindex: "0" });
   const summaryRows = element("tbody");
+  const summaryTotal = element("tfoot");
   const summary = tab.summary_heading
     ? element(
         "div",
         { class: "summary" },
         element("h3", { text: tab.summary_heading }),
-        element("table", {}, summaryRows),
+        tab.card_note
+          ? element("p", { class: "summary-note", text: tab.card_note })
+          : null,
+        element("table", {}, summaryRows, summaryTotal),
       )
     : null;
   const checkNote = element("p", { class: "result-note" });
@@ -955,17 +964,18 @@ function buildTab(tab, tabButton, panel) {
         element("code", { text: row.values.join(", ") }),
         ` (${row.how})`,
       );
-    if (summary)
-      summaryRows.replaceChildren(
-        ...cardRows(tab, answer).map(([label, value]) =>
-          element(
-            "tr",
-            {},
-            element("th", { scope: "row", text: label }),
-            element("td", { text: value }),
-          ),
-        ),
-      );
+    if (summary) {
+      const [holders, totals] = summaryParts(tab, answer);
+      const tableRow = ([label, value]) =>
+        element(
+          "tr",
+          {},
+          element("th", { scope: "row", text: label }),
+          element("td", { text: value }),
+        );
+      summaryRows.replaceChildren(...holders.map(tableRow));
+      summaryTotal.replaceChildren(...totals.map(tableRow));
+    }
     checkNote.textContent =
       `This command prints the same report, with equity_calculator ${answer.version} or later on PATH ` +
       "(pip install equity_calculator). The link opens this tab with exactly these inputs; they ride after the #, so " +
@@ -1121,6 +1131,15 @@ function cardRows(tab, answer) {
     }
   }
   return rows;
+}
+
+/** The card's rows as the page's own table above the report shows them: each holder's rows, then the total rows (the
+ * card entries marked "total"), which close the table on a row of their own. */
+function summaryParts(tab, answer) {
+  return [
+    cardRows({ card: tab.card.filter((wanted) => !wanted.total) }, answer),
+    cardRows({ card: tab.card.filter((wanted) => wanted.total) }, answer),
+  ];
 }
 
 function wrapText(context, text, width) {

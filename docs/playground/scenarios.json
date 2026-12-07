@@ -167,6 +167,7 @@
           "name": "participation",
           "kind": "choice",
           "label": "Participation",
+          "card_alone": true,
           "choices": [
             ["", "not given"],
             ["none", "non-participating"],
@@ -278,6 +279,7 @@
               "name": "participation",
               "kind": "choice",
               "label": "Participation",
+              "card_alone": true,
               "choices": [
                 ["", "not given"],
                 ["none", "non-participating"],
@@ -421,6 +423,7 @@
               "name": "participation",
               "kind": "choice",
               "label": "Participation",
+              "card_alone": true,
               "choices": [
                 ["", "not given"],
                 ["none", "non-participating"],
@@ -556,6 +559,7 @@
           "name": "participation",
           "kind": "choice",
           "label": "Participation",
+          "card_alone": true,
           "choices": [
             ["none", "non-participating"],
             ["full", "participating"],
@@ -1222,7 +1226,8 @@
           "pattern": "^Class \\d+: payout$"
         },
         {
-          "label": "Preferences paid in all"
+          "label": "Total paid out",
+          "total": true
         }
       ],
       "fields": [

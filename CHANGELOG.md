@@ -7,49 +7,55 @@ All notable changes to this repository. Dates are UTC.
 ### Added
 
 - Plugin version 0.6.5. Five versions move to it together: the plugin's, the marketplace's, the `equity_calculator`
-  package's (its `pyproject.toml` and its `__version__`), `server.json`'s and the one the plugin starts, so an
-  installed copy starts the calculator's server from PyPI as `equity_calculator==0.6.5`. In it, the MCP server writes
-  out each of its 19 scenario tools in full where it adds them (`_add_scenario_tools`): the name, title and
-  description as text in the code, the scenario's input model, and the four safety hints, instead of making the tools
-  in a loop over the scenarios. A reader of the code that never starts the server, such as a directory's code scanner,
-  now sees every tool as a client lists it. Nothing a client sees changes but one hint: the same 19 tools, in the same
-  order, with the same names, titles, descriptions, input schemas and results, and the same server instructions. Each
-  scenario tool now also says it is not destructive (`destructiveHint` false), so every tool, the workbook tool
-  included, gives all four hints. Two tests hold the declarations to the scenario registry (`_SCENARIOS` and the
-  command's `_INPUT_MODELS`): one reads the code and fails when a scenario has no declaration of its own, when one is
-  out of order, or when a name, title, description, input model or hint differs from the registry or is worked out
-  when the code runs; the other checks the same against what a client lists. The README and the website show
-  M8ven's verified badge (`?variant=verified`, the verified mark without a grade) in place of its score badge, with
-  alt text that says what it shows.
-- The playground's "What do I take home at this exit?" tab (`playground/#exit`), linked from the site's "Try it in
-  your browser" buttons: type a sale price and the waterfall scenario shows what each holder takes home, the common
-  stock (the founders') first, with the cap table and the preferences folded below to change. It opens on Company EX,
-  made up: five rounds of 1x non-participating preferred, each senior to the one before, take all of a $465,000,000
-  sale, and the founders take home $0.00. Every answer, on every tab, now ends with its Check it yourself part: the
+  package's (its `pyproject.toml` and its `__version__`), `server.json`'s and the one the plugin starts, so an installed
+  copy starts the calculator's server from PyPI as `equity_calculator==0.6.5`. In it, the MCP server writes out each of
+  its 19 scenario tools in full where it adds them (`_add_scenario_tools`): the name, title and description as text in
+  the code, the scenario's input model, and the four safety hints, instead of making the tools in a loop over the
+  scenarios. A reader of the code that never starts the server, such as a directory's code scanner, now sees every tool
+  as a client lists it. Nothing a client sees changes but one hint: the same 19 tools, in the same order, with the same
+  names, titles, descriptions, input schemas and results, and the same server instructions. Each scenario tool now also
+  says it is not destructive (`destructiveHint` false), so every tool, the workbook tool included, gives all four hints.
+  Two tests hold the declarations to the scenario registry (`_SCENARIOS` and the command's `_INPUT_MODELS`): one reads
+  the code and fails when a scenario has no declaration of its own, when one is out of order, or when a name, title,
+  description, input model or hint differs from the registry or is worked out when the code runs; the other checks the
+  same against what a client lists. The README and the website show M8ven's verified badge (`?variant=verified`, the
+  verified mark without a grade) in place of its score badge, with alt text that says what it shows. It also adds the
+  playground's "What do I take home at this exit?" tab, ends every playground answer with its Check it yourself part,
+  leads the README and the site with term sheets and adds the README's "See it read a real deck" section, each described
+  below.
+- The playground's "What do I take home at this exit?" tab (`playground/#exit`), linked from a new button on the site,
+  beside "Try it in your browser": type a sale price and the waterfall scenario shows what each holder takes home, the
+  common stock (the founders') first, with the cap table and the preferences folded below to change. It opens on Company
+  EX, made up: five rounds of 1x non-participating preferred, each senior to the one before, take all of a $465,000,000
+  sale, and the founders take home $0.00. A table above the report lists what each holder takes home, under the card's
+  note that the common stock is the founders' here, and closes on its total row, the total paid out, which is the whole
+  sale and the sum of the rows above it. Every answer, on every tab, now ends with its Check it yourself part: the
   command that prints the same report and a button that copies a link opening the tab with exactly those inputs, from
-  the package's own `reproduce`. Every tab's result card holds only the run's inputs, the calculator's figures,
-  "Exact arithmetic on your inputs, not advice." and the pack's name as plain text (the site's address is gone).
-  Tests check the made-up figures against the calculator, each answer's command and link, and every card's contents;
-  the opt-in browser check covers the new tab. The calculator's own Check it yourself text does not link this tab yet:
-  its table of tabs is package source, which changes only in a release. No version changes: nothing an installed copy
-  runs changed.
+  the package's own `reproduce`. Every tab's result card holds only the run's inputs, the calculator's figures, "Exact
+  arithmetic on your inputs, not advice." and the pack's name as plain text (the site's address is gone), and a
+  preferred class's participation reads as its own words, "non-participating", not "participation non-participating".
+  Tests check the made-up figures against the calculator, each answer's command and link, and every card's contents; the
+  opt-in browser check covers the new tab. The calculator's own Check it yourself text does not link this tab yet: its
+  table of tabs is package source, and this release leaves it as it was. Part of 0.6.5: it changes the website, not what
+  an installed copy runs.
 - The README's opening and the site's hero now lead with term sheets. First, work you can check: the calculator's
   option-pool shuffle, SAFEs and notes stacked into a priced round, and a priced round set beside a convertible note,
-  each calculator call with the command line that prints the same result, which the skills ask every answer to end
-  with, in a Check it yourself part. Then the three term-sheet skills, `vc-term-sheet-review`,
+  each calculator call with the command line that prints the same result, which the skills ask every calculator answer
+  to end with, in a Check it yourself part. Then the three term-sheet skills, `vc-term-sheet-review`,
   `vc-term-sheet-compare` and `vc-term-sheet-negotiation`, all in preview, and then the breadth from the raise to the
   sale: ownership, the cap table, the rest of a raise and `vc-acquisition-loi-review`. Where the opening speaks of
-  accuracy it links both rounds of the model-vs-calculator eval and claims no gain: a model with no tools tied the
-  pack on round 1's 28 figures and on round 2's 22. The banner, dark and light, now reads "Term sheets worked exactly,
-  from the raise to the sale" over the trap round's effective pre-money, $10,058,823.53, in place of the investor
-  test, and the site's description tags lead the same way. `test_readme_opening.py` holds the opening, the hero and
-  the banners to that order, and every figure they show to what the trap's command prints. No version changes:
-  nothing an installed copy runs changed.
-- The README's "See it read a real deck" section, after "See it review a deck": the AirBed&Breakfast reading
-  exercise's recording, dark and light, where the deck comes from, slide 7's revenue chain checked ($212,000,000.00
-  against the slide's $200M, `mismatch`; the fee from its caption is $21.00 a trip) and the revenue check's command
-  and rows. `test_airbnb_2008.py` now holds the section to the exercise's rules, as `test_deck_demo.py` holds "See it
-  review a deck". No version changes: nothing an installed copy runs changed.
+  accuracy it links both rounds of the model-vs-calculator eval and claims no gain: a model with no tools tied the pack
+  on round 1's 28 figures and on round 2's 22. The banner, dark and light, now reads "Term sheets worked exactly, from
+  the raise to the sale" over the trap round's effective pre-money, $10,058,823.53, in place of the investor test, and
+  the site's description tags and share titles lead the same way; the share image keeps its picture, and its alt text
+  says what the picture shows. `test_readme_opening.py` holds the opening, the hero, the share titles and the banners to
+  that order, and every figure they show to what the trap's command prints. Part of 0.6.5: it changes the README and the
+  website, not what an installed copy runs.
+- The README's "See it read a real deck" section, after "See it review a deck": the AirBed&Breakfast reading exercise's
+  recording, dark and light, where the deck comes from, slide 7's revenue chain checked ($212,000,000.00 against the
+  slide's $200M, `mismatch`; the fee from its caption is $21.00 a trip) and the revenue check's command and rows.
+  `test_airbnb_2008.py` now holds the section to the exercise's rules, as `test_deck_demo.py` holds "See it review a
+  deck". Part of 0.6.5: it changes the README, not what an installed copy runs.
 - Plugin version 0.6.4, the first release uploaded to PyPI. Five versions move to it together: the plugin's, the
   marketplace's, the `equity_calculator` package's (its `pyproject.toml` and its `__version__`), `server.json`'s and
   the one the plugin starts, so an installed copy starts the calculator's server from PyPI as

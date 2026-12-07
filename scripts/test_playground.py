@@ -1145,6 +1145,64 @@ def test_the_exit_tab_s_made_up_company_pays_its_founders_nothing_at_465_million
     assert "founders" in tab["card_note"]
 
 
+def _money(value: str) -> Decimal:
+    return Decimal(value.replace("$", "").replace(",", ""))
+
+
+@pytest.mark.parametrize("sale", ["465000000", "2000000000"])
+def test_the_exit_tab_s_take_home_table_ends_on_a_total_of_its_own_rows(sale: str, entry: dict[str, Any]) -> None:
+    """The table above the report lists what each holder takes home, then one total row, the card's entry marked
+    total: the whole sale, the sum of the rows above it, at the made-up price and at one where four classes convert
+    (there "Preferences paid in all" would not be the sum, so it is not the table's last row)."""
+    tab = _TABS["exit"]
+    answer = _answer(entry, _form({**tab, "example": {**tab["example"], "exit_amount": sale}}))
+    assert answer["ok"], answer
+    code = _page_code("cardRowMatches", "cardRows", "summaryParts") + "\nconst answer = summaryParts(...given);"
+    holders, totals = _in_node(code, [tab, answer])
+
+    assert [wanted for wanted in tab["card"] if wanted.get("total")] == [tab["card"][-1]]
+    assert totals == [["Total paid out", f"${int(sale):,}.00"]]
+    assert holders[0][0] == "Common stock's payout"
+    assert [label for label, _ in holders[1:]] == [f"Class {number}: payout" for number in range(1, 6)]
+    assert sum(_money(value) for _, value in holders) == _money(totals[0][1])
+    assert holders + totals == _card(tab, answer["rows"])
+
+
+def test_a_choice_that_names_its_term_shows_alone_on_the_card() -> None:
+    """A participation choice reads "non-participating" on the card, never "participation non-participating"; a choice
+    that does not name its term keeps its label ("interest compounds yearly")."""
+    controls = [
+        {"spec": {"kind": "shares", "label": "Shares"}, "shown": "4,000,000"},
+        {"spec": {"kind": "choice", "label": "Participation", "card_alone": True}, "shown": "non-participating"},
+        {"spec": {"kind": "choice", "label": "Interest compounds"}, "shown": "yearly"},
+        {"spec": {"kind": "choice", "label": "Participation", "card_alone": True}, "shown": ""},
+    ]
+    code = _page_code("cardParts") + (
+        "\nconst answer = cardParts(given.map((each) => ({ spec: each.spec, shown: () => each.shown })));"
+    )
+
+    assert _in_node(code, controls) == ["shares 4,000,000", "non-participating", "interest compounds yearly"]
+
+
+def test_every_participation_choice_shows_alone_and_each_of_its_words_names_the_term() -> None:
+    def fields(specs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        found = []
+        for field in specs:
+            found.append(field)
+            if field["kind"] == "object":
+                found += fields(field["fields"])
+        return found
+
+    every = [field for tab in _SPECS["tabs"] for field in fields(tab["fields"])]
+    every += [field for item in _SPECS["items"].values() for field in fields(item["fields"])]
+    alone = [field for field in every if field.get("card_alone")]
+
+    assert alone and alone == [field for field in every if field["name"] == "participation"]
+    for field in alone:
+        assert field["kind"] == "choice"
+        assert all("participating" in words for value, words in field["choices"] if value != _NOT_GIVEN), field
+
+
 @pytest.mark.parametrize("name", sorted(_TABS))
 async def test_each_answer_s_check_it_yourself_command_prints_the_report_the_page_shows(
     name: str, browser_entry: dict[str, Any]

@@ -32,11 +32,11 @@
   <sub>A real run. The prompt asks for five short lines, so the answer shortens the calculator's figures.</sub>
 </p>
 
-**AI VC skills** are agent skills for founders, and they start at the term sheet. The exact equity calculator works
-the option-pool shuffle (a pool topped up inside the pre-money lowers the price per share), SAFEs and notes stacked
-into a priced round, and a priced round set beside a convertible note, to each exit you name. Its report says how each
-line was computed, each result lists its assumptions and their sources, and each calculator call comes with the command
-line that prints the same result. The skills ask every answer to end with it, in a short **Check it yourself** part,
+**AI VC skills** are agent skills for founders, and they start at the term sheet. The exact equity calculator works the
+option-pool shuffle (a pool topped up inside the pre-money lowers the price per share), SAFEs and notes stacked into a
+priced round, and a priced round set beside a convertible note, to each exit you name. Its report says how each line was
+computed, each result lists its assumptions and their sources, and each calculator call comes with the command line that
+prints the same result. The skills ask every calculator answer to end with it, in a short **Check it yourself** part,
 with the calculator version that worked the figures. The [trap below](#see-it-catch-a-trap) is a made-up seed round's
 term-sheet math: a $12M pre-money that also pays for the option pool and the shares two SAFEs convert into is an
 effective pre-money of $10,058,823.53, and the founders keep 60.0000%, not the 68% the deck says.
@@ -582,7 +582,7 @@ The calculator's part, for the investor test:
   traction metrics a16z's two startup-metrics posts, Bessemer's "Scaling to $100 Million", David Sacks's "The Burn
   Multiple" and David Skok's "SaaS Metrics 2.0", and for market size Y Combinator's "How to Pitch Your Company"), and
   marks the rest `unverified`. Each calculator call comes with the command line that prints the same result, and the
-  skills ask every answer to end with it, as a short Check it yourself part.
+  skills ask every calculator answer to end with it, as a short Check it yourself part.
 - **Five ways to run it.** The MCP server for agents, a command, an `.xlsx` workbook whose investor verdict re-works
   when you change a cell (`--xlsx deal.xlsx`), a Python package, and the website's
   [playground](https://bwl1289.github.io/ai-vc-skills/playground/), in your browser.
