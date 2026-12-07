@@ -30,6 +30,7 @@ import shutil
 import subprocess
 import sys
 import zipfile
+from collections.abc import Sequence
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Literal, get_args, get_origin
@@ -38,6 +39,7 @@ import playground_browser_check
 import pytest
 from build_playground_bundle import BUNDLE, EXCLUDED, PACKAGE, ROOT, build, bundled_files, differences, main
 from equity_calculator.__main__ import _build_parser, run
+from equity_calculator.reproduce import NOT_IN_PLAYGROUND, PLAYGROUND, PLAYGROUND_TABS
 from equity_calculator.schemas.equity_deal_check import FundsLine
 from equity_calculator.schemas.equity_dilution_paths import FundingPath, PathRound, UnconvertedInstrument
 from equity_calculator.schemas.equity_founder_split import Founder
@@ -959,3 +961,83 @@ def test_the_founders_card_has_a_heading_of_its_own_naming_only_what_it_shows(en
     assert not any(word in tab["card_heading"] for word in ("vesting", "departure", "equal split"))
     assert [name for name, each in _TABS.items() if "card_heading" in each] == ["founders"]
     assert "tab.card_heading ?? answer.heading," in script
+
+
+def _models_in(annotation: Any) -> list[type[BaseModel]]:
+    """The models a field holds: itself, a list's items, a union's members."""
+    if isinstance(annotation, type) and issubclass(annotation, BaseModel):
+        return [annotation]
+    return [model for argument in get_args(annotation) for model in _models_in(argument)]
+
+
+def _no_place(fields: list[dict[str, Any]], model: type[BaseModel], path: str) -> set[str]:
+    """The inputs of ``model`` a form of ``fields`` has no place for, as ``reproduce.NOT_IN_PLAYGROUND`` writes them:
+    a list's position left out, an item's kind in brackets."""
+    shown = {field["name"]: field for field in fields}
+    missing: set[str] = set()
+    for name, info in model.model_fields.items():
+        if name in ("scenario", "kind"):
+            continue
+        at = f"{path}{name}"
+        field = shown.get(name)
+        if field is None:
+            missing.add(at)
+        elif field["kind"] == "object":
+            missing |= _no_place(field["fields"], _models_in(info.annotation)[0], f"{at}.")
+        elif field["kind"] == "list":
+            for item_model in _models_in(info.annotation):
+                kind = item_model.model_fields.get("kind")
+                tags: Sequence[str | None] = [None] if kind is None else sorted(map(str, _literals(kind.annotation)))
+                for tag in tags:
+                    specs = [
+                        _SPECS["items"][key]
+                        for key in field["items"]
+                        if _ITEM_MODELS[key] is item_model and _SPECS["items"][key]["tag"] == tag
+                    ]
+                    item_at = at if tag is None else f"{at}[{tag}]"
+                    if specs:
+                        missing |= _no_place(specs[0]["fields"], item_model, f"{item_at}.")
+                    else:
+                        missing.add(item_at)
+
+    return missing
+
+
+def test_the_packages_table_of_what_each_tab_has_no_place_for_is_what_its_form_leaves_out(
+    entry: dict[str, Any],
+) -> None:
+    """A Check it yourself text sends the founder to a tab only when its form takes every input the call gave."""
+    worked_out = {
+        tab["scenario"]: _no_place(tab["fields"], entry["MODELS"][tab["scenario"]], "") for tab in _SPECS["tabs"]
+    }
+
+    assert worked_out == NOT_IN_PLAYGROUND
+    assert {tab["scenario"]: (tab["id"], tab["title"]) for tab in _SPECS["tabs"]} == PLAYGROUND_TABS
+    site = _CANONICAL.search(_SITE.read_text(encoding="utf-8"))
+    assert site is not None and PLAYGROUND == f"https://{site.group(1)}/{_PLAYGROUND.name}/"
+
+
+def _choice_fields(fields: list[dict[str, Any]], model: type[BaseModel]) -> list[tuple[dict[str, Any], Any]]:
+    """Each choice field of a form and the model's default for it, nested objects and list items included."""
+    found = []
+    for field in fields:
+        info = model.model_fields[field["name"]]
+        if field["kind"] == "choice":
+            found.append((field, info.default))
+        elif field["kind"] == "object":
+            found += _choice_fields(field["fields"], _models_in(info.annotation)[0])
+    return found
+
+
+def test_a_choice_left_as_it_first_shows_gives_the_models_default(entry: dict[str, Any]) -> None:
+    """So inputs that leave a field out can be typed into a tab by leaving that field as it shows."""
+    forms = [(tab["fields"], entry["MODELS"][tab["scenario"]]) for tab in _SPECS["tabs"]]
+    forms += [(spec["fields"], _ITEM_MODELS[key]) for key, spec in _SPECS["items"].items()]
+    checked = 0
+    for fields, model in forms:
+        for field, default in _choice_fields(fields, model):
+            first = field["choices"][0][0]
+            assert first == _NOT_GIVEN or first == default, (model.__name__, field["name"])
+            checked += 1
+
+    assert checked >= 10
