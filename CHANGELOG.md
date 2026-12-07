@@ -9,7 +9,9 @@ All notable changes to this repository. Dates are UTC.
 - Plugin version 0.6.4, the first release uploaded to PyPI. Five versions move to it together: the plugin's, the
   marketplace's, the `equity_calculator` package's (its `pyproject.toml` and its `__version__`), `server.json`'s and
   the one the plugin starts, so an installed copy starts the calculator's server from PyPI as
-  `equity_calculator==0.6.4`, with the PyPI changes below.
+  `equity_calculator==0.6.4`, with the PyPI changes below. It also gives each raised flag's meaning in every MCP tool
+  result, shows Carta's published founder-ownership figures beside a dilution result when asked, and adds a reading
+  exercise on AirBed&Breakfast's early deck, each described below.
 - The calculator is on [PyPI](https://pypi.org/project/equity_calculator/) as `equity_calculator`:
   `pip install equity_calculator` replaces the long GitHub address in every install line, and
   `uvx --python 3.12 equity_calculator@latest mcp` starts its MCP server with nothing installed first. The package page
