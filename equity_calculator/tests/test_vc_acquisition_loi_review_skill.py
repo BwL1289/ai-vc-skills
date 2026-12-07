@@ -63,6 +63,7 @@ _TRIGGERS = (
     "what does the carve-out cost us",
 )
 _HANDOFF_SKILLS = (
+    "vc-claims-check",
     "vc-term-sheet-review",
     "vc-cap-table-check",
     "vc-deal-math",
@@ -70,6 +71,7 @@ _HANDOFF_SKILLS = (
     "equity-calculator",
 )
 _PREVIEW_HANDOFFS = (
+    "the vc-claims-check skill (preview)",
     "the vc-term-sheet-review skill (preview)",
     "the vc-option-pool-plan skill (preview)",
     "the vc-cap-table-check skill (preview)",
@@ -228,6 +230,15 @@ def test_every_skill_it_hands_off_to_exists_and_preview_ones_are_marked() -> Non
         assert (_ROOT / "skills" / name / "SKILL.md").is_file(), name
     for handoff in _PREVIEW_HANDOFFS:
         assert handoff in handoffs, handoff
+
+
+def test_a_customers_letter_of_intent_is_handed_off_and_an_unclear_one_is_asked_about() -> None:
+    """The pack also says LOI for a customer's letter of intent, a traction claim: that founder is never asked for an
+    escrow or a cap table."""
+    handoffs = _unwrapped(_section("## When to use it"))
+
+    assert "A customer's or partner's letter of intent (to buy or use the product, not to buy the company)" in handoffs
+    assert "When it is unclear which kind of LOI the founder has, ask that first." in handoffs
 
 
 def test_it_carries_the_packs_shared_sentences() -> None:

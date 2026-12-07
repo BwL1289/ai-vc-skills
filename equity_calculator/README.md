@@ -236,9 +236,13 @@ preview until it has been checked on real decks and meetings; the table marks th
   with Practical Law, ["Carving Up the Pie"](https://assets.fenwick.com/legacy/FenwickDocuments/Carving-Up-the-Pie.pdf)
   (2017), for a carve-out paid as a company debt, ahead of the stockholders; and Lowenstein Sandler,
   ["Acqui-Hires for Growth: Planning for Success"](https://www.lowenstein.com/media/4480/ey-venture_capital_review.pdf)
-  (Venture Capital Review, Issue 28, 2012), for a carve-out the buyer pays on top. Paying a carve-out in full at close,
-  scaling an option line's part of a pro-rata escrow on its net payout, the headline's basis and every other row are
-  unverified, and each result says so.
+  (Venture Capital Review, Issue 28, 2012), for a carve-out the buyer pays on top. Unverified, and marked so in each
+  result that uses them: the headline's basis, the escrow released in full, paying a carve-out in full at close, scaling
+  an option line's part of a pro-rata escrow on its net payout, sharing the strikes added back with converted or
+  participating series, leaving out option lines at the money or underwater, which option lines take part, and the
+  charter's waterfall governing the sale. With a preferred series, the waterfall's own rows are marked as they are in
+  that scenario. The remaining rows are definitions, methods or display conventions, as the assumptions table marks
+  them.
 - **Pre-money SAFEs are not supported.** YC's page has no current pre-money SAFE form; the user guide works one
   pre-money Safe Price only as an example, not as a form's definitions, so they are left out.
 - **Unverified**: neither essay covers option pools, convertible notes, preferred stock or the finer vesting terms,

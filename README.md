@@ -31,14 +31,15 @@
   <sub>A real run. The prompt asks for five short lines, so the answer shortens the calculator's figures.</sub>
 </p>
 
-**AI VC skills** are agent skills that help a founder get a raise ready before a VC sees it. They check your deck's
-ask and its claims, review your deck, messaging, metrics, market size, round size, term sheet and investor updates,
-show the judgment behind what you built, build your competition map, plan your raise from your own investor list, draft
-the emails that open investor conversations, learn from the passes you get, size the option pool your hiring plan
-needs, rehearse your partner meeting, prepare you for diligence and draft the memo your champion partner is likely to
-write. In every review, skeptical passes raise the strongest objections to your
-material, then a refute pass drops each one that your own material answers or that rests on a fact you did not give.
-What is left is what you still need to fix, answer or take to your lawyer.
+**AI VC skills** are agent skills that help a founder get a raise ready before a VC sees it. They check your deck's ask
+and its claims, review your deck, messaging, metrics, market size, round size, term sheet and investor updates, show the
+judgment behind what you built, build your competition map, plan your raise from your own investor list, draft the
+emails that open investor conversations, learn from the passes you get, size the option pool your hiring plan needs,
+rehearse your partner meeting, prepare you for diligence and draft the memo your champion partner is likely to write.
+They also help you read an offer to buy the company: an acquisition LOI term by term, with what each holder takes home.
+In every review, skeptical passes raise the strongest objections to your material, then a refute pass drops each one
+that your own material answers or that rests on a fact you did not give. What is left is what you still need to fix,
+answer or take to your lawyer.
 
 The skills tell the model to take every figure about your company from an exact calculator or from your own material and
 never to do the arithmetic itself. The calculator's report says how each line was computed, and each result lists its

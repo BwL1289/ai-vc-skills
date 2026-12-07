@@ -22,8 +22,8 @@ All notable changes to this repository. Dates are UTC.
   questions. The `equity_acquisition_proceeds` MCP tool, the `acquisition_proceeds` command with its `--series` and
   `--option` flags, and its "Acquisition proceeds" workbook sheet come with it; the `equity-calculator` skill routes an
   acquisition LOI to the new skill, and `vc-term-sheet-review`, `vc-cap-table-check`, `vc-deal-math` and
-  `vc-option-pool-plan` hand off to it. The repository's scope widens from getting a raise ready to reading an offer to
-  buy the company.
+  `vc-option-pool-plan` hand off to it, and it hands a customer's letter of intent to `vc-claims-check`. The
+  repository's scope widens from getting a raise ready to reading an offer to buy the company.
 - Plugin version 0.5.1 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-term-sheet-review` change listed under Changed.
 - A dated eval, `evals/model-vs-calculator/`, of the model alone against the model with this pack: five cap-table

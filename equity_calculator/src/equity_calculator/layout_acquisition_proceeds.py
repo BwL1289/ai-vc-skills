@@ -23,7 +23,7 @@ from equity_calculator.schemas.equity_acquisition_proceeds import (
     PointResult,
 )
 from equity_calculator.schemas.equity_common import EquityQuantity
-from equity_calculator.sheet_parts import GIVEN, NOT_GIVEN, Line, Sheet, given, given_percent
+from equity_calculator.sheet_parts import GIVEN, Line, Sheet, given, given_percent
 
 __all__ = ["acquisition_proceeds_sheet"]
 
@@ -36,6 +36,9 @@ _AT_CLOSE = "At close"
 _NONE_EARNED = "Escrow released, none earned"
 _AT_MOST = "At most"
 _EMPTY = ""
+# An optional input left out is never read as none here: a label changes no figure, and no earn-out part is picked.
+_LABEL_NOT_GIVEN = "not given (a label; changes no figure)"
+_PART_NOT_GIVEN = "not given: no column is worked for a part; the calculator never picks one"
 _CONVERTS = "converts"
 _STAYS = "stays"
 _OTHER: dict[EscrowAllocation, EscrowAllocation] = {
@@ -135,8 +138,8 @@ def _summary_lines(result: AcquisitionProceedsResult, grid: _Grid) -> list[Line]
 
 
 def _text_or_not_given(value: object) -> tuple[str, str]:
-    """An optional label's value and how: the value as given, or "not given"."""
-    return ("not given", NOT_GIVEN) if value is None else (str(value), GIVEN)
+    """An optional label's value and how: the value as given, or "not given", which changes no figure."""
+    return ("not given", _LABEL_NOT_GIVEN) if value is None else (str(value), GIVEN)
 
 
 def _loi_lines(result: AcquisitionProceedsResult, grid: _Grid) -> list[Line]:
@@ -163,7 +166,7 @@ def _loi_lines(result: AcquisitionProceedsResult, grid: _Grid) -> list[Line]:
                 "escrow_months",
                 "Escrow released after",
                 grid.first(months),
-                NOT_GIVEN if inputs.escrow_months is None else GIVEN,
+                _LABEL_NOT_GIVEN if inputs.escrow_months is None else GIVEN,
             ),
             Line("escrow_allocation", "Escrow convention", grid.first(allocation), allocation_how),
         ]
@@ -182,7 +185,7 @@ def _loi_lines(result: AcquisitionProceedsResult, grid: _Grid) -> list[Line]:
                 "earn_out_part",
                 "The founder's own expected part of the earn-out",
                 grid.first(part),
-                NOT_GIVEN if part == "not given" else "given, the founder's own; never picked by the calculator",
+                _PART_NOT_GIVEN if part == "not given" else "given, the founder's own; never picked by the calculator",
             )
         )
     if inputs.carve_out_amount is not None:

@@ -21,6 +21,9 @@ whether to sign: it ends with the questions only the founder's lawyer and accoun
 - A pasted LOI, offer email or acquisition term sheet, and the company's cap table. Any of these may come as a file the
   agent can read in this session.
 - Hand off:
+  - A customer's or partner's letter of intent (to buy or use the product, not to buy the company), and how it is
+    claimed in a deck: the vc-claims-check skill (preview). When it is unclear which kind of LOI the founder has, ask
+    that first.
   - A financing term sheet (an investor buying new shares, not an acquirer buying the company): the
     vc-term-sheet-review skill (preview).
   - The cap table itself, tied out before its numbers go into this call: the vc-cap-table-check skill (preview).

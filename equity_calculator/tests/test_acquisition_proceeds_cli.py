@@ -99,6 +99,26 @@ async def test_worked_example_2_prints_its_summary_and_flags() -> None:
     ]
 
 
+async def test_an_input_left_out_is_never_called_read_as_none() -> None:
+    """A label left out changes no figure, and a part of the earn-out left out is not a part of 0: no column is worked
+    for one."""
+    report = await run(
+        [
+            *_BARE,
+            *("--escrow-amount", "100", "--escrow-allocation", "pro_rata_withheld"),
+            *("--earn-out-max", "100", "--earn-out-basis", "on_top_of_price", "--option", "shares=10 strike-price=1"),
+        ]
+    )
+    lines = report.splitlines()
+
+    assert "read as none" not in report
+    for label in ("Escrow released after", "Consideration form", "Option treatment"):
+        line = next(line for line in lines if line.lstrip().startswith(label))
+        assert line.endswith("not given (a label; changes no figure)"), label
+    part = next(line for line in lines if "own expected part of the earn-out" in line)
+    assert part.endswith("not given: no column is worked for a part; the calculator never picks one")
+
+
 async def test_the_json_is_the_result_model() -> None:
     printed = await run([*shlex.split(XA_COMMAND)[1:], "--json"])
 
