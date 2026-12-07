@@ -254,8 +254,10 @@ def _exit_checks(page: Any, cli: Callable[[Sequence[str]], str], checks: _Checks
     )
     note = panel.locator(".summary .summary-note").text_content() or ""
     total = panel.locator(".summary tfoot tr")
-    totals = [(total.nth(index).locator("th").text_content(), total.nth(index).locator("td").text_content())
-              for index in range(total.count())]
+    totals = [
+        (total.nth(index).locator("th").text_content(), total.nth(index).locator("td").text_content())
+        for index in range(total.count())
+    ]
     checks.check(
         "exit: the card's note (common stock = the founders) sits above the table, which ends on its total",
         note == tab["card_note"] and totals == [EXIT_TOTAL],
@@ -462,10 +464,7 @@ def _main_page_checks(
     foreign = [
         request.url
         for request in requests
-        if not (
-            request.url.startswith((base, CDN, f"{COUNTER_ENDPOINT}?"))
-            or request.url == COUNTER_SCRIPT
-        )
+        if not (request.url.startswith((base, CDN, f"{COUNTER_ENDPOINT}?")) or request.url == COUNTER_SCRIPT)
     ]
     with_body = [request.url for request in requests if request.post_data]
     checks.check(

@@ -772,7 +772,9 @@ def test_every_url_the_page_loads_is_its_own_the_pinned_cdn_or_the_visit_counter
     # The counter's two addresses appear in the page alone: once in the policy, once on its script tag.
     page = _page()
     assert [page.count(url) for url in sorted(counter)] == [2, 2]
-    assert not [url for url in counter if url in _SCRIPT.read_text(encoding="utf-8") + _STYLES.read_text(encoding="utf-8")]
+    assert not [
+        url for url in counter if url in _SCRIPT.read_text(encoding="utf-8") + _STYLES.read_text(encoding="utf-8")
+    ]
 
 
 class _ScriptTags(HTMLParser):

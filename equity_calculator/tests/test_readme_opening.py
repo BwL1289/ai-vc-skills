@@ -160,7 +160,6 @@ def test_both_banners_lead_with_term_sheets_and_the_readme_describes_them() -> N
     assert alt is not None and alt.group(1).startswith(f"{_LABEL}. ")
 
 
-
 _SHARE = re.compile(r'<meta\s+(?:property|name)="((?:og|twitter):(?:title|image:alt))"\s+content="([^"]+)"', re.DOTALL)
 # The words og.png itself shows: the share image keeps its picture, so its alt text quotes them.
 _SHARE_IMAGE_WORDS = (
@@ -176,6 +175,7 @@ def test_the_site_s_share_titles_lead_with_term_sheets_and_the_image_alt_says_wh
     assert share["og:image:alt"] == share["twitter:image:alt"]
     assert share["og:image:alt"].startswith("The AI VC skills knight logo")
     assert all(words in share["og:image:alt"] for words in _SHARE_IMAGE_WORDS)
+
 
 async def test_every_figure_the_opening_the_hero_and_the_banners_show_is_the_trap_command_s() -> None:
     printed = await run(_example_argv())
