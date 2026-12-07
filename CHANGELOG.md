@@ -6,6 +6,10 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.6.1 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the `vc-founder-split` sources below and the skill changes listed under Changed: the acquisition hand-offs
+  in `vc-term-sheet-compare`, `vc-term-sheet-negotiation` and `vc-claims-check`, and the `equity-calculator` skill's
+  routing paragraph.
 - A second live run of the `vc-dilution-scenarios` eval Company DR (Claude Code 2.1.337, 2026-12-06, plugin 0.5.0 with
   the skill as changed after the first run), recorded below the first: Partial. Both flags are named in their words, no
   cause is given for the gap between the paths and no command is run on the saved result, the three faults the skill was
