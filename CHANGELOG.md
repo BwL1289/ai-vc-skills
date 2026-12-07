@@ -57,6 +57,17 @@ All notable changes to this repository. Dates are UTC.
   its fourth, and the README's Project structure links the exercise. A new test keeps every command, row and exact
   figure equal to what the calculator prints today, and every slide word quoted in the exercise, the scripts and the
   recording equal to one the exercise lists.
+- `vc-dilution-scenarios` can set Carta's published founder-ownership figures beside the founder's own result when
+  the founder asks how their ownership compares. A new `references/benchmarks.md` quotes, word for word with each
+  page's link, one sentence at Series A, the two at Series B (AI and non-AI founding teams, always together) and one at
+  Series C from Carta's Founder Ownership Report 2026, each confirmed on its page in a browser on 2026-12-07. The skill
+  shows a row only beside the calculator's founders' ownership after the round the founder names as that stage, on
+  lines of its own after the side-by-side table; it never passes a benchmark figure into a tool call, never calls the
+  founder's figure high, low, typical or normal against the row, and gives no benchmark for a stage or cohort the file
+  has no row for. A sentence on the full report's page that names no stage is left out, and Carta's per-round
+  percent-sold figures are not included: their page no longer exists. Tests pin each sentence and its page, keep every
+  other figure out of the file and out of every tool call in the skill and its evals, and guard against judging a
+  figure by the row; a new eval, Company DW, asks "is my 30% after Series B normal?" on two paths through a Series B.
 - Plugin version 0.6.3 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the calculator's Check it yourself text and `--inputs` argument below, and the skill changes listed under
   Changed: every calculator skill's Check it yourself sentence and `vc-acquisition-loi-review`'s carve-out question.

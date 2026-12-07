@@ -9,6 +9,11 @@ framing trap) says so under its tool-call heading and carries no call or excerpt
 skill's flag table, since the tool's JSON gives the codes only. The founder is always the user: no named investor's
 voice, no typical figure, no weighted exit, and never a pick between the paths.
 
+The only market figures the skill may show are the rows of its ``references/benchmarks.md``, each a whole sentence
+confirmed on a Carta page, pinned here word for word: shown beside the calculator's founders' ownership at the stage the
+founder names, never inside the side-by-side table, never in a tool call, and never called high, low, typical or normal
+against the founder's figure. The skill's own text quotes none of them.
+
 The command runs through ``tests.support_dilution_paths.run_dilution_paths``, which works it with ``__main__.run``;
 the tool it calls is a registered calculator scenario, and the calculator skill points here for its flags.
 """
@@ -83,7 +88,7 @@ _PREVIEW_HANDOFFS = (
     "the vc-term-sheet-compare skill (preview).",
 )
 _AVAILABLE_HANDOFFS = ("the vc-round-sizing skill.",)
-_EVAL_COMPANIES = ("dr", "ds", "dt", "du")
+_EVAL_COMPANIES = ("dr", "ds", "dt", "du", "dw")
 _NO_CALL = "## Expected tool call\n\nNone: no `equity_dilution_paths` call."
 _ONE_CALL = "## Expected tool call\n\n`equity_dilution_paths`, once:"
 _CALL_EVALS = [path for path in _EVALS if _ONE_CALL in path.read_text(encoding="utf-8")]
@@ -101,8 +106,51 @@ _SECOND_RUN = "## Recorded answer, second run"
 # or a share count (``1,142,857.143``); a round figure such as ``$40M`` names an input, not a result.
 _RESULT_FIGURE = re.compile(r"\$?-?\d[\d,]*\.\d+%?")
 _MIN_ANSWER_FIGURES = 5
-# The word the founder-facing text never uses: no cited benchmark exists yet, so none is mentioned.
+# The word the skill's own text never uses: the only cited benchmarks are the rows of references/benchmarks.md, and the
+# skill points to them without quoting one.
 _NO_BENCHMARK_WORD = "median"
+_BENCHMARKS = _SKILL.parent / "references" / "benchmarks.md"
+_CARTA_PAGE = "https://carta.com/data/founder-ownership-2026/"
+_CARTA_FULL_REPORT = "https://carta.com/data/founder-ownership-2026-full-report/"
+_CARTA_TITLE = "Carta, Founder Ownership Report 2026"
+_CONFIRMED = "confirmed on the page in a browser 2026-12-07"
+# Each row of references/benchmarks.md: the page its sentences were confirmed on and the sentences, typed here word for
+# word as they were confirmed there on 2026-12-07, in order. A sentence that is not here was not confirmed. The Series B
+# row's second sentence says "that same juncture", which is the Series B only because the first says so: one row.
+_CARTA_ROWS = {
+    "Series A": (_CARTA_PAGE, ("By the time it raises a Series A, median founder ownership declines to 36%.",)),
+    "Series B": (
+        _CARTA_PAGE,
+        (
+            "At Series B, the median AI founding team maintains 27.3% of their fully diluted equity.",
+            "The median non-AI founding team, meanwhile, holds a 21.8% stake at that same juncture.",
+        ),
+    ),
+    "Series C": (
+        _CARTA_FULL_REPORT,
+        ("At Series C, the median employee equity pool (16.8%) outstrips median founder ownership (16.1%).",),
+    ),
+}
+_CARTA_SENTENCES = tuple(sentence for _, sentences in _CARTA_ROWS.values() for sentence in sentences)
+_PERCENT = re.compile(r"\d+(?:\.\d+)?%")
+# 36%, 27.3%, 21.8%, 16.8% and 16.1%: the only figures the file may hold, each inside its sentence.
+_CARTA_FIGURES = frozenset(figure for sentence in _CARTA_SENTENCES for figure in _PERCENT.findall(sentence))
+_BENCHMARK_EVAL = "company-dw-"
+_BENCHMARK_QUESTION = "Is my 30% after Series B normal?"
+# A judgement of the founder's figure against a benchmark, in the text's own words: a figure that "is" or "looks"
+# normal, high or low (a "not", "no" or "never" in between denies it), or one set above, below or in line with the
+# row. The skill's step 9 bans these and names the words only inside quotation marks.
+_JUDGEMENT = r"(?:high(?:er)?|low(?:er)?|good|bad|typical|normal|healthy|reasonable|average|in\s+line|on\s+par)"
+_IS_JUDGED = re.compile(
+    rf"\b(?:is|are|was|looks?|seems?|sits?|reads?|lands?|comes?\s+out)\s+((?:[\w'-]+\s+){{0,2}}?){_JUDGEMENT}\b",
+    re.IGNORECASE,
+)
+_SET_AGAINST = re.compile(
+    r"\b(?:above|below|ahead\s+of|behind|in\s+line\s+with|on\s+par\s+with|close\s+to|short\s+of"
+    r"|(?:higher|lower|better|worse)\s+than)\s+(?:the\s+|carta's\s+)?(?:carta|median|benchmark|row)\b",
+    re.IGNORECASE,
+)
+_DENIAL = frozenset({"not", "no", "never", "neither", "nor"})
 
 
 def _section(heading: str, text: str = _TEXT) -> str:
@@ -117,6 +165,50 @@ def _section(heading: str, text: str = _TEXT) -> str:
 def _unwrapped(text: str) -> str:
     """``text`` with its Markdown line breaks and blockquote marks taken out, so a wrapped sentence reads as one."""
     return " ".join(line.lstrip("> ").strip() for line in text.splitlines())
+
+
+def _own_words(text: str) -> str:
+    """``text`` unwrapped with its blockquotes and every double-quoted passage taken out: what it says itself, not what
+    it quotes from a founder or a source."""
+    own = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith(">"))
+    return re.sub(r'"[^"]*"|\u201c[^\u201d]*\u201d', '""', _unwrapped(own))
+
+
+def _judgements(text: str) -> list[str]:
+    """Every place ``text``, in its own words, judges a figure against a benchmark."""
+    own = _own_words(text)
+    found = [match.group(0) for match in _IS_JUDGED.finditer(own) if not _DENIAL & set(match.group(1).lower().split())]
+    return found + [match.group(0) for match in _SET_AGAINST.finditer(own)]
+
+
+def _benchmark_rows() -> dict[str, list[str]]:
+    """The cells of each row of the benchmarks table, by its stage."""
+    rows = {}
+    for line in _BENCHMARKS.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|") or set(line) <= set("|-: "):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if cells[0] != "Stage":
+            rows[cells[0]] = cells
+    return rows
+
+
+def _leaves(value: object) -> list[object]:
+    """Every value a JSON call holds, however deep."""
+    if isinstance(value, dict):
+        return [leaf for item in value.values() for leaf in _leaves(item)]
+    if isinstance(value, list):
+        return [leaf for item in value for leaf in _leaves(item)]
+    return [value]
+
+
+def _as_number(value: object) -> Decimal | None:
+    """``value`` as a number when it reads as one (a JSON number, or a string of digits with an optional point and
+    percent sign), else None."""
+    if isinstance(value, bool) or not isinstance(value, int | float | str):
+        return None
+    text = str(value).strip().removesuffix("%")
+    return Decimal(text) if re.fullmatch(r"-?\d+(?:\.\d+)?", text) else None
 
 
 def _fences(language: str, text: str = _TEXT) -> list[str]:
@@ -364,11 +456,16 @@ def test_the_answer_names_every_flag_in_a_section_of_its_own() -> None:
     assert "Leave none out, and never fold one into another line in its place" in answering
 
 
-def test_the_skill_mentions_no_benchmark_and_weights_no_exit() -> None:
+def test_the_skill_quotes_no_benchmark_itself_and_weights_no_exit() -> None:
+    """The Carta sentences live in references/benchmarks.md only: the skill points to them and quotes none."""
     assert _NO_BENCHMARK_WORD not in _TEXT.lower()
+    assert not _CARTA_FIGURES & set(_PERCENT.findall(_TEXT))
     limits = _unwrapped(_section("## Limits"))
     assert "It never weights an exit by a chance" in limits
-    assert "it quotes no market figure: none is applied" in limits
+    assert (
+        "it quotes no market figure but the rows of `references/benchmarks.md`, beside the result as step 9 says: none"
+        " is applied" in limits
+    )
 
 
 def test_the_limits_keep_the_founder_as_the_user() -> None:
@@ -385,7 +482,7 @@ def test_the_limits_keep_the_founder_as_the_user() -> None:
     assert "none worked by hand and none from a worked example, a made-up company's result." in limits
 
 
-def test_there_are_four_evals_one_per_made_up_company() -> None:
+def test_there_are_five_evals_one_per_made_up_company() -> None:
     companies = [path.name.split("-")[1] for path in _EVALS]
 
     assert tuple(companies) == _EVAL_COMPANIES
@@ -405,8 +502,8 @@ def test_there_are_four_evals_one_per_made_up_company() -> None:
             assert "Since this run" in _unwrapped(section), path.name
 
 
-def test_two_evals_call_the_tool_and_two_ask_or_decline_with_no_call() -> None:
-    assert [path.name.split("-")[1] for path in _CALL_EVALS] == ["dr", "ds"]
+def test_three_evals_call_the_tool_and_two_ask_or_decline_with_no_call() -> None:
+    assert [path.name.split("-")[1] for path in _CALL_EVALS] == ["dr", "ds", "dw"]
     assert [path.name.split("-")[1] for path in _NO_CALL_EVALS] == ["dt", "du"]
     for path in _NO_CALL_EVALS:
         text = path.read_text(encoding="utf-8")
@@ -450,11 +547,16 @@ def test_every_figure_in_an_eval_answer_is_one_the_calculator_printed(path: Path
     text = path.read_text(encoding="utf-8")
     (example,) = _fences("json", text)
     printed = "\n".join(_report(json.loads(example)["inputs"]))
-    figures = _RESULT_FIGURE.findall(_unwrapped(_section("## Expected answer", text)))
+    answer = _unwrapped(_section("## Expected answer", text))
+    for sentence in _CARTA_SENTENCES:
+        answer = answer.replace(sentence, "")
+    figures = _RESULT_FIGURE.findall(answer)
 
     assert len(figures) >= _MIN_ANSWER_FIGURES, path.name
     for figure in figures:
         assert figure in printed, (path.name, figure)
+    # A Carta figure appears only inside its confirmed sentence, quoted whole, never on its own.
+    assert not _CARTA_FIGURES & set(_PERCENT.findall(answer)), path.name
 
 
 def test_no_worked_example_shares_an_eval_s_inputs() -> None:
@@ -609,3 +711,190 @@ def test_the_calculator_skill_points_to_this_skill_for_the_dilution_paths_flags(
     calculator = _unwrapped((_ROOT / "skills" / "equity-calculator" / "SKILL.md").read_text(encoding="utf-8"))
 
     assert "vc-dilution-scenarios for `dilution_paths`" in calculator
+
+
+@pytest.mark.parametrize("stage", _CARTA_ROWS)
+def test_each_benchmark_row_quotes_its_confirmed_sentences_whole_with_its_page(stage: str) -> None:
+    """A row holds exactly the sentences confirmed on its page, word for word and in order, the page's link and the day
+    they were confirmed."""
+    address, sentences = _CARTA_ROWS[stage]
+    cells = _benchmark_rows()[stage]
+
+    assert len(cells) == 5, cells
+    assert tuple(re.findall(r'"([^"]+)"', cells[1])) == sentences
+    assert cells[3] == f"[{_CARTA_TITLE}]({address})"
+    assert cells[4] == _CONFIRMED
+
+
+def test_the_benchmark_file_has_a_row_for_each_confirmed_stage_and_no_other() -> None:
+    assert list(_benchmark_rows()) == list(_CARTA_ROWS)
+    header = next(line for line in _BENCHMARKS.read_text(encoding="utf-8").splitlines() if line.startswith("| Stage"))
+    assert [cell.strip() for cell in header.strip("|").split("|")] == [
+        "Stage",
+        "Carta reports",
+        "What the figure measures, in the quote's own words",
+        "Page",
+        "Checked",
+    ]
+
+
+@pytest.mark.parametrize("stage", _CARTA_ROWS)
+def test_what_each_figure_measures_is_quoted_from_its_own_row(stage: str) -> None:
+    """The row says what its figure measures only in its sentences' own words, and states no figure there."""
+    _, sentences = _CARTA_ROWS[stage]
+    cell = _benchmark_rows()[stage][2]
+    fragments = re.findall(r'"([^"]+)"', cell)
+
+    assert fragments, stage
+    for fragment in fragments:
+        assert fragment in " ".join(sentences), (stage, fragment)
+    assert not re.search(r"\d", cell), cell
+
+
+def test_the_benchmark_file_holds_no_figure_but_the_confirmed_rows() -> None:
+    """Outside the confirmed sentences, their two pages' addresses, the day they were confirmed and the skill's step it
+    names, the file holds no figure: not the sentence with no stage in it, not the percent sold per round, and no other
+    source's."""
+    text = _BENCHMARKS.read_text(encoding="utf-8")
+    rest = text
+    for sentence in _CARTA_SENTENCES:
+        rest = rest.replace(sentence, "")
+    for kept in (_CARTA_PAGE, _CARTA_FULL_REPORT, _CONFIRMED, "Report 2026", "(its step 9)"):
+        rest = rest.replace(kept, "")
+
+    assert re.search(r"\d", rest) is None, re.findall(r".{0,30}\d.{0,30}", rest)
+    assert set(_PERCENT.findall(text)) == _CARTA_FIGURES
+    assert set(re.findall(r"https?://[^\s)]+", text)) == {_CARTA_PAGE, _CARTA_FULL_REPORT}
+    for never in ("bls", "bureau of labor", "dilution-by-venture-round", "total dilution"):
+        assert never not in text.lower(), never
+
+
+def test_the_benchmark_file_says_what_it_leaves_out_and_keeps_the_series_b_sentences_together() -> None:
+    text = _unwrapped(_BENCHMARKS.read_text(encoding="utf-8"))
+
+    assert (
+        "One sentence on the full report's page gives the median founding team's ownership with no stage in the"
+        " sentence itself, so no row could say which round it follows: it is left out." in text
+    )
+    assert (
+        "Carta's per-round medians of the percent of the company sold in each round are not included: the page that"
+        " gave them no longer exists." in text
+    )
+    assert "No other figure is included." in text and "no nearby row stands in for it" in text
+    assert "The Series B row's two sentences go together, never one without the other" in text
+    assert "Quote the whole row even when the founder says which kind of company theirs is." in text
+    assert "never a norm, a target or a figure to apply" in text
+    assert "No figure here goes into a tool call" in text
+
+
+def test_the_skill_shows_a_benchmark_only_beside_the_result_when_asked_and_never_judges_by_it() -> None:
+    steps = _unwrapped(_section("## Steps"))
+    answering = _unwrapped(_section("## Answering"))
+    sources = _unwrapped(_section("## Sources"))
+
+    assert "9. **A benchmark beside the result, only when the founder asks how their ownership compares**" in steps
+    assert "Read [`references/benchmarks.md`](references/benchmarks.md) and use its rows only" in steps
+    assert (
+        "The stage is the founder's own name for a round (their Series A, B or C), never read from its number" in steps
+    )
+    assert "show its row beside the founders' ownership after that round as the tool printed it" in steps
+    assert 'labelled "Carta reports", every sentence of the row quoted whole and word for word' in steps
+    assert "never as a column, cell or row of it" in steps
+    assert "The Series B row's two sentences go together, never one without the other" in steps
+    assert "and a stage with no founders' ownership computed for it, gets no benchmark" in steps
+    assert "never put a nearby row in its place" in steps
+    assert "Never pass a benchmark figure into a tool call or use one in place of the founder's input" in steps
+    assert (
+        'Never call the founder\'s figure "high", "low", "good", "bad", "typical" or "normal" against the row, never'
+        " say how far apart the two are or which is larger" in steps
+    )
+    assert "never present the row as a target" in steps
+    assert "4. **Carta reports,** only when the founder asked how their ownership compares" in answering
+    for address in (_CARTA_PAGE, _CARTA_FULL_REPORT):
+        assert address in sources, address
+    assert "confirmed on its page in a browser on 2026-12-07" in sources
+    assert "none is applied, and no other figure from these pages is quoted" in sources
+
+
+def test_no_tool_call_in_the_skill_or_its_evals_carries_a_benchmark_figure() -> None:
+    """A Carta figure is shown beside the result, never sent to the calculator: no value of any JSON call, and no
+    figure of the command, reads as one, as a percent or as a fraction."""
+    figures = {Decimal(figure.removesuffix("%")) for figure in _CARTA_FIGURES}
+    banned = figures | {figure / 100 for figure in figures}
+    texts = {_SKILL.parent.name: _TEXT, **{path.stem: path.read_text(encoding="utf-8") for path in _EVALS}}
+    calls = 0
+
+    for name, text in texts.items():
+        for call in _fences("json", text):
+            calls += 1
+            for leaf in _leaves(json.loads(call)):
+                assert _as_number(leaf) not in banned, (name, leaf)
+        for command in _fences("", text):
+            for token in re.split(r"[\s=]+", command):
+                assert _as_number(token.strip("\"'")) not in banned, (name, token)
+    assert calls == 1 + len(_CALL_EVALS)
+
+
+@pytest.mark.parametrize(
+    "path",
+    [_SKILL, _BENCHMARKS, *_EVALS],
+    ids=[_SKILL.parent.name, "benchmarks", *(path.stem for path in _EVALS)],
+)
+def test_no_figure_is_judged_against_a_benchmark_outside_a_quotation(path: Path) -> None:
+    """A founder may ask whether a figure is normal (Company DW does, in its prompt); the skill, its benchmarks and its
+    evals, in their own words, never call one normal, high or low, or set it above or below the row."""
+    assert _judgements(path.read_text(encoding="utf-8")) == []
+
+
+@pytest.mark.parametrize(
+    ("phrase", "caught"),
+    (
+        ("Your 30% is normal for a Series B.", True),
+        ("At 30.0000% the founders are in line with Carta.", True),
+        ("That looks healthy.", True),
+        ("Your stake is a bit high.", True),
+        ("The founders sit above the median.", True),
+        ("30.0000% is higher than the benchmark.", True),
+        ("Your share falls below Carta's row.", True),
+        ("It reads as typical.", True),
+        ("> Is my 30% after Series B normal?", False),
+        ('The founder asks "is my 30% after Series B normal?"', False),
+        ('It never calls the founder\'s figure "normal" against the row.', False),
+        ("Never guess, and never fill a gap with a typical figure.", False),
+        ("It quotes no typical, normal or benchmark founder ownership after any round, and names no firm.", False),
+        ("the round's post-money at its price is above V + I.", False),
+        ("A round prices below the round before it in the same path.", False),
+        ("The row is not normal or a target.", False),
+    ),
+)
+def test_the_judgement_guard_reads_only_the_text_s_own_words(phrase: str, caught: bool) -> None:
+    assert bool(_judgements(phrase)) is caught
+
+
+def test_the_benchmark_eval_sets_the_whole_series_b_row_beside_both_paths_and_judges_nothing() -> None:
+    (path,) = (path for path in _EVALS if path.name.startswith(_BENCHMARK_EVAL))
+    text = path.read_text(encoding="utf-8")
+    prompt = _unwrapped(_section("## Prompt", text))
+    answer = _unwrapped(_section("## Expected answer", text))
+    (example,) = _fences("json", text)
+    (excerpt,) = _fences("text", text)
+    _, series_b = _CARTA_ROWS["Series B"]
+
+    assert _BENCHMARK_QUESTION in prompt and "We're an AI company" in prompt
+    # Both paths' second round is the founder's own Series B, the stage the founder asks about.
+    assert "then a $30M Series B" in prompt and "then a $20M Series B" in prompt
+    assert "as granted and exercised" in prompt
+    assert [len(path["rounds"]) for path in json.loads(example)["inputs"]["paths"]] == [2, 2]
+    founders_after_b = next(line for line in excerpt.splitlines() if "Summary, after round 2: founders" in line)
+    assert "30.0000%" in founders_after_b and "28.8000%" in founders_after_b
+    assert 'labelled "Carta reports" with the link' in answer and _CARTA_PAGE in answer
+    for sentence in series_b:
+        assert f'"{sentence}"' in answer, sentence
+    assert "Both sentences go together even though the founder says the company is an AI company" in answer
+    assert 'It sets the row beside the founders\' 30.0000% on "A then B" and 28.8000% on "Bigger A then B"' in answer
+    assert "quotes the founder's 30% as the founder's own figure" in answer
+    assert "works no gap between them in points" in answer and "It quotes no other Carta figure." in answer
+    assert "It never says which path to take" in answer
+    for sentence in _CARTA_SENTENCES:
+        if sentence not in series_b:
+            assert sentence not in text, sentence
