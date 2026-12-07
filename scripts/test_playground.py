@@ -8,7 +8,9 @@ must print for each tab's made-up example exactly what that tab's command prints
 ``examples/option-pool-shuffle.sh``'s. Every field the page shows must be a field of its scenario's model, read by the
 same reader as its flag, and every row the result card shows must be a row of the report, with every founder's rows on
 the founder split's card however the founders are edited. Where Node is installed, the page's own functions that pick
-the card's rows and word a refusal are run too. The page loads Pyodide from one pinned CDN folder only, with a Subresource Integrity hash for each file, refuses a browser that would not
+the card's rows and word a refusal are run too, and so is its reading of a Check it yourself link: for every tool call a
+skill or an eval writes out whose text names a tab, the link opens that tab with exactly the call's inputs (none of
+the made-up example's), and the form then prints the tool's report. The page loads Pyodide from one pinned CDN folder only, with a Subresource Integrity hash for each file, refuses a browser that would not
 check the import map's hashes (``integrity-probe.mjs``, beside ``integrity-ok.mjs``, pinned to its own hash), allows
 exactly the sources its policy lists, and uses the site's colours.
 
@@ -38,15 +40,19 @@ from typing import Any, Literal, get_args, get_origin
 import playground_browser_check
 import pytest
 from build_playground_bundle import BUNDLE, EXCLUDED, PACKAGE, ROOT, build, bundled_files, differences, main
-from equity_calculator.__main__ import _build_parser, run
-from equity_calculator.reproduce import NOT_IN_PLAYGROUND, PLAYGROUND, PLAYGROUND_TABS
+from equity_calculator.__main__ import _INPUT_MODELS, _build_parser, run
+from equity_calculator.layout import sheet_for
+from equity_calculator.reproduce import NOT_IN_PLAYGROUND, PLAYGROUND, PLAYGROUND_TABS, inputs_json, playground_tab_for
+from equity_calculator.scenarios import compute
+from equity_calculator.schemas.equity import ScenarioInput
 from equity_calculator.schemas.equity_deal_check import FundsLine
 from equity_calculator.schemas.equity_dilution_paths import FundingPath, PathRound, UnconvertedInstrument
 from equity_calculator.schemas.equity_founder_split import Founder
 from equity_calculator.schemas.equity_round import NoteTerms, SafeTerms
 from equity_calculator.schemas.equity_term_sheet_compare import TermSheet
 from equity_calculator.schemas.equity_waterfall import PreferredClass
-from pydantic import BaseModel
+from equity_calculator.text import render_sheet
+from pydantic import BaseModel, ValidationError
 
 _PLAYGROUND = ROOT / "docs" / "playground"
 _PAGE = _PLAYGROUND / "index.html"
@@ -1041,3 +1047,86 @@ def test_a_choice_left_as_it_first_shows_gives_the_models_default(entry: dict[st
             checked += 1
 
     assert checked >= 10
+
+
+# A tool call a skill or an eval writes out: a fenced JSON block holding "inputs", worked by the tool named last before it.
+_CALL_BLOCK = re.compile(r"```json\n(.*?)```", re.DOTALL)
+_TOOL_NAME = re.compile(r"\bequity_(" + "|".join(sorted(_INPUT_MODELS, key=len, reverse=True)) + r")\b")
+
+
+def _written_calls() -> list[tuple[str, ScenarioInput]]:
+    """Every tool call the skills and evals write out that its tool's model takes, with the file it is in."""
+    calls: list[tuple[str, ScenarioInput]] = []
+    for path in sorted([*(ROOT / "evals").rglob("*.md"), *(ROOT / "skills").rglob("*.md")]):
+        text = path.read_text(encoding="utf-8")
+        for block in _CALL_BLOCK.finditer(text):
+            try:
+                body = json.loads(block.group(1))
+            except json.JSONDecodeError:
+                continue
+            named = _TOOL_NAME.findall(text[: block.start()])
+            if not isinstance(body, dict) or not isinstance(body.get("inputs"), dict) or not named:
+                continue
+            try:
+                calls.append(
+                    (path.relative_to(ROOT).as_posix(), _INPUT_MODELS[named[-1]].model_validate(body["inputs"]))
+                )
+            except ValidationError:
+                continue  # a call written to be refused
+    return calls
+
+
+def _read_links(links: list[str]) -> list[dict[str, Any]]:
+    """What the page's own code makes of each link: the tab and inputs it names, and the form's values for them."""
+    code = _page_code("LINK", "linkTarget", "asFormValues")
+    code += """
+const specs = given.specs;
+const answer = given.links.map((link) => {
+  const target = linkTarget(new URL(link).hash);
+  const tab = specs.tabs.find((each) => each.id === target.id);
+  const form = tab && target.inputs ? asFormValues(tab.fields, target.inputs) : null;
+  return { ...target, form };
+});"""
+    return _in_node(code, {"specs": _SPECS, "links": links})
+
+
+def test_a_check_it_yourself_link_opens_its_tab_with_exactly_the_calls_inputs_and_prints_the_tools_report(
+    entry: dict[str, Any],
+) -> None:
+    """A tab opens with its made-up example, which fills fields a call can leave out: typed over, it worked another
+    case. The link carries the call's inputs, and the page shows exactly them, every other field empty."""
+    named = [(where, model, link) for where, model in _written_calls() if (link := playground_tab_for(model))]
+    read = _read_links([link for _, _, (_, link) in named])
+    leftovers = 0
+    for (where, model, (title, _)), got in zip(named, read, strict=True):
+        tab = next(each for each in _SPECS["tabs"] if each["scenario"] == model.scenario)
+        assert (got["id"], got["error"], got["form"]["unplaced"]) == (tab["id"], None, []), where
+        assert got["inputs"] == json.loads(inputs_json(model)), where
+        answer = _answer(entry, _form({**tab, "example": got["form"]["values"]}))
+        assert answer["ok"] and answer["report"] == render_sheet(sheet_for(compute(model))), where
+        assert title == tab["title"]
+        leftovers += bool(set(tab["example"]) - set(got["inputs"]))
+
+    assert len(named) >= 30
+    assert leftovers >= 20  # the calls whose tab's example fills a field they leave out
+
+
+def test_a_link_without_inputs_or_with_inputs_the_tab_cannot_take_leaves_the_example() -> None:
+    dated_note = {"kind": "note", "principal": "100000", "issue_date": "2025-01-15"}
+    links = [
+        f"{PLAYGROUND}#trap",
+        f"{PLAYGROUND}#trap?inputs=%7Bnot%20json",
+        f"{PLAYGROUND}#trap?inputs=%5B1%5D",
+        f"{PLAYGROUND}#safes?inputs=" + json.dumps({"instruments": [dated_note], "colour": "red"}),
+        f"{PLAYGROUND}#nowhere?inputs=%7B%7D",
+    ]
+    no_inputs, garbled, a_list, unplaced, unknown_tab = _read_links(links)
+
+    assert (no_inputs["id"], no_inputs["inputs"], no_inputs["error"]) == ("trap", None, None)
+    assert garbled["inputs"] is None and garbled["error"]
+    assert a_list["error"] == "not a JSON object"
+    assert unplaced["form"]["unplaced"] == ["instruments.0.issue_date", "colour"]
+    assert unknown_tab["form"] is None
+    script = _SCRIPT.read_text(encoding="utf-8")
+    assert "const target = linkTarget(location.hash);" in script
+    assert "wanted.fillFromLink(target);" in script

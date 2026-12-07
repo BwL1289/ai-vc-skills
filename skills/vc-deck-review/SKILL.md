@@ -446,9 +446,9 @@ two-stage review (attack, then refute with the founder's own material) is this r
   magic number included) and market sizes are checked by the vc-metrics-readiness and vc-market-sizing skills.
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
   in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
-  end the answer with a short **Check it yourself** part: for each call whose figures the answer uses, the command line
-  its Check it yourself text gives (with the fallback, the command run), quoted exactly, and any playground tab that
-  text names, where the founder can enter the same inputs; the part adds no figure.
+  end the answer, after any Close, with a short **Check it yourself** part: for each call whose figures the answer uses,
+  the command line and version its Check it yourself text gives (with the fallback, the command run), quoted exactly,
+  and any playground link it names; the part adds no figure.
 - It reads text. It does not judge visual design, and reads no figure off a chart the founder did not state.
 - The review predicts likely objections from the deck's text; a real partner may raise others.
 - It works from the founder's material and sends nothing anywhere.

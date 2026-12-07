@@ -1,4 +1,4 @@
-"""The command line that reproduces a calculator call, and the browser playground's tab that takes the same inputs.
+"""The command line that reproduces a calculator call, and the browser playground link that opens with the same inputs.
 
 An MCP tool call's ``inputs`` become the command line's one ``--inputs`` argument, the same object as JSON::
 
@@ -11,21 +11,32 @@ would not. Run, the command prints the report of the result the tool returned; w
 result text itself.
 
 ``playground_tab_for`` names the browser playground's tab for the call's scenario when the tab's form has a place for
-every input the call gave a value other than its default; ``check_it_yourself`` is the text each MCP tool returns
-after its result. Neither reads or writes anything.
+every input the call gave a value other than its default, with a link that carries the same JSON after the tab's id
+(``#safes?inputs=<the JSON, percent-encoded>``): the page opens that tab with exactly those inputs, every other field
+empty or at its default, never the tab's made-up example. ``check_it_yourself`` is the text each MCP tool returns after
+its result: the calculator's version, the command, what the command needs and how to install it, and that link. None
+of them reads or writes anything.
 """
 
 from __future__ import annotations
 
 import json
 import shlex
+from urllib.parse import quote
 
+from equity_calculator import __version__
 from equity_calculator.schemas.equity import ScenarioInput
 from pydantic import BaseModel, ValidationError
 
 PROGRAM = "equity_calculator"
 INPUTS_FLAG = "--inputs"
 PLAYGROUND = "https://bwl1289.github.io/ai-vc-skills/playground/"
+# The README's install line for the command alone: the plugin's server, started with uvx, does not put it on PATH.
+INSTALL = 'pip install "equity_calculator @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"'
+# What comes after a tab's id in a link that carries inputs; playground.js reads the rest as the --inputs JSON.
+LINK_INPUTS = "?inputs="
+# The characters a link keeps as written (a fragment may hold both); every other one is percent-encoded.
+_LINK_SAFE = ",:"
 # The scenarios the playground has a tab for: the tab's id (the part of its link after #) and its title.
 PLAYGROUND_TABS: dict[str, tuple[str, str]] = {
     "deal_check": ("trap", "Catch the trap"),
@@ -111,27 +122,38 @@ def given_paths(model: BaseModel, prefix: str = "") -> set[str]:
 
 
 def playground_tab_for(inputs: ScenarioInput) -> tuple[str, str] | None:
-    """The playground tab's title and link for ``inputs``, or ``None`` when there is no tab for its scenario or the
-    tab's form has no place for an input the call gave."""
+    """The playground tab's title and a link that opens it with exactly ``inputs`` (the command's ``--inputs`` JSON,
+    percent-encoded after the tab's id), or ``None`` when there is no tab for its scenario or the tab's form has no
+    place for an input the call gave."""
     tab = PLAYGROUND_TABS.get(inputs.scenario)
     if tab is None or given_paths(inputs) & NOT_IN_PLAYGROUND[inputs.scenario]:
         return None
     anchor, title = tab
 
-    return title, f"{PLAYGROUND}#{anchor}"
+    return title, f"{PLAYGROUND}#{anchor}{LINK_INPUTS}{quote(inputs_json(inputs), safe=_LINK_SAFE)}"
 
 
 def check_it_yourself(inputs: ScenarioInput) -> str:
-    """The text each MCP tool returns after its result: the command that prints the same result, and the playground
-    tab that takes the same inputs, when there is one."""
+    """The text each MCP tool returns after its result: the version that worked it, the command that prints the same
+    result, what that command needs, and the link that opens the playground's tab with the same inputs, when there is
+    one."""
     lines = [
-        "Check it yourself. This command line prints the same result as a report (add --json for the JSON above):",
+        f"Check it yourself. equity_calculator {__version__} worked this result. This command line prints the same "
+        "result as a report (add --json for the JSON above):",
         "",
         command_for(inputs),
+        "",
+        f"It needs the equity_calculator command, version {__version__} or later, on PATH (equity_calculator --version "
+        "prints the version; a later one may print a figure differently). The plugin's MCP server does not put the "
+        f"command there; this does: {INSTALL}",
     ]
     tab = playground_tab_for(inputs)
     if tab is not None:
         title, link = tab
-        lines += ["", f'The browser playground\'s "{title}" tab takes the same inputs, typed into its form: {link}']
+        lines += [
+            "",
+            f'The browser playground\'s "{title}" tab opens from this link with exactly these inputs, every other '
+            f"field empty or at its default: {link}",
+        ]
 
     return "\n".join(lines)

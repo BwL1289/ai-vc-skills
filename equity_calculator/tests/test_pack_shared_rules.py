@@ -70,14 +70,15 @@ These sentences are copied into several skills and must stay identical there:
   without the tool, after a search for it by name (the calculator skill labels its examples in its own words); a
   pointer in a sentence calls it the "command-line fallback, after a search for the tool by name", so a skill that
   prints no command line still says to search first, and the calculator skill's description names the MCP tools first.
-- A Check it yourself part. Both published model-versus-calculator evals found that the pack's answers did not show the
-  calculator's command or its report, so a founder could not check a figure. Each calculator tool now returns, after
-  its result, a Check it yourself text: the command line that prints the same result (the call's inputs as one
-  ``--inputs`` argument) and the browser playground's tab when its form takes those inputs; the server's instructions
-  say once to end an answer with that part. Every skill that names a calculator tool carries, in its Limits right after
-  the sentence for a session without the calculator, the same sentence word for word: end the answer with that part,
-  quoting each command exactly (with the command-line fallback, the command run) and naming the tab, adding no
-  figure. The template carries it for a new skill.
+- A Check it yourself part. In both published model-versus-calculator evals the pack's stored answers gave neither the
+  calculator's command nor its report, so a founder could not check a figure. Each calculator tool now returns, after
+  its result, a Check it yourself text: the calculator's version, the command line that prints the same result (the
+  call's inputs as one ``--inputs`` argument) and, when the browser playground's form takes those inputs, a link that
+  opens its tab with exactly them; the server's instructions say, near their start, to end an answer with that part.
+  Every skill that names a calculator tool carries, in its Limits right after the sentence for a session without the
+  calculator, the same sentence word for word: end the answer, after any Close, with that part, quoting each command
+  and its version exactly (with the command-line fallback, the command run) and naming the link, adding no figure.
+  The template carries it for a new skill.
 - A worked example that cannot pass for the founder's result. The option-pool and raise-plan skills' worked examples
   used their evals' exact inputs, so a run that quoted them gave the eval's right figures with no tool run. Both now
   use made-up inputs no eval uses, with fresh calculator output. Six older worked examples still share an eval's
@@ -374,9 +375,9 @@ _NO_TOOL = (
 # What a skill that calls the calculator says right after that, for a session where it runs: the answer ends with the
 # Check it yourself part each tool's second text describes (equity_calculator.reproduce).
 _CHECK_IT_YOURSELF = (
-    "When it runs, end the answer with a short **Check it yourself** part: for each call whose figures the answer uses,"
-    " the command line its Check it yourself text gives (with the fallback, the command run), quoted exactly, and any"
-    " playground tab that text names, where the founder can enter the same inputs; the part adds no figure."
+    "When it runs, end the answer, after any Close, with a short **Check it yourself** part: for each call whose"
+    " figures the answer uses, the command line and version its Check it yourself text gives (with the fallback, the"
+    " command run), quoted exactly, and any playground link it names; the part adds no figure."
 )
 # Every tool the calculator's MCP server registers, and its command: a skill that names either calls the calculator.
 _CALCULATOR_TOOLS = re.compile(r"\bequity_(?:" + "|".join(_SCENARIOS) + r"|workbook)\b|\bequity_calculator [a-z_<]")
@@ -975,8 +976,9 @@ def test_without_the_calculator_a_skill_gives_no_figure_in_its_place(name: str) 
 
 @pytest.mark.parametrize("name", sorted(_calculator_skills()))
 def test_with_the_calculator_a_skill_ends_its_answer_with_the_check_it_yourself_part(name: str) -> None:
-    """Both published evals found answers that did not show the calculator's command or report: each skill that calls
-    it now ends its answer with the command that prints each figure it used, right after the no-tool sentence."""
+    """In both published evals the pack's stored answers gave neither the calculator's command nor its report: each
+    skill that calls it now ends its answer, after its Close, with the command that prints each figure it used, right
+    after the no-tool sentence."""
     limits = _section(name, "## Limits")
 
     assert f"{_NO_TOOL} {_CHECK_IT_YOURSELF}" in limits

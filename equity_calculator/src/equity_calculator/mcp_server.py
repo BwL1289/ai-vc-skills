@@ -9,11 +9,13 @@ Each scenario is one tool, ``equity_<scenario>`` (``equity_investor``, ``equity_
 ``equity_term_sheet_compare``, ``equity_founder_split``, ``equity_acquisition_proceeds``). A tool takes one argument,
 ``inputs``: that scenario's input model (``equity_calculator.schemas``). It returns two texts. The first is exactly
 the text ``equity_calculator <scenario> --json`` prints: the result model as JSON, exact fractions and labelled
-assumptions included. The second, ``Check it yourself``, is the command line that prints the same result
-(``equity_calculator <scenario> --inputs '<the inputs as JSON>'``) and, when the browser playground has a tab for the
-scenario whose form takes every input given, that tab (``equity_calculator.reproduce``). An input the model
-refuses, or one it accepts that has no answer (``equity_calculator.errors``), comes back as a tool error that says
-why. The arithmetic runs on a worker thread, so a large round never stalls the server.
+assumptions included. The second, ``Check it yourself``, names the calculator's version and gives the command line
+that prints the same result (``equity_calculator <scenario> --inputs '<the inputs as JSON>'``), what that command
+needs and, when the browser playground has a tab for the scenario whose form takes every input given, a link that
+opens that tab with exactly those inputs (``equity_calculator.reproduce``). The server's instructions ask, before
+anything else, for an answer to end with that part, so a client that shows only their first 2,048 characters still
+asks for it. An input the model refuses, or one it accepts that has no answer (``equity_calculator.errors``), comes
+back as a tool error that says why. The arithmetic runs on a worker thread, so a large round never stalls the server.
 
 With ``--output-dir DIR`` the server adds one more tool, ``equity_workbook``: it works a scenario and writes its
 formatted workbook as a NEW ``.xlsx`` file inside DIR. The file name must be a bare name (no folder, no ``..``, no
@@ -108,8 +110,9 @@ _DIGITS_ADVICE = (
 _RESULT_NOTE = (
     "Returns the exact result as JSON text, the same text `equity_calculator {scenario} --json` prints: every value, "
     "the exact fractions, and the labelled assumptions with their sources. A second text, Check it yourself, gives "
-    "the command line that prints the same result and, when the browser playground's form takes these inputs, its "
-    "tab. An input with no answer comes back as a tool error that says why."
+    "the calculator's version, the command line that prints the same result and, when the browser playground's form "
+    "takes these inputs, a link that opens its tab with them. An input with no answer comes back as a tool error that "
+    "says why."
 )
 
 # Each scenario: its input model, a title and what it answers (the formula and its source in a few words).
@@ -444,7 +447,12 @@ _SCENARIOS: dict[str, tuple[type[ScenarioInput], str, str]] = {
 }
 
 _INSTRUCTIONS = (
-    "Exact startup-equity arithmetic. Pick the tool for the question: equity_investor (should we sell stock for this "
+    "Exact startup-equity arithmetic. Each result is followed by a Check it yourself text: the calculator's version, "
+    "the command line that prints the same result, what that command needs and, where the browser playground takes "
+    "the same inputs, a link that opens its tab with them. End an answer that uses a tool's figures with a short "
+    "Check it yourself part, after everything else: for each call whose figures the answer uses, that command, "
+    "quoted exactly, with the version the text names, and that link when one is named; the part adds no figure, and "
+    "never one the tool did not print. Pick the tool for the question: equity_investor (should we sell stock for this "
     "deal?), equity_employee (the most a hire is worth), equity_pool (option-pool shuffle), equity_round (priced "
     "round with SAFEs and notes), equity_dilution (one holder through rounds), equity_vesting (a grant at a month), "
     "equity_waterfall (who gets what of an exit), equity_deal_check (a founder's raise checked: valuation, ownership "
@@ -472,11 +480,7 @@ _INSTRUCTIONS = (
     "scenario's fields in `inputs`; give money and percents as JSON strings to keep every digit. Quote the result's "
     "numbers and its labelled assumptions; never round them further without saying so. A value whose unit is "
     "fraction is a share of the whole: show it as a percent by moving the decimal point of its rounded value two "
-    "places to the right (0.166667 is 16.6667%), as the command line's report prints it. Each result is followed by a "
-    "Check it yourself text: the command line that prints the same result and, where the browser playground takes "
-    "the same inputs, its tab. End an answer that uses a tool's figures with a short Check it yourself part: for "
-    "each call whose figures the answer uses, that command, quoted exactly, and that tab when one is named; the part "
-    "adds no figure, and never one the tool did not print."
+    "places to the right (0.166667 is 16.6667%), as the command line's report prints it."
 )
 
 

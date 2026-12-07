@@ -291,9 +291,9 @@ prints. That is a change of notation, not a calculation.
   than doubled"). Each difference from path 1 comes from the tool's difference lines only.
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
   in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
-  end the answer with a short **Check it yourself** part: for each call whose figures the answer uses, the command line
-  its Check it yourself text gives (with the fallback, the command run), quoted exactly, and any playground tab that
-  text names, where the founder can enter the same inputs; the part adds no figure.
+  end the answer, after any Close, with a short **Check it yourself** part: for each call whose figures the answer uses,
+  the command line and version its Check it yourself text gives (with the fallback, the command run), quoted exactly,
+  and any playground link it names; the part adds no figure.
 - Every round, valuation, pool, SAFE and exit value is the founder's. It never supplies a typical round size,
   valuation, pool, dilution per round or exit value, and it quotes no market figure: none is applied.
 - It never weights an exit by a chance, discounts it for time or adds the exits into an expected value.

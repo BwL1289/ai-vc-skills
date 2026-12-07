@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from equity_calculator import __version__
 from equity_calculator.__main__ import _INPUT_MODELS, run
 from equity_calculator.layout import sheet_for
 from equity_calculator.result_range import OUT_OF_RANGE_REASON
@@ -163,6 +164,9 @@ _NO_PRICE_ROUND: dict[str, object] = {
 }
 _NO_ANSWER = "no answer for these inputs"
 _CHECK = "Check it yourself. "
+# How much of a server's instructions Claude Code shows: by default now, and in older releases.
+_INSTRUCTIONS_SHOWN = 4096
+_INSTRUCTIONS_SHOWN_BY_OLDER_CLIENTS = 2048
 _TAGGED_INVESTOR = {"scenario": "investor", **_SAMPLES["investor"]}
 
 
@@ -238,17 +242,19 @@ async def test_each_tools_check_it_yourself_command_prints_the_tools_own_figures
     )
 
 
-async def test_check_it_yourself_names_the_playground_tab_only_where_its_form_takes_the_inputs() -> None:
+async def test_check_it_yourself_links_the_playground_tab_only_where_its_form_takes_the_inputs() -> None:
     server = mcp_server.build_server()
     round_check = _check(await _call(server, "equity_round", {"inputs": _SAMPLES["round"]}))
     investor_check = _check(await _call(server, "equity_investor", {"inputs": _SAMPLES["investor"]}))
     # Company FA's split has a departure, which the founders tab has no place for.
     split_check = _check(await _call(server, "equity_founder_split", {"inputs": FOUNDER_SPLIT_FA}))
 
-    assert round_check.endswith(
-        'The browser playground\'s "SAFEs in a priced round" tab takes the same inputs, typed into its form: '
-        "https://bwl1289.github.io/ai-vc-skills/playground/#safes"
+    last = round_check.splitlines()[-1]
+    assert last.startswith(
+        'The browser playground\'s "SAFEs in a priced round" tab opens from this link with exactly these inputs, '
+        "every other field empty or at its default: https://bwl1289.github.io/ai-vc-skills/playground/#safes?inputs="
     )
+    assert f"equity_calculator {__version__} worked this result" in round_check
     assert "playground" not in investor_check
     assert "playground" not in split_check
 
@@ -260,6 +266,17 @@ async def test_the_instructions_ask_for_a_check_it_yourself_part_that_adds_no_fi
     assert instructions is not None
     assert "End an answer that uses a tool's figures with a short Check it yourself part" in instructions
     assert "the part adds no figure, and never one the tool did not print" in instructions
+
+
+def test_the_instructions_fit_a_clients_cap_and_ask_for_check_it_yourself_within_the_older_cut() -> None:
+    """Claude Code shows a server's instructions up to 4,096 characters by default, and older releases cut them at
+    2,048: the whole text fits the first, and the Check it yourself rule ends inside the second."""
+    rule_end = mcp_server._INSTRUCTIONS.index("never one the tool did not print.") + len(
+        "never one the tool did not print."
+    )
+
+    assert len(mcp_server._INSTRUCTIONS) <= _INSTRUCTIONS_SHOWN
+    assert rule_end <= _INSTRUCTIONS_SHOWN_BY_OLDER_CLIENTS
 
 
 async def test_the_comparison_tool_schema_names_both_options_the_next_rounds_and_the_exits() -> None:

@@ -28,6 +28,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+from equity_calculator import __version__
 from equity_calculator.__main__ import run
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -182,6 +183,7 @@ def test_the_plugin_its_marketplace_entry_and_the_calculator_package_carry_the_s
 
     assert marketplace["metadata"]["version"] == plugin["version"]
     assert package["project"]["version"] == plugin["version"]
+    assert __version__ == plugin["version"]  # what --version prints and each Check it yourself text names
 
 
 def test_the_plugin_starts_the_server_from_the_package_whose_version_it_carries() -> None:

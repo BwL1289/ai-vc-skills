@@ -492,8 +492,8 @@ review (attack, then refute with the founder's own material) is this repository'
   later round's payout at an exit is not checked.
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
   in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
-  end the answer with a short **Check it yourself** part: for each call whose figures the answer uses, the command line
-  its Check it yourself text gives (with the fallback, the command run), quoted exactly, and any playground tab that
-  text names, where the founder can enter the same inputs; the part adds no figure.
+  end the answer, after any Close, with a short **Check it yourself** part: for each call whose figures the answer uses,
+  the command line and version its Check it yourself text gives (with the fallback, the command run), quoted exactly,
+  and any playground link it names; the part adds no figure.
 - The dissent pass predicts likely objections from the memo's text; a real partnership may raise others.
 - It works from the founder's material and sends nothing anywhere.

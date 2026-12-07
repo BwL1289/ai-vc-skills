@@ -116,10 +116,13 @@ CI runs the validator, the pre-commit hooks and pytest on every pull request.
 
 ## Releasing
 
-Every release bumps three versions together, to the same number: `version` in
+Every release bumps four versions together, to the same number: `version` in
 [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), `metadata.version` in
-[`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json), and `version` in
-[`equity_calculator/pyproject.toml`](equity_calculator/pyproject.toml); a test fails when they differ. The plugin starts
+[`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json), `version` in
+[`equity_calculator/pyproject.toml`](equity_calculator/pyproject.toml) and `__version__` in
+[`equity_calculator/src/equity_calculator/__init__.py`](equity_calculator/src/equity_calculator/__init__.py), which
+`equity_calculator --version` prints and each tool's Check it yourself text names; a test fails when they differ. After
+the `__init__.py` change, rebuild the playground's copy (`python scripts/build_playground_bundle.py`). The plugin starts
 the calculator's server with `uvx` from that package's folder, and uv reuses its cached build of a folder until a file
 in the package's cache keys changes. A plugin loaded from one folder that is updated in place (a clone pulled with git)
 kept an old server that way, without the newest tools, while the package's `pyproject.toml` stayed the same from

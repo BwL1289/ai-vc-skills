@@ -455,16 +455,16 @@ Once the plugin is installed, ask in plain words.
    (its MCP tools or its command). Its report says how each line was computed, and each result lists its assumptions and
    their sources. The model reads, asks and writes; the skills tell it never to do the arithmetic itself, and to end
    each answer with a **Check it yourself** part: the command line that prints the same figures again (each call's
-   inputs as one `--inputs` argument) and, where its form takes those inputs, the
-   [playground](https://bwl1289.github.io/ai-vc-skills/playground/)'s tab for them. A [dated
-   eval](evals/model-vs-calculator/README.md) puts five cap-table questions about made-up companies to the same model
-   with no tools and with this pack, every figure graded against the calculator's exact answer. With every convention
-   stated in the prompt it was a tie: the model alone got all 28 figures right, and so did the model with the pack, at
-   about six times the cost; on the two questions that give a deck's figures, the model alone also named the deck's
-   wrong ones. With the pack every graded figure matched a calculator result, though four of the five answers also
-   showed some working of their own while saying their figures came from the calculator. The calculator gives the same
-   exact answer for the same inputs; the eval does not grade that, and the answers did not give the calculator's command
-   or its report, which is why the skills now ask for the Check it yourself part. A [second
+   inputs as one `--inputs` argument), with the calculator version that worked them, and, where its form takes those
+   inputs, a link that opens the [playground](https://bwl1289.github.io/ai-vc-skills/playground/)'s tab with exactly
+   them. A [dated eval](evals/model-vs-calculator/README.md) puts five cap-table questions about made-up companies to
+   the same model with no tools and with this pack, every figure graded against the calculator's exact answer. With
+   every convention stated in the prompt it was a tie: the model alone got all 28 figures right, and so did the model
+   with the pack, at about six times the cost; on the two questions that give a deck's figures, the model alone also
+   named the deck's wrong ones. With the pack every graded figure matched a calculator result, though four of the five
+   answers also showed some working of their own while saying their figures came from the calculator. The calculator
+   gives the same exact answer for the same inputs; the eval does not grade that, and the answers did not give the
+   calculator's command or its report, which is why the skills now ask for the Check it yourself part. A [second
    round](evals/model-vs-calculator/round-2/README.md) left the conventions unsaid, the way founders write, and tied
    again: in both arms every figure fit a reading the answer named (each arm took a reading other than the expected one
    on two conventions, and said so), and both pointed out all 4 problems in the inputs, the pack at about seven times

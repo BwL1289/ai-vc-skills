@@ -460,9 +460,9 @@ every row marked unverified are this skill's own.
 - No arithmetic outside the equity calculator's tools; no compound growth rate; no fund or exit math.
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
   in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
-  end the answer with a short **Check it yourself** part: for each call whose figures the answer uses, the command line
-  its Check it yourself text gives (with the fallback, the command run), quoted exactly, and any playground tab that
-  text names, where the founder can enter the same inputs; the part adds no figure.
+  end the answer, after any Close, with a short **Check it yourself** part: for each call whose figures the answer uses,
+  the command line and version its Check it yourself text gives (with the fallback, the command run), quoted exactly,
+  and any playground link it names; the part adds no figure.
 - It never role-plays or speaks as a named investor, firm or author, and gives no score.
 - Each figure is one year of revenue at today's prices: no growth, churn or price change. Say so beside the results.
 - The review predicts what a partner is likely to doubt; a real partner may doubt other things.

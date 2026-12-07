@@ -4,10 +4,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "equity_calculator"
-# The plugin's version, always: .claude-plugin/plugin.json and marketplace.json carry the same one, and a release bumps
-# all three (CONTRIBUTING.md, "Releasing"). The plugin starts this package with uvx, which reuses its cached build of a
-# folder while the files in its cache keys stay the same: with this file unchanged from release to release, a plugin
-# loaded from one folder that is updated in place kept serving an old server.
+# The plugin's version, always: .claude-plugin/plugin.json, marketplace.json and src's __init__.py (__version__) carry
+# the same one, and a release bumps all four (CONTRIBUTING.md, "Releasing"). The plugin starts this package with uvx,
+# which reuses its cached build of a folder while the files in its cache keys stay the same: with this file unchanged
+# from release to release, a plugin loaded from one folder that is updated in place kept serving an old server.
 version = "0.6.3"
 description = "Exact startup equity arithmetic: Paul Graham's equity equation, the option-pool shuffle, priced rounds with SAFEs and notes, dilution, vesting, exit waterfalls, and a founder's check of their own raise. CLI, Excel workbook and MCP server."
 readme = "README.md"

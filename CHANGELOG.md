@@ -9,18 +9,26 @@ All notable changes to this repository. Dates are UTC.
 - Plugin version 0.6.3 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the calculator's Check it yourself text and `--inputs` argument below, and the skill changes listed under
   Changed: every calculator skill's Check it yourself sentence and `vc-acquisition-loi-review`'s carve-out question.
-- A **Check it yourself** part at the end of every answer that uses the calculator. Both published model-versus-calculator
-  evals found that the pack's answers did not show the calculator's command or its report. Each MCP tool now returns a
-  second text after its result: the command line that prints the same result, the call's inputs given as one
-  `--inputs` argument, and the browser playground's tab for the scenario when its form takes every input given (the
-  deal check, a round, funding paths, term sheets and a founder split have one). The calculator server's instructions
-  ask once for that part, and every skill that calls the calculator carries the same sentence asking for it, adding no
-  figure. The command line takes a scenario's MCP inputs as `--inputs JSON` in place of its flags, read the way the
-  tool reads them, so it prints the tool's report and, with `--json`, the tool's own text;
-  `equity_calculator.reproduce` writes that command, checked to read back to the same inputs digit for digit. This is
-  a design, a calculator whose report can be quoted and run again: neither published eval measured it, and neither
-  shows more accurate figures with the pack. The README and the site now say so, and say that in round 2 every figure
-  fit a reading the answer named, each arm taking a reading other than the expected one on two conventions.
+- A **Check it yourself** part at the end of every answer that uses the calculator. In both published
+  model-versus-calculator evals the pack's stored answers gave neither the calculator's command nor its report. Each MCP
+  tool now returns a second text after its result: the calculator's version, the command line that prints the same
+  result (the call's inputs given as one `--inputs` argument), what that command needs (`equity_calculator` on PATH, at
+  that version or later, and the `pip install` line for it, since the plugin's server does not install the command) and,
+  when the browser playground's form takes every input given (the deal check, a round, funding paths, term sheets and a
+  founder split have a tab), a link that opens the tab with exactly those inputs. The link carries the same JSON after
+  the tab's id (`#safes?inputs=...`), and the page fills the tab with it, every other field empty or at its default,
+  never the tab's made-up example: typed over the example, 28 of the 39 calls in the evals and skills whose text links a
+  tab kept fields the call left out and worked another case. A test runs the page's own code on every such call and
+  checks the form prints the tool's report. `equity_calculator --version` prints the version, which `__version__` holds
+  beside the other three. The calculator server's instructions ask for that part before anything else, inside the first
+  2,048 characters older clients show (a test keeps the whole under 4,096), and every skill that calls the calculator
+  carries the same sentence asking for it after its Close, adding no figure. The command line takes a scenario's MCP
+  inputs as `--inputs JSON` in place of its flags, read the way the tool reads them, so it prints the tool's report and,
+  with `--json`, the tool's own text; `equity_calculator.reproduce` writes that command, checked to read back to the
+  same inputs digit for digit. This is a design, a calculator whose report can be quoted and run again: neither
+  published eval measured it, and neither shows more accurate figures with the pack. The README and the site now say so,
+  and say that in round 2 every figure fit a reading the answer named, each arm taking a reading other than the expected
+  one on two conventions.
 - Plugin version 0.6.2 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the skill changes listed under Changed: `vc-acquisition-loi-review`'s flags, assumptions and open asks after
   its first live run, and `vc-founder-split`'s quote of what a cliff means.
@@ -562,12 +570,12 @@ All notable changes to this repository. Dates are UTC.
 ### Changed
 
 - Every skill that calls the calculator carries, in its Limits right after the sentence for a session without the
-  calculator, one more sentence word for word: end the answer with a short Check it yourself part, quoting exactly
-  the command line each call's result gives for the figures used (with the command-line fallback, the command run)
-  and any playground tab it names, adding no figure. The template and the contributing guide carry it for a new
-  skill. To stay under their line caps, `vc-investor-memo` and `vc-prospective-investor-update` rewrap a paragraph
-  each, the latter's floor-claim sentence drops "instead", and `vc-partner-meeting` joins two pairs of Limits bullets
-  and calls a missing input "never a guess".
+  calculator, one more sentence word for word: end the answer, after any Close, with a short Check it yourself part,
+  quoting exactly the command line and version each call's result gives for the figures used (with the command-line
+  fallback, the command run) and any playground link it names, adding no figure. The template and the contributing guide
+  carry it for a new skill. To stay under their line caps, `vc-investor-memo` and `vc-prospective-investor-update`
+  rewrap a paragraph each, the latter's floor-claim sentence drops "instead", and `vc-partner-meeting` joins two pairs
+  of Limits bullets and calls a missing input "never a guess".
 - `vc-acquisition-loi-review`: the `carve_out_paid_by_buyer` row asks the lawyer who is in a buyer's plan and on what
   terms, and the lawyer's list asks it; as a question for the founder it clashed with the rule that nothing else is
   asked once every call has run. A test holds every "What to ask or prepare" cell to a question for the lawyer or the

@@ -134,6 +134,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any, get_args
 
+from equity_calculator import __version__
 from equity_calculator.cli_acquisition_proceeds import acquisition_proceeds_arguments
 from equity_calculator.cli_arguments import (
     cap_table_check_arguments,
@@ -285,6 +286,7 @@ def _build_parser() -> argparse.ArgumentParser:
         description="Should we trade stock, what does a round do to the cap table, who gets what of an exit? "
         "Exact arithmetic; reads nothing; writes the --xlsx file (and missing folders) using a short-lived temp file.",
     )
+    parser.add_argument("--version", action="version", version=f"{_PROG} {__version__}")
     scenarios = parser.add_subparsers(dest="scenario", required=True)
     scenarios_help = (
         ("investor", "Paul Graham's test: is the stake worth what the deal adds? R = (1 - n)·m", investor_arguments),

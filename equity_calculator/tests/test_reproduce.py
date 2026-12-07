@@ -15,13 +15,18 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
+from urllib.parse import unquote
 
 import pytest
+from equity_calculator import __version__
 from equity_calculator.__main__ import _INPUT_MODELS, _build_parser, run
 from equity_calculator.layout import sheet_for
 from equity_calculator.reproduce import (
+    INSTALL,
     NOT_IN_PLAYGROUND,
+    PLAYGROUND,
     PLAYGROUND_TABS,
     check_it_yourself,
     command_for,
@@ -57,6 +62,7 @@ from tests.support_founder_split import FOUNDER_SPLIT_FA, STANDARD
 from tests.support_term_sheets import TERM_SHEETS_TA
 
 _CHILD_TIMEOUT_S = 60
+_PACKAGE = Path(__file__).resolve().parents[1]
 # One valid tool input per scenario, as a client sends it (the MCP server's tests use the same ones).
 _CALLS: dict[str, dict[str, object]] = {
     "investor": {"equity_percent": "7", "outcome_multiplier": "1.10"},
@@ -203,10 +209,9 @@ def test_the_tabs_are_named_only_where_their_form_takes_every_input_given() -> N
     split_without_departure = {key: value for key, value in FOUNDER_SPLIT_FA.items() if not key.startswith("depart")}
     note_with_default_stub = {**ROUND_EXAMPLE, "instruments": [{**ROUND_NOTE, "stub_rule": "fractional_power"}]}
 
-    assert playground_tab_for(_model("round", _CALLS["round"])) == (
-        "SAFEs in a priced round",
-        "https://bwl1289.github.io/ai-vc-skills/playground/#safes",
-    )
+    title, link = playground_tab_for(_model("round", _CALLS["round"])) or ("", "")
+    assert title == "SAFEs in a priced round"
+    assert link.startswith("https://bwl1289.github.io/ai-vc-skills/playground/#safes?inputs=%7B%22")
     assert playground_tab_for(_model("deal_check", DEAL_B)) is not None
     assert playground_tab_for(_model("founder_split", split_without_departure)) is not None
     assert playground_tab_for(_model("founder_split", FOUNDER_SPLIT_FA)) is None  # the tab has no departure
@@ -223,18 +228,59 @@ def test_a_given_input_is_named_by_its_path_with_each_items_kind() -> None:
     assert "instruments[note].stub_rule" not in paths  # left at its default
 
 
-def test_the_check_it_yourself_text_gives_the_command_then_the_tab() -> None:
+@pytest.mark.parametrize("scenario", ["round", "founder_split"])
+def test_a_tabs_link_carries_the_commands_inputs_whole_in_characters_a_link_keeps(scenario: str) -> None:
+    """The page fills the tab with exactly these inputs, never its made-up example (which fills fields a call can
+    leave out); a role's quote mark, ampersand and hash are percent-encoded, so they cannot end the link early."""
+    model = _model(scenario, _ODD_ROLES if scenario == "founder_split" else _CALLS[scenario])
+    _, link = playground_tab_for(model) or ("", "")
+    head, _, carried = link.partition("?inputs=")
+
+    assert head == f"{PLAYGROUND}#{PLAYGROUND_TABS[scenario][0]}"
+    assert unquote(carried) == inputs_json(model)
+    assert re.fullmatch(r"[A-Za-z0-9%,:._~-]+", carried)
+
+
+def test_the_check_it_yourself_text_gives_the_version_the_command_what_it_needs_then_the_link() -> None:
     model = _model("round", _CALLS["round"])
+    _, link = playground_tab_for(model) or ("", "")
 
     assert check_it_yourself(model).splitlines() == [
-        "Check it yourself. This command line prints the same result as a report (add --json for the JSON above):",
+        f"Check it yourself. equity_calculator {__version__} worked this result. This command line prints the same "
+        "result as a report (add --json for the JSON above):",
         "",
         command_for(model),
         "",
-        'The browser playground\'s "SAFEs in a priced round" tab takes the same inputs, typed into its form: '
-        "https://bwl1289.github.io/ai-vc-skills/playground/#safes",
+        f"It needs the equity_calculator command, version {__version__} or later, on PATH (equity_calculator --version "
+        "prints the version; a later one may print a figure differently). The plugin's MCP server does not put the "
+        f"command there; this does: {INSTALL}",
+        "",
+        'The browser playground\'s "SAFEs in a priced round" tab opens from this link with exactly these inputs, '
+        f"every other field empty or at its default: {link}",
     ]
-    assert len(check_it_yourself(_model("investor", _CALLS["investor"])).splitlines()) == 3
+    assert len(check_it_yourself(_model("investor", _CALLS["investor"])).splitlines()) == 5
+
+
+def test_the_version_the_text_names_is_the_packages_and_the_command_prints_it(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A later calculator can print a figure differently (the report's rounding changed once): the text names the
+    version that worked the result, and the command says which one it is."""
+    pyproject = tomllib.loads((_PACKAGE / "pyproject.toml").read_text(encoding="utf-8"))
+    with pytest.raises(SystemExit) as exited:
+        _build_parser().parse_args(["--version"])
+
+    assert __version__ == pyproject["project"]["version"]
+    assert exited.value.code == 0
+    assert capsys.readouterr().out == f"equity_calculator {__version__}\n"
+
+
+def test_the_install_line_is_the_readmes_for_the_command_alone() -> None:
+    """The plugin's server, started with uvx, puts no command on PATH: the text says how to get one."""
+    readme = (_PACKAGE.parent / "README.md").read_text(encoding="utf-8")
+
+    assert f"\n{INSTALL}\n" in readme
+    assert "[mcp]" not in INSTALL
 
 
 async def test_inputs_given_with_an_equals_sign_and_a_workbook_work_as_with_flags(tmp_path: Path) -> None:

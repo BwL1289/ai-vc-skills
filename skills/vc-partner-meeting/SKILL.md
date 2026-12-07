@@ -344,6 +344,6 @@ founder's own material) is shared with the vc-positioning skill.
 - No arithmetic outside the equity calculator's tools, in any part of the answer; runway with no raise comes from
   `equity_runway_plan`. When neither the calculator's MCP tool for a call nor its command line runs in the session, say
   so and give no figure in that tool's place: none worked by hand and none from a worked example, a made-up company's
-  result. When it runs, end the answer with a short **Check it yourself** part: for each call whose figures the answer
-  uses, the command line its Check it yourself text gives (with the fallback, the command run), quoted exactly, and any
-  playground tab that text names, where the founder can enter the same inputs; the part adds no figure.
+  result. When it runs, end the answer, after any Close, with a short **Check it yourself** part: for each call whose
+  figures the answer uses, the command line and version its Check it yourself text gives (with the fallback, the command
+  run), quoted exactly, and any playground link it names; the part adds no figure.
