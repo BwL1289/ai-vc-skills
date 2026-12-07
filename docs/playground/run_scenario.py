@@ -5,7 +5,8 @@
 typed number goes through the command line's own reader (``equity_calculator.cli_numbers``), so ``$8,000,000``,
 ``8_000_000`` and ``10%`` read as they do on the command line; the inputs then go through the scenario's model, the
 scenario and the printed report exactly as ``equity_calculator <scenario>`` runs them. Only the scenarios, the
-layout, the printed report, the models, the errors and the number readers are imported: never ``__main__`` (it
+layout, the printed report, the models, the errors, the number readers and the Check it yourself writer
+(``equity_calculator.reproduce``) are imported: never ``__main__`` (it
 imports the workbook writer, openpyxl) or ``mcp_server`` (the MCP SDK). ``scripts/test_playground.py`` runs this file
 on CPython from the zip, checks that neither library is imported, and checks that each tab's example prints what its
 command prints.
@@ -18,6 +19,11 @@ model, or ``{"kind": "list", "items": [{"tag": TAG, "fields": {...}}]}`` for a r
 "values", "items": [NODE, ...]}`` for a list of plain typed values (exit values). ``run`` returns
 ``{"ok": true, ...}`` with the report, its lines and the whole result, or ``{"ok": false, "errors": [{"path": P,
 "message": M}]}``, where ``P`` names the field (``instruments.0.valuation_cap``), empty for the inputs as a whole.
+
+An answer also carries its Check it yourself parts, from the package's own ``equity_calculator.reproduce``, exactly as
+an MCP tool writes them: ``command``, the command line that prints the same report; ``inputs``, the same inputs as the
+one ``--inputs`` JSON, which the page puts after a tab's id to make a link that opens that tab with exactly them; and
+``version``, the calculator's version that worked the answer.
 """
 
 from __future__ import annotations
@@ -27,9 +33,11 @@ import json
 from collections.abc import Callable
 from typing import Any, get_args
 
+from equity_calculator import __version__
 from equity_calculator.cli_numbers import parse_count, parse_decimal, parse_months, parse_percent, parse_whole
 from equity_calculator.errors import EquityComputeError
 from equity_calculator.layout import sheet_for
+from equity_calculator.reproduce import command_for, inputs_json
 from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity import ScenarioInput
 from equity_calculator.text import display, render_sheet
@@ -186,5 +194,8 @@ def run(payload: str) -> str:
             "rows": rows,
             "report": render_sheet(sheet),
             "result": result.model_dump_json(indent=_JSON_INDENT),
+            "command": command_for(inputs),
+            "inputs": inputs_json(inputs),
+            "version": __version__,
         }
     )

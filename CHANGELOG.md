@@ -21,6 +21,18 @@ All notable changes to this repository. Dates are UTC.
   when the code runs; the other checks the same against what a client lists. The README and the website show
   M8ven's verified badge (`?variant=verified`, the verified mark without a grade) in place of its score badge, with
   alt text that says what it shows.
+- The playground's "What do I take home at this exit?" tab (`playground/#exit`), linked from the site's "Try it in
+  your browser" buttons: type a sale price and the waterfall scenario shows what each holder takes home, the common
+  stock (the founders') first, with the cap table and the preferences folded below to change. It opens on Company EX,
+  made up: five rounds of 1x non-participating preferred, each senior to the one before, take all of a $465,000,000
+  sale, and the founders take home $0.00. Every answer, on every tab, now ends with its Check it yourself part: the
+  command that prints the same report and a button that copies a link opening the tab with exactly those inputs, from
+  the package's own `reproduce`. Every tab's result card holds only the run's inputs, the calculator's figures,
+  "Exact arithmetic on your inputs, not advice." and the pack's name as plain text (the site's address is gone).
+  Tests check the made-up figures against the calculator, each answer's command and link, and every card's contents;
+  the opt-in browser check covers the new tab. The calculator's own Check it yourself text does not link this tab yet:
+  its table of tabs is package source, which changes only in a release. No version changes: nothing an installed copy
+  runs changed.
 - The README's "See it read a real deck" section, after "See it review a deck": the AirBed&Breakfast reading
   exercise's recording, dark and light, where the deck comes from, slide 7's revenue chain checked ($212,000,000.00
   against the slide's $200M, `mismatch`; the fee from its caption is $21.00 a trip) and the revenue check's command

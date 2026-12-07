@@ -9,10 +9,14 @@ It serves ``docs/`` from a local static server, opens ``/playground/`` and check
   (the deck's founders' percent changed to 60) prints what the edited command prints;
 - the trap's verdict is shown as the calculator prints it, and a value the command line's reader refuses is named at
   its field, with the last answer hidden; a refusal names each field by its label and keeps its plain words;
-- the result card is a PNG of the inputs of the run and its figures, ending with the not-advice line and the pack's
-  name and address (what the canvas draws is recorded), and a founder split with a role changed, a role cleared and a
-  founder added still shows every founder's figures; after an edit without a new run both Copy buttons are off until
+- every tab's result card is a PNG of the inputs of the run and its figures, ending with the not-advice line and the
+  pack's name (what the canvas draws is recorded), and a founder split with a role changed, a role cleared and a
+  founder added still shows every founder's figures; after an edit without a new run the Copy buttons are off until
   the form matches the run again or the calculator runs again;
+- the exit tab shows what each holder takes home, the common stock (the founders') first, with $0.00 at the made-up
+  $465,000,000 sale; its cap table and preferences start folded and open on a refusal inside them; an edited sale price
+  prints what the edited command prints; its Check it yourself command prints the report it shows, and its link opens
+  the tab again with the same inputs and the same report;
 - every request the page makes goes to the page's own server or to the pinned Pyodide folder, none sends a body, a
   CDN file whose bytes do not match its pinned hash is refused (``pyodide.asm.wasm`` through fetch, ``pyodide.mjs``
   through the import map), a browser that ignores import-map hashes is refused before anything is downloaded
@@ -113,8 +117,12 @@ PERCENTS_OFF_REFUSAL = (
     "points, with the reserve as “Option-pool reserve, percent of FD”"
 )
 # The card's last two lines, as playground.js draws them.
-CARD_LINE = "Exact arithmetic on your inputs. Not advice."
-CARD_SOURCE = "ai-vc-skills · bwl1289.github.io/ai-vc-skills"
+CARD_LINE = "Exact arithmetic on your inputs, not advice."
+CARD_SOURCE = "ai-vc-skills"
+# The exit tab: its made-up sale, the founders' (the common stock's) take-home there, and an edited price.
+EXIT_PRICE = "$465,000,000"
+EXIT_COMMON = ("Common stock's payout", "$0.00")
+EDITED_EXIT_PRICE = "1000000000"
 
 
 class _QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -214,6 +222,68 @@ def _founders_checks(page: Any, checks: _Checks, shots: Path | None) -> None:
     )
 
 
+def _exit_checks(page: Any, cli: Callable[[Sequence[str]], str], checks: _Checks, shots: Path | None) -> None:
+    """What each holder takes home, founders first; the folded cap table; the Check it yourself command and link."""
+    tab = next(each for each in SPECS["tabs"] if each["id"] == "exit")
+    page.click("#tab-exit")
+    panel = page.locator("#panel-exit")
+    folded = panel.locator("details.more").first
+    checks.check(
+        "exit: the cap table and the preferences start folded, under a summary of their own",
+        not folded.evaluate("(node) => node.open")
+        and (folded.locator("summary").text_content() or "") == tab["more_label"],
+    )
+    first = panel.locator(".summary tr").first
+    shown = ((first.locator("th").text_content() or ""), (first.locator("td").text_content() or ""))
+    checks.check(
+        "exit: the take-home table leads with the common stock, the founders'", shown == EXIT_COMMON, str(shown)
+    )
+
+    drawn = _copy_card(page, panel)
+    joined = " ".join(drawn)
+    wanted = [EXIT_PRICE, *EXIT_COMMON, "1. Preferred class", "Preferences paid in all", "$465,000,000.00"]
+    checks.check(
+        "exit: the card draws the made-up sale and what each holder takes home",
+        all(text in joined for text in wanted),
+        ", ".join(text for text in wanted if text not in joined),
+    )
+    if shots is not None:
+        (shots / "card-exit-light.png").write_bytes(base64.b64decode(page.evaluate(CLIPBOARD_PNG)))
+
+    report = panel.locator("pre.report").text_content() or ""
+    command = panel.locator("pre.command").text_content() or ""
+    checks.check(
+        "exit: the Check it yourself command prints the report the page shows",
+        cli(shlex.split(command)[1:]) == report,
+        command[:120],
+    )
+    panel.get_by_role("button", name="Copy a link to these inputs").click()
+    link = page.evaluate("() => navigator.clipboard.readText()")
+    opened = page.context.new_page()
+    opened.goto(link)
+    again = _run_tab(opened, "exit", RUN_TIMEOUT_MS)
+    checks.check("exit: the copied link opens the tab with the same inputs and the same report", again == report, link)
+    opened.close()
+
+    panel.get_by_label("Sale price", exact=True).fill(EDITED_EXIT_PRICE)
+    shown_report = _run_tab(page, "exit", RUN_TIMEOUT_MS)
+    edited = [*_command(tab)]
+    edited[edited.index("--exit-amount") + 1] = EDITED_EXIT_PRICE
+    checks.check("exit: an edited sale price prints what the edited command prints", shown_report == cli(edited))
+
+    panel.get_by_role("button", name="Reset to the example").click()
+    panel.get_by_label("Shares", exact=True).first.fill("lots")
+    panel.get_by_role("button", name="Run the calculator").click()
+    refusal = panel.locator(".field-error:not([hidden])").first
+    refusal.wait_for(timeout=RUN_TIMEOUT_MS)
+    checks.check(
+        "exit: a refusal inside the folded cap table opens it, so the field it names shows",
+        folded.evaluate("(node) => node.open") and refusal.is_visible(),
+        refusal.text_content() or "",
+    )
+    panel.get_by_role("button", name="Reset to the example").click()
+
+
 def _main_page_checks(
     browser: Any, base: str, cli: Callable[[Sequence[str]], str], checks: _Checks, shots: Path | None
 ) -> None:
@@ -239,6 +309,13 @@ def _main_page_checks(
         )
         if shots is not None:
             page.locator(f"#panel-{tab['id']}").screenshot(path=str(shots / f"desktop-light-{tab['id']}.png"))
+        drawn = _copy_card(page, page.locator(f"#panel-{tab['id']}"))
+        checks.check(
+            f"{tab['id']}: Copy result as image draws a card of the made-up inputs and the figures, ending with the "
+            "not-advice line and the pack's name",
+            "MADE-UP INPUTS" in drawn and FIGURES_HEADING in drawn and drawn[-2:] == [CARD_LINE, CARD_SOURCE],
+            " | ".join(drawn[-2:]),
+        )
 
     # A list inside a list item (a path's rounds) is drawn on numbered rows of its own, an object's fields in brackets.
     for tab_id, wanted in NESTED_CARD_ROWS.items():
@@ -258,6 +335,7 @@ def _main_page_checks(
             (shots / f"card-{tab_id}-light.png").write_bytes(card)
 
     _founders_checks(page, checks, shots)
+    _exit_checks(page, cli, checks, shots)
 
     page.click("#tab-trap")
     trap = page.locator("#panel-trap")
@@ -281,7 +359,7 @@ def _main_page_checks(
         ", ".join(sorted(wanted - set(drawn))),
     )
     checks.check(
-        "trap: the card ends with the not-advice line, then the pack's name and the site's address",
+        "trap: the card ends with the not-advice line, then the pack's name",
         drawn[-2:] == [CARD_LINE, CARD_SOURCE],
         " | ".join(drawn[-2:]),
     )
