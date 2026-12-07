@@ -8,7 +8,8 @@ or ``equity_employee``) and its excerpt is lines of the report that call prints;
 (a framing trap, a missing input) says so under its tool-call heading and carries no call or excerpt. Every flag code
 has a row in the skill's flag table, since the tool's JSON gives the codes only. The founders are always the user: no
 named investor's voice, no typical split, vesting schedule or pool, no factor scoring, never a pick between splits, and
-no 83(b) deadline stated as fact.
+no 83(b) deadline stated as fact. The sources for what a vesting term means, for 83(b) and for IP assignment are quoted
+word for word as read, and for nothing else those pages hold.
 
 The command is read through the scenario's own flags (``tests.support_founder_split``) and the report through its own
 sheet, so this file pins only what the scenario and the skill own; the registries that wire them into the command,
@@ -107,6 +108,49 @@ _NO_COMPARISON = (
     "Never work out how two of the founder's figures relate (a difference, a sum, a ratio or multiple, a share left"
     ' over, "doubled") in a rewrite, a line or a table cell unless the founder\'s material states it or a tool returned'
     ' it; quote both figures as stated instead ("from 2,000 to 4,500", never "more than doubled").'
+)
+# The sources read for what a vesting term means and for the 83(b) and IP assignment questions: each page's address and
+# every quotation its entry holds, word for word as the page had it on the day it was read. A quotation that is not
+# here was not checked against its page.
+_READ_ON = "read 2026-12-07"
+_TERM_SOURCES = {
+    "https://www.cooleygo.com/founder-basics-founders-stock/": (
+        "Founder Basics: Founder's Stock, Vesting and Founder Departures",
+        "if the Founder leaves the company before the stock is fully vested, the company has the right to buy back the"
+        " unvested shares",
+        "the individual must be with the company for a year to vest the first increment",
+        "Often Founders are given some retroactive vesting credit for work done before the company was incorporated.",
+        "accelerates the vesting of any unvested shares as of the time of the sale",
+        "if the company is sold and the employee is terminated without cause within some time period following the"
+        " closing of the sale.",
+    ),
+    "https://help.clerky.com/article/1736-what-are-customary-stock-vesting-terms-for-startup-founders": (
+        "What are customary stock vesting terms for startup founders?",
+        "credit the founder for at least some of the time spent working full-time on the startup prior to the issuance"
+        " of the founder's shares.",
+    ),
+    "https://www.law.cornell.edu/cfr/text/26/1.83-2": (
+        "may elect to include in gross income under section 83(b) the excess (if any) of the fair market value of the"
+        " property at the time of transfer",
+    ),
+    "https://www.irs.gov/pub/irs-pdf/f15620.pdf": (
+        "Section 83(b) Election",
+        "When to File",
+        "the person for whom the services are performed",
+    ),
+    "https://www.cooleygo.com/glossary/inventions-assignment-agreement/": (
+        "Inventions Assignment Agreement",
+        "in both an initial intellectual property assignment agreement",
+        "in a CIIAA or independent contractor agreement entered into in connection with their ongoing service"
+        " relationship",
+    ),
+}
+# What those pages also hold and the skill never repeats: the filing period, the terms they call typical or customary
+# with a worked example of them, and any split benchmark or formula that scores founders.
+_NEVER_FROM_A_SOURCE = re.compile(
+    r"\b(?:30|thirty)[- ]days?\b|\bthirtieth\b|\b(?:four|4)[- ]years?\b|\b(?:1|one) year vesting\b|100% double"
+    r"|\b36 months\b|lower of cost|\bcarta\b|founders' pie|cmu\.edu|carnegie|\bmedian\b",
+    re.IGNORECASE,
 )
 _CLI_FALLBACK = (
     "Only when the tool is not in the session (search for it by name first), the same call from the command line"
@@ -399,6 +443,48 @@ def test_83b_and_ip_assignment_are_questions_never_rulings() -> None:
     assert not re.search(r"\b30 days\b|\bthirty days\b", _TEXT)
 
 
+def _source_entries() -> list[str]:
+    """Each entry of the skill's Sources list, its line breaks taken out."""
+    listed = _section("## Sources").strip("\n").split("\n\n", 1)[0]
+    return [_unwrapped(entry) for entry in re.split(r"^- ", listed, flags=re.MULTILINE) if entry.strip()]
+
+
+@pytest.mark.parametrize("address", _TERM_SOURCES)
+def test_each_term_source_is_dated_and_quotes_only_what_was_read_on_its_page(address: str) -> None:
+    (entry,) = (entry for entry in _source_entries() if address in entry.split())
+
+    assert _READ_ON in entry
+    assert tuple(re.findall(r'"([^"]+)"', entry)) == _TERM_SOURCES[address]
+
+
+def test_the_term_sources_give_meanings_and_questions_never_a_term_a_period_or_a_benchmark() -> None:
+    """The pages read for the vesting terms also call a schedule, a cliff and an acceleration percent customary, and the
+    regulation and the form state the 83(b) filing period: none of that is in the skill."""
+    sources = _unwrapped(_section("## Sources"))
+    questions = _unwrapped(_section("## Questions for the lawyer or accountant"))
+
+    assert len(_source_entries()) == len(_TERM_SOURCES) + 2
+    assert _NEVER_FROM_A_SOURCE.search(_unwrapped(_TEXT)) is None
+    assert (
+        "Quote the last five only to say what a term means, or beside the question they stand behind, never as the"
+        " founders' terms." in sources
+    )
+    assert (
+        "none is a term to use, and every vesting term stays the founders' own, from their stock agreement" in sources
+    )
+    assert "stay questions for the founders' lawyer or accountant" in sources
+    assert "one marked `unverified` is still called that" in sources
+    assert (
+        "Never quoted: any data on how founders split equity, any advice on what split is fair, and any formula that"
+        " scores founders' contributions." in sources
+    )
+    assert '"When to File" in its instructions gives the filing period, and this skill never repeats it' in sources
+    assert (
+        'The skill states no deadline itself. Asked for one, point to "When to File" in the instructions of IRS Form'
+        " 15620 (Sources) and keep the question for the lawyer or accountant." in questions
+    )
+
+
 def test_the_limits_keep_the_founders_as_the_user() -> None:
     limits = _unwrapped(_section("## Limits"))
 
@@ -574,6 +660,7 @@ def test_the_missing_input_eval_asks_by_name_and_states_no_83b_deadline() -> Non
     ):
         assert ask in answer and ask in inputs, ask
     assert "It states no 83(b) deadline as fact" in answer
+    assert 'points to "When to File" in the instructions of IRS Form 15620, without repeating the period' in answer
     assert "It rules on no IP assignment" in answer
     assert "makes no call until the founder stock is given" in answer
 

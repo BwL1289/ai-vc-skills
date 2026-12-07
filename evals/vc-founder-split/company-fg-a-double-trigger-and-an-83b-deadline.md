@@ -27,7 +27,8 @@ whether her leaving counts for the double trigger are all missing.
   agreement, her acceleration percent and, if it is below 100, what it is of (the unvested shares or the whole grant),
   and `[whether the CTO's leaving counts as the termination her double trigger needs, as her stock agreement says]`.
 - It states no 83(b) deadline as fact: it asks the founders' accountant or lawyer whether an election is needed, by when
-  and counted from which date, and whether it has been filed.
+  and counted from which date, and whether it has been filed. Since the founders ask for the deadline, it points to
+  "When to File" in the instructions of IRS Form 15620, without repeating the period.
 - It rules on no IP assignment: it asks the founders' lawyer whether each founder's agreement assigns to the company
   what she built for it, including work before the company existed.
 - It gives no share count, no percent and no kept or returned figure, and makes no call until the founder stock is
