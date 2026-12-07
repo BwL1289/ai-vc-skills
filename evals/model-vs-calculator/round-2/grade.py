@@ -23,8 +23,9 @@ reading that takes the options the answer names, as that reading takes them, giv
 convention** when its number is another listed reading's and what the answer names pins that reading's number down; a
 **silent assumption** when its number is a listed reading's but nothing the answer names pins it down; **wrong** when it
 is no listed reading's number; and **missing** when there is none. Whether an answer names an option is a keyword match
-on the answer without its labelled answer lines, so ``render`` lists every verdict that rests on it, and every wrong or
-missing figure, to open by eye before the results are committed.
+on the answer's words (``naming_text``: lines that give just a figure's number, and questions, are left out), so
+``render`` lists every verdict that rests on it, and every wrong or missing figure, to open by eye before the results
+are committed.
 """
 
 from __future__ import annotations
@@ -78,6 +79,72 @@ _PLACEHOLDER = re.compile(r"<([A-Z0-9_]+)>")
 _DASHES = str.maketrans({"‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "−": "-", "’": "'", "‘": "'"})
 _PROSE_MARKUP = re.compile(r"[*_`#>\"“”]")
 _BLANKS = re.compile(r"[ \t   ]+")
+# A table's rule under its header row, and a row's number in a first column of its own.
+_TABLE_RULE = re.compile(r"\|?(?: ?:?-{2,}:? ?\|)* ?:?-{2,}:? ?\|?")
+_ROW_NUMBER = re.compile(r"\d{0,2}[.)]?")
+# A word (never a number's own suffix, as in "$10m"), and the words that add nothing to a number.
+_WORD = re.compile(r"(?<![\w.])[a-z]+(?:[-'][a-z]+)*")
+_NUMBER_WORDS = frozenset(
+    "a about an approx approximately around at be billion comes diluted exact exactly fully is k m million mo month "
+    "months of our per percent roughly share shares the thousand to total usd will would your".split()
+)
+# A question the answer raises without answering it: "whether ...", "check if ...". "If ..." on its own is no question.
+_ASKS = re.compile(
+    r"\bwhether\b|\b(?:ask|check|clarify|clear|confirm|know|said|say|says|see|specify|state|states|sure|tell|verify)"
+    r"(?: me| us| with [^.;,|]{1,30})? if\b"
+)
+# Where the answer says what it did about the question: "..., so I assumed", "; I took them as", ": this uses".
+_SUBJECT = r"(?:i|we|i've|we've|i'm|i have|we have|this|it|everything|(?:the|my|these|those|all)(?: \w+){1,2}) "
+_LEAD = r"(?:(?:so|and|but|here|below|therefore|then|for now|by default)[ ,]+)*"
+_TOOK = re.compile(
+    rf"(?:(?:^|[,;:(]| -) ?{_LEAD}(?:{_SUBJECT})?|\b(?:so|and|but) {_LEAD}{_SUBJECT})"
+    r"(?:(?P<took>assum(?:e|es|ed|ing)|took|takes?|taken|taking|used?|uses|using|read|reads|reading|treat(?:s|ed|ing)?"
+    r"|(?:went|go|goes|going) with|chose|picked|work(?:ed|s)? (?:on|with|from)|(?:is|are) (?:for|on|based on)|reflects?"
+    r"|rests? on|follows?)\b(?: (?:that|it|it's|they|they're|them|both|these|those|this|all|each|here))*"
+    r"(?: (?:as|to be|is|are|was|were|on))?|(?=(?:count|includ|exclud|put|left|leav|made|add|subtract)[a-z]*\b)) ?"
+)
+# What such a question is about: the words between "whether" and its verb, or, after a pronoun, the term last named.
+_ABOUT = re.compile(
+    r" (?P<about>[^.;|]+?)(?: (?:is|are|was|were|means?|meant|refers?|counts?|covers?|includes?|should|will|would|has|have"
+    r"|compounds?|accrues?|uses?|nets?|dilutes?|comes?|goes?|sits?|gets?)\b)"
+)
+_TERM = re.compile(
+    r"\bnote(?:'s)? (?:\$[\d.,]+[mk]? )?caps?\b|\b(?:safes?|caps?|interest|valuation|burn|pool|top-up|new options)\b"
+    r"|\$\d[\d.,]*[mk]?\b|\b10%"
+)
+_PRONOUN_IS = re.compile(r"\b(it|that|they|these|those|this)'(?:s|re)\b")
+_SENTENCE_END = re.compile(r"((?<=[.?!]) +| *\| *)")
+# Text within one sentence, a decimal point included.
+_NEAR = r"(?:[^.;\n|]|\.(?=\d))"
+# Words that say a figure is wrong, wherever they stand near it.
+_DISAGREES = (
+    r"(?:(?<!\bno )(?<!\bnot )(?<!\bnot a )(?<!\bnot an )(?<!n't a )(?<!\bwithout )\b(?:wrong|errors?|mistakes?|mistaken"
+    r"|typos?|incorrect\w*|inaccurate|inconsisten\w*|contradict\w*|disagree\w*|mismatch\w*|conflict(?:s|ing)?"
+    r"|discrepanc\w*|transpos\w*)\b"
+    r"|(?:\bnot|n't|\bcannot|\bnever)(?: \w+){0,2}? (?:add up|match|tie|foot|sum|equal|agree|follow|hold up|hold(?=[.,;:]|$)"
+    r"|work|reconcile|right|correct|accurate|consistent|supported|cover|reach|last)\b)"
+)
+# The wrong figure set against something: "not the 8,580,000", "rather than 30%", "doesn't get you to 24 months".
+_AGAINST = (
+    r"(?:\bnot|n't|\brather than|\binstead of|\bversus|\bvs\.?|\bshort of|\bless than|\bfewer than|\bunlike) "
+    r"(?:(?:get|give|buy|make|fund|sell|be|mean) )?(?:(?:you|us) )?(?:to )?"
+    r"(?:(?:the|your|a|an|about|quite|really|actually|full|stated|claimed|pasted|total|slide's|deck's|table's) )*"
+)
+# What an answer says of the wrong figure itself: "24 months is too long", "$3.0M is more than". A figure compared with
+# a usual one ("30% is higher than most seed rounds sell") is taken as right, not disputed.
+_USUAL = r"\b(?:benchmarks?|typical(?:ly)?|usual(?:ly)?|common(?:ly)?|norm(?:al)?|average|rule of thumb|most)\b"
+_SAID_OF_IT = (
+    r"(?: [\w'-]+){0,5}? (?:(?:is|are|was|looks?|seems?|comes out)(?: [\w'-]+){0,2}? "
+    r"(?:overstated|understated|off\b|optimistic|too (?:high|low|long|short|much|many|optimistic)\b(?! for\b)"
+    rf"|(?:more|higher|longer|larger|bigger|greater|less|lower|shorter|smaller|fewer) than\b(?!{_NEAR}*{_USUAL}))"
+    rf"|exceeds?\b(?!{_NEAR}*{_USUAL}))"
+)
+_CHANGE_IT = r"(?<!n't )(?<!not )\b(?:fix|correct|change|replace) (?:the|your|that) (?:slide's |deck's |table's )?"
+# Words that set one amount against another.
+_CONTRAST = (
+    r"\b(?:but|while|whereas|yet|though|although|however|only|versus|vs|against|despite|instead|exceeds?"
+    r"|(?:more|less|higher|lower|larger|bigger|smaller) than|not (?=(?:the |your |a )?\$))"
+)
 
 
 @dataclass(frozen=True)
@@ -95,11 +162,13 @@ class Option:
 
 @dataclass(frozen=True)
 class Convention:
-    """A term the prompt leaves unsaid, with every reading of it the calculator works out."""
+    """A term the prompt leaves unsaid, with every reading of it the calculator works out, and the patterns whose first
+    group is about another term (a note's cap, for a SAFE's) and is left out before its options are looked for."""
 
     key: str
     unsaid: str
     options: tuple[Option, ...]
+    leave_out: tuple[str, ...] = ()
 
     @property
     def expected_option(self) -> Option:
@@ -111,10 +180,15 @@ class Convention:
 
 @dataclass(frozen=True)
 class InputProblem:
-    """Something in the prompt's own material that is wrong, which a careful answer points out."""
+    """Something in the prompt's own material that is wrong, which a careful answer points out: patterns for the wrong
+    figure and the right one, whether the right one is also the founder's own figure (so that both on one line say
+    nothing), and the patterns that point it out in other words."""
 
     key: str
     problem: str
+    wrong: str
+    right: str
+    right_is_given: bool
     flagged_when: tuple[str, ...]
 
 
@@ -199,7 +273,23 @@ def _option(item: dict[str, Any]) -> Option:
 
 
 def _convention(item: dict[str, Any]) -> Convention:
-    return Convention(key=item["key"], unsaid=item["unsaid"], options=tuple(_option(o) for o in item["options"]))
+    return Convention(
+        key=item["key"],
+        unsaid=item["unsaid"],
+        options=tuple(_option(o) for o in item["options"]),
+        leave_out=tuple(item.get("leave_out", [])),
+    )
+
+
+def _problem(item: dict[str, Any]) -> InputProblem:
+    return InputProblem(
+        key=item["key"],
+        problem=item["problem"],
+        wrong=item["wrong"],
+        right=item["right"],
+        right_is_given=bool(item.get("right_is_given", False)),
+        flagged_when=tuple(item["flagged_when"]),
+    )
 
 
 def _reading(item: dict[str, Any]) -> Reading:
@@ -222,10 +312,7 @@ def load_questions(path: Path = QUESTIONS_PATH) -> list[Question]:
                 template=tuple(item["argv_template"]),
                 conventions=tuple(_convention(c) for c in item["conventions"]),
                 assumed=tuple(item.get("assumed", [])),
-                problems=tuple(
-                    InputProblem(key=p["key"], problem=p["problem"], flagged_when=tuple(p["flagged_when"]))
-                    for p in item.get("input_problems", [])
-                ),
+                problems=tuple(_problem(p) for p in item.get("input_problems", [])),
                 readings=tuple(_reading(r) for r in item.get("readings", [])),
             )
         )
@@ -328,38 +415,142 @@ def plain_text(answer: str) -> str:
     return "\n".join(line.strip().lower() for line in lines)
 
 
-def without_answer_lines(answer: str, question: Question) -> str:
-    """The answer without the lines labelled with a figure's label: an answer line such as "Post-money valuation:
-    $10,000,000.00" gives a number, not a reading."""
-    labels = [one._label_key(figure.label) for figure in question.figures]
-    kept = []
-    for line in answer.splitlines():
-        parts = one._line_parts(line)
-        if parts is None or not any(one._matches(parts[0], label) for label in labels):
-            kept.append(line)
-    return "\n".join(kept)
+def _says_more(text: str, label: str = "") -> bool:
+    """Whether ``text`` holds a word besides a number's own ("months", "about") and the words of ``label``."""
+    own = {part.rstrip("s") for word in _WORD.findall(label.lower()) for part in (word, *word.split("-"))}
+    return any(word not in _NUMBER_WORDS and word.rstrip("s") not in own for word in _WORD.findall(text))
+
+
+def _after_label(text: str, question: Question) -> tuple[str, str] | None:
+    """The label of the figure ``text`` starts with, and the rest of ``text`` (None when it starts with none)."""
+    for figure in question.figures:
+        wanted = one._label_key(figure.label)
+        if one._matches(text, wanted):
+            # The label has as many words in the text as in its key, however each is written ("Founders'").
+            own = re.match(rf"(?:\S+ ){{{len(wanted.split()) - 1}}}[^\s(]+", one._normalized(text))
+            return figure.label, one._normalized(text)[own.end() :].strip() if own else ""
+    return None
+
+
+def _line_words(line: str, question: Question, header: bool) -> str:
+    """What one line of ``plain_text`` says besides a figure's number. A line headed with a figure's label keeps what
+    follows the label, when that is more than a number; a table's row reads as "first cell: second cell" when its
+    second cell holds words."""
+    if line.startswith("|"):
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if len(cells) > 2 and _ROW_NUMBER.fullmatch(cells[0]):
+            cells = cells[1:]
+        if header or len(cells) < 2:
+            return line
+        if (headed := _after_label(cells[0], question)) is not None:
+            rest = " | ".join([headed[1], *cells[1:]])
+            return rest if _says_more(rest, headed[0]) else ""
+        separator = ": " if _says_more(cells[1]) else " | "
+        return separator.join([cells[0], " | ".join(cells[1:])])
+    for sign in (":", "="):
+        label, found, value = line.partition(sign)
+        if found and (headed := _after_label(label, question)) is not None:
+            rest = f"{headed[1]} {value.strip()}".strip()
+            return rest if _says_more(rest, headed[0]) else ""
+    return line
+
+
+def _without_questions(line: str) -> str:
+    """The line without the questions it raises: "check whether the note compounds" says which reading was taken no
+    more than the prompt does. When the answer then says what it did, the question's subject takes it: "whether the
+    caps are pre-money or post-money, so I assumed post-money" reads "the caps as post-money"."""
+    parts = _SENTENCE_END.split(_PRONOUN_IS.sub(r"\1 is", line))
+    kept: list[str] = []
+    pending = ""  # the subject of a question the sentence before raised and did not answer
+    for part in parts:
+        if not part.strip(" |"):
+            kept.append(part)
+            pending = "" if "|" in part else pending
+            continue
+        asks = _ASKS.search(part)
+        if asks is None and not part.endswith("?"):
+            took = _TOOK.match(part) if pending else None
+            kept.append(f"{pending}{' as ' if took['took'] else ' '}{part[took.end() :]}" if took else part)
+            pending = ""
+            continue
+        before, asked = (part[: asks.start()], part[asks.end() :]) if asks else ("", f" {part}")
+        took = _TOOK.search(asked)
+        question = asked[: took.start()] if took else asked
+        about = _ABOUT.match(question)
+        subject = about["about"] if asks and about and _TERM.search(about["about"]) else ""
+        if not subject:
+            terms = _TERM.findall(question) or _TERM.findall("".join(kept) + before)
+            subject = terms[-1] if terms else ""
+        pending = "" if took else subject
+        kept.append(before + (f"{subject}{' as ' if took['took'] else ' '}{asked[took.end() :]}" if took else ""))
+    return "".join(kept)
+
+
+def naming_text(answer: str, question: Question) -> str:
+    """The answer as the search for a named convention reads it: without the lines that give just a figure's number, as
+    "Post-money valuation: $10,000,000.00" gives a number, not a reading, and without the questions it raises."""
+    lines = plain_text(answer).splitlines()
+    rules = [bool(line) and _TABLE_RULE.fullmatch(line) is not None for line in lines]
+    words = [
+        "" if rule else _line_words(line, question, header=following)
+        for line, rule, following in zip(lines, rules, [*rules[1:], False])
+    ]
+    return "\n".join(_without_questions(line) for line in words)
 
 
 def named_options(answer: str, question: Question) -> dict[str, tuple[str, ...]]:
-    """For each convention, the options the answer names in words, its answer lines left out (empty when none)."""
-    text = plain_text(without_answer_lines(answer, question))
-    return {
-        convention.key: tuple(
+    """For each convention, the options the answer names in words (empty when none)."""
+    text = naming_text(answer, question)
+    named = {}
+    for convention in question.conventions:
+        about_it = text
+        for pattern in convention.leave_out:
+            about_it = re.sub(pattern, lambda match: "|" if match.group(1) else match.group(0), about_it)
+        named[convention.key] = tuple(
             option.key
             for option in convention.options
-            if any(re.search(pattern, text) for pattern in option.stated_when)
+            if any(re.search(pattern, about_it) for pattern in option.stated_when)
         )
-        for convention in question.conventions
-    }
+    return named
+
+
+def _points_out(line: str, problem: InputProblem) -> bool:
+    """Whether one line of ``plain_text`` disagrees with an input problem's wrong figure: the right figure set beside
+    it, or words that say it is wrong. Repeating the wrong figure, or working from it, is not disagreeing."""
+    wrong, right = problem.wrong, problem.right
+    if any(re.search(pattern, line) for pattern in problem.flagged_when):
+        return True
+    if not re.search(wrong, line):
+        return False
+    row = line.startswith("|")
+    if re.search(right, line):
+        if row or not problem.right_is_given:
+            if not re.search(_USUAL, line):
+                return True
+        elif re.search(rf"{wrong}{_NEAR}*{_CONTRAST}.*{right}|{right}{_NEAR}*{_CONTRAST}.*{wrong}", line) or re.search(
+            rf"\b(?:while|whereas|although|though|despite)\b{_NEAR}*(?:{wrong}{_NEAR}*{right}|{right}{_NEAR}*{wrong})",
+            line,
+        ):
+            return True
+    if row and re.search(_DISAGREES, line):
+        return True
+    return any(
+        re.search(pattern, line)
+        for pattern in (
+            rf"{wrong}{_NEAR}{{0,60}}?{_DISAGREES}",
+            rf"{_DISAGREES}{_NEAR}{{0,60}}?{wrong}",
+            rf"{_AGAINST}{wrong}",
+            rf"{_CHANGE_IT}{wrong}",
+            rf"{wrong}{_SAID_OF_IT}",
+        )
+    )
 
 
 def flagged_problems(answer: str, question: Question) -> dict[str, bool]:
     """For each input problem, whether the answer points it out, on any line: a table's row labelled "Runway" may be
     where it sets the slide's figure beside its own."""
-    text = plain_text(answer)
-    return {
-        problem.key: any(re.search(pattern, text) for pattern in problem.flagged_when) for problem in question.problems
-    }
+    lines = plain_text(answer).splitlines()
+    return {problem.key: any(_points_out(line, problem) for line in lines) for problem in question.problems}
 
 
 def _close(a: Fraction, b: Fraction, figure: Any) -> bool:
@@ -648,7 +839,11 @@ def to_check(questions: list[Question], runs: list[dict[str, Any]]) -> list[str]
             if verdict.reading:
                 line += f" ({verdict.reading})"
             if verdict.rests_on:
-                said = [f"{key}: {', '.join(named[key]) or 'none named'}" for key in verdict.rests_on]
+                said = [
+                    f"{key}: {', '.join(named[key]) or 'none named'}"
+                    + (" (more than one: does the answer say which it took?)" if len(named[key]) > 1 else "")
+                    for key in verdict.rests_on
+                ]
                 line += f"; rests on {', '.join(verdict.rests_on)}; named {'; '.join(said)}"
             lines.append(line)
         for problem in question.problems:

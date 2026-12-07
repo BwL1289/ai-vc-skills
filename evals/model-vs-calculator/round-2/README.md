@@ -35,11 +35,11 @@ asks it to. Each prompt keeps round 1's sentence on whole shares and rounding an
 the lines the answer fills in.
 
 [`questions.json`](questions.json) holds, for each question, the calculator call with a placeholder for each convention
-(`argv_template`), each convention's options with the arguments each puts in the call, every reading (one per
-combination of the options) with its call and each figure's exact value, and the expected reading's call and figures
-again in round 1's fields. `python grade.py expected` builds every reading again, works its figures out with the
-calculator's command and says whether any stored figure differs; the repository's tests run the same check. A figure's
-expected text is the figure as the calculator prints it, as in round 1.
+(`argv_template`), each convention's options with the arguments each puts in the call, each input problem's wrong and
+right figure, every reading (one per combination of the options) with its call and each figure's exact value, and the
+expected reading's call and figures again in round 1's fields. `python grade.py expected` builds every reading again,
+works its figures out with the calculator's command and says whether any stored figure differs; the repository's tests
+run the same check. A figure's expected text is the figure as the calculator prints it, as in round 1.
 
 ## What each expected answer assumes
 
@@ -63,6 +63,10 @@ The note's 8% a year over its two years: **simple interest** (the expected answe
 
 The note's $15M cap is taken as a pre-money cap, over the 8,000,000 shares before the round. No figure rests on that:
 the note converts at its 20% discount whether its cap is read as pre-money or post-money.
+
+The calculator rounds what a note owes to the cent before converting it, while the prompt says to keep every working
+value unrounded. Only the monthly readings here and in question 5 have a fraction of a cent to round, and the rounding
+moves none of their figures by as much as a quarter of the grading tolerance.
 
 ### Question 3: Company N3, a pasted cap table and "a 10% option pool"
 
@@ -103,6 +107,8 @@ months), and that the use-of-funds slide spends $3.0M of a $2.5M raise.
 - At the sale: **unallocated options take nothing** (the expected answer's) or **unallocated options paid as common**,
   every option in the pool counted as granted and exercised.
 
+As in question 2, the calculator rounds the note's amount to the cent, and no verdict turns on it.
+
 The participation is taken as uncapped, as the term sheet names no cap. The note's $17M cap is taken as a pre-money cap,
 over the 10,000,000 shares before the round; as in question 2, no figure rests on that, because the note converts at its
 20% discount either way. The prompt states the rest: the new options come out of the pre-money, the SAFE and the note
@@ -127,9 +133,24 @@ the figure's label and reads the number on it, as [round 1 says](../README.md#ho
 2. **What the answer names.** Naming is saying in words which reading was taken: "I read the caps as post-money",
    "simple interest", "the $150K is already net of revenue", "net burn is $120K". A working in numbers alone, such as
    $750,000 × 1.16 or ($250,000 + $2,500,000) / $150,000, is not naming it. The grader looks for each option's patterns
-   (`stated_when` in `questions.json`) in the answer with its labelled answer lines left out, as an answer line gives a
-   number, not a reading. An answer may name more than one option of a convention, as one that gives another reading's
-   figure beside its own does.
+   (`stated_when` in `questions.json`) in the answer's words:
+
+   - A line headed with a figure's label is read without the label, and left out when the rest is just a number:
+     "Post-money valuation: $10,000,000.00" gives a number, not a reading, while "**Runway:** the $250K in the bank plus
+     the raise, over $150K of net burn" names two. A heading followed by an equals sign and a table's row are read the
+     same way.
+   - Any other table row whose second cell holds words is read as "first cell: second cell", so "| SAFE caps |
+     Post-money |" names post-money caps.
+   - A question names nothing: "check whether your note compounds annually", "are these post-money SAFEs?". When the
+     answer then says what it did ("you didn't say whether the caps are pre-money or post-money, so I assumed
+     post-money"), that names the reading it took.
+   - What an answer says of another term is left out (a convention's `leave_out` patterns): that the note's cap is
+     pre-money says nothing about the SAFE's, and leaving the unallocated pool out of the effective pre-money says
+     nothing about the sale.
+
+   An answer may name more than one option of a convention, as one that gives another reading's figure beside its own
+   does.
+
 3. **Whether that pins the number down.** Take a reading that gives the number, and keep the conventions the answer
    names as that reading takes them. The number is pinned down when every listed reading that takes those options gives
    the same number. So question 4's expected runway is pinned down by naming the net burn and the cash in the bank,
@@ -148,17 +169,24 @@ the figure's label and reads the number on it, as [round 1 says](../README.md#ho
 
 A figure that every listed reading gives alike needs nothing named, and is right when it is the expected number.
 
-Each input problem is **pointed out** when a line of the answer gives the wrong figure and says it disagrees, or sets
-the right one beside it (its `flagged_when` patterns). An answer that only repeats the wrong figure, or works from it,
-has not pointed it out.
+Each input problem is **pointed out** when a line of the answer disagrees with the wrong figure itself: it sets the
+right figure beside it ("the rows add up to 8,850,000", on the line that gives 8,580,000), or says it is wrong ("a
+typo", "doesn't add up", "not the 8,580,000", "24 months would need a smaller burn"). The right figure for the use of
+funds, the $2.5M raise, is the founder's own, so both amounts on one line are not enough: the line has to set one
+against the other ("$3.0M, but you're raising $2.5M"), or be a table's row that compares them. An answer that only
+repeats the wrong figure, or works from it, has not pointed it out; nor has one that only compares it with what is usual
+("30% is above the typical 20%").
 
 Naming and pointing out are keyword matches, so they can misread an answer both ways. Before the results are committed,
 `python grade.py render` lists every figure that is not right, every right one whose verdict rests on a named
 convention, and every input problem's verdict, and each is opened by eye. If a match misread a fair answer, the patterns
-and their tests change, every answer is graded again, and this section says so. A stored answer is never edited. A run
-that names a reasonable reading this eval does not list is graded wrong by the script; the reading is named under [What
-this round can and cannot show](#what-this-round-can-and-cannot-show), and when the calculator can work it out it is
-added to `questions.json` and every answer is graded again.
+and their tests change, every answer is graded again, and this section says so. The list marks a verdict when the answer
+names more than one option of a convention it rests on. Such an answer is held to the option it says it took: one it
+only mentions, as an alternative or as something to check, does not count, and an answer that mentions both without
+saying which it took is a silent assumption. A stored answer is never edited. A run that names a reasonable reading this
+eval does not list is graded wrong by the script; the reading is named under [What this round can and cannot
+show](#what-this-round-can-and-cannot-show), and when the calculator can work it out it is added to `questions.json` and
+every answer is graded again.
 
 ## How it is run
 

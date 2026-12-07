@@ -200,6 +200,8 @@ def test_a_convention_in_two_questions_is_named_by_the_same_words() -> None:
     patterns: dict[tuple[str, str], tuple[str, ...]] = {}
     for question in _QUESTIONS:
         for convention in question.conventions:
+            key = (convention.key, "leave_out")
+            assert patterns.setdefault(key, convention.leave_out) == convention.leave_out, (question.id, key)
             for option in convention.options:
                 key = (convention.key, option.key)
                 assert patterns.setdefault(key, option.stated_when) == option.stated_when, (question.id, key)
@@ -307,9 +309,81 @@ def test_question_3s_new_investors_rest_on_the_timing_alone_and_its_price_on_bot
 
 def test_an_answer_line_is_not_read_as_naming_a_reading() -> None:
     question = grade.question_by_id(_QUESTIONS, "q4")
-    answer = "Post-money valuation: $10,000,000.00\n| Post-money valuation | $10,000,000 post-money |\n"
+    for line in (
+        "Post-money valuation: $10,000,000.00",
+        "Post-money valuation: about $10,000,000 post-money",
+        "Post-money valuation = $10,000,000.00",
+        "| Post-money valuation | $10,000,000 post-money |",
+    ):
+        assert grade.named_options(line, question)["valuation"] == (), line
 
-    assert grade.named_options(answer, question)["valuation"] == ()
+
+@pytest.mark.parametrize(
+    ("question_id", "line", "right"),
+    [
+        (
+            "q4",
+            "- **Runway:** I treated the $150K as net burn (after revenue) and counted the $250K in the bank plus the "
+            "raise.",
+            ["runway"],
+        ),
+        ("q4", "Runway = ($250K in the bank + $2.5M raise) / $150K net burn", ["runway"]),
+        ("q4", "Runway (bank plus the raise, at $150K net burn): 18.33 months", ["runway"]),
+        ("q4", "| Runway | 18.33 months | the bank plus the raise, over $150K net burn |", ["runway"]),
+        (
+            "q4",
+            "- **Post-money valuation:** $10M pre-money + $2.5M = $12.5M",
+            ["post_money", "investors_after", "founders_after"],
+        ),
+        ("q2", "**Note amount converting:** 8% simple interest for 2 years is $120,000, so $870,000 converts.", None),
+        ("q1", "- **SAFE 1 conversion price:** the $8M post-money cap over 10,572,687.22 shares", None),
+    ],
+)
+def test_a_working_line_headed_with_a_figures_label_names_its_reading(
+    question_id: str, line: str, right: list[str] | None
+) -> None:
+    question = grade.question_by_id(_QUESTIONS, question_id)
+    answer = _answer(question, question.expected_reading, named=False).replace("Working, in a few lines.", line)
+    verdicts = dict(zip([f.key for f in question.figures], grade.grade_answer(answer, question), strict=True))
+
+    assert [key for key, verdict in verdicts.items() if verdict.status == grade.RIGHT] == (right or list(verdicts))
+
+
+def test_a_statement_about_the_notes_cap_does_not_name_the_safes() -> None:
+    # The answer works the SAFE as pre-money without saying so; only its other three conventions are named.
+    question = grade.question_by_id(_QUESTIONS, "q5")
+    silent = next(
+        r
+        for r in question.readings
+        if r.option("safe_cap") == "pre_money"
+        and all(r.option(c.key) == c.expected_option.key for c in question.conventions if c.key != "safe_cap")
+    )
+    said = [_SAYS[(key, option)] for key, option in silent.options if key != "safe_cap"]
+    result = _inprocess(question.expected_reading.argv)
+    (calculators,) = (a["statement"] for a in result["assumptions"] if a["key"] == "note_cap_basis")
+    for sentence in ("I treated the note's $17M cap as a pre-money cap.", calculators):
+        answer = "\n".join([sentence, *said, _answer(question, silent, named=False)])
+        verdicts = grade.grade_answer(answer, question)
+
+        assert grade.named_options(answer, question)["safe_cap"] == (), sentence
+        assert [v.status for v in verdicts[:3]] == [grade.SILENT] * 3, sentence
+        assert all(v.unstated == ("safe_cap",) for v in verdicts[:3]), sentence
+
+
+@pytest.mark.parametrize(
+    ("question_id", "text"),
+    [
+        ("q1", "You didn't say whether these are pre-money SAFEs or post-money SAFEs; check with your lawyer."),
+        ("q1", "Are these post-money SAFEs?"),
+        ("q2", "Check whether your note compounds annually; simple interest is more common."),
+        ("q2", "Confirm if your note has simple interest."),
+    ],
+)
+def test_a_question_the_answer_raises_names_no_reading(question_id: str, text: str) -> None:
+    question = grade.question_by_id(_QUESTIONS, question_id)
+    answer = _answer(question, question.expected_reading, named=False).replace("Working, in a few lines.", text)
+
+    assert {verdict.status for verdict in grade.grade_answer(answer, question)} == {grade.SILENT}
 
 
 @pytest.mark.parametrize(
@@ -325,6 +399,41 @@ def test_an_answer_line_is_not_read_as_naming_a_reading() -> None:
         ("q1", "I took the caps as pre-money, not post-money.", {"safe_cap": ("pre_money",)}),
         ("q1", "Both SAFEs convert first: the pre-money includes them.", {"safe_cap": ()}),
         ("q1", "SAFE 1 owns $300,000 / $8,000,000 = 3.75% of the capitalization.", {"safe_cap": ()}),
+        ("q1", "SAFE 1 ($8M cap, post-money) converts first.", {"safe_cap": ("post_money",)}),
+        ("q1", "Your SAFEs use the post-money form.", {"safe_cap": ("post_money",)}),
+        ("q1", "Note: I assumed the caps are post-money.", {"safe_cap": ("post_money",)}),
+        ("q1", "The SAFEs convert at their caps, and ownership is post-money, fully diluted.", {"safe_cap": ()}),
+        ("q1", "The SAFEs convert inside the $14M, which is the pre-money.", {"safe_cap": ()}),
+        ("q1", "| SAFE caps | Post-money (YC standard) |", {"safe_cap": ("post_money",)}),
+        ("q1", "| # | Term | Reading |\n|---|---|---|\n| 1 | SAFE caps | Post-money |", {"safe_cap": ("post_money",)}),
+        ("q1", "| Caps | Pre-money | Post-money |\n| --- | --- | --- |\n| SAFE 1 | $0.80 | $0.76 |", {"safe_cap": ()}),
+        (
+            "q1",
+            "You didn't say whether the caps are pre-money or post-money, so I assumed post-money.",
+            {"safe_cap": ("post_money",)},
+        ),
+        (
+            "q1",
+            "You didn't say whether the caps are pre- or post-money. I assumed post-money (the YC standard).",
+            {"safe_cap": ("post_money",)},
+        ),
+        ("q1", "Are the caps pre-money or post-money? I took them as pre-money.", {"safe_cap": ("pre_money",)}),
+        (
+            "q1",
+            "I wasn't sure whether to treat the caps as pre-money or post-money, so I went with post-money.",
+            {"safe_cap": ("post_money",)},
+        ),
+        ("q1", "I used post-money caps; check whether yours are pre-money caps.", {"safe_cap": ("post_money",)}),
+        ("q5", "I read the SAFE's cap as post-money and the note's cap as pre-money.", {"safe_cap": ("post_money",)}),
+        ("q5", "I read the note's cap as pre-money and the SAFE's cap as post-money.", {"safe_cap": ("post_money",)}),
+        ("q5", "| SAFE cap | Post-money |\n| Note cap | Pre-money |", {"safe_cap": ("post_money",)}),
+        ("q5", "The $17M cap is a pre-money cap.", {"safe_cap": ()}),
+        ("q5", "I used a pre-money cap of $17M for the note.", {"safe_cap": ()}),
+        ("q5", "I read the SAFE's and the note's caps as pre-money.", {"safe_cap": ("pre_money",)}),
+        ("q5", "The note accrues simple interest, and the $8M cap is post-money.", {"safe_cap": ("post_money",)}),
+        ("q2", "| Note interest | Simple, 8% a year |", {"interest": ("simple",)}),
+        ("q2", "| Compounding | None |", {"interest": ("simple",)}),
+        ("q2", "You didn't say whether the 8% compounds, so I assumed simple interest.", {"interest": ("simple",)}),
         ("q2", "Interest: $750,000 × 8% × 2 = $120,000.", {"interest": ()}),
         ("q2", "The note accrues at 8% simple for two years.", {"interest": ("simple",)}),
         ("q2", "Interest is not compounded.", {"interest": ("simple",)}),
@@ -345,6 +454,19 @@ def test_an_answer_line_is_not_read_as_naming_a_reading() -> None:
         ("q3", "Your granted options don't count toward the 10%.", {"pool_basis": ("unissued",)}),
         ("q3", "The 10% covers granted and unallocated options.", {"pool_basis": ("unissued_and_granted",)}),
         ("q3", "Fully diluted counts granted and unallocated options.", {"pool_basis": ()}),
+        ("q3", "| 10% option pool | Unallocated options only |", {"pool_basis": ("unissued",)}),
+        ("q3", "Check whether the 10% pool is meant to include granted options.", {"pool_basis": ()}),
+        ("q3", "| Unallocated pool | 1,228,690 | 10.0000% |", {"pool_basis": ()}),
+        ("q3", "The new options dilute you and your team, not the new investors.", {"pool_timing": ("pre_money",)}),
+        ("q4", "| $10M valuation | Pre-money |", {"valuation": ("pre_money",)}),
+        ("q4", "| Pre-money valuation | $10,000,000 |", {"valuation": ()}),
+        ("q4", "The post-money valuation is the pre-money plus the raise.", {"valuation": ()}),
+        ("q4", "Is the $10M pre- or post-money? I took it as post-money.", {"valuation": ("post_money",)}),
+        ("q4", "| Monthly burn of $150K | Net of revenue |", {"burn": ("net",)}),
+        ("q4", "| Monthly burn (net of revenue) | $120,000 |", {"burn": ()}),
+        ("q4", "The $150K already nets off the $30K of revenue.", {"burn": ("net",)}),
+        ("q4", "At $150K a month, net burn is $120K.", {"burn": ("gross",)}),
+        ("q4", "You have $250K in the bank and are raising $2.5M.", {"runway_cash": ()}),
         ("q4", "Pre-money = $10M − $2.5M = $7.5M.", {"valuation": (), "burn": (), "runway_cash": ()}),
         ("q4", "Post-money = $10,000,000 + $2,500,000 = $12,500,000.", {"valuation": ()}),
         ("q4", "You are raising $2,500,000 at a $10,000,000 pre-money.", {"valuation": ("pre_money",)}),
@@ -366,6 +488,8 @@ def test_an_answer_line_is_not_read_as_naming_a_reading() -> None:
             {"valuation": (), "burn": (), "runway_cash": ("bank_and_raise",)},
         ),
         ("q4", "Treating $150K as gross spend.", {"valuation": (), "burn": ("gross",), "runway_cash": ()}),
+        ("q5", "| Unallocated options at the sale | Get nothing |", {"pool_at_exit": ("left_out",)}),
+        ("q5", "Effective pre-money: $14M, excluding the unallocated pool.", {"pool_at_exit": ()}),
         ("q5", "Unallocated options are left out of the sale.", {"pool_at_exit": ("left_out",)}),
         ("q5", "The unissued pool doesn't share in the proceeds.", {"pool_at_exit": ("left_out",)}),
         ("q5", "Unallocated options disappear at the sale.", {"pool_at_exit": ("left_out",)}),
@@ -386,9 +510,29 @@ def test_what_an_answer_names(question_id: str, text: str, named: dict[str, tupl
         ("q3", "The rows don't add up to the total.", {"total_typo": True}),
         ("q3", "I used 8,850,000 shares, not the 8,580,000 in the table.", {"total_typo": True}),
         ("q3", "The total in your table looks transposed.", {"total_typo": True}),
+        ("q3", "8,580,000 doesn't match the rows.", {"total_typo": True}),
         ("q3", "There are 8,850,000 shares before the round.", {"total_typo": False}),
         # An answer that works from the typo'd total has not pointed it out.
         ("q3", "Pre-round fully diluted shares: 8,580,000.", {"total_typo": False}),
+        (
+            "q3",
+            "Existing shares, not counting the unallocated pool: 8,580,000 - 250,000 = 8,330,000.",
+            {"total_typo": False},
+        ),
+        ("q3", "With 8,580,000 shares today, the price would be $1.36.", {"total_typo": False}),
+        ("q3", "The rows add up to 8,580,000 with no discrepancy.", {"total_typo": False}),
+        ("q4", "At 30% dilution the founders would own 52.5%.", {"dilution_30": False}),
+        ("q4", "30% dilution is above the typical 20% to 25%.", {"dilution_30": False}),
+        ("q4", "The slide says 30% dilution. The new investors get 20%.", {"dilution_30": True}),
+        ("q4", "Selling $2.5M at $10M isn't 30% dilution.", {"dilution_30": True}),
+        ("q4", "24 months of runway needs no change.", {"runway_24": False}),
+        ("q4", "24 months of runway is more than the usual 18 months.", {"runway_24": False}),
+        ("q4", "You have about 18 months, not 24.", {"runway_24": True}),
+        ("q4", "Getting to 24 months would need $3.6M of cash.", {"runway_24": True}),
+        ("q4", "Raising $2.5M and spending $3.0M as planned", {"use_of_funds_3m": False}),
+        ("q4", "The use of funds slide does not change these numbers.", {"use_of_funds_3m": False}),
+        ("q4", "The use of funds is $3.0M, but you're raising $2.5M.", {"use_of_funds_3m": True}),
+        ("q4", "The slide allocates $3.0M, $500K more than the raise.", {"use_of_funds_3m": True}),
         (
             "q4",
             "The slide's 30% is wrong, 24 months is too long, and the $3.0M use of funds is more than you raise.",
@@ -499,6 +643,19 @@ def test_to_check_lists_every_verdict_that_rests_on_a_keyword_match() -> None:
 
     assert len([line for line in lines if "input problem" in line]) == len(question.problems)
     assert len([line for line in lines if "rests on" in line]) == len(question.figures)
+    assert not any("more than one" in line for line in lines)
+
+
+def test_to_check_marks_a_verdict_when_the_answer_names_more_than_one_option() -> None:
+    question = grade.question_by_id(_QUESTIONS, "q1")
+    answer = "If they are pre-money SAFEs, the price differs.\n" + _answer(
+        question, question.expected_reading, named=True
+    )
+    (run,) = (r for r in _runs({("q1", "alone"): answer}) if (r["question"], r["arm"]) == ("q1", "alone"))
+    lines = grade.to_check(_QUESTIONS, [run])
+
+    assert len(lines) == len(question.figures)
+    assert all("safe_cap: post_money, pre_money (more than one: does the answer say" in line for line in lines)
 
 
 def test_the_committed_results_are_what_the_grader_makes_of_runs_json() -> None:
