@@ -170,12 +170,19 @@ def test_the_plugin_descriptions_promise_nothing_still_to_come() -> None:
         assert _STILL_TO_COME not in description, description
 
 
+# The one image the site loads from elsewhere: the M8ven score badge, which the listing serves live. Any other remote
+# image fails the test below.
+_REMOTE_IMAGES = frozenset({"https://m8ven.ai/badge/mcp/bwl1289/ai-vc-skills"})
+
+
 def test_every_image_the_site_shows_is_served_from_its_own_folder() -> None:
-    """Pages serves docs/ only, so each image the page loads must sit in docs/, both demo recordings included."""
+    """Pages serves docs/ only, so each image the page loads must sit in docs/, both demo recordings included; the
+    one exception is the M8ven score badge, named in full."""
     sources = re.findall(r'<img[^>]*?\ssrc="([^"]+)"', _site(), flags=re.DOTALL)
 
     assert {"demo-claude.gif", "demo-cli.gif"} <= set(sources)
-    for source in sources:
+    assert _REMOTE_IMAGES <= set(sources)
+    for source in (s for s in sources if s not in _REMOTE_IMAGES):
         assert "://" not in source and not source.startswith(("/", "..")), source
         assert (_SITE.parent / source).is_file(), source
 
