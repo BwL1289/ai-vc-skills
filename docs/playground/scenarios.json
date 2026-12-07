@@ -76,6 +76,56 @@
         }
       ]
     },
+    "note_compounding_asked": {
+      "tag": "note",
+      "label": "Convertible note",
+      "fields": [
+        {
+          "name": "principal",
+          "kind": "money",
+          "label": "Principal"
+        },
+        {
+          "name": "interest_rate_percent",
+          "kind": "percent",
+          "label": "Interest rate a year, percent"
+        },
+        {
+          "name": "months_outstanding",
+          "kind": "months",
+          "label": "Months outstanding at the round"
+        },
+        {
+          "name": "valuation_cap",
+          "kind": "money",
+          "label": "Pre-money valuation cap",
+          "help": "Leave empty for no cap."
+        },
+        {
+          "name": "discount_percent",
+          "kind": "percent",
+          "label": "Discount, percent",
+          "help": "Leave empty for no discount."
+        },
+        {
+          "name": "compounding",
+          "kind": "choice",
+          "label": "Interest compounds",
+          "choices": [
+            ["", "not given"],
+            ["annual", "yearly"],
+            ["simple", "never (simple interest)"],
+            ["monthly", "monthly"]
+          ],
+          "help": "Always given here: never assumed."
+        },
+        {
+          "name": "interest_paid_in_cash",
+          "kind": "flag",
+          "label": "Interest paid in cash (only the principal converts)"
+        }
+      ]
+    },
     "funds_line": {
       "tag": null,
       "label": "Use-of-funds line",
@@ -111,17 +161,19 @@
           "name": "preference_multiple",
           "kind": "decimal",
           "label": "Preference multiple",
-          "help": "Empty: 1."
+          "help": "That series' own multiple, always given: an empty one is refused, never taken as 1."
         },
         {
           "name": "participation",
           "kind": "choice",
           "label": "Participation",
           "choices": [
+            ["", "not given"],
             ["none", "non-participating"],
             ["full", "participating"],
             ["capped", "participating, capped"]
-          ]
+          ],
+          "help": "That series' own term, always given: never assumed."
         },
         {
           "name": "cap_multiple",
@@ -250,7 +302,7 @@
           "name": "instruments",
           "kind": "list",
           "label": "SAFEs and notes converting in this round",
-          "items": ["safe", "note"]
+          "items": ["safe", "note_compounding_asked"]
         },
         {
           "name": "months_after_today",
@@ -825,7 +877,7 @@
           "name": "existing_instruments",
           "kind": "list",
           "label": "SAFEs and notes outstanding today (a note's months counted to today)",
-          "items": ["safe", "note"],
+          "items": ["safe", "note_compounding_asked"],
           "more": true
         }
       ],
@@ -970,7 +1022,7 @@
           "name": "existing_instruments",
           "kind": "list",
           "label": "SAFEs and notes outstanding (they convert in every sheet's round)",
-          "items": ["safe", "note"],
+          "items": ["safe", "note_compounding_asked"],
           "more": true
         }
       ],
@@ -1015,6 +1067,7 @@
       "source": "equity_calculator/README.md, \"A split inside a fully diluted target, with a departure\", without its departure",
       "command": "equity_calculator founder_split --fully-diluted-shares 10,000,000 --reserve-percent-of-fully-diluted 10 --founder \"CEO: percent=50 vesting-months=48 cliff-months=12 start-offset-months=0 acceleration=none\" --founder \"CTO: percent=30 vesting-months=48 cliff-months=12 start-offset-months=0 acceleration=none\" --founder \"percent=20 vesting-months=48 cliff-months=12 start-offset-months=0 acceleration=none\" --as-of-month 18",
       "verdict": null,
+      "card_heading": "The founders' split in whole shares and of the fully diluted shares, beside the option-pool reserve",
       "card": [
         {
           "pattern": "^Founder \\d+( \\(.+\\))?: (whole shares|of fully diluted)$"

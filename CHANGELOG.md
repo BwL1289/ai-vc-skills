@@ -509,6 +509,13 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The playground's funding-paths and term-sheets tabs start an added note's compounding and an added existing series'
+  participation at "not given", since the calculator never assumes either there: left untouched, each is refused with
+  the command's own words, as the command refuses it left out. An existing series' preference multiple no longer says
+  an empty one means 1 (it is refused). A card says a month's unit once ("vesting, months 48" on the founder split,
+  where it said "48 months" after the label) and the month asked about as "month 18"; the founder-split card has a
+  heading of its own naming what it shows, as the report's heading names vesting, a departure and the equal split,
+  which the card leaves out. Tests cover each.
 - `vc-term-sheet-compare`, `vc-term-sheet-negotiation` and `vc-claims-check` hand an acquisition LOI (a buyer for the
   whole company) to `vc-acquisition-loi-review`; `vc-claims-check` keeps a customer's or partner's letter of intent as a
   claim. Tests pin each hand-off.

@@ -63,6 +63,9 @@ _BLOCKED = ("openpyxl", "mcp")
 _ITEM_MODELS: dict[str, type[BaseModel]] = {
     "safe": SafeTerms,
     "note": NoteTerms,
+    # The note of the funding-paths and term-sheets tabs: its compounding starts "not given", as there it is never
+    # assumed.
+    "note_compounding_asked": NoteTerms,
     "funds_line": FundsLine,
     "series": PreferredClass,
     "path": FundingPath,
@@ -827,3 +830,132 @@ def test_a_list_of_plain_values_keeps_each_row_where_it_was_typed(entry: dict[st
     with pytest.raises(entry["_FieldError"]) as refused:
         entry["_fields"]({"exit_values": {**node, "items": [{"kind": "money", "text": "lots"}]}})
     assert refused.value.path == ("exit_values", 0)
+
+
+# A note and an existing series as a founder adds them on the funding-paths and term-sheets tabs, every term but the
+# one the calculator never assumes typed in; and that term's command-line flag and the words both refusals end with.
+_NOTE_ADDED = {
+    "kind": "note_compounding_asked",
+    "principal": "500000",
+    "interest_rate_percent": "8",
+    "months_outstanding": "12",
+}
+_SERIES_ADDED = {"kind": "series", "shares": "1000000", "invested": "2000000", "preference_multiple": "1"}
+_NOTE_FLAG = ["--existing-note", "500000 interest-rate-percent=8 months-outstanding=12"]
+_SERIES_FLAG = ["--existing-series", "shares=1000000 invested=2000000 preference-multiple=1"]
+_SERIES_REFUSED = "and participation (that series' own terms, from the founder): they are never assumed"
+_UNTOUCHED: dict[str, tuple[str, dict[str, Any], list[str], str]] = {
+    "paths, an existing note": (
+        "paths",
+        {"existing_instruments": [_NOTE_ADDED]},
+        _NOTE_FLAG,
+        "gives compounding (simple, annual or monthly), as every note here does: it is never assumed",
+    ),
+    "paths, an existing series": ("paths", {"existing_series": [_SERIES_ADDED]}, _SERIES_FLAG, _SERIES_REFUSED),
+    "sheets, an existing note": (
+        "sheets",
+        {"existing_instruments": [_NOTE_ADDED]},
+        _NOTE_FLAG,
+        "gives compounding (simple, annual or monthly): it is never assumed",
+    ),
+    "sheets, an existing series": ("sheets", {"existing_series": [_SERIES_ADDED]}, _SERIES_FLAG, _SERIES_REFUSED),
+}
+
+
+def test_an_added_note_s_compounding_and_series_participation_start_not_given_on_both_tabs() -> None:
+    """The calculator never assumes either on these tabs, so neither starts on a value the founder did not choose."""
+    items = _SPECS["items"]
+    compounding = next(field for field in items["note_compounding_asked"]["fields"] if field["name"] == "compounding")
+    participation = next(field for field in items["series"]["fields"] if field["name"] == "participation")
+    multiple = next(field for field in items["series"]["fields"] if field["name"] == "preference_multiple")
+
+    assert compounding["choices"][0] == [_NOT_GIVEN, "not given"]
+    assert participation["choices"][0] == [_NOT_GIVEN, "not given"]
+    assert multiple["help"] == "That series' own multiple, always given: an empty one is refused, never taken as 1."
+    lists = [field for name in ("paths", "sheets") for field in _TABS[name]["fields"] if field["kind"] == "list"]
+    lists += [field for field in items["path_round"]["fields"] if field["kind"] == "list"]
+    offered = {kind for field in lists for kind in field["items"]}
+    assert "note_compounding_asked" in offered and "note" not in offered
+
+
+@pytest.mark.parametrize("case", sorted(_UNTOUCHED))
+async def test_an_untouched_term_is_refused_as_the_command_refuses_it_left_out(
+    case: str, entry: dict[str, Any]
+) -> None:
+    name, changes, flag, refused = _UNTOUCHED[case]
+    tab = _TABS[name]
+    answer = _answer(entry, _form({**tab, "example": {**tab["example"], **changes}}))
+
+    with pytest.raises(SystemExit) as command:
+        await run([*_command(tab), *flag])
+    assert not answer["ok"]
+    assert [error["path"] for error in answer["errors"]] == [""]
+    assert answer["errors"][0]["message"].endswith(refused), answer
+    assert str(command.value.code).endswith(refused), command.value.code
+
+
+async def test_an_untouched_note_in_a_path_s_round_is_refused_as_the_command_refuses_it(entry: dict[str, Any]) -> None:
+    tab = _TABS["paths"]
+    example = json.loads(json.dumps(tab["example"]))
+    example["paths"][0]["rounds"][0]["instruments"] = [_NOTE_ADDED]
+    answer = _answer(entry, _form({**tab, "example": example}))
+    refused = "instruments item 1 is a note with no compounding (simple, annual or monthly): it is never assumed"
+
+    with pytest.raises(SystemExit) as command:
+        await run(
+            [*_command(tab), "--path-note", "500000 path=1 round=1 interest-rate-percent=8 months-outstanding=12"]
+        )
+    assert answer["errors"] == [{"path": "paths.0.rounds.0", "message": refused}]
+    assert str(command.value.code).endswith(refused), command.value.code
+
+
+@pytest.mark.parametrize("name", ["paths", "sheets"])
+def test_a_chosen_compounding_and_participation_are_sent(name: str, entry: dict[str, Any]) -> None:
+    tab = _TABS[name]
+    example = json.loads(json.dumps(tab["example"]))
+    example["existing_instruments"] = [{**_NOTE_ADDED, "compounding": "simple"}]
+    example["existing_series"] = [{**_SERIES_ADDED, "participation": "none"}]
+    # A path's first round converts today's note: its months after today age it (never assumed either).
+    for path in example.get("paths", []):
+        path["rounds"][0]["months_after_today"] = "6"
+    answer = _answer(entry, _form({**tab, "example": example}))
+
+    assert answer["ok"], answer
+    inputs = json.loads(answer["result"])["inputs"]
+    assert inputs["existing_instruments"][0]["compounding"] == "simple"
+    assert inputs["existing_series"][0]["participation"] == "none"
+
+
+@pytest.mark.parametrize(
+    ("label", "typed", "shown"),
+    (
+        ("Vesting, months", "48", "48"),
+        ("Cliff, months", "12", "12"),
+        ("Vesting start, months from the split", "-12", "-12"),
+        ("Month asked about", "18", "month 18"),
+        ("Month of a sale (change of control)", "30", "month 30"),
+        ("", "15", "15 months"),
+    ),
+)
+def test_the_card_says_a_month_s_unit_once_and_a_point_on_the_clock_as_month_n(
+    label: str, typed: str, shown: str
+) -> None:
+    code = _page_code("NUMBER", "typedForCard") + "\nconst answer = typedForCard(...given);"
+
+    assert _in_node(code, ["months", typed, label]) == shown
+
+
+def test_the_founders_card_has_a_heading_of_its_own_naming_only_what_it_shows(entry: dict[str, Any]) -> None:
+    """The report's heading names vesting, a departure and the equal split, none of which the card shows."""
+    tab = _TABS["founders"]
+    answer = _answer(entry, _form(tab))
+    script = _SCRIPT.read_text(encoding="utf-8")
+
+    assert answer["ok"], answer
+    assert all(word in answer["heading"] for word in ("vesting", "departure", "equal split"))
+    assert tab["card_heading"] == (
+        "The founders' split in whole shares and of the fully diluted shares, beside the option-pool reserve"
+    )
+    assert not any(word in tab["card_heading"] for word in ("vesting", "departure", "equal split"))
+    assert [name for name, each in _TABS.items() if "card_heading" in each] == ["founders"]
+    assert "tab.card_heading ?? answer.heading," in script

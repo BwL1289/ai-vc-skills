@@ -9,6 +9,7 @@
 // a values field is a list of plain numbers of the kind its "of" names (exit values, say).
 // A card entry takes every report row with its label, every row that starts with its "starts", or every row that
 // matches its "pattern": a row whose label holds something typed (a founder's number and role) needs the pattern.
+// A tab whose card shows only part of the report gives the card a "card_heading" of its own, naming that part.
 
 const CARD_LINE = "Exact arithmetic on your inputs. Not advice.";
 // The last line of the card, so a shared image leads back to the pack.
@@ -268,7 +269,7 @@ function control(spec, onChange) {
         return input.value === ""
           ? ""
           : input.selectedOptions[0]?.textContent ?? "";
-      return typedForCard(spec.kind, input.value);
+      return typedForCard(spec.kind, input.value, spec.label);
     },
   };
 }
@@ -551,8 +552,10 @@ function article(label) {
   return /^[aeiou]/i.test(noun) ? `an ${noun}` : `a ${noun}`;
 }
 
-/** A typed number as the card shows it: grouped by thousands from its own digits (no floating point), with $ or %. */
-function typedForCard(kind, text) {
+/** A typed number as the card shows it: grouped by thousands from its own digits (no floating point), with $ or %.
+ * Months say their unit once: a label that names months already ("Cliff, months") takes the number alone, and one
+ * that names a single month, a point on the clock ("Month asked about"), reads "month 18". */
+function typedForCard(kind, text, label = "") {
   const raw = text.trim();
   if (raw === "" || kind === "text") return raw;
   const cleaned = raw.replace(/[$,_\s]/g, "").replace(/%$/, "");
@@ -563,7 +566,11 @@ function typedForCard(kind, text) {
   const number = `${sign}${grouped}${fraction}`;
   if (kind === "money") return `${sign}$${grouped}${fraction}`;
   if (kind === "percent") return `${number}%`;
-  if (kind === "months") return `${number} months`;
+  if (kind === "months") {
+    if (/\bmonths\b/i.test(label)) return number;
+    if (/\bmonth\b/i.test(label)) return `month ${number}`;
+    return `${number} months`;
+  }
   return number;
 }
 
@@ -968,9 +975,10 @@ function drawCard(tab, answer, inputs, madeUp) {
     color("--accent"),
     10,
   );
+  // A tab whose card shows only part of the report names that part (the founder split leaves out vesting).
   block(
     `750 32px ${sans}`,
-    answer.heading,
+    tab.card_heading ?? answer.heading,
     width - 2 * pad,
     40,
     color("--text"),
