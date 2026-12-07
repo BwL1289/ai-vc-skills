@@ -63,11 +63,11 @@ the founder**, the open asks under that name; a live drill waits for the founder
    stock as a share count instead. With a fully diluted total it is required.
 4. **Each founder's vesting terms, from their stock agreement:** the schedule in months, the cliff, the month their
    vesting starts counted from the split (negative for time credited before it), the acceleration term (none, a single
-   trigger or a double trigger, with its percent), or that their stock is fully vested at issue. Never fill a term in
-   with a typical schedule: the tool flags a term left out, and a figure that reads it is not worked. The tool reads an
-   acceleration percent as a percent of the shares still unvested when the trigger fires, never of the whole grant, so
-   for a percent below 100 ask what it is of, as the stock agreement says (at 100 both readings vest every unvested
-   share). A percent of the whole grant is worked as step 4 says, never turned into the tool's reading by hand.
+   trigger or a double trigger, with its percent), or that their stock is fully vested at issue. Never fill a term in,
+   and supply no typical schedule: the tool flags a term left out, and a figure that reads it is not worked. The tool
+   reads an acceleration percent as a percent of the shares still unvested when the trigger fires, never of the whole
+   grant, so for a percent below 100 ask what it is of, as the stock agreement says (at 100 both readings vest every
+   unvested share). A percent of the whole grant is worked as step 4 says, never turned into the tool's reading by hand.
 5. **The months:** the month to work vesting at, when the founders want vested shares; a change of control month, when
    they want a sale worked; a departure, as which founder leaves and the month, counted from the split. When that
    founder has a double trigger and leaves at or after the sale, ask whether their stock agreement counts that

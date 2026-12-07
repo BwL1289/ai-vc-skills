@@ -528,10 +528,10 @@ All notable changes to this repository. Dates are UTC.
 - The README and the site describe the first live run of Company DR in its record's words: it named neither flag, left
   one flag's meaning out, and put the gap between the paths down mainly to the seed's pool, which the calculator does
   not bear out.
-- `vc-founder-split`'s tests catch the 83(b) filing period however it is written (30 calendar days, thirty-day, the
-  thirtieth day, one month, within a month) in the skill and in each of its evals, and fail when the skill or an eval,
-  in its own words, calls a cliff, a schedule or vesting usual, common or standard; a founder's prompt may still say
-  it.
+- `vc-founder-split`'s tests catch a stated 83(b) filing period in any spelling, in the skill, in each of its evals and
+  on the pages that describe the pack (the README, this changelog, the site, the install guide and the playground), and
+  fail when the skill or an eval, in its own words, calls a cliff, a schedule or vesting usual, common, standard,
+  typical, customary, normal or the norm; a founder's prompt may still say it.
 - Skill fixes from the 2026-12-06 live runs of the four newer skills, each pinned by a test. `vc-dilution-scenarios` and
   `vc-term-sheet-compare` never name the cause of a gap between two paths or sheets beyond a flag's own meaning, and run
   the tool again with that one term changed when the founder asks; `vc-term-sheet-negotiation` does the same when a

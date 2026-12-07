@@ -159,13 +159,28 @@ _NEVER_FROM_A_SOURCE = re.compile(
     r"|\b36 months\b|lower of cost|\bcarta\b|founders' pie|cmu\.edu|carnegie|\bmedian\b",
     re.IGNORECASE,
 )
-# A cliff, a schedule or vesting called usual, common or standard: a term the founders did not give, passed off as a
-# norm. Common stock is not a vesting term.
-_TERM = r"(?:cliffs?|schedules?|vesting)"
+# A cliff, a schedule or vesting called usual, common, standard, typical, customary, normal or the norm: a term the
+# founders did not give, passed off as a norm. Common stock is not a vesting term, and a norm word right after "no"
+# denies the norm ("supplies no typical split or vesting schedule").
+_TERM = r"(?:cliffs?|schedules?|vest(?:s|ed|ing)?)"
+_NORM = r"(?:usual|common|standard|typical|customary|normal|norm)"
+_NORM_WORD = (
+    r"(?:usual(?:ly)?|common(?!\s+(?:stock|shares?|holders?))|commonly|standard|typical(?:ly)?|customar(?:y|ily)"
+    r"|normal(?:ly)?|norm)"
+)
 _CALLED_A_NORM = re.compile(
-    rf"\b(?:usual|usually|common(?!\s+(?:stock|shares?|holders?))|commonly|standard)\b(?:\s+[\w-]+){{0,3}}?\s+{_TERM}\b"
-    rf"|\b{_TERM}\b(?:\s+[\w-]+){{0,3}}?\s+(?:is|are|as|being)\s+(?:the\s+)?(?:usual|common|standard)\b",
+    rf"(?<!\bno\s)\b{_NORM_WORD}\b(?:\s+[\w-]+){{0,3}}?\s+{_TERM}\b"
+    rf"|\b{_TERM}\b(?:\s+[\w-]+){{0,3}}?\s+(?:is|are|as|being)\s+(?:the\s+)?{_NORM}\b",
     re.IGNORECASE,
+)
+# The pages that describe the pack to everyone, beside the skill and its evals: none states the filing period either.
+_PUBLIC_PAGES = (
+    _ROOT / "README.md",
+    _ROOT / "CHANGELOG.md",
+    _ROOT / "docs" / "index.html",
+    _ROOT / "docs" / "install.md",
+    _ROOT / "docs" / "playground" / "index.html",
+    _ROOT / "docs" / "playground" / "scenarios.json",
 )
 _CLI_FALLBACK = (
     "Only when the tool is not in the session (search for it by name first), the same call from the command line"
@@ -316,7 +331,7 @@ def test_the_inputs_supply_no_figure_and_ask_what_only_the_founders_can_say() ->
     assert "never fill a gap with a typical figure" in inputs
     assert "never a name: founders are numbered in the order given" in inputs
     assert "The tool takes a percent of the fully diluted shares only: ask which base a percent is on" in inputs
-    assert "Never fill a term in with a typical schedule" in inputs
+    assert "Never fill a term in, and supply no typical schedule" in inputs
     assert "ask whether their stock agreement counts that departure as the termination the trigger needs" in inputs
     assert "the founders' own estimate of how much the co-founder raises the company's average outcome" in inputs
     assert "Never estimate it for them." in inputs
@@ -472,6 +487,13 @@ def test_no_eval_states_the_83b_filing_period(path: Path) -> None:
     assert _FILING_PERIOD.search(_unwrapped(path.read_text(encoding="utf-8"))) is None
 
 
+@pytest.mark.parametrize("path", _PUBLIC_PAGES, ids=[str(path.relative_to(_ROOT)) for path in _PUBLIC_PAGES])
+def test_no_public_page_states_the_83b_filing_period(path: Path) -> None:
+    """The README, the changelog, the site and the playground describe the skill and its tests without the period:
+    a list of the ways the tests catch it, read next to "the 83(b) filing period", would state it."""
+    assert _FILING_PERIOD.search(_unwrapped(path.read_text(encoding="utf-8"))) is None
+
+
 @pytest.mark.parametrize(
     "phrase",
     (
@@ -499,7 +521,7 @@ def test_the_filing_period_guard_leaves_a_vesting_month_alone(phrase: str) -> No
 
 
 @pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=[_SKILL.parent.name, *(path.stem for path in _EVALS)])
-def test_no_cliff_or_schedule_is_called_usual_common_or_standard_outside_a_quotation(path: Path) -> None:
+def test_no_cliff_or_schedule_is_called_a_norm_outside_a_quotation(path: Path) -> None:
     """A founder may say "the standard four-year vesting" (Company FE does, in its prompt); the skill and the evals, in
     their own words, never call a term a norm."""
     assert _CALLED_A_NORM.search(_own_words(path.read_text(encoding="utf-8"))) is None
@@ -514,9 +536,23 @@ def test_no_cliff_or_schedule_is_called_usual_common_or_standard_outside_a_quota
         ("Standard vesting is assumed.", True),
         ("A one-year cliff is standard.", True),
         ("Their schedule is the usual one.", True),
+        ("Use the typical one-year cliff.", True),
+        ("A customary four-year schedule applies.", True),
+        ("Vesting is the norm here.", True),
+        ("the normal 12-month cliff", True),
+        ("Typically founders vest over four years.", True),
+        ("Customarily the cliff is a year.", True),
+        ("A one-year cliff is typical.", True),
         ('The founder asked for "the standard four-year vesting".', False),
         ("> just assume the standard four-year vesting with a one-year cliff.", False),
         ("Common stock vests on each founder's own schedule.", False),
+        (
+            "The Cooley GO and Clerky articles also describe schedules, cliffs and acceleration they call typical or"
+            " customary: none is a term to use, and every vesting term stays the founders' own.",
+            False,
+        ),
+        ("It supplies no typical split or vesting schedule.", False),
+        ("Points are normalised, so 3, 3, 2, 1 is a split in ninths.", False),
     ),
 )
 def test_the_norm_guard_reads_only_the_text_s_own_words(phrase: str, caught: bool) -> None:
