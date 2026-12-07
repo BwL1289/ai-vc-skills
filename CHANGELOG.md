@@ -33,7 +33,7 @@ All notable changes to this repository. Dates are UTC.
   report prints beside it, then Check it yourself. A result with no flag still returns two. The words are read from the
   report's own flag lines (`equity_calculator.layout.flag_meanings`), so there is no second table of meanings and the
   tool and the report cannot word a flag differently. The server's instructions ask an answer to quote those words by
-  the flag's code and never to say a meaning could not be read. Tests give every code each of the twelve scenarios with
+  the flag's code and never to say a meaning could not be read. Tests take every code that the twelve scenarios with
   flags can raise, 165 in all, and check that the tool returns non-empty words for it equal to the printed report's
   line; that each tool's flag words are what its Check it yourself command prints; and that the live run's two calls
   below now give the pool flag's meaning, and two texts for the pool call.
@@ -614,10 +614,8 @@ All notable changes to this repository. Dates are UTC.
   for a flag the result gave no words for. `vc-deal-math` step 7 quotes the tool's words and keeps its own for a result
   with none (the command's `--json`). Every skill that said the MCP result gives flag codes only, a bare code or the
   codes alone, or that no sentence comes with them, now says it gives the report's words; each flag table still says
-  what a flag means for the founder and what to do, in the skill's own words. A review found seven such sentences left
-  after the first pass, in `vc-term-sheet-negotiation`, `vc-term-sheet-review`, `vc-investor-memo`,
-  `vc-diligence-questions` and `vc-partner-meeting` (its flag page too); they now say the same, and a test fails when
-  any skill page says a tool call gives a flag with no words.
+  what a flag means for the founder and what to do, in the skill's own words. A test fails when any skill page says a
+  tool call gives a flag with no words.
 - The calculator's MCP server starts from PyPI, as `equity_calculator mcp`, and no install line names the `mcp` extra:
   - The plugin starts it at exactly the plugin's own version
     (`uvx --python 3.12 --from equity_calculator==<version> equity_calculator mcp`), and the `claude mcp add` line in the

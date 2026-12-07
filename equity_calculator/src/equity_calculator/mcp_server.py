@@ -126,7 +126,8 @@ _RESULT_NOTE = (
 )
 _FLAGS_HEADING = (
     "What each flag means. The result's flags, each code with the words the command line's report prints beside it; "
-    "quote these words for a flag, by its code:"
+    "quote these words for a flag, by its code. Where the words point to a line, row or column of the report, the "
+    "same figure is the matching field of the JSON above:"
 )
 
 # Each scenario: its input model, a title and what it answers (the formula and its source in a few words).
