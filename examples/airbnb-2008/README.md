@@ -13,11 +13,13 @@ own figures raise.
 ## Where the deck comes from
 
 Nathan Blecharczyk, one of the company's co-founders, showed the original deck in a public talk at MIT Startup
-Bootcamp in September 2011. An attendee photographed the slides and posted the photos on 24 September 2011
-([archived copy of the post][attendee]), and Business Insider published them on 27 September 2011 ([archived copy of
-the article][bi-2011]). The slide words below were read from the same photos at a higher resolution, as Business
-Insider published them again on 28 March 2015 ([syndicated copy][bi-2015]), and the figures on slides 4, 5 and 7 were
-checked against the 2011 copy.
+Bootcamp on 24 September 2011. Two attendees wrote about it: one posted photos of the slides that day ([archived copy
+of the post][attendee], which keeps its words but not its photos), and another's notes on the talk, posted the next
+day, say so ([the notes][notes]). Business Insider published photos of the slides on 27 September 2011 ([the
+article][bi-2011]; [archived copy of the 2011 page][bi-2011-archived]). The article was updated in 2021 under a new
+headline, and its page still shows the photos under the image ids Business Insider gave them on 27 September 2011.
+Every slide word below was read in those photos, as that page served them on 7 December 2026. The article's
+headlines, the 2011 one and today's, carry figures from the company's later years, so neither is quoted here.
 
 The slides do not say when the deck was made. Outlets call it the company's 2008 deck; the only years on a slide are
 slide 7's "2008–2011".
@@ -26,24 +28,25 @@ and no other version of the deck.
 
 ## What the slides say
 
-Every slide word this exercise quotes, with where it was read. **Both**: read in the 2015 copy, its figures checked
-against the 2011 one. **2015**: read in the 2015 copy only. Slides 1 to 3, 6, 9 and 10 state no figure, and the
+Every slide word this exercise quotes, with where it was read. **2011**: read in the slide photos Business Insider
+published on 27 September 2011, on the article's page. Slide 4's captions and slide 8's "with listing widget" are
+faint in the photos, and are quoted as they read enlarged. Slides 1 to 3, 6, 9 and 10 state no figure, and the
 footnotes on slides 5 and 7 are too small to read in the published photos.
 
 | Slide | Title on the slide       | The slide's words                                                                   | Read in |
 | ----- | ------------------------ | ----------------------------------------------------------------------------------- | ------- |
-| 4     | "Market Validation"      | "630,000" "users on temporary housing site couchsurfing.com"                        | Both    |
-| 4     | "Market Validation"      | "17,000" "temporary housing listings on SF & NYC Craigslist from 07/09 – 07/16"     | Both    |
-| 5     | "Market Size"            | "1.9 Billion+" "TRIPS BOOKED (WORLDWIDE)" "Total Available Market"                  | Both    |
-| 5     | "Market Size"            | "532M" "BUDGET&ONLINE" "Serviceable Available Market"                               | Both    |
-| 5     | "Market Size"            | "10.6M" "TRIPS W/AB&B" "Share of Market"                                            | Both    |
-| 7     | "Business Model"         | "We take a 10% commission on each transaction."                                     | Both    |
-| 7     | "Business Model"         | "10.6M" "TRIPS W/AB&B"                                                              | Both    |
-| 7     | "Business Model"         | "$20" "AVG FEE" "$70/night @ 3 nights"                                              | Both    |
-| 7     | "Business Model"         | "$200M" "REVENUE" "2008–2011"                                                       | Both    |
-| 8     | "Market Adoption"        | "target events monthly" "with listing widget" "PARTNERSHIPS" "dual posting feature" | 2015    |
-| 9     | "Competition"            | "AFFORDABLE" "EXPENSIVE" "OFFLINE TRANSACTION" "ONLINE TRANSACTION"                 | 2015    |
-| 10    | "Competitive Advantages" | "1st TO MARKET"                                                                     | 2015    |
+| 4     | "Market Validation"      | "630,000" "users on temporary housing site couchsurfing.com"                        | 2011    |
+| 4     | "Market Validation"      | "17,000" "temporary housing listings on SF & NYC Craigslist from 07/09 – 07/16"     | 2011    |
+| 5     | "Market Size"            | "1.9 Billion+" "TRIPS BOOKED (WORLDWIDE)" "Total Available Market"                  | 2011    |
+| 5     | "Market Size"            | "532M" "BUDGET&ONLINE" "Serviceable Available Market"                               | 2011    |
+| 5     | "Market Size"            | "10.6M" "TRIPS W/AB&B" "Share of Market"                                            | 2011    |
+| 7     | "Business Model"         | "We take a 10% commission on each transaction."                                     | 2011    |
+| 7     | "Business Model"         | "10.6M" "TRIPS W/AB&B"                                                              | 2011    |
+| 7     | "Business Model"         | "$20" "AVG FEE" "$70/night @ 3 nights"                                              | 2011    |
+| 7     | "Business Model"         | "$200M" "REVENUE" "2008–2011"                                                       | 2011    |
+| 8     | "Market Adoption"        | "target events monthly" "with listing widget" "PARTNERSHIPS" "dual posting feature" | 2011    |
+| 9     | "Competition"            | "AFFORDABLE" "EXPENSIVE" "OFFLINE TRANSACTION" "ONLINE TRANSACTION"                 | 2011    |
+| 10    | "Competitive Advantages" | "1st TO MARKET"                                                                     | 2011    |
 
 ## What a partner would have asked
 
@@ -196,5 +199,6 @@ way: run `vc-deck-review` on the whole deck and `vc-claims-check` on each claim,
 figure that can be worked from its parts.
 
 [attendee]: https://web.archive.org/web/20120101011530/http://tiffanyk.com/post/10611384492/honored-nathanblec-shared-original-airbnb
-[bi-2011]: https://web.archive.org/web/20120101192428/http://www.businessinsider.com/airbnb-a-13-billion-dollar-startups-first-ever-pitch-deck-2011-9?op=1
-[bi-2015]: https://sg.finance.yahoo.com/news/20-billion-startup-looks-just-134559566.html
+[notes]: http://jayunit.net/2011/09/25/notes-from-the-mit-startup-bootcamp-2011/
+[bi-2011]: https://www.businessinsider.com/airbnb-a-13-billion-dollar-startups-first-ever-pitch-deck-2011-9
+[bi-2011-archived]: https://web.archive.org/web/20120101192428/http://www.businessinsider.com/airbnb-a-13-billion-dollar-startups-first-ever-pitch-deck-2011-9?op=1

@@ -28,7 +28,9 @@ _ROOT = Path(__file__).resolve().parents[2]
 _DEMO = _ROOT / "examples" / "airbnb-2008"
 _EXERCISE = _DEMO / "README.md"
 _TABLE_HEADING = "What the slides say"
-_READ_IN = {"Both", "2015"}
+# The copy each row of the table was read in: "2011", the slide photos Business Insider published on 27 September
+# 2011, read on the article's page. The paragraph above the table defines each label it uses, in bold.
+_READ_IN = {"2011"}
 _SCRIPTS = ("slide-7-revenue.sh", "slide-7-fee.sh")
 # (path from the repository root, the "## " heading of the section that shows the exercise, or None for the whole
 # file). A README section that shows the exercise is registered here, so it is held to the same rules.
@@ -181,6 +183,8 @@ def test_every_row_of_the_table_says_where_it_was_read() -> None:
     assert all(len(row) == 4 for row in rows)
     assert [row[3] for row in rows if row[3] not in _READ_IN] == []
     assert all(_QUOTE.search(row[2]) for row in rows), "each row quotes the slide's own words"
+    legend = _section(_EXERCISE.read_text(encoding="utf-8"), _TABLE_HEADING)
+    assert [label for label in {row[3] for row in rows} if f"**{label}**: " not in legend] == []
 
 
 @pytest.mark.parametrize("name", _SCRIPTS)
