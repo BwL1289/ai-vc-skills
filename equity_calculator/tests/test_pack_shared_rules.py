@@ -149,6 +149,7 @@ _PASS_SENTENCE_AT_RUN = {
     "company-t-a-no-that-answers-the-objection": "6a76e240266a",
     "company-tc-two-sheets-for-the-same-raise": "bc214d13ede4",
     "company-w-how-much-should-we-raise": "b5ae91a9f0a7",
+    "company-xd-what-do-we-actually-take-home": "be60ff05578e",
 }
 # The recordings re-graded from their recorded answers: one that carried an outside grader's word on an unchanged pass
 # sentence, and every one whose pass sentence changed after its run, each counted on the sentence it had then.

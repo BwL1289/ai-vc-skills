@@ -90,7 +90,8 @@ given.
 2. **Explain each term in plain words:** what it does to the money, to the timing, or to what the company may do
    while the LOI runs. Mark every part the LOI's own words say binds now (exclusivity, confidentiality, expenses, or
    whatever it names) as **binding (the LOI says so)**, with its length where it gives one; the rest is described as
-   the LOI describes it. Never call a term usual, standard or market, and never say what an acquirer typically does.
+   the LOI describes it. Never call a term usual, standard or market, never say what a term usually does or secures,
+   and never say what an acquirer typically does.
 3. **Ask for what is missing, by name, in one message** (the inputs above), and make no call until it is given.
 4. **Call `equity_acquisition_proceeds`** with the founder's figures. Send money and percents as strings, share
    counts and months as whole numbers:
@@ -215,13 +216,18 @@ line's report prints. That is a change of notation, not a calculation.
    printed. When the founder did not know the convention, both runs side by side, each named, and the lawyer's
    question.
 4. **The terms in plain words,** from step 2, the binding parts marked as the LOI marks them.
-5. **Flags,** one line per code in `flags`, in the words of the table above.
+5. **Flags,** a section of their own: one line per code in `flags`, the code named, with its meaning from the table
+   above, in the table's words. Leave none out, and never fold one into another line in its place, even when the
+   escrow convention's section already gives its figures.
 6. **Questions for the lawyer and the accountant,** from the section below: the ones the LOI and the result raise,
    each as a question, always including the founder's own package when the LOI or the founder mentions one.
-7. **Assumptions** the answer leans on, quoted from the result with their sources, each named by its key in backticks
-   (`headline_basis`, `escrow_allocation`, `escrow_released_in_full`, `earn_out_reapplied`, `options_deemed_exercised`,
-   any other the result lists). Say plainly which are `unverified`.
-8. **Open asks:** every bracketed gap still open.
+7. **Assumptions** the answer leans on, a section of their own, each named by its key in backticks (`headline_basis`,
+   `escrow_allocation`, `escrow_released_in_full`, `earn_out_reapplied`, `options_deemed_exercised`, any other the
+   result lists) and quoted from the result with the source the result gives it, never the key and setting alone. Say
+   plainly which are `unverified`, every one the result marks so.
+8. **Open asks:** every bracketed gap still open: an input above that the founder has not given. A term the founder's
+   message or the LOI leaves out is listed under the terms as "not stated" (step 1), not asked for, and nothing else is
+   asked once every call has run.
 9. **Close:** this is not legal, tax or investment advice; the skill does not say whether to sign, does not value the
    offer, and does not estimate whether the earn-out will be earned.
 

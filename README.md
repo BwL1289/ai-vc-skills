@@ -330,7 +330,10 @@ ones, read strictly, each a Partial, as their files say), and the `vc-dilution-s
 strictly, a Fail, as its file says): it named neither of its two flags and left one flag's meaning out, and it put the
 gap between the two paths down mainly to the seed's pool, which the calculator does not bear out. The skill was changed
 and the same eval run again that day on plugin 0.5.0: those faults did not come back, and the run passed in part once
-more, as one cell of its table gives a figure where the calculator gives none. Both runs are recorded in its file. An
+more, as one cell of its table gives a figure where the calculator gives none. Both runs are recorded in its file. On
+2026-12-07, on plugin 0.6.0, the first eval of `vc-acquisition-loi-review` (Company XD) was run live and recorded: it
+passed, with shortfalls against its expected answer noted: it gave no flags section, quoted no assumption's source,
+asked for three things its one call did not need and said what an escrow usually secures; the skill now covers each. An
 eval file whose first paragraph says a live run is recorded holds an excerpt of it with its verdict; every other eval
 states the expected behaviour only.
 

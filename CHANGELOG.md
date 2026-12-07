@@ -6,6 +6,13 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- A live run of the `vc-acquisition-loi-review` eval Company XD (Claude Code 2.1.337, 2026-12-07, plugin 0.6.0, $0.78),
+  recorded whole in its eval: Pass, with shortfalls against the expected answer noted. The session loaded the skill
+  with its first tool call and made the one expected call, every figure in the answer is the tool's or the founder's,
+  it marked the exclusivity binding because the LOI says so, put the escrow convention to the lawyer, estimated nothing
+  about the earn-out and did not say whether to sign. Short of the expected answer: no flags section and neither flag's
+  code named, no assumption's source quoted, three asks its one call did not need, and an escrow said to be held back
+  "usually" against the buyer's claims. The skill changes are listed under Changed.
 - Round 2 of the model-alone versus model-with-the-calculator eval, `evals/model-vs-calculator/round-2/`, run once
   on 2026-12-07 for $6.85. It tied on everything it grades: in both arms all 22 figures fit a listed reading and every
   answer named the reading each figure rests on, all 11 conventions were named and all 4 input problems pointed out.
@@ -534,6 +541,12 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- `vc-acquisition-loi-review`, after the Company XD run listed under Added: the flags come in a section of their own,
+  each code named in the table's words even when the escrow convention's section already gives its figures; the
+  assumptions in a section of their own, each with the source the result gives it and every `unverified` one said; the
+  open asks hold only an input the founder has not given, a term the founder leaves out is listed as "not stated", and
+  nothing else is asked once every call has run; and the skill never says what a term usually does or secures. Tests
+  pin each.
 - The README and the site add round 2 of the model-alone versus model-with-the-calculator eval beside round 1. Both
   rounds tie: the model alone got as many figures right as the model with the pack, and the pack cost more (about six
   times as much in round 1, about seven in round 2). What the pack adds is work that is shown and can be run again, and
