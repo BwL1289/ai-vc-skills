@@ -1,7 +1,8 @@
 """Every flag code a scenario can return has a row in every skill table that gives that scenario's flags their meaning.
 
-A tool call over MCP returns flag codes only, so a skill that keeps a flag table is where the founder's agent reads
-what each code means. A code missing from that table reaches the answer with no meaning: a real run of the pack got
+A tool's JSON holds flag codes only. Over MCP each raised code now comes with the report's words for it, but a skill
+that keeps a flag table is where the founder's agent reads what each code means for the founder and what to do. A code
+missing from that table reaches the answer with no such meaning: a real run of the pack got
 ``runway_plan``'s ``no_time_to_raise_given`` back where the skill listed only the three codes a call with no milestone
 raises.
 

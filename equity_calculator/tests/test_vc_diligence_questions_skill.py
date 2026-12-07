@@ -454,7 +454,11 @@ def test_the_cap_table_goes_to_the_calculator_and_its_sums_are_quoted_unchecked(
     assert "is not passed as `investment`" in steps
     assert "Runway with no raise, or on a SAFE or note raise, goes to `equity_runway_plan`" in steps
     assert "One call per document's version of the ask" in steps
-    assert "Over MCP a flag comes back as a bare code: relay the code with its meaning from this skill's flag" in steps
+    assert (
+        "Read every code in the tool's `flags` too (over MCP the tool also gives each one raised the report's words, in"
+        " its What each flag means text). Relay the code with its meaning from this skill's flag tables"
+    ) in steps
+    assert "bare code" not in _TEXT
     assert "in the tool's words" not in _TEXT
     assert "with the source that row gives, never as a bar" in steps and "its `unverified` source" not in steps
     assert "each flag, one line, its code with its meaning from the flag tables" in answering
@@ -481,7 +485,7 @@ def test_metrics_and_market_sizes_go_to_their_skills_and_only_growth_and_ltv_sta
 
 
 def test_every_flag_code_each_tool_returns_has_a_meaning_in_the_skill() -> None:
-    """Over MCP the tools return bare codes, so the skill must say what each one means."""
+    """The tools' JSON gives flag codes, so the skill must say what each one means for the founder."""
     flags = _section("## Flags")
 
     for codes in (get_args(DealFlag), get_args(RunwayPlanFlag)):

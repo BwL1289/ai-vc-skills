@@ -21,7 +21,7 @@ from urllib.parse import unquote
 
 import pytest
 from equity_calculator import __version__
-from equity_calculator.__main__ import _INPUT_MODELS, _build_parser, run
+from equity_calculator.__main__ import _INPUT_MODELS, _SERVER_COMMAND, _build_parser, run
 from equity_calculator.layout import sheet_for
 from equity_calculator.reproduce import (
     INSTALL,
@@ -324,9 +324,12 @@ async def test_inputs_come_alone_with_no_scenario_flag_beside_them(capsys: pytes
 
 def test_every_scenarios_help_names_the_inputs_flag() -> None:
     subparsers = next(action for action in _build_parser()._actions if hasattr(action, "choices") and action.choices)
-    for scenario, parser in subparsers.choices.items():
+    scenarios = {name: parser for name, parser in subparsers.choices.items() if name != _SERVER_COMMAND}
+    for scenario, parser in scenarios.items():
         assert parser.epilog is not None and "--inputs JSON" in parser.epilog, scenario
-    assert set(subparsers.choices) == set(_INPUT_MODELS) == set(_CALLS)
+    assert set(scenarios) == set(_INPUT_MODELS) == set(_CALLS)
+    # ``mcp`` starts the server and takes no inputs, so its help offers no --inputs.
+    assert "--inputs" not in (subparsers.choices[_SERVER_COMMAND].epilog or "")
 
 
 async def test_the_package_readmes_inputs_example_prints_the_quick_starts_report() -> None:

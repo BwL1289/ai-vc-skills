@@ -1,7 +1,8 @@
 # Flag meanings
 
 The vc-term-sheet-negotiation skill reads this file when a tool returns a flag; its Answering section links here. A
-tool's `flags` holds codes only; over MCP no sentence comes with them, while the command line prints one beside each.
+tool's `flags` holds codes; over MCP a What each flag means text gives each one raised the words the command line
+prints beside it.
 This is what each means for the founder: a fact about the offer or a version, never an error, never a ranking of the
 versions and never a reason to change a counter. The meanings are the ones the vc-term-sheet-compare and
 vc-term-sheet-review skills give; the comparison's "What to ask or prepare" column is the compare skill's, word for

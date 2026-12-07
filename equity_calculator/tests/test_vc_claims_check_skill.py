@@ -440,7 +440,7 @@ def test_an_understated_runway_is_never_contradicted_or_checked_first() -> None:
     assert "apart from a runway claim below the computed runway" in verdicts["Contradicted"]
     assert "a runway claim below the computed runway (it understates)" in verdicts["Needs a source"]
     assert "A runway claim below the computed runway" in skeptic and "are not among them" in skeptic
-    # A runway the tool gives no check row for says why, in words, since the MCP result gives flag codes only.
+    # A runway the tool gives no check row for says why, in words, since the JSON gives flag codes only.
     assert "`net_burn_not_positive` or `cash_never_runs_out` flag (revenue covers the burn" in steps
     assert "net_burn_not_positive" in get_args(DealFlag) and "cash_never_runs_out" in get_args(RunwayPlanFlag)
 

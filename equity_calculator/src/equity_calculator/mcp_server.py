@@ -1,16 +1,24 @@
-"""``equity_calculator_mcp`` — the calculator as an MCP server over stdio, one tool per scenario.
+"""``equity_calculator mcp`` and ``equity_calculator_mcp`` — the calculator as an MCP server over stdio, one tool per
+scenario.
 
+    equity_calculator mcp [--output-dir DIR]
     equity_calculator_mcp [--output-dir DIR]
+
+Both commands start this same server (``serve``), with the same flag (``cli_arguments.server_arguments``). The MCP SDK
+is one of the package's dependencies, so every install can start it.
 
 Each scenario is one tool, ``equity_<scenario>`` (``equity_investor``, ``equity_employee``, ``equity_pool``,
 ``equity_round``, ``equity_dilution``, ``equity_vesting``, ``equity_waterfall``, ``equity_deal_check``,
 ``equity_runway_plan``, ``equity_metrics_check``, ``equity_market_sizing``, ``equity_instrument_compare``,
 ``equity_pool_plan``, ``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``,
 ``equity_term_sheet_compare``, ``equity_founder_split``, ``equity_acquisition_proceeds``). A tool takes one argument,
-``inputs``: that scenario's input model (``equity_calculator.schemas``). It returns two texts. The first is exactly
-the text ``equity_calculator <scenario> --json`` prints: the result model as JSON, exact fractions and labelled
-assumptions included. The second, ``Check it yourself``, names the calculator's version and gives the command line
-that prints the same result (``equity_calculator <scenario> --inputs '<the inputs as JSON>'``), what that command
+``inputs``: that scenario's input model (``equity_calculator.schemas``). It returns two texts, or three when the result
+raises a flag. The first is exactly the text ``equity_calculator <scenario> --json`` prints: the result model as JSON,
+exact fractions and labelled assumptions included. When the result's ``flags`` holds a code, the next text, ``What each
+flag means``, gives each code with the words the printed report shows beside it (``equity_calculator.layout``'s
+``flag_meanings``, read from the report's own flag lines, so the tool and the report never word a flag differently).
+The last, ``Check it yourself``, names the calculator's version and gives the command line that prints the same
+result (``equity_calculator <scenario> --inputs '<the inputs as JSON>'``), what that command
 needs and, when the browser playground has a tab for the scenario whose form takes every input given, a link that
 opens that tab with exactly those inputs (``equity_calculator.reproduce``). The server's instructions ask, before
 anything else, for an answer to end with that part, so a client that shows only their first 2,048 characters still
@@ -50,13 +58,14 @@ try:
     from mcp.server.fastmcp import FastMCP
     from mcp.server.fastmcp.exceptions import ToolError
     from mcp.types import ToolAnnotations
-except ModuleNotFoundError as error:  # the optional extra is missing
+except ModuleNotFoundError as error:  # a dependency, so missing only from an environment changed by hand
     if (error.name or "").partition(".")[0] != "mcp":
         raise
-    raise SystemExit("equity_calculator_mcp needs the MCP SDK: pip install 'mcp==1.28.1'") from None
+    raise SystemExit("The equity calculator's MCP server needs the MCP SDK: pip install 'mcp==1.28.1'") from None
 
+from equity_calculator.cli_arguments import server_arguments
 from equity_calculator.errors import EquityComputeError
-from equity_calculator.layout import sheet_for
+from equity_calculator.layout import flag_meanings, sheet_for
 from equity_calculator.reproduce import check_it_yourself
 from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity import (
@@ -109,10 +118,16 @@ _DIGITS_ADVICE = (
 )
 _RESULT_NOTE = (
     "Returns the exact result as JSON text, the same text `equity_calculator {scenario} --json` prints: every value, "
-    "the exact fractions, and the labelled assumptions with their sources. A second text, Check it yourself, gives "
-    "the calculator's version, the command line that prints the same result and, when the browser playground's form "
-    "takes these inputs, a link that opens its tab with them. An input with no answer comes back as a tool error that "
-    "says why."
+    "the exact fractions, and the labelled assumptions with their sources. When the result raises a flag, a text, What "
+    "each flag means, follows it: each code in `flags` with the words the command line's report prints beside it. The "
+    "last text, Check it yourself, gives the calculator's version, the command line that prints the same result and, "
+    "when the browser playground's form takes these inputs, a link that opens its tab with them. An input with no "
+    "answer comes back as a tool error that says why."
+)
+_FLAGS_HEADING = (
+    "What each flag means. The result's flags, each code with the words the command line's report prints beside it; "
+    "quote these words for a flag, by its code. Where the words point to a line, row or column of the report, the "
+    "same figure is the matching field of the JSON above:"
 )
 
 # Each scenario: its input model, a title and what it answers (the formula and its source in a few words).
@@ -452,7 +467,9 @@ _INSTRUCTIONS = (
     "the same inputs, a link that opens its tab with them. End an answer that uses a tool's figures with a short "
     "Check it yourself part, after everything else: for each call whose figures the answer uses, that command, "
     "quoted exactly, with the version the text names, and that link when one is named; the part adds no figure, and "
-    "never one the tool did not print. Pick the tool for the question: equity_investor (should we sell stock for this "
+    "never one the tool did not print. A result that raises a flag is followed by a What each flag means text: name "
+    "each flag by its code with the words given there for it, quoted, and never say a flag's meaning could not be "
+    "read. Pick the tool for the question: equity_investor (should we sell stock for this "
     "deal?), equity_employee (the most a hire is worth), equity_pool (option-pool shuffle), equity_round (priced "
     "round with SAFEs and notes), equity_dilution (one holder through rounds), equity_vesting (a grant at a month), "
     "equity_waterfall (who gets what of an exit), equity_deal_check (a founder's raise checked: valuation, ownership "
@@ -494,15 +511,24 @@ def _refusal(error: ArithmeticError | ValueError) -> ToolError:
     return ToolError(_OUT_OF_RANGE)
 
 
-def _work(inputs: ScenarioInput) -> tuple[str, str]:
-    """The result of ``inputs`` as the CLI's ``--json`` text, then the Check it yourself text (blocking: run on a
-    worker thread)."""
+def _flags_text(meanings: tuple[tuple[str, str], ...]) -> tuple[str, ...]:
+    """The What each flag means text for a result's flags and their report words: none when no flag is raised."""
+    if not meanings:
+        return ()
+    return ("\n".join([_FLAGS_HEADING, *(f"- {code}: {words}" for code, words in meanings)]),)
+
+
+def _work(inputs: ScenarioInput) -> tuple[str, ...]:
+    """The result of ``inputs`` as the CLI's ``--json`` text, then, when it raises a flag, What each flag means, then
+    the Check it yourself text (blocking: run on a worker thread)."""
     try:
-        result = compute(inputs).model_dump_json(indent=_JSON_INDENT)
+        result = compute(inputs)
+        text = result.model_dump_json(indent=_JSON_INDENT)
+        meanings = flag_meanings(result)
     except (ArithmeticError, ValueError) as error:  # EquityComputeError is a ValueError
         raise _refusal(error) from None
 
-    return result, check_it_yourself(inputs)
+    return text, *_flags_text(meanings), check_it_yourself(inputs)
 
 
 def _workbook(inputs: ScenarioInput) -> Workbook:
@@ -517,15 +543,16 @@ def _workbook(inputs: ScenarioInput) -> Workbook:
         raise _refusal(error) from None
 
 
-def _scenario_tool(model: type[ScenarioInput]) -> Callable[[ScenarioInput], Awaitable[tuple[str, str]]]:
+def _scenario_tool(model: type[ScenarioInput]) -> Callable[[ScenarioInput], Awaitable[tuple[str, ...]]]:
     """The tool function for one scenario: its ``inputs`` argument is annotated with that scenario's model. It returns
-    two texts, which the SDK sends as two text blocks: the result, then Check it yourself."""
+    two or three texts, which the SDK sends as text blocks in order: the result, What each flag means when the result
+    raises a flag, then Check it yourself."""
 
-    async def tool(inputs: ScenarioInput) -> tuple[str, str]:
+    async def tool(inputs: ScenarioInput) -> tuple[str, ...]:
         return await asyncio.to_thread(_work, inputs)
 
     # The SDK builds each tool's argument schema from its annotations: give this one the scenario's own model.
-    tool.__annotations__ = {"inputs": model, "return": tuple[str, str]}
+    tool.__annotations__ = {"inputs": model, "return": tuple[str, ...]}
 
     return tool
 
@@ -600,11 +627,9 @@ def _output_folder(path: Path) -> Path:
         path.expanduser().mkdir(parents=True, exist_ok=True)
         folder = path.expanduser().resolve(strict=True)
     except OSError as error:
-        raise SystemExit(
-            f"{_PROG}: --output-dir {path} is not a folder that can be made or used ({error.strerror})"
-        ) from error
+        raise SystemExit(f"--output-dir {path} is not a folder that can be made or used ({error.strerror})") from error
     if not folder.is_dir():
-        raise SystemExit(f"{_PROG}: --output-dir {path} is not a folder")
+        raise SystemExit(f"--output-dir {path} is not a folder")
 
     return folder
 
@@ -665,19 +690,20 @@ def build_server(output_dir: Path | None = None) -> FastMCP:
     return server
 
 
+def serve(output_dir: Path | None = None) -> None:
+    """Serve over stdio until the client closes it: what ``equity_calculator mcp`` and ``equity_calculator_mcp`` run.
+
+    It starts its own event loop, so it is called outside one.
+    """
+    build_server(output_dir).run("stdio")
+
+
 def main(argv: Sequence[str] | None = None) -> None:
-    """Entry point for ``equity_calculator_mcp``: serve over stdio until the client closes it."""
+    """Entry point for ``equity_calculator_mcp``."""
     parser = argparse.ArgumentParser(prog=_PROG, description="The equity calculator as an MCP server over stdio.")
-    parser.add_argument(
-        "--output-dir",
-        type=Path,
-        help=(
-            "Add the equity_workbook tool, which writes new .xlsx files only inside this folder (made if missing); "
-            "a save also uses a short-lived file in the system's temporary folder, which must be writable."
-        ),
-    )
+    server_arguments(parser)
     args = parser.parse_args(argv)
-    build_server(args.output_dir).run("stdio")
+    serve(args.output_dir)
 
 
 if __name__ == "__main__":

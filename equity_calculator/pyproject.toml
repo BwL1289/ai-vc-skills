@@ -4,31 +4,52 @@ build-backend = "hatchling.build"
 
 [project]
 name = "equity_calculator"
-# The plugin's version, always: .claude-plugin/plugin.json, marketplace.json and src's __init__.py (__version__) carry
-# the same one, and a release bumps all four (CONTRIBUTING.md, "Releasing"). The plugin starts this package with uvx,
-# which reuses its cached build of a folder while the files in its cache keys stay the same: with this file unchanged
-# from release to release, a plugin loaded from one folder that is updated in place kept serving an old server.
-version = "0.6.3"
+# One of five versions a release moves together (CONTRIBUTING.md, "Releasing"): the plugin's, the marketplace's, this
+# one (with src's __init__.py, whose __version__ --version prints), server.json's, and the version of this package the
+# plugin starts with uvx. The plugin downloads that version from PyPI, so it is uploaded there before the release is
+# merged.
+version = "0.6.4"
 description = "Exact startup equity arithmetic: Paul Graham's equity equation, the option-pool shuffle, priced rounds with SAFEs and notes, dilution, vesting, exit waterfalls, and a founder's check of their own raise. CLI, Excel workbook and MCP server."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
+authors = [{ name = "Benjamin Leff" }]
 requires-python = ">=3.12"
+keywords = ["cap-table", "dilution", "equity", "fundraising", "mcp", "mcp-server", "safe", "startup", "vesting"]
 dependencies = [
   "pydantic>=2.11,<3",
   # Exact pin: the workbook's formats and formulas were checked cell by cell against this release.
   "openpyxl==3.1.5",
+  # The MCP SDK, for the MCP server (`equity_calculator mcp`, or `equity_calculator_mcp`): a dependency of every
+  # install, so the server needs no extra named. Exact pin, released 2026-06-26. A scenario never imports it.
+  "mcp==1.28.1",
 ]
+# No License classifier: `license` above states the license, and PEP 639 deprecates the classifiers.
 classifiers = [
-  "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.12",
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Financial and Insurance Industry",
   "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
   "Topic :: Office/Business :: Financial",
+  "Topic :: Office/Business :: Financial :: Spreadsheet",
 ]
 
+# github.com addresses only: a published version's links cannot be changed, and GitHub redirects these if the repository
+# is renamed. It does not redirect a GitHub Pages address.
+[project.urls]
+Homepage = "https://github.com/BwL1289/ai-vc-skills"
+Documentation = "https://github.com/BwL1289/ai-vc-skills/blob/main/equity_calculator/README.md"
+Source = "https://github.com/BwL1289/ai-vc-skills/tree/main/equity_calculator"
+Issues = "https://github.com/BwL1289/ai-vc-skills/issues"
+Changelog = "https://github.com/BwL1289/ai-vc-skills/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
-# The MCP server (equity_calculator_mcp). Exact pin, released 2026-06-26.
-mcp = ["mcp==1.28.1"]
+# Empty on purpose: the MCP SDK is a dependency above. Kept so install lines that name the extra
+# (`equity_calculator[mcp]`) still work.
+mcp = []
 dev = ["pytest>=8", "pytest-asyncio>=0.24"]
 
 [project.scripts]
@@ -38,10 +59,15 @@ equity_calculator_mcp = "equity_calculator.mcp_server:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/equity_calculator"]
 
+[tool.hatch.build.targets.sdist]
+# The package and no tests. hatchling adds this file, the README, the LICENSE and the repository's .gitignore.
+only-include = ["src/equity_calculator"]
+
 [tool.uv]
-# uv rebuilds this package when a file listed here changes or a new one matches: this file, as by default, and every
-# module under src, so an edited or added module rebuilds the server even before a release bumps the version. A module
-# that is only deleted does not rebuild it until another listed file changes.
+# For a server started with uvx from this folder, as when working on it (CONTRIBUTING.md, "Changing the calculator"): uv
+# rebuilds this package when a file listed here changes or a new one matches: this file, as by default, and every module
+# under src, so an edited or added module rebuilds the server. A module that is only deleted does not rebuild it until
+# another listed file changes.
 cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*.py" }]
 
 [tool.ruff]

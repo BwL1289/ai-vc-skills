@@ -170,10 +170,11 @@ Without a subagent tool, run the skeptic (Adversarial review) first, before step
      total without them, `[fully diluted shares before the round, SAFEs and notes left out]`; never subtract the SAFE
      or note shares yourself.
    - Through the next round: `equity_dilution`, with this round and the next as the founder expects it.
-   - A code in an ownership tool's `flags` means what this skill's Ownership flags table says (the tool returns codes
-     only); a benchmark one is quoted with the tool's own assumption row and its source. Take only the meaning from
-     that table: the figure comes from the tool's `dilution_band` or `runway_band` row as printed, never from the
-     table's text. Whenever `equity_deal_check` ran, its `dilution_band` row is quoted with its source, flag or not.
+   - A code in an ownership tool's `flags` means what this skill's Ownership flags table says (over MCP the tool
+     also gives each one raised the report's words, in its What each flag means text); a benchmark one is quoted with
+     the tool's own assumption row and its source. Take only the meaning from that table: the figure comes from the
+     tool's `dilution_band` or `runway_band` row as printed, never from the table's text. Whenever `equity_deal_check`
+     ran, its `dilution_band` row is quoted with its source, flag or not.
 5. **Deck claims.** "We have N months without raising" goes in the top-level `stated_runway_months`. A raise's runway
    claim goes in that option's `stated_runway_months`, with `stated_runway_from` set to `landing` when the deck counts
    from the close of a later raise. Use-of-funds lines go in that option's `use_of_funds`. Each comes back consistent,
@@ -318,7 +319,8 @@ the benchmark", "just under it"); the tool's `runway_band` row says what the ban
 
 ## Ownership flags
 
-`equity_deal_check` also returns codes only; this is what each means for the founder. A benchmark flag quotes its band
+`equity_deal_check` also returns codes, with the report's words for each one raised over MCP; this is what each
+means for the founder. A benchmark flag quotes its band
 only from the tool's `dilution_band` or `runway_band` row.
 
 | Flag                                  | What it means for the founder                                                                         | What to change or prepare                                                    |

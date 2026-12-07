@@ -1,0 +1,79 @@
+name: Publish to PyPI
+
+# Publishing a GitHub release tagged v<version> builds equity_calculator/ at that tag and uploads it to PyPI. PyPI trusts
+# this repository, this file's name and the `pypi` environment (Trusted Publishing), so no token is stored anywhere. The
+# one-time setup on pypi.org and the order of a release are in CONTRIBUTING.md, "Releasing".
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: The tag is the package's version
+        # An uploaded version can never be replaced, so a release with the wrong tag stops here.
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(python -c 'import tomllib; print(tomllib.load(open("equity_calculator/pyproject.toml", "rb"))["project"]["version"])')
+          echo "tag $TAG, package version $version"
+          test "$TAG" = "v$version"
+      - name: Install
+        run: |
+          python -m pip install -U pip
+          pip install -e "./equity_calculator[dev]"
+          pip install --group dev
+          pip install build==1.6.1 twine==7.0.0
+      - name: Tests
+        # They include the check that the release's five versions are the same.
+        run: pytest
+      - name: Build
+        run: |
+          python -m build --outdir dist equity_calculator
+          twine check --strict dist/*
+      - name: The files hold the package and nothing else
+        run: |
+          tar -tzf dist/*.tar.gz | sed 's|^[^/]*/||' > files.txt
+          unzip -Z1 dist/*.whl | sed 's|^[^/]*\.dist-info/|dist-info/|' >> files.txt
+          if grep -vE '^((src/)?equity_calculator/([a-z0-9_]+/)*[a-z0-9_]+\.py|README\.md|LICENSE|pyproject\.toml|PKG-INFO|\.gitignore|dist-info/(METADATA|WHEEL|RECORD|entry_points\.txt|licenses/LICENSE))$' files.txt; then
+            echo "The files above do not belong in the package."
+            exit 1
+          fi
+      - name: The built wheel starts the server
+        # The tests ran on an editable install; the plugin downloads this wheel. With its input closed, the server starts
+        # and then stops with exit code 0.
+        run: |
+          python -m venv "$RUNNER_TEMP/wheel"
+          "$RUNNER_TEMP/wheel/bin/pip" install dist/*.whl
+          "$RUNNER_TEMP/wheel/bin/equity_calculator" mcp </dev/null
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/equity_calculator/
+    permissions:
+      # Lets this job, and only this one, ask GitHub for the identity token PyPI checks.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

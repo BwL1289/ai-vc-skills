@@ -159,9 +159,9 @@ so the lenses do not anchor on the dimension marks; step 5 then starts at the qu
      runways are quoted, each named, as vc-deal-math step 2 says. With no cash or burn given, ask for them by name
      (`[cash on hand, monthly spend and revenue]`) and make no call until they are given; quote the claim as stated
      meanwhile, and never work it out by hand.
-   - Each code in a result's `flags` goes to the answer as a question a partner is likely to ask, with its meaning
-     from "Calculator flags" below, since the MCP result gives the codes only. The benchmark flags are common
-     benchmarks, not rules: say so and quote the tool's assumption row with the source that row gives.
+   - Each code in a result's `flags` goes to the answer as a question a partner is likely to ask, with its meaning from
+     "Calculator flags" below and the tool's words for it (its What each flag means text). The benchmark flags are
+     common benchmarks, not rules: say so and quote the tool's assumption row with the source that row gives.
    - A tool value whose unit is `fraction` is a share of the whole. Show it as a percent by moving the decimal point of
      its `rounded` value two places to the right, keeping every digit (0.166667 is 16.6667%, -0.033333 is -3.3333%),
      which is what the command line's report prints. That is a change of notation, not a calculation; never round it.
@@ -344,7 +344,7 @@ public source behind it that this skill's authors read; say so when you use it.
 
 ## Calculator flags
 
-The MCP result's `flags` holds codes only; the command line's report prints the meaning beside each one. These
+The MCP result's `flags` holds codes, and its What each flag means text gives each raised one the report's words. These
 tables, the same as the vc-deal-math skill's, give each `equity_deal_check` and each `equity_runway_plan` flag's
 meaning, so a flag reaches the founder in words. A flag is a question a partner is likely to ask, never an error. With
 no milestone, months to raise or landing month passed, `equity_runway_plan` returns only `runway_below_band`,

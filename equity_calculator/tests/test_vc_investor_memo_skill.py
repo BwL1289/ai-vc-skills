@@ -9,7 +9,7 @@ round's stake apart with a fixed label. The dissent pass keeps both stages: five
 objection quoting a line word for word, and a refute pass with the fixed verdicts; the survivors become a ranked fix
 list in three tiers. Each eval in evals/vc-investor-memo/ has a prompt, an expected tool call and an expected answer;
 each call is labelled with its tool, is valid, and carries an excerpt that is lines of the report that call prints.
-The tools' flags come back as bare codes over MCP, so the skill carries a meaning for every code, in a flag table in
+The tools' JSON gives flag codes, so the skill carries what every code means for the founder, in a flag table in
 references/ that its "Flags" section links, so the skill stays under its line cap with its lines wrapped like the rest.
 The outcome case's worked waterfall call lives in references/ too, for the same reason, and its test reads it there.
 An eval run in a live session records an excerpt of that run under "Recorded answer"; the others say they have not
@@ -347,12 +347,17 @@ def test_the_round_goes_to_the_round_tools_and_asks_the_fully_diluted_basis() ->
     assert "With no cash on hand or no burn given, ask for them; make no runway call until they are in" in round_
     # Today's figures go to the tool only when they differ from the plan.
     assert "`current_monthly_revenue`) only when the founder gives a different figure for today" in round_
-    # A flag is a bare code over MCP: it goes to the fix list and to Numbers with the skill's own meaning.
+    # A flag goes to the fix list and to Numbers with the skill's own meaning; over MCP the tool also gives the report's
+    # words for it, and the skill says so rather than calling it a bare code.
     assert "in the words the tool prints" not in _TEXT
     assert (
         "goes into the fix list, after the computed mismatches and with no tier" in round_ and "into Numbers" in round_
     )
-    assert "Over MCP a flag comes back as a bare code" in round_
+    assert (
+        'into Numbers, with its meaning from this skill\'s flag table ("Flags"); over MCP the tool also gives each one'
+        " raised the report's words."
+    ) in round_
+    assert "bare code" not in _TEXT
     assert "with the source that row gives" in round_
     assert "0.200000 is 20.0000%" in round_ and "That is notation, not a calculation; never round it" in round_
     assert "common benchmarks, not rules" in round_
@@ -582,7 +587,7 @@ def test_a_recorded_run_is_a_blockquoted_excerpt_after_the_expected_answer(lette
 
 
 def test_every_flag_code_each_round_tool_returns_has_a_meaning_in_the_skill() -> None:
-    """Over MCP the tools return bare codes, so the skill must say what each one means."""
+    """The tools' JSON gives flag codes, so the skill must say what each one means for the founder."""
     rows = {row[0].strip("`"): row[1] for row in _table("## Flags", _FLAGS)}
 
     assert _FLAGS_LINK in _section("## Flags")

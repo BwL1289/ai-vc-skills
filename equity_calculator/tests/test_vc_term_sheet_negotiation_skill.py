@@ -711,6 +711,10 @@ def test_the_answer_never_ranks_and_adds_no_difference_the_tool_did_not_print() 
     assert "**Flags:** each call's flags, one line per code in its `flags`" in answering
     assert "the comparison's codes from the page's first table" in answering
     assert "and the deal check's from its second" in answering
+    # Over MCP a tool also gives each code raised the report's words; the skill never says it returns codes alone.
+    over_mcp = "Over MCP a tool also gives each code raised the words the command line prints beside it, in its What"
+    assert f"{over_mcp} each flag means text." in answering
+    assert "codes alone" not in answering
     # The lead sentence follows the numbered list, and the partner's read points back to the computed facts.
     assert "Answer in the order below: the reminder, the counter, the money (side by side, the exits" in answering
     assert "(the computed facts stay in items 3 and 5, ahead of it, and are not listed again)" in answering

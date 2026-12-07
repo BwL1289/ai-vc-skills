@@ -443,7 +443,10 @@ def test_every_flag_the_calculator_raises_is_relayed_and_a_benchmark_band_is_nev
     assert "Read every code in each tool's `flags` too" in steps
     assert "joins the kept questions as weakens it, with its meaning from the calculator flags table below" in steps
     assert "in the tool's words" not in _TEXT
-    # Over MCP a tool returns bare codes, so the skill carries each code's meaning itself, with no band of its own.
+    # Over MCP a tool also gives the report's words for each code raised; the skill still carries each code's meaning
+    # as a partner's question itself, with no band of its own.
+    assert "(over MCP the tool also gives the report's words for it), and is not refuted" in steps
+    assert "bare code" not in _TEXT and "bare code" not in flags
     assert rows == list(get_args(DealFlag))
     assert "`cash_never_runs_out`" in flags and "18 months" not in flags and "25%" not in flags
     # Every runway-plan code has its row: a call with a milestone brings codes past the three a plain call returns.

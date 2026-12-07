@@ -63,9 +63,10 @@ This skill answers one scenario on its own.
 **MCP tools** (`equity_calculator_mcp`), always the first way to run a scenario. Where tools load on demand, search
 for the scenario's tool by name (`equity_pool_plan`, say) before deciding it is missing. Each scenario tool takes one
 argument, `inputs`, an object with that scenario's fields, and returns the same JSON text as
-`equity_calculator <scenario> --json`, then a Check it yourself text: the calculator's version, the command line that
-prints the same result and any link that opens the playground's tab with the same inputs, for the answer's Check it
-yourself part (Limits):
+`equity_calculator <scenario> --json`, then, when the result raises a flag, a What each flag means text (each code
+with the words the command line's report prints beside it, for Answering, step 5), then a Check it yourself text:
+the calculator's version, the command line that prints the same result and any link that opens the playground's tab
+with the same inputs, for the answer's Check it yourself part (Limits):
 
 ```json
 { "inputs": { "equity_percent": "7", "outcome_multiplier": "1.10" } }
@@ -170,19 +171,19 @@ equity_calculator vesting --grant-shares 48000 --month 30 --strike-price 0.50 --
    change-of-control terms, which are asked for, never assumed (vc-deal-math's step 7). Lead with the result's
    `summary`, say in words which mode ran (with no next round, that the note never converts at a priced round here),
    show A, B and B - A as the tool gives them for every row that has them, ownership included, and never say which
-   option to take. Then give the flags and the assumptions the answer leans on: the MCP result gives flag codes only, so
-   name each flag by its code and relay it in vc-deal-math step 7's words, which this skill carries under "What each
-   `instrument_compare` flag means"; for a code not there, give the code and say its meaning was not read, never a
-   meaning of your own. Quote each assumption by its name (the result's `key`) with its source, marking it `unverified`
-   where the result says so. For `pool_plan`, never assume one: the share counts, the round, the requested pool, the
-   next round's month and every hire's start month and grant are the founder's own figures, so ask for them; with no
-   hire the tool refuses (`no_hiring_plan_given`). Show the plan, the requested pool and requested - plan as the tool
-   gives them and never say which pool to accept. For `raise_pipeline`, never assume one: the round, the lead's cheque,
-   each commitment and whether it is soft or firm, the pro rata amounts, each stage's investors and rate, the term
-   sheets wanted, and the cash, burn and months to raise are the founder's own figures, so ask for them; a stage with no
-   rate or a commitment with no kind is refused (`stage_rate_missing`, `commitment_kind_missing`), and a benchmark rate
-   goes in only with the founder's source. The expected term sheets are an expectation from the founder's rates, never a
-   forecast.
+   option to take. Then give the flags and the assumptions the answer leans on: name each flag by its code with the
+   words the tool's What each flag means text gives for it (step 5), and with no such text relay it in vc-deal-math
+   step 7's words, which this skill carries under "What each `instrument_compare` flag means"; never say a meaning
+   could not be read, and never give one of your own. Quote each assumption by its name (the result's `key`) with its
+   source, marking it `unverified` where the result says so. For `pool_plan`, never assume one: the share counts, the
+   round, the requested pool, the next round's month and every hire's start month and grant are the founder's own
+   figures, so ask for them; with no hire the tool refuses (`no_hiring_plan_given`). Show the plan, the requested pool
+   and requested - plan as the tool gives them and never say which pool to accept. For `raise_pipeline`, never assume
+   one: the round, the lead's cheque, each commitment and whether it is soft or firm, the pro rata amounts, each stage's
+   investors and rate, the term sheets wanted, and the cash, burn and months to raise are the founder's own figures, so
+   ask for them; a stage with no rate or a commitment with no kind is refused (`stage_rate_missing`,
+   `commitment_kind_missing`), and a benchmark rate goes in only with the founder's source. The expected term sheets are
+   an expectation from the founder's rates, never a forecast.
    For `cap_table_check`, never assume a figure: each class's kind and shares, each holder line, the authorised shares,
    the plan's reserve and every SAFE and note are the founder's own, and so is the basis the table's percents are on
    (`stated_percent_basis`): ask which it is rather than guess, as the tool refuses a stated percent without it. A
@@ -221,23 +222,26 @@ equity_calculator vesting --grant-shares 48000 --month 30 --strike-price 0.50 --
    a default when the user's terms differ.
 4. A refusal or a tool error is the answer for those inputs: relay the reason and what to change. Never guess a
    number the calculator refused to give.
-5. A result's `flags` are codes. The command line's report prints each one's meaning beside it; the MCP result does
-   not. Name each flag by its code with its meaning from the table of the skill built on that tool, loading that skill
-   to read it: vc-deal-math for `deal_check`, vc-round-sizing for `runway_plan`, vc-metrics-readiness for
-   `metrics_check`, vc-market-sizing for `market_sizing`, vc-deal-math's step 7 for `instrument_compare` (its words
-   copied under "What each `instrument_compare` flag means", for when that skill cannot be loaded), vc-option-pool-plan
-   for `pool_plan`, vc-raise-plan for `raise_pipeline`, vc-cap-table-check for `cap_table_check`,
-   vc-dilution-scenarios for `dilution_paths`, vc-term-sheet-compare for `term_sheet_compare`, vc-founder-split for
-   `founder_split`, and vc-acquisition-loi-review for `acquisition_proceeds`. A flag is a question to be ready for,
-   never an error.
+5. A result's `flags` are codes. An MCP result that raises one is followed by a What each flag means text: each code
+   with the words the command line's report prints beside it. Name each flag by its code and quote those words;
+   never say a flag's meaning could not be read, and never give one of your own. With the command line, the report
+   (run without `--json`) prints the same words beside each code. What a flag means for the founder, and what to do
+   about it, is in the table of the skill built on that tool, loading that skill to read it: vc-deal-math for
+   `deal_check`, vc-round-sizing for `runway_plan`, vc-metrics-readiness for `metrics_check`, vc-market-sizing for
+   `market_sizing`, vc-deal-math's step 7 for `instrument_compare` (its words copied under "What each
+   `instrument_compare` flag means", for when that skill cannot be loaded), vc-option-pool-plan for `pool_plan`,
+   vc-raise-plan for `raise_pipeline`, vc-cap-table-check for `cap_table_check`, vc-dilution-scenarios for
+   `dilution_paths`, vc-term-sheet-compare for `term_sheet_compare`, vc-founder-split for `founder_split`, and
+   vc-acquisition-loi-review for `acquisition_proceeds`. A flag is a question to be ready for, never an error.
 6. The calculator works the arithmetic of the terms given. It does not read a term sheet or a cap table file, and it
    is not legal, tax or investment advice: say so when the question needs either.
 
 ## What each `instrument_compare` flag means
 
-Read only when the vc-deal-math skill cannot be loaded (the opening line, and Answering, step 1). The MCP result gives
-`instrument_compare`'s flag codes only. These meanings are vc-deal-math step 7's, copied word for word, so a copy of
-this skill installed on its own still has them: name each flag by its code and relay it in these words:
+Read only when the vc-deal-math skill cannot be loaded (the opening line, and Answering, step 1), for a flag the
+result gave no words for: an MCP result that raises a flag gives each one's words in its What each flag means text,
+and those are quoted first (Answering, step 5). These meanings are vc-deal-math step 7's, copied word for word, so a
+copy of this skill installed on its own still has them: name each flag by its code and relay it in these words:
 
 `no_next_round_given` (no next round was given, so the note never converts at a priced round here: the table shows
 ownership today, the note at its maturity on its own terms, and each exit as a sale before any priced round);

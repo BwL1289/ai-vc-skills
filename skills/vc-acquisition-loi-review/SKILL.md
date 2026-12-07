@@ -178,7 +178,8 @@ given.
 ## Flags
 
 The result's `flags` holds codes only; this table is what each one means for the founder. The text report prints the
-same meaning beside each flag, with the run's figures; the MCP result does not. None says whether to sign.
+tool's words beside each flag, with the run's figures, and the MCP result gives the same words in its What each flag
+means text. None says whether to sign.
 
 | Flag                                  | What it means for the founder                                                                                                                    | What to ask or prepare                                                                                                                                 |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |

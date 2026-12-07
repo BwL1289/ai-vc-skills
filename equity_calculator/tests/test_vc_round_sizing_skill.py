@@ -250,7 +250,10 @@ def test_the_steps_send_both_runway_claims_and_a_safe_to_the_right_place() -> No
     assert "0.166667 is 16.6667%" in steps and "a change of notation, not a calculation" in steps
     assert "`slack_months`" in steps and "`start_raising_by`" in steps and "never added or subtracted by hand" in steps
     assert "No recommendation." in steps
-    assert "means what this skill's Ownership flags table says (the tool returns codes only)" in steps
+    assert (
+        "means what this skill's Ownership flags table says (over MCP the tool also gives each one raised the report's"
+        " words, in its What each flag means text)"
+    ) in steps
     assert "its `dilution_band` row is quoted with its source, flag or not" in steps
     assert "never from the table's text" in steps
     assert "a mismatch, or not checked" in steps and "the answer lists it as not checked" in steps

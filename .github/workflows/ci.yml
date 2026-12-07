@@ -31,3 +31,34 @@ jobs:
         run: pre-commit run --all-files --show-diff-on-failure
       - name: Tests
         run: pytest
+
+  server_on_pypi:
+    # The plugin downloads its server from PyPI at the version plugin.json names, so a merge that names a version PyPI
+    # does not have breaks every new install. On a release's pull request this job fails until the publishing workflow
+    # has uploaded that version: then re-run it, and merge only once it passes (CONTRIBUTING.md, "Releasing"). No branch
+    # rule requires it, so a release's pull request stays a draft, which GitHub refuses to merge, until then. It is not
+    # one of the tests, because the publishing workflow runs those before the upload.
+    name: The plugin's server is on PyPI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PyPI has the version the plugin starts, uploaded from this account's GitHub
+        # PyPI's record of who uploaded a file names the GitHub repository whose workflow did. Only the owner is compared,
+        # so a renamed repository still passes, and another account's package of the same name does not.
+        run: |
+          version=$(jq -r '.mcpServers.equity_calculator.args[]' .claude-plugin/plugin.json | sed -n 's/^equity_calculator==//p')
+          if [ -z "$version" ]; then
+            echo "::error::.claude-plugin/plugin.json does not start equity_calculator==<version>"
+            exit 1
+          fi
+          url="https://pypi.org/integrity/equity_calculator/$version/equity_calculator-$version-py3-none-any.whl/provenance"
+          if ! curl -fsS --retry 5 -o "$RUNNER_TEMP/provenance.json" "$url"; then
+            echo "::error::PyPI has no equity_calculator $version uploaded by a GitHub workflow. Do not merge before it does: CONTRIBUTING.md, Releasing."
+            exit 1
+          fi
+          repository=$(jq -r '.attestation_bundles[0].publisher.repository' "$RUNNER_TEMP/provenance.json")
+          echo "equity_calculator $version was uploaded from $repository"
+          case "${repository,,}" in
+            bwl1289/*) ;;
+            *) echo "::error::equity_calculator $version on PyPI is not this repository's"; exit 1 ;;
+          esac

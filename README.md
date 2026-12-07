@@ -7,6 +7,7 @@
   <a href="#install"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757"></a>
   <a href="docs/install.md"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-6e7681"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
+  <a href="https://m8ven.ai/mcp/bwl1289-ai-vc-skills-tvkqyj?s=readme"><img alt="M8ven Score" src="https://m8ven.ai/badge/mcp/bwl1289-ai-vc-skills-tvkqyj"></a>
 </p>
 
 <p align="center">
@@ -204,7 +205,7 @@ The recording keeps the ask's rows below and cuts each after its figure; in full
 # Any agent (Claude Code, Codex, Cursor and more): every skill
 npx -y skills add BwL1289/ai-vc-skills
 # Claude Code: the calculator's MCP server, for the skills' figures (needs uv; other clients: docs/install.md)
-claude mcp add equity_calculator -- uvx --python 3.12 --from "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator" equity_calculator_mcp
+claude mcp add equity_calculator -- uvx --python 3.12 equity_calculator@latest mcp
 # Or, in Claude Code (recommended), the plugin: the skills and the server together
 claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-vc-skills@ai-vc-skills
 ```
@@ -214,15 +215,16 @@ claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-v
   side by side, but not the calculator, so add its MCP server too: the `claude mcp add` line above in Claude Code
   (install uv first), or as under "Claude Desktop, Cursor and other MCP clients" below in other clients.
 - **The plugin** (Claude Code, recommended) adds every skill and the calculator's MCP server, which starts with
-  [`uv`](https://docs.astral.sh/uv/)'s `uvx` (install uv first). Ask your first question in a new session. Inside a
-  session the same two steps are `/plugin marketplace add BwL1289/ai-vc-skills` and
+  [`uv`](https://docs.astral.sh/uv/)'s `uvx` (install uv first) from
+  [PyPI](https://pypi.org/project/equity_calculator/), at the plugin's own version. Ask your first question in a new
+  session. Inside a session the same two steps are `/plugin marketplace add BwL1289/ai-vc-skills` and
   `/plugin install ai-vc-skills@ai-vc-skills`.
 
 <details>
 <summary><b>Claude Desktop, Cursor and other MCP clients</b></summary>
 
 ```
-pip install "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"
+pip install equity_calculator
 ```
 
 ```json
@@ -233,7 +235,8 @@ pip install "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skill
 }
 ```
 
-Add the server to the client's MCP settings, then load `skills/equity-calculator/`, `skills/vc-deal-math/`,
+The install includes the MCP SDK; a line that names the `mcp` extra (`equity_calculator[mcp]`) still works. Add the
+server to the client's MCP settings, then load `skills/equity-calculator/`, `skills/vc-deal-math/`,
 `skills/vc-positioning/`, `skills/vc-claims-check/`, `skills/vc-deck-review/`, `skills/vc-partner-meeting/`, `skills/vc-taste-check/`, `skills/vc-round-sizing/`, `skills/vc-term-sheet-review/`, `skills/vc-diligence-questions/`, `skills/vc-current-investor-update/`, `skills/vc-metrics-readiness/`, `skills/vc-investor-memo/`, `skills/vc-market-sizing/`, `skills/vc-prospective-investor-update/`, `skills/vc-competitive-landscape/`, `skills/vc-raise-plan/`, `skills/vc-intro-email/`, `skills/vc-pass-debrief/`, `skills/vc-option-pool-plan/`, `skills/vc-dilution-scenarios/`, `skills/vc-term-sheet-compare/`, `skills/vc-term-sheet-negotiation/`, `skills/vc-founder-split/`, `skills/vc-acquisition-loi-review/` and `skills/vc-cap-table-check/` where the client reads skills.
 `vc-diligence-questions` reads `vc-partner-meeting`'s question bank, so load both folders.
 `vc-prospective-investor-update` reads `vc-current-investor-update`'s metric rules file, so load both folders.
@@ -245,7 +248,7 @@ Step by step for each client: [docs/install.md](docs/install.md).
 <summary><b>Command line and Python</b></summary>
 
 ```
-pip install "equity_calculator @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"
+pip install equity_calculator
 equity_calculator investor --equity-percent 7 --outcome-multiplier 1.10
 ```
 
@@ -286,7 +289,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000
 | [`vc-pass-debrief`](skills/vc-pass-debrief/SKILL.md)                               | For founders: learns from the passes VCs send: each pass quoted word for word and grouped by the reason given, common readings labelled unverified (never what the investor meant), each reason mapped to its fix or skill, every come-back-when condition beside your own figure, and a short reply per pass that keeps the door open. Sends nothing.                                                                                                                                                                                                                                                                                                                                                                                         | 🧪 Preview   |
 | [`vc-option-pool-plan`](skills/vc-option-pool-plan/SKILL.md)                       | For founders: sizes the option pool your own hiring plan needs until the next round and sets it beside the pool a term sheet asks for: the price per share, the effective pre-money, your ownership and the pool left at the next round, both ways on the calculator, with one evidence line for the pool conversation. Never says which pool to accept.                                                                                                                                                                                                                                                                                                                                                                                       | 🧪 Preview   |
 | [`vc-cap-table-check`](skills/vc-cap-table-check/SKILL.md)                         | For founders: ties out your cap table before an investor's lawyers do: every class added up to the fully diluted shares, each class's and holder's percent beside the shares behind it, issued against authorised shares, the SAFEs and notes not yet converted and the share held by people who have left, every figure on the calculator; previews your SAFEs converting at your next round. Never rules on legal validity: it lists the questions for your lawyer.                                                                                                                                                                                                                                                                          | 🧪 Preview   |
-| [`vc-dilution-scenarios`](skills/vc-dilution-scenarios/SKILL.md)                   | For founders: up to four funding paths side by side from your own cap table: the cash each raises, your ownership after every priced round and your take-home at each exit through the preference waterfall, including a sale the preferences take whole. A SAFE no round converts is not computed. Never picks a path.                                                                                                                                                                                                                                                                                                                                                                                                                        | 🧪 Preview   |
+| [`vc-dilution-scenarios`](skills/vc-dilution-scenarios/SKILL.md)                   | For founders: up to four funding paths side by side from your own cap table: the cash each raises, your ownership after every priced round and your take-home at each exit through the preference waterfall, including a sale the preferences take whole. Asked how your ownership after a Series A, B or C compares, it quotes what Carta reports for that round, word for word with the page's link, never as a target. A SAFE no round converts is not computed. Never picks a path.                                                                                                                                                                                                                                                        | 🧪 Preview   |
 | [`vc-term-sheet-compare`](skills/vc-term-sheet-compare/SKILL.md)                   | For founders: sets two to four priced term sheets side by side on your own cap table: the price per share, the effective pre-money, who owns what after each round and who gets what at each exit you name, every figure on the calculator, in your order; flags sheets that raise different amounts, quotes the control terms side by side and ends with questions for your lawyer. Never ranks the sheets or says which to sign.                                                                                                                                                                                                                                                                                                             | 🧪 Preview   |
 | [`vc-term-sheet-negotiation`](skills/vc-term-sheet-negotiation/SKILL.md)           | For founders: works the counter you choose to a term sheet you were offered: every term and figure is yours, each version runs on the calculator beside the sheet as offered (price, ownership, who gets what at each exit), control terms are quoted side by side, and a partner's read tests whether your numbers and reasons hold before it drafts your email or call script in your words. Never proposes a term, figure or trade, or says what to accept.                                                                                                                                                                                                                                                                                 | 🧪 Preview   |
 | [`vc-founder-split`](skills/vc-founder-split/SKILL.md)                             | For founders: splits your founder stock from your own percents, points or share counts: each founder's whole shares, their share of the founder stock and of the fully diluted shares with the option pool counted, vesting at a month on each founder's own terms and what returns to the company if one of you leaves, beside the equal split as arithmetic, every figure on the calculator; weighs a co-founder's stake with Paul Graham's equity equation on your own estimate. Never picks a split: 83(b) timing and IP assignment go to your lawyer or accountant as questions.                                                                                                                                                          | 🧪 Preview   |
@@ -586,11 +589,12 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/ai-vc-ski
 | [`skills/`](skills/)                       | One folder per agent skill, each with its `SKILL.md`.                                                                                                                                                                                                                                                                                                                                                                                |
 | [`equity_calculator/`](equity_calculator/) | The calculator: a Python package with the command, the workbook, the MCP server and tests.                                                                                                                                                                                                                                                                                                                                           |
 | [`.claude-plugin/`](.claude-plugin/)       | `marketplace.json` and `plugin.json`: the Claude Code marketplace and its one plugin.                                                                                                                                                                                                                                                                                                                                                |
+| [`server.json`](server.json)               | The calculator's entry in the official [MCP Registry](https://registry.modelcontextprotocol.io): its name, its PyPI package and how to start it.                                                                                                                                                                                                                                                                                     |
 | [`evals/`](evals/)                         | Test prompts per skill: the prompt, the expected tool call and the expected answer. Calculator calls and excerpts are pasted from real output and re-checked by the tests; each file's first paragraph says whether it also holds a recorded answer from a live run, with its verdict. The folder also holds [`model-vs-calculator/`](evals/model-vs-calculator/), a dated eval of the model alone against the model with this pack. |
 | [`template/`](template/)                   | `SKILL.md.template`, the starting point for a new skill: copy it into the new folder as `SKILL.md`.                                                                                                                                                                                                                                                                                                                                  |
 | [`scripts/`](scripts/)                     | `validate_skills.py`, which checks every skill in CI, and that no file outside `skills/` is named `SKILL.md`; `build_playground_bundle.py`, which rebuilds the playground's copy of the calculator, and `playground_browser_check.py`, its opt-in browser check.                                                                                                                                                                     |
 | [`docs/`](docs/)                           | [Install guide per client](docs/install.md), the [website](https://bwl1289.github.io/ai-vc-skills/)'s one page, `index.html`, and the [playground](https://bwl1289.github.io/ai-vc-skills/playground/) (`playground/`), which runs the calculator in the browser.                                                                                                                                                                    |
-| [`examples/`](examples/)                   | Inputs for the README's recordings, as commands anyone can rerun (`option-pool-shuffle.sh`, and `deck-demo/`, a made-up seed deck with one script per calculator check), and `recording/`, the scripts that record them.                                                                                                                                                                                                             |
+| [`examples/`](examples/)                   | Inputs for the recordings in this README and on the site, as commands anyone can rerun (`option-pool-shuffle.sh`; `deck-demo/`, a made-up seed deck with one script per calculator check; and [`airbnb-2008/`](examples/airbnb-2008/README.md), a reading exercise on a real early deck, AirBed&Breakfast's, with two scripts for slide 7's revenue chain), and `recording/`, the scripts that record them.                          |
 | [`AGENTS.md`](AGENTS.md)                   | Instructions for AI coding agents working on this repository.                                                                                                                                                                                                                                                                                                                                                                        |
 
 ## Contributing
@@ -604,10 +608,10 @@ New skills, fixes to the math and clearer docs are welcome; a wrong number is th
 <summary><b>Names: why most use underscores and two keep hyphens</b></summary>
 
 Every name uses underscores, the repository's style: the folder `equity_calculator/`, the pip package
-`equity_calculator`, the commands `equity_calculator` and `equity_calculator_mcp`, and the MCP server name
-`equity_calculator`. Two things keep hyphens: skill names, such as `equity-calculator` (the Agent Skills format allows
-only lowercase letters, digits and hyphens, and the folder must carry the same name), and command-line flags, such as
-`--equity-percent`.
+`equity_calculator`, the commands `equity_calculator` and `equity_calculator_mcp` (`equity_calculator mcp` starts the
+same server), and the MCP server name `equity_calculator`. Two things keep hyphens: skill names, such as
+`equity-calculator` (the Agent Skills format allows only lowercase letters, digits and hyphens, and the folder must
+carry the same name), and command-line flags, such as `--equity-percent`.
 
 The first version used hyphens (`equity-calculator`, `equity-calculator-mcp`). If you installed it, remove it and its
 MCP server first, then install again with the lines above:

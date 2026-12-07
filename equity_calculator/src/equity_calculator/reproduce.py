@@ -32,7 +32,7 @@ PROGRAM = "equity_calculator"
 INPUTS_FLAG = "--inputs"
 PLAYGROUND = "https://bwl1289.github.io/ai-vc-skills/playground/"
 # The README's install line for the command alone: the plugin's server, started with uvx, does not put it on PATH.
-INSTALL = 'pip install "equity_calculator @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"'
+INSTALL = "pip install equity_calculator"
 # What comes after a tab's id in a link that carries inputs; playground.js reads the rest as the --inputs JSON.
 LINK_INPUTS = "?inputs="
 # The characters a link keeps as written (a fragment may hold both); every other one is percent-encoded.

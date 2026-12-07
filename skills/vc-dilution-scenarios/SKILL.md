@@ -1,6 +1,6 @@
 ---
 name: vc-dilution-scenarios
-description: Helps a founder compare up to four funding paths, SAFEs included, on their own cap table with the equity calculator's dilution_paths tool, each with the cash it raises, the founders' ownership after every priced round and every holder's take-home at each exit. A SAFE no round converts is not computed, set at the next priced round. Use when a founder says compare our funding paths, seed then A or one bigger round - what do I own and take home at each exit, what would I own after each round on each path, how much dilution does each path cost us, or compare what I take home at a $50M sale across our paths. Every figure comes from the calculator or the founder; it never picks a path. Runway and raise now or wait go to vc-round-sizing. A priced round weighed against a convertible note goes to vc-deal-math, two to four sheets for one round to vc-term-sheet-compare. One round or one exit on its own goes to the equity-calculator skill, one term sheet to vc-term-sheet-review. Not investment, legal or tax advice.
+description: Helps a founder compare up to four funding paths, SAFEs included, on their own cap table with the equity calculator's dilution_paths tool, each with the cash it raises, the founders' ownership after every priced round and every holder's take-home at each exit. A SAFE no round converts is not computed, set at the next priced round. Use when a founder says compare our funding paths, seed then A or one bigger round - what do I own and take home at each exit, what would I own after each round on each path, how much dilution does each path cost us, or compare what I take home at a $50M sale across our paths. Every figure is the calculator's, the founder's or Carta's; it never picks a path. Runway and raise now or wait go to vc-round-sizing. A priced round weighed against a convertible note goes to vc-deal-math, two to four sheets for one round to vc-term-sheet-compare. One round or one exit on its own goes to the equity-calculator skill, one term sheet to vc-term-sheet-review. Not investment, legal or tax advice.
 ---
 
 # VC dilution scenarios
@@ -215,12 +215,26 @@ The paths hold exactly the founder's rounds: no round, valuation, pool or exit i
    can add the next priced round to that path and run it again.
 8. **Follow-ups go to tools too**: a changed round, valuation, pool or exit value by re-running
    `equity_dilution_paths`; one round on its own with `equity_round`; one exit on its own with `equity_waterfall`.
+9. **A benchmark beside the result, only when the founder asks how their ownership compares** ("is my 30% after
+   Series B normal?", "how does our dilution compare?"). Read [`references/benchmarks.md`](references/benchmarks.md)
+   and use its rows only, never a figure from memory or from a page. The stage is the founder's own name for a round
+   (their Series A, B or C), never read from its number or its size. For the stage the founder asks about, show its row
+   beside the founders' ownership after that round as the tool printed it, on each path that has the round: labelled
+   "Carta reports", every sentence of the row quoted whole and word for word, with the page's link, on lines of its
+   own after the side-by-side table, never as a column, cell or row of it. The Series B row's two sentences go
+   together, never one without the other. Quote no part of a sentence on its own, and never say when in the round
+   Carta's figure is measured beyond what its sentence says. A stage or cohort the file has no row for (a seed, a
+   Series D or later, a sector, a region), and a stage with no founders' ownership computed for it, gets no benchmark:
+   say the file has none for it, and never put a nearby row in its place. Never pass a benchmark figure into a tool
+   call or use one in place of the founder's input. Never call the founder's figure "high", "low", "good", "bad",
+   "typical" or "normal" against the row, never say how far apart the two are or which is larger (no gap in points, no
+   "above" or "below"), and never present the row as a target: it is what Carta reports of its own data.
 
 ## Flags
 
 The result's `flags` holds codes only; this table is what each one means for the founder. The text report prints the
-same meaning beside each flag, in the column of every path it holds for; the MCP result lists the codes on each path
-and their union. None picks a path.
+tool's words beside each flag, in the column of every path it holds for; the MCP result lists the codes on each path and
+their union, and gives the same words in its What each flag means text. None picks a path.
 
 | Flag                                  | What it means for the founder                                                                                                                                                                                                                                                                                                                   | What to prepare                                                                                 |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -244,11 +258,11 @@ and their union. None picks a path.
 
 ## Answering
 
-Lead with the side-by-side, then the paths as companies, then the preferences, then the flags. Use the tool's printed
-values (`rounded` with its unit, or the exact fraction when precision matters); never round again or recompute. A value
-whose unit is `fraction` is a share of the whole: show it as a percent by moving the decimal point of its `rounded`
-value two places to the right, keeping every digit (0.396528 is 39.6528%), which is what the command line's report
-prints. That is a change of notation, not a calculation.
+Lead with the side-by-side, then the paths as companies, then the preferences, then any Carta row step 9 allows, then
+the flags. Use the tool's printed values (`rounded` with its unit, or the exact fraction when precision matters); never
+round again or recompute. A value whose unit is `fraction` is a share of the whole: show it as a percent by moving the
+decimal point of its `rounded` value two places to the right, keeping every digit (0.396528 is 39.6528%), which is what
+the command line's report prints. That is a change of notation, not a calculation.
 
 1. **Side by side:** a table with one column per path, by its name, and one row each for the cash raised, the
    founders' ownership today, after each round and final, and their take-home at each exit, every cell as the tool
@@ -256,10 +270,12 @@ prints. That is a change of notation, not a calculation.
    difference from path 1 comes from the tool's difference line, never worked by hand.
 2. **The paths as companies:** the step 5 lines.
 3. **Where preferences take a sale:** the step 6 lines.
-4. **Flags,** a section of their own: one line per code in `flags`, the code named, with its meaning from the table
+4. **Carta reports,** only when the founder asked how their ownership compares: the step 9 lines, after the table and
+   apart from it, or the line saying the file has no row for that stage.
+5. **Flags,** a section of their own: one line per code in `flags`, the code named, with its meaning from the table
    above, in the table's words, and the paths it holds for. Leave none out, and never fold one into another line in its
    place.
-5. **Assumptions** the answer leans on, quoted from the result with their sources: every path sold at the same exits
+6. **Assumptions** the answer leans on, quoted from the result with their sources: every path sold at the same exits
    (`same_exit_whatever_raised`), each pool's definition and timing (`pool_timing`, `pool_new_pool_share`,
    `pool_unissued_target`), grants (`pool_grants`), the series terms (`series_terms`, `standard_preference`), each
    series' seniority (`series_rank`: where the founder gave no rank, say those series share pro rata), the pool at an
@@ -267,8 +283,8 @@ prints. That is a change of notation, not a calculation.
    lowers the founders' take-home beside `left_out`, and `left_out` gives it nothing; offer to run the other reading),
    no probability (`no_probability`) and take-home before tax (`take_home_before_tax`). Say plainly which are
    `unverified` where the result says so.
-6. **Open asks:** every bracketed gap still open.
-7. **Close:** this is not investment, legal or tax advice, and the skill does not say which path to take; the
+7. **Open asks:** every bracketed gap still open.
+8. **Close:** this is not investment, legal or tax advice, and the skill does not say which path to take; the
    founder's lawyer should confirm each round's terms, and an accountant the tax on any take-home.
 
 ## Sources
@@ -280,6 +296,10 @@ prints. That is a change of notation, not a calculation.
   diluted shares. Quote them from the result, never from memory.
 - The liquidation-preference waterfall, the pool rules, the note rules and the paths' own conventions are marked
   `unverified` or named as a method in the result; say so where the answer leans on them.
+- Carta, Founder Ownership Report 2026, two pages: https://carta.com/data/founder-ownership-2026/ and
+  https://carta.com/data/founder-ownership-2026-full-report/. Every sentence quoted from them was confirmed on its page
+  in a browser on 2026-12-07. They are the rows of [`references/benchmarks.md`](references/benchmarks.md), each quoted
+  whole and only beside the result as step 9 says; none is applied, and no other figure from these pages is quoted.
 
 ## Limits
 
@@ -295,7 +315,8 @@ prints. That is a change of notation, not a calculation.
   the command line and version its Check it yourself text gives (with the fallback, the command run), quoted exactly,
   and any playground link it names; the part adds no figure.
 - Every round, valuation, pool, SAFE and exit value is the founder's. It never supplies a typical round size,
-  valuation, pool, dilution per round or exit value, and it quotes no market figure: none is applied.
+  valuation, pool, dilution per round or exit value, and it quotes no market figure but the rows of
+  `references/benchmarks.md`, beside the result as step 9 says: none is applied.
 - It never weights an exit by a chance, discounts it for time or adds the exits into an expected value.
 - It never role-plays or speaks as a named investor or firm, and never names a firm as a fit. Asked to "be" the
   investor, it says in one line that it keeps the founder as the user, and offers the investor's likely question

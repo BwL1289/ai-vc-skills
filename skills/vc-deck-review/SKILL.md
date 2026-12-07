@@ -163,11 +163,11 @@ so the lenses do not anchor on the marks; step 7 then starts at the quote check.
      which way the founder's does, and pass the tool its own basis. If the founder's total counts them, ask for the
      total without them, as a bracketed ask, `[fully diluted shares before the round, SAFEs and notes left out]`, and
      make no call that needs it until they give it; never subtract the SAFE or note shares yourself.
-   - Each code in the result's `flags` goes to the answer as a question a partner is likely to ask, with its meaning
-     and what to change or prepare from "Calculator flags" below: the MCP result gives the codes only, so never make
-     up a flag's question. The benchmark flags (`dilution_above_band`, `runway_below_band`) are common benchmarks, not
-     rules: say so and quote the tool's assumption row with the source that row gives. With two readings, relay the
-     flags of each.
+   - Each code in the result's `flags` goes to the answer as a question a partner is likely to ask, with its meaning and
+     what to change or prepare from "Calculator flags" below and the tool's words for it (its What each flag means
+     text); never make up a flag's question. The benchmark flags (`dilution_above_band`, `runway_below_band`) are common
+     benchmarks, not rules: say so and quote the tool's assumption row with the source that row gives. With two
+     readings, relay the flags of each.
    - A SAFE or note: not passed as `investment`. Route it as vc-deal-math step 2 does, to `equity_round` with the next
      priced round the founder expects.
    - Runway with no raise, or on a SAFE or note raise, and the use-of-funds lines on such a raise go to
@@ -353,7 +353,7 @@ a threshold.
 
 ## Calculator flags
 
-The MCP result's `flags` holds codes only; the command line's report prints the meaning beside each one. These
+The MCP result's `flags` holds codes, and its What each flag means text gives each raised one the report's words. These
 tables, the same as the vc-deal-math skill's, give each `equity_deal_check` and each `equity_runway_plan` flag's
 meaning, so a flag reaches the founder in words. A flag is a question a partner is likely to ask, never an error. With
 no milestone, months to raise or landing month passed, `equity_runway_plan` returns only `runway_below_band`,

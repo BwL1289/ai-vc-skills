@@ -213,7 +213,8 @@ line's report prints. That is a change of notation, not a calculation.
 ## Flags
 
 The result's `flags` holds codes only; this table is what each `cap_table_check` flag means for the founder. The text
-report prints the same meaning beside each flag; the MCP result does not.
+report prints the tool's words beside each flag, and the MCP result gives the same words in its What each flag means
+text.
 
 | Flag                                    | What it means for the founder                                                                       | What to change or ask                                                                       |
 | --------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |

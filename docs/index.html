@@ -731,6 +731,16 @@
           <div>
             <p class="eyebrow">Agent skills for founders</p>
             <h1>AI VC skills</h1>
+            <p>
+              <a
+                href="https://m8ven.ai/mcp/bwl1289/ai-vc-skills?s=docs"
+                rel="noopener"
+                ><img
+                  src="https://m8ven.ai/badge/mcp/bwl1289/ai-vc-skills"
+                  alt="M8ven Score"
+                  height="20"
+              /></a>
+            </p>
             <p class="pitch">
               See your raise the way a VC will, before you walk into the
               meeting.
@@ -777,7 +787,7 @@
         <div class="wrap">
           <h2 id="demo-title">See it work</h2>
           <p class="section-intro">
-            Three recordings: one in Claude Code, two in a terminal.
+            Four recordings: one in Claude Code, three in a terminal.
           </p>
           <div class="demos">
             <figure>
@@ -821,6 +831,26 @@
                 In a terminal: a made-up seed deck checked. The founders keep
                 59.4954%, not 72%, once the pool and the SAFEs are paid out of
                 the pre-money, and two slides disagree on revenue.
+              </figcaption>
+            </figure>
+            <figure>
+              <picture>
+                <source
+                  media="(prefers-color-scheme: dark)"
+                  srcset="demo-airbnb-2008-dark.gif"
+                />
+                <img
+                  src="demo-airbnb-2008-light.gif"
+                  alt="A terminal: the equity calculator checks slide 7 of AirBed&amp;Breakfast's early deck. 10.6M trips at the slide's $20 fee give $212,000,000.00 against the slide's $200,000,000.00, a mismatch; the fee worked from its own caption is $21.00"
+                  width="820"
+                  loading="lazy"
+                />
+              </picture>
+              <figcaption>
+                In a terminal: a real early deck, read as a partner would have
+                read it then. The revenue chain on AirBed&amp;Breakfast's slide
+                7, checked; short excerpts only, and nothing from the company's
+                later history.
               </figcaption>
             </figure>
           </div>
@@ -871,7 +901,7 @@
                 tabindex="0"
                 role="region"
                 aria-label="MCP server install command"
-              ><code>pip install "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"</code></pre>
+              ><code>pip install equity_calculator</code></pre>
               <span class="code-label"
                 >Then add the server to the client's MCP settings:</span
               >
@@ -901,7 +931,7 @@
               tabindex="0"
               role="region"
               aria-label="Command line install and example"
-            ><code>pip install "equity_calculator @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"
+            ><code>pip install equity_calculator
 equity_calculator investor --equity-percent 7 --outcome-multiplier 1.10</code></pre>
             <pre
               tabindex="0"
@@ -1497,9 +1527,12 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 Sets up to four funding paths side by side from your own cap
                 table: the cash each raises, your ownership after every priced
                 round and your take-home at each exit through the preference
-                waterfall, including a sale the preferences take whole, every
-                figure on the calculator. A SAFE no round converts is not
-                computed, and it never picks a path.
+                waterfall, including a sale the preferences take whole, each
+                path's figures on the calculator. Ask how your ownership after a
+                Series A, B or C compares and it quotes what Carta reports for
+                that round, word for word with the page's link, never as a
+                target. A SAFE no round converts is not computed, and it never
+                picks a path.
               </p>
               <p class="asks-label">Try asking</p>
               <ul>

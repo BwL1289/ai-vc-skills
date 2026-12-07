@@ -179,7 +179,8 @@ the founder gives one as a row of its own, with the founder's own figure.
 ## Flags
 
 The result's `flags` holds codes only; this table is what each one means for the founder. The text report prints the
-same meaning beside each flag; the MCP result does not. None says which pool to accept.
+tool's words beside each flag, and the MCP result gives the same words in its What each flag means text. None says which
+pool to accept.
 
 | Flag                             | What it means for the founder                                                                                  | What to prepare                                                                        |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |

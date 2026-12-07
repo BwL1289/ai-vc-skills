@@ -1,6 +1,7 @@
 """Each scenario's CLI flags (``equity_calculator investor|employee|pool|round|dilution|vesting|waterfall|deal_check|``
 ``runway_plan|metrics_check|market_sizing|instrument_compare|pool_plan|raise_pipeline|cap_table_check|``
-``dilution_paths|term_sheet_compare|founder_split|acquisition_proceeds``).
+``dilution_paths|term_sheet_compare|founder_split|acquisition_proceeds``), and the MCP server's
+(``equity_calculator mcp`` and ``equity_calculator_mcp`` both read them from ``server_arguments``).
 
 The number readers are ``cli_numbers``; a repeated flag's one-argument terms are ``cli_instruments``. A dilution
 path's flags live in ``cli_dilution_paths``, which reuses this module's cap-table-today flags, a term sheet
@@ -11,6 +12,7 @@ comparison's in ``cli_term_sheet_compare``, a founder split's in ``cli_founder_s
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 from typing import get_args
 
 from equity_calculator.cli_instruments import (
@@ -1000,4 +1002,17 @@ def cap_table_check_arguments(parser: argparse.ArgumentParser) -> None:
         "--tolerance-points",
         type=parse_percent,
         help="How far a stated percent may sit from the computed one beyond rounding, in points (default 0).",
+    )
+
+
+def server_arguments(parser: argparse.ArgumentParser) -> None:
+    """The MCP server's one flag, ``--output-dir``: the same for ``equity_calculator mcp`` and
+    ``equity_calculator_mcp``, so both start the same server."""
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        help=(
+            "Add the equity_workbook tool, which writes new .xlsx files only inside this folder (made if missing); "
+            "a save also uses a short-lived file in the system's temporary folder, which must be writable."
+        ),
     )

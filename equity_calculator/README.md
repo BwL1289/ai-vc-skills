@@ -1,21 +1,24 @@
 # Equity calculator
 
+<!-- mcp-name: io.github.BwL1289/equity-calculator -->
+
 <p>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3fb950"></a>
+  <a href="https://github.com/BwL1289/ai-vc-skills/blob/main/equity_calculator/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3fb950"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757">
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-6e7681">
 </p>
 
-The first of the [AI VC skills](../README.md).
+The first of the [AI VC skills](https://github.com/BwL1289/ai-vc-skills#readme).
 
 Should we trade stock for this, and what does a round do to the cap table? Nineteen scenarios, worked with exact
 arithmetic, printed as a report, as JSON, or as a formatted Excel workbook with live formulas. It comes three ways: a
-command, `equity_calculator`; an MCP server, `equity_calculator_mcp`, that gives an AI assistant one tool per
-scenario; and a Python package, `equity_calculator`. An agent skill in
-[`skills/equity-calculator/`](../skills/equity-calculator/SKILL.md), at the repository root, tells an assistant when and
-how to use it. The twenty-five founder skills in the root README's [skills table](../README.md#skills), sixteen of
-them in preview, take every figure they work out from these scenarios; eleven were built around one:
+command, `equity_calculator`; an MCP server, `equity_calculator mcp` (also its own command, `equity_calculator_mcp`),
+that gives an AI assistant one tool per scenario; and a Python package, `equity_calculator`. An agent skill in
+[`skills/equity-calculator/`](https://github.com/BwL1289/ai-vc-skills/blob/main/skills/equity-calculator/SKILL.md),
+at the repository root, tells an assistant when and how to use it. The twenty-five founder skills in the root README's
+[skills table](https://github.com/BwL1289/ai-vc-skills#skills), sixteen of them in preview, take every figure they work
+out from these scenarios; eleven were built around one:
 `deal_check` for `vc-deal-math`, `runway_plan` for `vc-round-sizing`, `metrics_check` for `vc-metrics-readiness`,
 `market_sizing` for `vc-market-sizing`, `pool_plan` for `vc-option-pool-plan`, `raise_pipeline` for `vc-raise-plan`,
 `cap_table_check` for `vc-cap-table-check`, `dilution_paths` for `vc-dilution-scenarios`, `term_sheet_compare` for
@@ -52,33 +55,20 @@ and the option-pool shuffle.
 
 ## Install
 
-In Claude Code, as a plugin (every skill and the MCP server, started with [`uvx`](https://docs.astral.sh/uv/)):
+As a Python package from [PyPI](https://pypi.org/project/equity_calculator/), Python 3.12 or later, the MCP server
+included:
 
 ```
-/plugin install ai-vc-skills --marketplace BwL1289/ai-vc-skills
+pip install equity_calculator
 ```
 
-On Claude Code before 2.1.275, add the marketplace first: `/plugin marketplace add BwL1289/ai-vc-skills`, then
-`/plugin install ai-vc-skills@ai-vc-skills`.
+As a Claude Code plugin (every skill and the MCP server), in another client, or from a clone: the repository's
+[install guide](https://github.com/BwL1289/ai-vc-skills/blob/main/docs/install.md) has the steps for each.
 
-As a Python package, Python 3.12 or later. From GitHub, with the MCP server:
-
-```
-pip install "equity_calculator[mcp] @ git+https://github.com/BwL1289/ai-vc-skills#subdirectory=equity_calculator"
-```
-
-Or from a clone:
-
-```
-git clone https://github.com/BwL1289/ai-vc-skills
-cd ai-vc-skills/equity_calculator
-python3.12 -m venv .venv
-. .venv/bin/activate
-pip install -e '.[mcp,dev]'
-```
-
-The `mcp` extra adds the MCP server and `dev` adds the test tools; leave both out for the command and the library
-alone, which need only Pydantic and openpyxl.
+Every install includes the MCP server and the MCP SDK it runs on (`mcp`, a dependency), so `equity_calculator mcp`
+works with no extra named; the `mcp` extra is kept, empty, so install lines that name it (`equity_calculator[mcp]`)
+still work. The `dev` extra adds the test tools. A scenario never loads the MCP SDK: the command and the library need only
+Pydantic and openpyxl.
 
 ## Quick start
 
@@ -117,13 +107,14 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000
 
 ## MCP server
 
-`equity_calculator_mcp` serves the calculator over MCP on stdio, so an AI assistant can work a scenario exactly
-instead of doing the arithmetic itself.
+`equity_calculator mcp` serves the calculator over MCP on stdio, so an AI assistant can work a scenario exactly
+instead of doing the arithmetic itself. `equity_calculator_mcp` is the same server as a command of its own, with the
+same flag.
 
-| Tool                                                                                                                                                                                                                                                                                                                                                                                                                                     | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `equity_investor`, `equity_employee`, `equity_pool`, `equity_round`, `equity_dilution`, `equity_vesting`, `equity_waterfall`, `equity_deal_check`, `equity_runway_plan`, `equity_metrics_check`, `equity_market_sizing`, `equity_instrument_compare`, `equity_pool_plan`, `equity_raise_pipeline`, `equity_cap_table_check`, `equity_dilution_paths`, `equity_term_sheet_compare`, `equity_founder_split`, `equity_acquisition_proceeds` | One per scenario, read-only. It takes one argument, `inputs`, holding that scenario's fields (the names `--json` shows under `inputs`), and returns two texts: exactly the text `equity_calculator <scenario> --json` prints, then Check it yourself: the calculator's version, the command line that prints the same result (`equity_calculator <scenario> --inputs '<the inputs as JSON>'`), what that command needs and, where the browser playground's form takes those inputs, a link that opens its tab with exactly them.                                    |
-| `equity_workbook`                                                                                                                                                                                                                                                                                                                                                                                                                        | Only when the server runs with `--output-dir DIR`. It works any scenario (`inputs` with its `scenario` tag) and writes the workbook as a new `.xlsx` file in DIR. `file_name` must be a bare name with no control, format or surrogate character; a name that would land outside DIR, an existing file and a link are refused, and so is an answer too large for a workbook cell (no file is made). While saving, the Excel library also writes and deletes a short-lived file in the system's temporary folder (`TMPDIR` if set), so that folder must be writable. |
+| Tool                                                                                                                                                                                                                                                                                                                                                                                                                                     | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `equity_investor`, `equity_employee`, `equity_pool`, `equity_round`, `equity_dilution`, `equity_vesting`, `equity_waterfall`, `equity_deal_check`, `equity_runway_plan`, `equity_metrics_check`, `equity_market_sizing`, `equity_instrument_compare`, `equity_pool_plan`, `equity_raise_pipeline`, `equity_cap_table_check`, `equity_dilution_paths`, `equity_term_sheet_compare`, `equity_founder_split`, `equity_acquisition_proceeds` | One per scenario, read-only. It takes one argument, `inputs`, holding that scenario's fields (the names `--json` shows under `inputs`), and returns two texts, or three when the result raises a flag: exactly the text `equity_calculator <scenario> --json` prints, then, with a flag raised, What each flag means (each code in `flags` with the words the report prints beside it), then Check it yourself: the calculator's version, the command line that prints the same result (`equity_calculator <scenario> --inputs '<the inputs as JSON>'`), what that command needs and, where the browser playground's form takes those inputs, a link that opens its tab with exactly them. |
+| `equity_workbook`                                                                                                                                                                                                                                                                                                                                                                                                                        | Only when the server runs with `--output-dir DIR`. It works any scenario (`inputs` with its `scenario` tag) and writes the workbook as a new `.xlsx` file in DIR. `file_name` must be a bare name with no control, format or surrogate character; a name that would land outside DIR, an existing file and a link are refused, and so is an answer too large for a workbook cell (no file is made). While saving, the Excel library also writes and deletes a short-lived file in the system's temporary folder (`TMPDIR` if set), so that folder must be writable.                                                                                                                        |
 
 An input the model refuses, or a valid one with no answer (a round with no positive price, say), comes back as a tool
 error that says why. The SDK checks the arguments itself and passes the validation library's text through
@@ -139,14 +130,16 @@ valid text in the system's encoding (UTF-8 on most systems); any value of `FASTM
 JSON, an empty one included; and a non-empty value that is not valid JSON (a bare word, say) in
 `FASTMCP_TRANSPORT_SECURITY__ALLOWED_HOSTS` or `FASTMCP_TRANSPORT_SECURITY__ALLOWED_ORIGINS`.
 
-In Claude Code:
+In Claude Code, with the package installed:
 
 ```
 claude mcp add equity_calculator -- equity_calculator_mcp
 claude mcp add equity_calculator -- equity_calculator_mcp --output-dir ~/equity-workbooks
 ```
 
-The second form adds the workbook tool. In a client that reads an `mcpServers` file, such as Claude Desktop:
+The second form adds the workbook tool. With [uv](https://docs.astral.sh/uv/) nothing needs installing first: put
+`uvx --python 3.12 equity_calculator@latest mcp` after the `--`, and uv starts the newest server from PyPI. In a client
+that reads an `mcpServers` file, such as Claude Desktop:
 
 ```json
 {
@@ -164,15 +157,16 @@ path to it: it is in the `bin` folder of the environment it was installed into (
 
 ## Agent skill
 
-[`skills/equity-calculator/SKILL.md`](../skills/equity-calculator/SKILL.md), at the repository root, is an agent skill: it tells an assistant
-which scenario answers which question, how to run it with the MCP tools (the command is the fallback), the formulas
-and their sources, and to quote the labelled assumptions with every answer. In Claude Code, copy the folder to
-`~/.claude/skills/` (every project) or to a project's `.claude/skills/`. The skill alone keeps a hyphen,
-`equity-calculator`, in its name and folder: the Agent Skills format allows only lowercase letters, digits and
-hyphens in a skill's name, and the folder must carry the same name.
+[`skills/equity-calculator/SKILL.md`](https://github.com/BwL1289/ai-vc-skills/blob/main/skills/equity-calculator/SKILL.md),
+at the repository root, is an agent skill: it tells an assistant which scenario answers which question, how to run it
+with the MCP tools (the command is the fallback), the formulas and their sources, and to quote the labelled assumptions
+with every answer. In Claude Code, copy the folder to `~/.claude/skills/` (every project) or to a project's
+`.claude/skills/`. The skill alone keeps a hyphen, `equity-calculator`, in its name and folder: the Agent Skills format
+allows only lowercase letters, digits and hyphens in a skill's name, and the folder must carry the same name.
 
-The other skills, for founders, are listed in the root README's [skills table](../README.md#skills), each in
-preview until it has been checked on real decks and meetings; the table marks the nine that have been Available.
+The other skills, for founders, are listed in the root README's
+[skills table](https://github.com/BwL1289/ai-vc-skills#skills), each in preview until it has been checked on real decks
+and meetings; the table marks the nine that have been Available.
 
 ## Sources
 
@@ -971,8 +965,8 @@ exit values. It never says which path to take.
    `no_raise_path`, `pool_already_large_enough`, `pool_grants_not_given`, `pool_in_post_money_dilutes_investor`,
    `post_money_read_before_pool`, `conversions_bought_by_pre_money`, `discount_beat_cap`, `note_interest_converts`,
    `note_interest_approximate`, `mfn_safe_on_given_terms`, `down_round`, `below_existing_series_price`,
-   `participating_series` and `founders_paid_nothing`. The report prints each one's meaning beside it; the
-   vc-dilution-scenarios skill's flag table gives the same meanings for an MCP result.
+   `participating_series` and `founders_paid_nothing`. The report prints each one's meaning beside it, and the MCP
+   tool returns the same words with its result; the vc-dilution-scenarios skill's flag table adds what to do.
 
 ### Priced term sheets compared (the round's and the waterfall's rules; the comparison's own unverified)
 
@@ -1057,8 +1051,8 @@ percents, points or share counts are the founders' own.
    `rounding_tie_broken_by_order`, `founder_rounded_to_zero_shares`, `no_reserve_given`, `reserve_rounded`,
    `vesting_not_given`, `vesting_field_missing`, `acceleration_not_given`, `vesting_terms_differ`,
    `founder_fully_vested_at_issue`, `no_as_of_month_given`, `acceleration_fired`, `departure_before_cliff`,
-   `departure_after_as_of_month` and `departure_not_worked`. The report prints each one's meaning beside it; the
-   vc-founder-split skill's flag table gives the same meanings for an MCP result.
+   `departure_after_as_of_month` and `departure_not_worked`. The report prints each one's meaning beside it, and the
+   MCP tool returns the same words with its result; the vc-founder-split skill's flag table adds what to do.
 
 ### Acquisition proceeds (NVCA model charter for the escrow conventions; one merger agreement for the option cash-out; the rest unverified)
 
@@ -1122,7 +1116,8 @@ whether to sign.
     `conversion_changes_between_points`, `options_not_in_the_money_at_close`, `options_not_in_the_money_at_most`,
     `partial_earn_out_not_given`, `headline_counts_earn_out`, `carve_out_comes_from_price`, `carve_out_paid_by_buyer`,
     `stock_consideration`, `no_series_given` and `no_option_lines_given`. The report prints each one's meaning beside
-    it; the vc-acquisition-loi-review skill's flag table gives the same meanings for an MCP result.
+    it, and the MCP tool returns the same words with its result; the vc-acquisition-loi-review skill's flag table adds
+    what to do.
 
 </details>
 
@@ -2671,7 +2666,7 @@ takes the place of the waterfall's `exit_is_shared_amount`:
 ## Tests
 
 ```
-pip install -e '.[mcp,dev]'
+pip install -e '.[dev]'
 pytest
 ```
 
@@ -2683,4 +2678,4 @@ pytest's cache and Python bytecode, they write only under pytest's temporary fol
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](https://github.com/BwL1289/ai-vc-skills/blob/main/equity_calculator/LICENSE).

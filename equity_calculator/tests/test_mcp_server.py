@@ -1,12 +1,15 @@
-"""``equity_calculator_mcp``: one tool per scenario, refusals as tool errors, the workbook tool's folder rule, stdio.
+"""``equity_calculator_mcp`` and ``equity_calculator mcp``: one tool per scenario, refusals as tool errors, the workbook
+tool's folder rule, stdio, and the two commands starting the same server.
 
-No network: most tests drive the server in process through the MCP SDK's memory transport, and one starts the real
-server as a child process and talks to it over stdio. The only files written are under pytest's temporary directory.
-The whole module is skipped when the ``mcp`` extra is not installed.
+No network: most tests drive the server in process through the MCP SDK's memory transport; the ``mcp`` subcommand's
+dispatch is checked with a stand-in server, and one round trip per command starts the real server as a child process
+and talks to it over stdio. The only files written are under pytest's temporary directory. The MCP SDK is a dependency
+of the package; the whole module is skipped only in an environment where it was removed by hand.
 """
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import shlex
@@ -16,14 +19,15 @@ import tomllib
 import unicodedata
 import warnings
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
 
 import pytest
 from equity_calculator import __version__
-from equity_calculator.__main__ import _INPUT_MODELS, run
-from equity_calculator.layout import sheet_for
+from equity_calculator.__main__ import _INPUT_MODELS, _build_parser, main, run
+from equity_calculator.layout import flag_meanings, sheet_for
 from equity_calculator.result_range import OUT_OF_RANGE_REASON
 from equity_calculator.scenarios import compute
+from equity_calculator.schemas.equity import RaisePipelineResult
 from equity_calculator.text import render_sheet
 from openpyxl import load_workbook
 from tests.support import (
@@ -164,6 +168,8 @@ _NO_PRICE_ROUND: dict[str, object] = {
 }
 _NO_ANSWER = "no answer for these inputs"
 _CHECK = "Check it yourself. "
+_FLAGS = "What each flag means. "
+_FLAG_ITEM = "- "
 # How much of a server's instructions Claude Code shows: by default now, and in older releases.
 _INSTRUCTIONS_SHOWN = 4096
 _INSTRUCTIONS_SHOWN_BY_OLDER_CLIENTS = 2048
@@ -175,20 +181,43 @@ def _expected(scenario: str, sample: dict[str, object]) -> str:
 
 
 def _text(result: Any) -> str:
-    """The result's JSON text: the first of a scenario tool's two texts (the second is Check it yourself), or a
-    refusal's or the workbook tool's one text."""
+    """The result's JSON text: the first of a scenario tool's texts (then What each flag means when the result raises
+    a flag, and Check it yourself last), or a refusal's or the workbook tool's one text."""
     texts = [block.text for block in result.content]
-    assert len(texts) == 1 or (len(texts) == 2 and texts[1].startswith(_CHECK))
+    assert len(texts) == 1 or (len(texts) == 2 and texts[1].startswith(_CHECK)) or _flags_then_check(texts)
     assert isinstance(texts[0], str)
     return texts[0]
 
 
+def _flags_then_check(texts: list[str]) -> bool:
+    return len(texts) == 3 and texts[1].startswith(_FLAGS) and texts[2].startswith(_CHECK)
+
+
 def _check(result: Any) -> str:
-    """A scenario tool's second text, Check it yourself."""
-    assert len(result.content) == 2
-    text = result.content[1].text
+    """A scenario tool's last text, Check it yourself: its second, or its third after What each flag means."""
+    texts = [block.text for block in result.content]
+    assert len(texts) == 2 or _flags_then_check(texts)
+    text = texts[-1]
     assert isinstance(text, str) and text.startswith(_CHECK)
     return text
+
+
+def _flag_words(result: Any) -> list[tuple[str, str]]:
+    """Each flag code and its words from a scenario tool's What each flag means text, in order; none when the tool
+    sent no such text (two texts in all)."""
+    texts = [block.text for block in result.content]
+    if len(texts) == 2:
+        assert texts[1].startswith(_CHECK)
+        return []
+    assert _flags_then_check(texts)
+    heading, *lines = texts[1].split("\n")
+    assert heading == mcp_server._FLAGS_HEADING
+    assert lines and all(line.startswith(_FLAG_ITEM) for line in lines), lines
+    pairs: list[tuple[str, str]] = []
+    for line in lines:
+        code, words = line.removeprefix(_FLAG_ITEM).split(": ", 1)
+        pairs.append((code, words))
+    return pairs
 
 
 async def _tools(server: Any) -> list[Any]:
@@ -259,6 +288,143 @@ async def test_check_it_yourself_links_the_playground_tab_only_where_its_form_ta
     assert "playground" not in split_check
 
 
+def _flag_codes(scenario: str) -> frozenset[str]:
+    """The codes a scenario's result may hold in its ``flags`` (its schema's flag Literal); none when the result has no
+    ``flags``."""
+    result = compute(_INPUT_MODELS[scenario].model_validate(_SAMPLES[scenario]))
+    field = type(result).model_fields.get("flags")
+    if field is None:
+        return frozenset()
+    item, _ = get_args(field.annotation)  # tuple[<the flag Literal>, ...]
+    return frozenset(get_args(item))
+
+
+_FLAGGED = {scenario: codes for scenario in sorted(_SAMPLES) if (codes := _flag_codes(scenario))}
+_EVERY_CODE = [(scenario, code) for scenario, codes in _FLAGGED.items() for code in sorted(codes)]
+# The paid live run of 2026-12-07 (plugin 0.6.3): a $3M seed at a $12M pre-money, 8,000,000 founder shares, a 10% pool
+# on the post-money made in the pre-money. Its answer gave pool_in_pre_money_lowers_price as a code only, saying it
+# could not read the flag's wording.
+_LIVE_RUN_DEAL: dict[str, object] = {
+    "investment": "3000000",
+    "pre_money": "12000000",
+    "fully_diluted_shares": 8_000_000,
+    "unissued_pool_shares": 0,
+    "target_pool_percent": "10",
+    "pool_timing": "pre_money",
+    "holder_shares": 8_000_000,
+}
+_LIVE_RUN_POOL: dict[str, object] = {key: value for key, value in _LIVE_RUN_DEAL.items() if key != "holder_shares"}
+
+
+def _raising(scenario: str, code: str) -> Any:
+    """The scenario's sample result made to raise ``code`` alone: at the top, and in the first path's or sheet's own
+    ``flags`` where the result keeps them per path or per sheet (the report reads which ones hold it)."""
+    result = compute(_INPUT_MODELS[scenario].model_validate(_SAMPLES[scenario]))
+    update: dict[str, object] = {"flags": (code,)}
+    for nested in ("paths", "sheets"):
+        items = getattr(result, nested, None)
+        if items:
+            update[nested] = (items[0].model_copy(update={"flags": (code,)}), *items[1:])
+    return result.model_copy(update=update)
+
+
+def _report_line(printed: str, code: str, words: str) -> list[str]:
+    """The printed report's lines that show ``code`` with ``words`` as their last column."""
+    return [line for line in printed.splitlines() if code in line and line.endswith(f"  {words}")]
+
+
+def test_the_twelve_scenarios_that_return_flags_are_the_ones_whose_results_carry_them() -> None:
+    """A new scenario with flags joins the checks below by itself; this list says which ones they reach."""
+    assert set(_FLAGGED) == {
+        "acquisition_proceeds",
+        "cap_table_check",
+        "deal_check",
+        "dilution_paths",
+        "founder_split",
+        "instrument_compare",
+        "market_sizing",
+        "metrics_check",
+        "pool_plan",
+        "raise_pipeline",
+        "runway_plan",
+        "term_sheet_compare",
+    }
+
+
+@pytest.mark.parametrize(("scenario", "code"), _EVERY_CODE, ids=[f"{s}:{c}" for s, c in _EVERY_CODE])
+async def test_every_flag_code_a_scenario_can_raise_comes_with_the_reports_words(
+    scenario: str, code: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Whatever code a result raises, the tool's What each flag means text gives it, with words that are not empty
+    and are exactly the ones the printed report shows beside the code: one source, the report's flag line."""
+    raised = _raising(scenario, code)
+    monkeypatch.setattr(mcp_server, "compute", lambda _: raised)
+    result = await _call(mcp_server.build_server(), f"equity_{scenario}", {"inputs": _SAMPLES[scenario]})
+
+    ((given, words),) = _flag_words(result)
+    assert given == code
+    assert words.strip() and words == words.strip()
+    assert flag_meanings(raised) == ((code, words),)
+    assert len(_report_line(render_sheet(sheet_for(raised)), code, words)) == 1
+
+
+@pytest.mark.parametrize("scenario", sorted(_SAMPLES))
+async def test_each_tools_flag_words_are_what_its_check_it_yourself_command_prints(scenario: str) -> None:
+    """Each flag in the JSON's ``flags``, in its order, comes with the words the command the last text gives prints
+    beside it; a result with no flag raised has no such text, only the JSON and Check it yourself."""
+    result = await _call(mcp_server.build_server(), f"equity_{scenario}", {"inputs": _SAMPLES[scenario]})
+    raised = json.loads(_text(result)).get("flags", [])
+    words = _flag_words(result)
+    command = next(line for line in _check(result).splitlines() if line.startswith("equity_calculator "))
+    printed = await run(shlex.split(command)[1:])
+
+    assert [code for code, _ in words] == raised
+    assert len(result.content) == (3 if raised else 2)
+    for code, text in words:
+        assert text.strip()
+        assert len(_report_line(printed, code, text)) == 1, (code, text)
+
+
+def test_the_samples_raise_a_flag_in_every_scenario_that_has_flags_but_the_founder_split() -> None:
+    """So the check above reaches the tool's flag text for eleven scenarios; Company FA's split raises none."""
+    quiet = [
+        scenario
+        for scenario in _FLAGGED
+        if not compute(_INPUT_MODELS[scenario].model_validate(_SAMPLES[scenario])).flags
+    ]
+
+    assert quiet == ["founder_split"]
+
+
+async def test_the_live_runs_deal_check_flag_comes_with_its_meaning_and_its_pool_call_with_none() -> None:
+    """The live run's two calls again: the deal check now gives pool_in_pre_money_lowers_price with the report's words
+    (the README's report shows the same line), and the pool call, which has no flags, still returns two texts."""
+    server = mcp_server.build_server()
+    deal = await _call(server, "equity_deal_check", {"inputs": _LIVE_RUN_DEAL})
+    pool = await _call(server, "equity_pool", {"inputs": _LIVE_RUN_POOL})
+
+    assert _flag_words(deal) == [
+        (
+            "pool_in_pre_money_lowers_price",
+            "The new pool is paid for out of the pre-money, so the effective pre-money and the price per share are "
+            "below the headline; a VC prices it this way",
+        )
+    ]
+    assert len(pool.content) == 2 and _flag_words(pool) == []
+
+
+def test_the_pipelines_runway_flags_are_always_among_its_own_flags() -> None:
+    """A raise pipeline keeps its runway plan's flags under ``timing``, a plan with no raise and no milestone, which
+    can raise only the two codes the pipeline raises as its own: so each has words in the pipeline's report."""
+    runway = _SAMPLES["raise_pipeline"]["runway"]
+    assert isinstance(runway, dict)
+    never_runs_out = {**runway, "phases": [{"from_month": 1, "gross_burn": "10", "revenue": "20"}]}
+    for sample in (_SAMPLES["raise_pipeline"], {**_SAMPLES["raise_pipeline"], "runway": never_runs_out}):
+        result = compute(_INPUT_MODELS["raise_pipeline"].model_validate(sample))
+        assert isinstance(result, RaisePipelineResult) and result.timing is not None
+        assert set(result.timing.runway_flags) <= set(result.flags)
+
+
 async def test_the_instructions_ask_for_a_check_it_yourself_part_that_adds_no_figure() -> None:
     async with memory.create_connected_server_and_client_session(mcp_server.build_server()._mcp_server) as session:
         instructions = (await session.initialize()).instructions
@@ -266,6 +432,7 @@ async def test_the_instructions_ask_for_a_check_it_yourself_part_that_adds_no_fi
     assert instructions is not None
     assert "End an answer that uses a tool's figures with a short Check it yourself part" in instructions
     assert "the part adds no figure, and never one the tool did not print" in instructions
+    assert "never say a flag's meaning could not be read" in instructions
 
 
 def test_the_instructions_fit_a_clients_cap_and_ask_for_check_it_yourself_within_the_older_cut() -> None:
@@ -274,9 +441,11 @@ def test_the_instructions_fit_a_clients_cap_and_ask_for_check_it_yourself_within
     rule_end = mcp_server._INSTRUCTIONS.index("never one the tool did not print.") + len(
         "never one the tool did not print."
     )
+    flag_rule_end = mcp_server._INSTRUCTIONS.index("could not be read.") + len("could not be read.")
 
     assert len(mcp_server._INSTRUCTIONS) <= _INSTRUCTIONS_SHOWN
     assert rule_end <= _INSTRUCTIONS_SHOWN_BY_OLDER_CLIENTS
+    assert flag_rule_end <= _INSTRUCTIONS_SHOWN_BY_OLDER_CLIENTS
 
 
 async def test_the_comparison_tool_schema_names_both_options_the_next_rounds_and_the_exits() -> None:
@@ -675,11 +844,17 @@ def test_an_output_folder_that_is_a_file_stops_the_server(tmp_path: Path) -> Non
         mcp_server.build_server(not_a_folder)
 
 
-async def test_one_round_trip_over_stdio_with_the_real_server(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "command",
+    [["-m", "equity_calculator.mcp_server"], ["-m", "equity_calculator", "mcp"]],
+    ids=["script", "subcommand"],
+)
+async def test_one_round_trip_over_stdio_with_the_real_server(command: list[str], tmp_path: Path) -> None:
+    """``equity_calculator_mcp`` (its module) and ``equity_calculator mcp`` serve the same tools and answers."""
     folder = tmp_path / "out"
     params = mcp.StdioServerParameters(
         command=sys.executable,
-        args=["-m", "equity_calculator.mcp_server", "--output-dir", str(folder)],
+        args=[*command, "--output-dir", str(folder)],
         env=dict(os.environ),
     )
 
@@ -920,9 +1095,16 @@ def test_starting_the_real_server_prints_nothing_to_stderr(tmp_path: Path) -> No
     assert finished.stdout == ""
 
 
-def test_without_the_mcp_sdk_the_server_names_the_pinned_install_command() -> None:
-    pin = tomllib.loads(_PYPROJECT.read_text())["project"]["optional-dependencies"]["mcp"]
-    hide_the_sdk = "import sys; sys.modules['mcp'] = None; import equity_calculator.mcp_server"
+@pytest.mark.parametrize(
+    "start",
+    ["import equity_calculator.mcp_server", "from equity_calculator.__main__ import main; main(['mcp'])"],
+    ids=["script", "subcommand"],
+)
+def test_without_the_mcp_sdk_the_server_names_the_pinned_install_command(start: str) -> None:
+    """The SDK is a dependency, so it is missing only from an environment changed by hand: either command then says
+    how to put it back, with the pin the package declares."""
+    dependencies = tomllib.loads(_PYPROJECT.read_text())["project"]["dependencies"]
+    hide_the_sdk = f"import sys; sys.modules['mcp'] = None; {start}"
 
     finished = subprocess.run(
         [sys.executable, "-c", hide_the_sdk],
@@ -933,9 +1115,124 @@ def test_without_the_mcp_sdk_the_server_names_the_pinned_install_command() -> No
         check=False,
     )
 
-    assert pin == ["mcp==1.28.1"]
+    assert [pin for pin in dependencies if pin.startswith("mcp")] == ["mcp==1.28.1"]
     assert finished.returncode == 1
-    assert finished.stderr.strip() == "equity_calculator_mcp needs the MCP SDK: pip install 'mcp==1.28.1'"
+    assert finished.stderr.strip() == "The equity calculator's MCP server needs the MCP SDK: pip install 'mcp==1.28.1'"
+
+
+def test_the_mcp_sdk_is_a_dependency_and_the_mcp_extra_an_empty_alias() -> None:
+    """Every install, the command line's included, gets the SDK, so `equity_calculator mcp` needs no extra; the `mcp`
+    extra stays, empty, so install lines that name it (`equity_calculator[mcp]`) keep working."""
+    project = tomllib.loads(_PYPROJECT.read_text())["project"]
+
+    assert "mcp==1.28.1" in project["dependencies"]
+    assert project["optional-dependencies"]["mcp"] == []
+    assert project["scripts"]["equity_calculator_mcp"] == "equity_calculator.mcp_server:main"
+
+
+class _StandInServer:
+    """Records how it was made and run, in place of the real server, which would wait on stdin."""
+
+    def __init__(self, calls: list[tuple[str, object]], output_dir: Path | None) -> None:
+        self._calls = calls
+        calls.append(("build", output_dir))
+
+    def run(self, transport: str) -> None:
+        # The real server starts its own event loop, so it must be run outside one.
+        with pytest.raises(RuntimeError):
+            asyncio.get_running_loop()
+        self._calls.append(("run", transport))
+
+
+def _stand_in(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, object]]:
+    calls: list[tuple[str, object]] = []
+    monkeypatch.setattr(mcp_server, "build_server", lambda output_dir=None: _StandInServer(calls, output_dir))
+    return calls
+
+
+@pytest.mark.parametrize("flags", [[], ["--output-dir", "books"]], ids=["no-folder", "folder"])
+def test_the_mcp_subcommand_starts_the_server_the_script_starts(
+    flags: list[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``equity_calculator mcp`` reaches the same entry point as ``equity_calculator_mcp``, with the same flag, and
+    serves over stdio; a stand-in server keeps the test from waiting on stdin."""
+    calls = _stand_in(monkeypatch)
+    main(["mcp", *flags])
+    through_the_subcommand = list(calls)
+    calls.clear()
+    mcp_server.main(flags)
+
+    folder = Path("books") if flags else None
+    assert through_the_subcommand == [("build", folder), ("run", "stdio")]
+    assert calls == through_the_subcommand
+
+
+def test_the_command_s_help_lists_the_mcp_subcommand(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as stopped:
+        _build_parser().parse_args(["--help"])
+    text = " ".join(capsys.readouterr().out.split())
+
+    assert stopped.value.code == 0
+    assert "mcp Start the calculator's MCP server over stdio, one tool per scenario: the same server as " in text
+    assert "equity_calculator_mcp" in text
+
+
+def test_the_mcp_subcommand_s_help_names_the_server_s_flag(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls = _stand_in(monkeypatch)
+    with pytest.raises(SystemExit) as stopped:
+        main(["mcp", "--help"])
+    text = capsys.readouterr().out
+
+    assert stopped.value.code == 0
+    assert "usage: equity_calculator mcp [-h] [--output-dir OUTPUT_DIR]" in text
+    assert calls == []
+
+
+@pytest.mark.parametrize("flag", ["--json", "--xlsx=a.xlsx", "--equity-percent=7", "--inputs={}"])
+def test_the_mcp_subcommand_takes_no_scenario_flag(
+    flag: str, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The server prints no report: --json, --xlsx, a scenario's flags and --inputs are refused before anything
+    starts."""
+    calls = _stand_in(monkeypatch)
+    with pytest.raises(SystemExit) as stopped:
+        main(["mcp", flag])
+
+    assert stopped.value.code == 2
+    assert f"unrecognized arguments: {flag}" in capsys.readouterr().err
+    assert calls == []
+
+
+async def test_run_refuses_the_mcp_subcommand_which_has_no_printout(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = _stand_in(monkeypatch)
+    with pytest.raises(SystemExit) as stopped:
+        await run(["mcp"])
+
+    assert stopped.value.code == "equity_calculator mcp starts the MCP server and prints no report: run it as a command"
+    assert calls == []
+
+
+def test_a_scenario_never_imports_the_mcp_sdk() -> None:
+    """The SDK is installed with every install, but only ``mcp`` loads it: a scenario's command stays light."""
+    scenario = (
+        "import sys; from equity_calculator.__main__ import main; "
+        "main(['investor', '--equity-percent', '7', '--outcome-multiplier', '1.10']); "
+        "print(sorted(name for name in sys.modules if name == 'mcp' or name.startswith('mcp.')))"
+    )
+
+    finished = subprocess.run(
+        [sys.executable, "-c", scenario],
+        env=_child_env(),
+        capture_output=True,
+        text=True,
+        timeout=_STDIO_TIMEOUT_S,
+        check=False,
+    )
+
+    assert finished.returncode == 0, finished.stderr
+    assert finished.stdout.splitlines()[-1] == "[]"
 
 
 @pytest.mark.parametrize(("typed", "verdict", "within"), [("12", "consistent", True), ("12.0", "mismatch", False)])

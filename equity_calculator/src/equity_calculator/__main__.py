@@ -6,7 +6,8 @@ convertible note now, the option pool a hiring plan needs set beside the pool a 
 pipeline: the allocation left, the term sheets a founder's funnel is expected to give and when to start raising, a
 founder's cap table checked against itself, up to four funding paths side by side: the founders' ownership after
 each round and take-home at each exit, up to four priced term sheets side by side on one cap table, the founders'
-own split of founder stock, or what each holder takes home from an acquisition LOI.
+own split of founder stock, or what each holder takes home from an acquisition LOI. Or, with ``mcp``, it starts the
+calculator's MCP server.
 
     equity_calculator investor (--equity-percent N | --pre-money V --investment I)
         (--outcome-multiplier M | --growth-percent G) [--holder-percent H]
@@ -93,6 +94,11 @@ own split of founder stock, or what each holder takes home from an acquisition L
         [--carve-out-amount C --carve-out-source from_price|on_top] [--consideration-form cash|stock|mixed]
         --founder-shares S --other-common-shares O [--series "TERMS"]... [--option "TERMS"]...
         [--option-treatment cash_out|net_exercise] --outstanding-safes-and-notes N
+    equity_calculator mcp [--output-dir DIR]
+
+``mcp`` is not a scenario: it starts the MCP server over stdio, the same server ``equity_calculator_mcp`` starts, with
+the same flag (``equity_calculator.mcp_server`` says what it reads and writes), and prints no report. It loads the MCP
+SDK, a dependency of the package, only then: a scenario never imports it.
 
 Every scenario also takes ``--json`` (print the whole result model, exact fractions included, instead of the
 report) and ``--xlsx PATH`` (also write the formatted workbook to PATH; the report then names it). In place of its
@@ -150,6 +156,7 @@ from equity_calculator.cli_arguments import (
     raise_pipeline_arguments,
     round_arguments,
     runway_plan_arguments,
+    server_arguments,
     vesting_arguments,
     waterfall_arguments,
 )
@@ -190,6 +197,11 @@ from equity_calculator.workbook import save_workbook
 from pydantic import BaseModel, ValidationError
 
 _PROG = "equity_calculator"
+# Not a scenario: the command that starts the MCP server.
+_SERVER_COMMAND = "mcp"
+_SERVER_HELP = (
+    "Start the calculator's MCP server over stdio, one tool per scenario: the same server as equity_calculator_mcp"
+)
 _VALUE_ERROR_PREFIX = "Value error, "
 _JSON_INDENT = 2
 _INPUT_MODELS: dict[str, type[ScenarioInput]] = {
@@ -373,6 +385,8 @@ def _build_parser() -> argparse.ArgumentParser:
         add_arguments(
             scenarios.add_parser(name, parents=[outputs], help=summary, description=summary, epilog=_INPUTS_HELP)
         )
+    # The server prints no report, so it takes the server's own flag and neither --json nor --xlsx, nor --inputs.
+    server_arguments(scenarios.add_parser(_SERVER_COMMAND, help=_SERVER_HELP, description=_SERVER_HELP))
 
     return parser
 
@@ -475,30 +489,47 @@ async def run(argv: Sequence[str] | None = None) -> str:
     ``--raise-use-of-funds`` line naming a raise not given; or ``--inputs`` that is not a JSON object), an input with
     no answer
     (``equity_calculator.errors``), an unwritable workbook, or a workbook value too large for a cell
-    (``ResultOutOfRange``).
+    (``ResultOutOfRange``); and for ``mcp``, which starts a server and has no printout (``main`` starts it).
     """
-    arguments = list(sys.argv[1:] if argv is None else argv)
-    if _gives_inputs(arguments):
-        args = _inputs_parser().parse_args(arguments)
-        inputs = _read_inputs(_INPUT_MODELS[args.scenario], args.inputs)
-    else:
-        parser = _build_parser()
-        args = parser.parse_args(arguments)
-        model = _INPUT_MODELS[args.scenario]
-        given = {
-            name: value
-            for name, value in vars(args).items()
-            if name not in (*_OUTPUT_FLAGS, "scenario") and value is not None
-        }
-        places: Places = {}
-        shape = _SHAPES.get(args.scenario)
-        if shape is not None:
-            given, places = shape(given)
-        try:
-            inputs = model.model_validate(given)
-        except ValidationError as error:
-            raise SystemExit(_input_error(model, _flags_by_field(parser, args.scenario), error, places)) from None
+    args, inputs = _parse(list(sys.argv[1:] if argv is None else argv))
+    if inputs is None:
+        raise SystemExit(f"{_PROG} {_SERVER_COMMAND} starts the MCP server and prints no report: run it as a command")
 
+    return await _report(args, inputs)
+
+
+def _parse(arguments: Sequence[str]) -> tuple[argparse.Namespace, ScenarioInput | None]:
+    """The parsed ``arguments`` and the scenario's inputs, given as ``--inputs JSON`` or as its flags; for ``mcp``,
+    which starts the server, no inputs (``run`` says what it raises)."""
+    # ``mcp`` takes no inputs: its parser refuses an --inputs given to it in its own words.
+    if arguments[:1] != [_SERVER_COMMAND] and _gives_inputs(arguments):
+        args = _inputs_parser().parse_args(arguments)
+        return args, _read_inputs(_INPUT_MODELS[args.scenario], args.inputs)
+
+    parser = _build_parser()
+    args = parser.parse_args(arguments)
+    if args.scenario == _SERVER_COMMAND:
+        return args, None
+
+    model = _INPUT_MODELS[args.scenario]
+    given = {
+        name: value
+        for name, value in vars(args).items()
+        if name not in (*_OUTPUT_FLAGS, "scenario") and value is not None
+    }
+    places: Places = {}
+    shape = _SHAPES.get(args.scenario)
+    if shape is not None:
+        given, places = shape(given)
+    try:
+        return args, model.model_validate(given)
+    except ValidationError as error:
+        raise SystemExit(_input_error(model, _flags_by_field(parser, args.scenario), error, places)) from None
+
+
+async def _report(args: argparse.Namespace, inputs: ScenarioInput) -> str:
+    """The printout of the scenario worked on ``inputs``, with the output flags in ``args`` (``run`` says what it
+    raises)."""
     try:
         result = compute(inputs)
     except EquityComputeError as error:
@@ -521,8 +552,22 @@ async def run(argv: Sequence[str] | None = None) -> str:
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    """Entry point for ``equity_calculator`` (``argv`` is for tests)."""
-    sys.stdout.write(asyncio.run(run(argv)) + "\n")
+    """Entry point for ``equity_calculator`` (``argv`` is for tests): a scenario's printout, or, for ``mcp``, the MCP
+    server, served until the client closes it."""
+    args, inputs = _parse(list(sys.argv[1:] if argv is None else argv))
+    if inputs is None:
+        _serve(args.output_dir)
+        return
+
+    sys.stdout.write(asyncio.run(_report(args, inputs)) + "\n")
+
+
+def _serve(output_dir: Path | None) -> None:
+    """Start the MCP server as ``equity_calculator_mcp`` does. The server runs its own event loop, so this is called
+    outside one, and the MCP SDK is imported only here, so a scenario never loads it."""
+    from equity_calculator.mcp_server import serve
+
+    serve(output_dir)
 
 
 if __name__ == "__main__":

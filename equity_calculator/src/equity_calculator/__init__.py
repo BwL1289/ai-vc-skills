@@ -116,8 +116,10 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
   - ``cli_acquisition_proceeds`` — an acquisition LOI's flags and ``--option``'s terms (``--series`` is ``--class``'s);
   - ``__main__``    — the CLI, ``equity_calculator investor|employee|pool|round|dilution|vesting|waterfall|deal_check|
     runway_plan|metrics_check|market_sizing|instrument_compare|pool_plan|raise_pipeline|cap_table_check|
-    dilution_paths|term_sheet_compare|founder_split|acquisition_proceeds [--json] [--xlsx PATH]``;
-  - ``mcp_server``  — the MCP server, ``equity_calculator_mcp [--output-dir DIR]``: one tool per scenario over stdio.
+    dilution_paths|term_sheet_compare|founder_split|acquisition_proceeds [--json] [--xlsx PATH]``, and
+    ``equity_calculator mcp``, which starts the MCP server;
+  - ``mcp_server``  — the MCP server, ``equity_calculator mcp [--output-dir DIR]`` or
+    ``equity_calculator_mcp [--output-dir DIR]``: one tool per scenario over stdio.
 
 Nothing here reads the network or a database; it is pure arithmetic plus the workbook writes: the CLI's ``--xlsx``
 file and the MCP server's ``equity_workbook`` tool, which makes files only inside its ``--output-dir`` folder.
@@ -128,4 +130,4 @@ from the environment.
 
 # The package's version, the same as pyproject.toml's (a test checks it): ``equity_calculator --version`` prints it, and
 # each MCP tool's Check it yourself text names it, so a founder can run the command with the version that worked it.
-__version__ = "0.6.3"
+__version__ = "0.6.4"

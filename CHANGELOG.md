@@ -6,6 +6,75 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.6.4, the first release uploaded to PyPI. Five versions move to it together: the plugin's, the
+  marketplace's, the `equity_calculator` package's (its `pyproject.toml` and its `__version__`), `server.json`'s and
+  the one the plugin starts, so an installed copy starts the calculator's server from PyPI as
+  `equity_calculator==0.6.4`, with the PyPI changes below. It also gives each raised flag's meaning in every MCP tool
+  result, shows Carta's published founder-ownership figures beside a dilution result when asked, and adds a reading
+  exercise on AirBed&Breakfast's early deck, each described below.
+- The calculator is on [PyPI](https://pypi.org/project/equity_calculator/) as `equity_calculator`:
+  `pip install equity_calculator` replaces the long GitHub address in every install line, and
+  `uvx --python 3.12 equity_calculator@latest mcp` starts its MCP server with nothing installed first. The package page
+  has its links, license and classifiers, and the files hold the package only, with no tests.
+- A workflow, `.github/workflows/publish-pypi.yml`, that uploads the package when a GitHub release is published. It
+  stops unless the release's tag is the package's version, runs the tests, checks what the built files hold, starts the
+  server from the built wheel, and uploads with PyPI's Trusted Publishing, so the repository stores no token.
+  CONTRIBUTING.md has the one-time setup.
+- A CI check, "The plugin's server is on PyPI", that fails unless PyPI has the version the plugin starts, uploaded by a
+  workflow of this repository's owner. A release's pull request fails it until the upload.
+- `server.json`, the calculator's entry in the official MCP Registry, as `io.github.BwL1289/equity-calculator`, and the
+  line in the package's README that the registry reads on PyPI to check the two belong together.
+- `equity_calculator mcp`: the command's new `mcp` subcommand starts the calculator's MCP server over stdio, the same
+  server `equity_calculator_mcp` starts, with the same `--output-dir` flag, so one command starts both the scenarios
+  and the server. `equity_calculator --help` lists it; it prints no report and takes neither `--json` nor `--xlsx`. It
+  loads the MCP SDK only when it runs, so a scenario never does. Tests check the listing, that it reaches the same
+  entry point as `equity_calculator_mcp` (with a stand-in server, so nothing waits on stdin), and one real round trip
+  over stdio through each command.
+- Each calculator MCP tool now gives every flag its result raises with that flag's meaning. A result that raises a
+  flag returns three texts: the JSON as before, then What each flag means, each code with the words the command line's
+  report prints beside it, then Check it yourself. A result with no flag still returns two. The words are read from the
+  report's own flag lines (`equity_calculator.layout.flag_meanings`), so there is no second table of meanings and the
+  tool and the report cannot word a flag differently. The server's instructions ask an answer to quote those words by
+  the flag's code and never to say a meaning could not be read. Tests take every code that the twelve scenarios with
+  flags can raise, 165 in all, and check that the tool returns non-empty words for it equal to the printed report's
+  line; that each tool's flag words are what its Check it yourself command prints; and that the live run's two calls
+  below now give the pool flag's meaning, and two texts for the pool call.
+- A live run of plugin 0.6.3 (Claude Code 2.1.337, 2026-12-07, $1.05) on a general calculator question: a $3,000,000
+  seed at a $12,000,000 pre-money with a 10% pool made in the pre-money, asking what the founders own, the price per
+  share and the effective pre-money. It loaded the `equity-calculator` skill, called `equity_deal_check` and
+  `equity_pool`, and every figure was the calculator's and right (the founders 70%, $1.3125 a share, an effective
+  pre-money of $10,500,000). It is the first recorded answer to end with the **Check it yourself** part: both exact
+  commands at version 0.6.3 and a playground link for the deal check. It named the flag
+  `pool_in_pre_money_lowers_price` by its code only and said it could not read the flag's wording, which the change
+  above answers. Kept in no eval file: the question was written for this run, with no pass sentence before it.
+- `examples/airbnb-2008/`: a reading exercise on the early pitch deck of AirBed&Breakfast, as Airbnb was first called,
+  as a co-founder showed it in a public talk at MIT Startup Bootcamp on 24 September 2011. It reads the deck slide by
+  slide for what a partner would have asked at the time, from the slides alone and with nothing from the company's
+  later history. It quotes short excerpts only and lists every slide word it uses, each read in the slide photos
+  Business Insider published on 27 September 2011. Slide 7's revenue chain is checked with `market_sizing`: 10.6M trips
+  at the slide's $20 fee come to $212,000,000.00 against the slide's $200M, `mismatch`, with the flags
+  `no_market_count` and `no_horizon_given`, and the fee worked from its own caption is $21.00 a trip. Two scripts hold
+  the inputs; `examples/recording/airbnb_2008_demo.py` records the session to `assets/demo-airbnb-2008.cast` and renders
+  it dark and light with `trap_demo.py`'s recorder and settings. The site's See it work section shows the recording as
+  its fourth, and the README's Project structure links the exercise. A new test keeps every command, row and exact
+  figure equal to what the calculator prints today, and every slide word quoted in the exercise, the scripts and the
+  recording equal to one the exercise lists.
+- `vc-dilution-scenarios` can set Carta's published founder-ownership figures beside the founder's own result when
+  the founder asks how their ownership compares. A new `references/benchmarks.md` quotes, word for word with each
+  page's link, one sentence at Series A, the two at Series B (AI and non-AI founding teams, always together) and one at
+  Series C from Carta's Founder Ownership Report 2026, each confirmed on its page in a browser on 2026-12-07, and quotes
+  no part of a sentence on its own. The skill shows a row only beside the calculator's founders' ownership after the
+  round the founder names as that stage, on lines of its own after the side-by-side table, and never says when in the
+  round Carta's figure is measured beyond what its sentence says; it never passes a benchmark figure into a tool call,
+  never calls the founder's figure high, low, typical or normal against the row or says which is larger, and gives no
+  benchmark for a stage or cohort the file has no row for. A sentence on the full report's page that names no stage is
+  left out, and Carta's per-round percent-sold figures are not included: their page no longer exists. Tests pin each
+  sentence and its page, keep every other figure out of the file and out of every tool call in the skill and its
+  evals, and guard against judging a figure by the row, whether it is called normal or strong or said to exceed, trail
+  or sit over the row, a median or a cohort of founders, in the text's own words or in a passage it quotes. A new eval,
+  Company DW, asks "is my 30% after Series B normal?" on two paths through a Series B, and none of the percents the
+  calculator prints for it equals a Carta figure, even rounded to that figure's places. The site's card for the
+  skill and the README's row now say it can quote what Carta reports after a Series A, B or C.
 - Plugin version 0.6.3 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the calculator's Check it yourself text and `--inputs` argument below, and the skill changes listed under
   Changed: every calculator skill's Check it yourself sentence and `vc-acquisition-loi-review`'s carve-out question.
@@ -569,6 +638,32 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The skills say what an MCP result now gives for a flag. `equity-calculator` names each flag by its code with the
+  words the tool's What each flag means text gives, and with the command line points to the report without `--json`;
+  it no longer says a meaning was not read for a code its copy of `vc-deal-math` step 7 lacks, and reads that copy only
+  for a flag the result gave no words for. `vc-deal-math` step 7 quotes the tool's words and keeps its own for a result
+  with none (the command's `--json`). Every skill that said the MCP result gives flag codes only, a bare code or the
+  codes alone, or that no sentence comes with them, now says it gives the report's words; each flag table still says
+  what a flag means for the founder and what to do, in the skill's own words. A test fails when any skill page says a
+  tool call gives a flag with no words.
+- The calculator's MCP server starts from PyPI, as `equity_calculator mcp`, and no install line names the `mcp` extra:
+  - The plugin starts it at exactly the plugin's own version
+    (`uvx --python 3.12 --from equity_calculator==<version> equity_calculator mcp`), and the `claude mcp add` line in the
+    README and docs/install.md starts the newest. A plugin loaded from a clone also runs the published server;
+    CONTRIBUTING.md, "Changing the calculator", says how to run the clone's own.
+  - **A release is uploaded to PyPI before the pull request that names its version is merged**: merged first, an
+    installed plugin would name a version PyPI does not have. Five versions now move together, and the version test
+    checks them all: the plugin's, the marketplace's, the package's, `server.json`'s and the one the plugin starts.
+  - The MCP SDK (`mcp==1.28.1`) is a dependency of the package, no longer only of its `mcp` extra: every install can
+    start the server, and an install for the command line alone downloads the SDK too (a scenario never loads it). The
+    `mcp` extra is kept, empty, so install lines that name it (`equity_calculator[mcp]`) keep working.
+  - With the server reachable through two commands, a missing SDK now reads "The equity calculator's MCP server needs
+    the MCP SDK", and an `--output-dir` that cannot be used is refused without the `equity_calculator_mcp:` prefix.
+- The package README works away from the repository, as its PyPI page: its links are full addresses, and it links to the
+  install guide for the plugin, the other clients and a clone.
+- Each tool's Check it yourself text gives `pip install equity_calculator` as the install line for the command, in
+  place of the GitHub address, and `equity_calculator mcp --inputs ...` is refused as any other flag the server does
+  not take.
 - Every skill that calls the calculator carries, in its Limits right after the sentence for a session without the
   calculator, one more sentence word for word: end the answer, after any Close, with a short Check it yourself part,
   quoting exactly the command line and version each call's result gives for the figures used (with the command-line

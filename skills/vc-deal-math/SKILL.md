@@ -234,11 +234,12 @@ them. The aim is a deck whose numbers hold up, so the meeting is about the compa
    with the tool's figures: ownership by group right after today (the note outstanding, with no shares), then after
    each next round and each group's payout at each exit, or with no next round the note at its maturity and each
    group's payout at each sale, under option A, option B and B - A, the founders' lines first, then the flags and the
-   assumptions the answer leans on. The MCP result gives flag codes only; name each flag by its code and relay it in
-   these words: `no_next_round_given` (no next round was given, so the note never converts at a priced round here: the
-   table shows ownership today, the note at its maturity on its own terms, and each exit as a sale before any priced
-   round); `cap_below_round_price_now` (the note's cap price is below option A's price today, so at its cap the note
-   buys shares for less than A's investors pay);
+   assumptions the answer leans on. Name each flag by its code with the words the MCP result's What each flag means
+   text gives for it, quoted; with no such text (the command's `--json` prints codes only), name each flag by its
+   code and relay it in these words: `no_next_round_given` (no next round was given, so the note never converts at a
+   priced round here: the table shows ownership today, the note at its maturity on its own terms, and each exit as a
+   sale before any priced round); `cap_below_round_price_now` (the note's cap price is below option A's price today, so
+   at its cap the note buys shares for less than A's investors pay);
    `note_converts_at_cap`, `note_converts_at_discount` and `note_converts_at_round_price` (the price the note took in
    at least one next round: its cap price, its discount price, or the round price when neither gave a lower one);
    `note_interest_converts` (the interest converts too, so the note gets shares for more than the raise);
@@ -302,8 +303,8 @@ is a change of notation, not a calculation.
 ## Flags
 
 The result's `flags` holds codes only; the first table is what each `deal_check` flag means for the founder, and the
-second each `runway_plan` flag (step 2). The text report prints the same meaning beside each flag; the MCP result does
-not.
+second each `runway_plan` flag (step 2). The text report prints the tool's words beside each flag, and the MCP result
+gives the same words in its What each flag means text.
 
 | Flag                                  | What it means for the founder                                                                                   | What to change or prepare                                                                      |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |

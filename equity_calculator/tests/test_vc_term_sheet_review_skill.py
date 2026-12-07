@@ -9,7 +9,7 @@ the calculator and before the marks, and a refute pass in which a line that diff
 objection. The Sources are exactly the pages read in full for this skill, with no survey figure. Each eval in
 evals/vc-term-sheet-review/ has a prompt, its expected calls and an expected answer; each call is valid and its excerpt
 is lines of the report that call prints, and every figure an answer takes from the calculator is one it printed.
-The deal check's flags come back as bare codes over MCP, so the skill carries a meaning for every code. An eval run in
+The deal check's JSON gives flag codes, so the skill carries a meaning for every code. An eval run in
 a live session records an excerpt of that run under "Recorded answer"; the others say they have not been run.
 """
 
@@ -531,12 +531,17 @@ def test_a_recorded_run_is_a_blockquoted_excerpt_after_the_expected_answer(lette
 
 
 def test_every_deal_check_flag_code_has_a_meaning_in_the_skill() -> None:
-    """Over MCP the tool returns bare codes, so the skill must say what each one means, in the tool's order."""
+    """The tool's JSON gives flag codes, so the skill must say what each one means, in the tool's order."""
     rows = [row[0].strip("`") for row in _table("## Flags")]
 
     assert rows == list(get_args(DealFlag))
     assert "vc-deal-math's flag table" not in _TEXT
     assert "each flag as its code with its meaning from the flag table below" in _unwrapped(_section("## Answering"))
+    # Over MCP the tool also gives the report's words for each code raised; the skill says so, never "code alone".
+    assert (
+        "(over MCP the tool also gives each one raised the report's words, in its What each flag means text)"
+    ) in _unwrapped(_section("## Answering"))
+    assert "code alone" not in _TEXT
 
 
 def test_the_no_call_eval_carries_no_call_or_excerpt() -> None:

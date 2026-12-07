@@ -397,7 +397,8 @@ report prints. That is a change of notation, not a calculation.
 7. **Flags:** each call's flags, one line per code in its `flags`, with its meaning from
    [references/flags.md](references/flags.md): the comparison's codes from the page's first table, with the sheets
    each holds on, and the deal check's from its second, with the version checked. A code both tools return is listed
-   under each. Over MCP a tool returns the codes alone; the command line prints a meaning beside each.
+   under each. Over MCP a tool also gives each code raised the words the command line prints beside it, in its What
+   each flag means text.
 8. **Where each countered term is explained:** the title and URL from the table, and the trade-offs to ask your lawyer
    about.
 9. **The partner's read:** each kept attack with its bracketed ask under **Before you send** (the computed facts stay

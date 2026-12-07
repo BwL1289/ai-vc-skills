@@ -5,6 +5,10 @@
 ``layout_pool_plan``, ``layout_raise_pipeline``, ``layout_cap_table_check``, ``layout_dilution_paths``,
 ``layout_term_sheet_compare``, ``layout_founder_split``, ``layout_acquisition_proceeds``); the parts a sheet is built
 from (``Line``, ``Sheet``) live in ``sheet_parts`` and are re-exported here for callers that read a report.
+
+``flag_meanings`` gives each flag a result raises with the words its report prints beside the code: the flag line's
+how-it-is-computed text, so the MCP server's tools hand a client the report's own meanings and no second table of
+them exists.
 """
 
 from __future__ import annotations
@@ -53,7 +57,10 @@ from equity_calculator.schemas.equity import (
 )
 from equity_calculator.sheet_parts import GIVEN, Line, Sheet
 
-__all__ = ["GIVEN", "Line", "Sheet", "sheet_for"]
+__all__ = ["GIVEN", "Line", "Sheet", "flag_meanings", "sheet_for"]
+
+# A flag line's key: this prefix, then the flag's code (each scenario's sheet builder writes one line per flag raised).
+_FLAG_KEY = "flag_"
 
 
 def sheet_for(result: ScenarioResult) -> Sheet:
@@ -99,3 +106,20 @@ def sheet_for(result: ScenarioResult) -> Sheet:
             return acquisition_proceeds_sheet(result)
         case _:
             assert_never(result)
+
+
+def flag_meanings(result: ScenarioResult) -> tuple[tuple[str, str], ...]:
+    """Each flag ``result`` raises, in the result's order, with the words its printed report gives beside the code.
+
+    The words are the report's own: the ``how`` of the sheet's ``flag_<code>`` line, which the printed report shows
+    in its last column and the workbook in its last cell. A result with no ``flags``, or none raised, has none, and
+    its sheet is not built. A raised flag with no line in the report is a ``KeyError``: every scenario's sheet writes
+    one line per flag in ``result.flags``.
+    """
+    raised: tuple[str, ...] = getattr(result, "flags", ())
+    if not raised:
+        return ()
+    words = {
+        line.key.removeprefix(_FLAG_KEY): line.how for line in sheet_for(result).lines if line.key.startswith(_FLAG_KEY)
+    }
+    return tuple((flag, words[flag]) for flag in raised)

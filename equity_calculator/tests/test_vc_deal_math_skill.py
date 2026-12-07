@@ -322,7 +322,7 @@ def test_runway_with_no_raise_or_on_a_safe_goes_to_the_runway_plan_tool() -> Non
     assert "With no cash or burn given, ask for them by name" in steps
     assert "make no call until they are given" in steps
     assert "`equity_runway_plan`" in handoffs
-    # The MCP result gives flag codes only, so the skill carries the meaning of each flag such a call can raise: the
+    # The JSON gives flag codes only, so the skill carries the meaning of each flag such a call can raise: the
     # three a call with no milestone raises are named here, and every code has its row under Flags.
     named = "only `runway_below_band`, `cash_never_runs_out` and `consistent_beyond_rounding` can come back"
     assert named in steps
@@ -502,10 +502,15 @@ def test_a_founder_who_expects_no_next_round_is_asked_for_the_note_s_own_maturit
 
 
 def test_the_comparison_step_carries_every_flag_s_meaning() -> None:
-    """The MCP result gives the comparison's flag codes only, so step 7 says what each one means, in words."""
+    """Step 7 names each flag with the tool's words for it, and says what each one means in its own words for a
+    result that gives none (the command's JSON gives the codes only)."""
     step = _unwrapped(_TEXT.split(_COMPARE_STEP, 1)[1].split("\n## ", 1)[0])
 
-    assert "The MCP result gives flag codes only; name each flag by its code and relay it in these words:" in step
+    assert (
+        "Name each flag by its code with the words the MCP result's What each flag means text gives for it, quoted;"
+        " with no such text (the command's `--json` prints codes only), name each flag by its code and relay it in"
+        " these words:"
+    ) in step
     for flag in get_args(InstrumentFlag):
         assert f"`{flag}`" in step, flag
     assert "the command line's report for `instrument_compare`" not in _TEXT

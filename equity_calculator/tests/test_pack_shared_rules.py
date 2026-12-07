@@ -816,10 +816,14 @@ def test_both_skills_hand_a_priced_round_weighed_against_a_note_to_the_deal_math
     assert opening.startswith(f"**{choice} goes to the vc-deal-math skill: load it and answer from its step 7")
     # Step 7 and the fallback copy both ask for each flag by its code, relayed in step 7's words; the deal-math
     # Answering and the fallback copy both ask for each assumption by its key, marked unverified where the result says.
-    assert "The MCP result gives flag codes only; name each flag by its code and relay it in these words:" in step_7
     assert (
-        "the MCP result gives flag codes only, so name each flag by its code and relay it in vc-deal-math step 7's"
-        " words"
+        "Name each flag by its code with the words the MCP result's What each flag means text gives for it, quoted;"
+        " with no such text (the command's `--json` prints codes only), name each flag by its code and relay it in"
+        " these words:"
+    ) in step_7
+    assert (
+        "name each flag by its code with the words the tool's What each flag means text gives for it (step 5), and"
+        " with no such text relay it in vc-deal-math step 7's words"
     ) in calculator_text
     assumptions = "by its name (the result's `key`) with its source, marking it `unverified` where the result says so"
     assert f"6. **Assumptions:** quote each assumption the answer leans on {assumptions}" in answering
@@ -921,7 +925,7 @@ def _instrument_flag_meanings(name: str) -> str:
 
 
 def test_the_calculator_skill_carries_step_7_s_flag_meanings_word_for_word() -> None:
-    """The MCP result gives ``instrument_compare``'s flag codes only. The calculator skill installed on its own, with no
+    """The MCP result gave ``instrument_compare``'s flag codes only. The calculator skill installed on its own, with no
     vc-deal-math to read, had only the codes and said each meaning was not read; it now carries step 7's meanings,
     copied word for word, and this fails when one copy changes without the other."""
     step_7 = _instrument_flag_meanings("vc-deal-math")
@@ -934,6 +938,62 @@ def test_the_calculator_skill_carries_step_7_s_flag_meanings_word_for_word() -> 
     # The copy sits in its own section, and every code the tool can return is in it.
     assert "name each flag by its code and relay it in these words:" in section
     assert [code for code in get_args(InstrumentFlag) if f"`{code}`" not in copy] == []
+
+
+# A sentence that tells the agent a tool call over MCP gives a flag with no words. Each raised flag now comes with the
+# report's words in a What each flag means text, so such a sentence contradicts the tool and the server's
+# instructions. A JSON field that holds codes, and the command's `--json`, which prints codes only, are still true.
+_NO_WORDS_OVER_MCP = re.compile(
+    r"\bbare codes?\b"
+    r"|\bcodes? alone\b"
+    r"|\breturns? (?:the )?codes? only\b"
+    r"|\bno sentence comes with them\b"
+    r"|\bthe MCP result does not\b"
+    r"|\b(?:over MCP|MCP result|tool call)\b[^.;:]*\b(?:gives|returns)\b[^.;:]*\bcodes? only\b",
+    re.IGNORECASE,
+)
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "Over MCP a tool returns the codes alone; the command line prints a meaning beside each.",
+        "each flag as its code with its meaning from the flag table below (over MCP the tool returns the code alone).",
+        "Over MCP a flag comes back as a bare code: give it with its meaning from this skill's flag table",
+        "Over MCP a flag comes back as a bare code: relay the code with its meaning from this skill's flag tables",
+        "with its meaning from the calculator flags table below (a tool call returns codes only), and is not refuted.",
+        "A tool call returns each flag as a bare code.",
+        "then, since a tool call returns each flag as a bare code, what each code means",
+        "A tool's `flags` holds codes only; over MCP no sentence comes with them.",
+        "The text report prints the same meaning beside each flag; the MCP result does not.",
+        "the MCP result gives flag codes only, so name each flag by its code",
+    ],
+)
+def test_the_guard_catches_every_sentence_that_said_a_flag_comes_with_no_words(sentence: str) -> None:
+    assert _NO_WORDS_OVER_MCP.search(sentence), sentence
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "The result's `flags` holds codes only; this table is what each one means for the founder.",
+        "with no such text (the command's `--json` prints codes only), name each flag by its code",
+        "A tool's `flags` holds codes; over MCP a What each flag means text gives each one raised the words",
+        "the tool's JSON gives the codes only",
+    ],
+)
+def test_the_guard_leaves_true_sentences_about_the_json_alone(sentence: str) -> None:
+    assert not _NO_WORDS_OVER_MCP.search(sentence), sentence
+
+
+@pytest.mark.parametrize("path", _SKILL_PAGES, ids=lambda path: str(path.relative_to(_SKILLS)))
+def test_no_skill_says_a_tool_call_gives_a_flag_with_no_words(path: Path) -> None:
+    """A live run of plugin 0.6.3 told a founder it could not read a flag's wording. The tool now gives each raised
+    flag the report's words, and seven passages in five skills still said a tool call gives a bare code after the
+    changelog said every such sentence was gone."""
+    text = " ".join(line.lstrip("> ").strip() for line in path.read_text(encoding="utf-8").splitlines())
+
+    assert not [match.group(0) for match in _NO_WORDS_OVER_MCP.finditer(text)]
 
 
 @pytest.mark.parametrize("name", [name for name in _SAFE_RUNWAY_SKILLS if name != "vc-deal-math"])

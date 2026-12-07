@@ -217,7 +217,8 @@ the figure that reads it unworked and names it.
 ## Flags
 
 The result's `flags` holds codes only; this table is what each one means for the founders. The text report prints the
-same meaning beside each flag; the MCP result does not. None says what split is fair.
+tool's words beside each flag, and the MCP result gives the same words in its What each flag means text. None says what
+split is fair.
 
 | Flag                             | What it means for the founders                                                                                                                                                                     | What to prepare or ask                                                            |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
