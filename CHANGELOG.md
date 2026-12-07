@@ -45,6 +45,18 @@ All notable changes to this repository. Dates are UTC.
   commands at version 0.6.3 and a playground link for the deal check. It named the flag
   `pool_in_pre_money_lowers_price` by its code only and said it could not read the flag's wording, which the change
   above answers. Kept in no eval file: the question was written for this run, with no pass sentence before it.
+- `examples/airbnb-2008/`: a reading exercise on the early pitch deck of AirBed&Breakfast, as Airbnb was first called,
+  as a co-founder showed it in a public talk at MIT Startup Bootcamp on 24 September 2011. It reads the deck slide by
+  slide for what a partner would have asked at the time, from the slides alone and with nothing from the company's
+  later history. It quotes short excerpts only and lists every slide word it uses, each read in the slide photos
+  Business Insider published on 27 September 2011. Slide 7's revenue chain is checked with `market_sizing`: 10.6M trips
+  at the slide's $20 fee come to $212,000,000.00 against the slide's $200M, `mismatch`, with the flags
+  `no_market_count` and `no_horizon_given`, and the fee worked from its own caption is $21.00 a trip. Two scripts hold
+  the inputs; `examples/recording/airbnb_2008_demo.py` records the session to `assets/demo-airbnb-2008.cast` and renders
+  it dark and light with `trap_demo.py`'s recorder and settings. The site's See it work section shows the recording as
+  its fourth, and the README's Project structure links the exercise. A new test keeps every command, row and exact
+  figure equal to what the calculator prints today, and every slide word quoted in the exercise, the scripts and the
+  recording equal to one the exercise lists.
 - Plugin version 0.6.3 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the calculator's Check it yourself text and `--inputs` argument below, and the skill changes listed under
   Changed: every calculator skill's Check it yourself sentence and `vc-acquisition-loi-review`'s carve-out question.
