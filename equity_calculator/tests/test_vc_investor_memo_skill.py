@@ -354,7 +354,7 @@ def test_the_round_goes_to_the_round_tools_and_asks_the_fully_diluted_basis() ->
         "goes into the fix list, after the computed mismatches and with no tier" in round_ and "into Numbers" in round_
     )
     assert (
-        "into Numbers, with its meaning from this skill's flag table (\"Flags\"); over MCP the tool also gives each one"
+        'into Numbers, with its meaning from this skill\'s flag table ("Flags"); over MCP the tool also gives each one'
         " raised the report's words."
     ) in round_
     assert "bare code" not in _TEXT
