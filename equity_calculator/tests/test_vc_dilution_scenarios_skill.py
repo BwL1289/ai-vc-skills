@@ -137,20 +137,49 @@ _PERCENT = re.compile(r"\d+(?:\.\d+)?%")
 _CARTA_FIGURES = frozenset(figure for sentence in _CARTA_SENTENCES for figure in _PERCENT.findall(sentence))
 _BENCHMARK_EVAL = "company-dw-"
 _BENCHMARK_QUESTION = "Is my 30% after Series B normal?"
-# A judgement of the founder's figure against a benchmark, in the text's own words: a figure that "is" or "looks"
-# normal, high or low (a "not", "no" or "never" in between denies it), or one set above, below or in line with the
-# row. The skill's step 9 bans these and names the words only inside quotation marks.
-_JUDGEMENT = r"(?:high(?:er)?|low(?:er)?|good|bad|typical|normal|healthy|reasonable|average|in\s+line|on\s+par)"
+# A judgement of the founder's figure against a benchmark, in the text's own words, in three shapes: a figure that "is"
+# or "looks" normal, high, low or strong (a "not", "no" or "never" in between denies it); a figure set against the row,
+# a median or a cohort of founders by a comparison ("above", "over", "exceeds", "is more than", "trails", "beats",
+# "compares favourably with", "keeps more of the company than"); and a rating set next to the row ("a strong result
+# next to Carta's row"). The skill's step 9 bans all three, which it says as "which is larger", and names the banned
+# words only inside quotation marks.
+_JUDGEMENT = (
+    r"(?:high(?:er)?|low(?:er)?|good|bad|typical|normal|healthy|reasonable|average|strong|weak|solid|great|poor"
+    r"|impressive|respectable|concerning|worrying|excellent|fine|usual|unusual|(?:un)?favou?rable"
+    r"|(?:above|below)[\s-]+average|in\s+line|on\s+par)"
+)
 _IS_JUDGED = re.compile(
     rf"\b(?:is|are|was|looks?|seems?|sits?|reads?|lands?|comes?\s+out)\s+((?:[\w'-]+\s+){{0,2}}?){_JUDGEMENT}\b",
     re.IGNORECASE,
 )
+# What a figure can be judged against: Carta, its row, a median or benchmark, or a cohort of founders or companies.
+_BENCHMARK_NOUN = (
+    r"(?:carta|median|benchmark|row|(?:non-)?ai\s+(?:founding\s+)?teams?|founding\s+teams?"
+    r"|(?:most|other|typical|average)\s+(?:founders|founding\s+teams|companies)|peers|norm)\b"
+)
+_COMPARISON = (
+    r"(?:above|below|over|under|ahead\s+of|behind|in\s+line\s+with|on\s+par\s+with|close\s+to|short\s+of|beyond"
+    r"|(?:higher|lower|better|worse|more|less|larger|smaller|bigger|greater)\s+(?:[\w'-]+\s+){0,4}?than"
+    r"|exceed(?:s|ed|ing)?|outstrip(?:s|ped|ping)?|outpac(?:es|ed|ing)|surpass(?:es|ed|ing)?|beat(?:s|ing)?"
+    r"|top(?:s|ped|ping)|trail(?:s|ed|ing)?|lag(?:s|ged|ging)?(?:\s+behind)?|falls?\s+short\s+of"
+    r"|compares?\s+(?:(?:un)?favou?rably|well|poorly|badly)\s+(?:with|to|against))"
+)
+# Only an article or a possessive may stand between the comparison and what it is set against, so "the call below
+# with no Carta figure in it" is not one.
 _SET_AGAINST = re.compile(
-    r"\b(?:above|below|ahead\s+of|behind|in\s+line\s+with|on\s+par\s+with|close\s+to|short\s+of"
-    r"|(?:higher|lower|better|worse)\s+than)\s+(?:the\s+|carta's\s+)?(?:carta|median|benchmark|row)\b",
+    rf"\b{_COMPARISON}\s+(?:(?:the|a|carta's|that|this)\s+){{0,2}}{_BENCHMARK_NOUN}", re.IGNORECASE
+)
+_RATED_BESIDE = re.compile(
+    rf"\b{_JUDGEMENT}\s+(?:[\w'-]+\s+){{0,4}}?(?:next\s+to|against|compared\s+(?:with|to)|beside|relative\s+to"
+    rf"|versus|vs\.?|for)\s+(?:[\w'-]+\s+){{0,2}}?{_BENCHMARK_NOUN}",
     re.IGNORECASE,
 )
 _DENIAL = frozenset({"not", "no", "never", "neither", "nor"})
+_QUOTED = re.compile(r'"([^"]*)"|“([^”]*)”')
+# A quoted passage this short is a word the text names ("normal"), a label ("Carta reports") or a path's name ("A then
+# B"): it is taken out of the text around it and checked on its own. A longer quoted passage is read as the text's own
+# words, so an eval cannot hide a judgement it expects inside quotation marks.
+_NAMED_WORDS = 3
 
 
 def _section(heading: str, text: str = _TEXT) -> str:
@@ -167,18 +196,38 @@ def _unwrapped(text: str) -> str:
     return " ".join(line.lstrip("> ").strip() for line in text.splitlines())
 
 
-def _own_words(text: str) -> str:
-    """``text`` unwrapped with its blockquotes and every double-quoted passage taken out: what it says itself, not what
-    it quotes from a founder or a source."""
+def _own_words(text: str) -> tuple[str, list[str]]:
+    """``text`` unwrapped with its blockquotes taken out, and with every double-quoted passage taken out that is a
+    confirmed Carta sentence, a question (a founder's ask) or a few named words; and those named words, to be read on
+    their own. What is left is what the text says itself, a longer quoted passage included."""
     own = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith(">"))
-    return re.sub(r'"[^"]*"|\u201c[^\u201d]*\u201d', '""', _unwrapped(own))
+    named: list[str] = []
+
+    def taken_out(match: re.Match[str]) -> str:
+        passage = match.group(1) if match.group(1) is not None else match.group(2)
+        if passage in _CARTA_SENTENCES or passage.rstrip().endswith("?"):
+            return '""'
+        if len(passage.split()) <= _NAMED_WORDS:
+            named.append(passage)
+            return '""'
+        return match.group(0)
+
+    return _QUOTED.sub(taken_out, _unwrapped(own)), named
+
+
+def _judged_in(text: str) -> list[str]:
+    found = [match.group(0) for match in _IS_JUDGED.finditer(text) if not _DENIAL & set(match.group(1).lower().split())]
+    return [
+        *found,
+        *(match.group(0) for match in _SET_AGAINST.finditer(text)),
+        *(match.group(0) for match in _RATED_BESIDE.finditer(text)),
+    ]
 
 
 def _judgements(text: str) -> list[str]:
-    """Every place ``text``, in its own words, judges a figure against a benchmark."""
-    own = _own_words(text)
-    found = [match.group(0) for match in _IS_JUDGED.finditer(own) if not _DENIAL & set(match.group(1).lower().split())]
-    return found + [match.group(0) for match in _SET_AGAINST.finditer(own)]
+    """Every place ``text``, in its own words or in a few words it quotes, judges a figure against a benchmark."""
+    own, named = _own_words(text)
+    return _judged_in(own) + [judgement for passage in named for judgement in _judged_in(passage)]
 
 
 def _benchmark_rows() -> dict[str, list[str]]:
@@ -840,9 +889,10 @@ def test_no_tool_call_in_the_skill_or_its_evals_carries_a_benchmark_figure() -> 
     [_SKILL, _BENCHMARKS, *_EVALS],
     ids=[_SKILL.parent.name, "benchmarks", *(path.stem for path in _EVALS)],
 )
-def test_no_figure_is_judged_against_a_benchmark_outside_a_quotation(path: Path) -> None:
+def test_no_figure_is_judged_against_a_benchmark(path: Path) -> None:
     """A founder may ask whether a figure is normal (Company DW does, in its prompt); the skill, its benchmarks and its
-    evals, in their own words, never call one normal, high or low, or set it above or below the row."""
+    evals, in their own words or in a passage they quote, never call one normal, high, low or strong, never set it
+    above, below, over or under the row, and never say which is larger."""
     assert _judgements(path.read_text(encoding="utf-8")) == []
 
 
@@ -857,6 +907,19 @@ def test_no_figure_is_judged_against_a_benchmark_outside_a_quotation(path: Path)
         ("30.0000% is higher than the benchmark.", True),
         ("Your share falls below Carta's row.", True),
         ("It reads as typical.", True),
+        ("Your 30.0000% exceeds Carta's AI founding team figure.", True),
+        ("The founders' 30.0000% is more than the AI founding team's.", True),
+        ("Your 28.8000% trails the AI founding team's share.", True),
+        ("Your 28.8000% beats the non-AI team's.", True),
+        ("Your figure is over the median.", True),
+        ("Your 30% compares favourably with the row.", True),
+        ("You keep more of the company than the median.", True),
+        ("That is better than most founders.", True),
+        ("A strong result next to Carta's row.", True),
+        ("Your 30% lags behind the median founding team.", True),
+        ('It says "your 30.0000% exceeds the median AI founding team".', True),
+        ('The answer ends: "At 30.0000% the founders are in line with Carta."', True),
+        ('It says the founders sit "above the median".', True),
         ("> Is my 30% after Series B normal?", False),
         ('The founder asks "is my 30% after Series B normal?"', False),
         ('It never calls the founder\'s figure "normal" against the row.', False),
@@ -865,9 +928,21 @@ def test_no_figure_is_judged_against_a_benchmark_outside_a_quotation(path: Path)
         ("the round's post-money at its price is above V + I.", False),
         ("A round prices below the round before it in the same path.", False),
         ("The row is not normal or a target.", False),
+        (
+            'It quotes "At Series B, the median AI founding team maintains 27.3% of their fully diluted equity."'
+            " whole.",
+            False,
+        ),
+        ('It sets the row beside "A then B" and "Bigger A then B".', False),
+        ("Path 2 raises more cash than path 1.", False),
+        ("A tool call below with no Carta figure in it.", False),
+        ("the founder says the terms are standard", False),
     ),
 )
 def test_the_judgement_guard_reads_only_the_text_s_own_words(phrase: str, caught: bool) -> None:
+    """The guard catches each way of judging a figure against the row, in the text's words or inside a quoted passage,
+    and leaves alone a founder's question, a quoted Carta sentence, a named word, a path's name and a comparison of the
+    paths themselves."""
     assert bool(_judgements(phrase)) is caught
 
 
