@@ -95,6 +95,8 @@ _UNRECORDED = "this eval has not been run in a live session."
 _RECORDED = "## Recorded answer"
 _RECORDED_OPENING = '"Recorded answer" is an excerpt of a recorded run'
 _VERDICT_LINE = re.compile(r"\*\*(?:Pass|Partial|Fail)\b[^*]*\*\*")
+# Company DR was run again after the skill was changed; the first run stays on record above the second.
+_SECOND_RUN = "## Recorded answer, second run"
 # A figure in an eval's expected answer: money (``$-1,503,678.93``), a percent (``-3.7592%``), a price (``$1.750000``)
 # or a share count (``1,142,857.143``); a round figure such as ``$40M`` names an input, not a result.
 _RESULT_FIGURE = re.compile(r"\$?-?\d[\d,]*\.\d+%?")
@@ -540,6 +542,63 @@ def test_the_company_dr_run_is_recorded_as_partial_for_the_flags_and_its_wrong_c
     priced = no_pool.summary.founders_ownership[-1].cells[1].value
     assert priced is not None and f"{Decimal(priced.rounded) * 100:.4f}%" in recorded
     assert gaps[1] / gaps[0] > Fraction(1, 2)
+
+
+def _quoted_answer(section: str) -> str:
+    """The recorded answer in ``section``: its blockquote lines, with the mark taken off."""
+    return "\n".join(line.removeprefix(">").strip() for line in section.splitlines() if line.startswith(">"))
+
+
+def test_the_company_dr_second_run_is_recorded_below_the_first_with_each_fixed_fault_checked() -> None:
+    """The second run is a Partial for one cell: a figure in a row where the tool prints none for that path. Its record
+    says the three faults the skill was changed for did not come back, which its own words must show."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-dr-"))
+    text = path.read_text(encoding="utf-8")
+    second = _section(_SECOND_RUN, text)
+    record = _unwrapped(second.split("\n> ", 1)[0]).strip()
+    answer = _quoted_answer(second)
+
+    assert text.index(f"\n{_RECORDED}\n") < text.index(f"\n{_SECOND_RUN}\n")
+    assert record.startswith("Recorded with Claude Code 2.1.337 on 2026-12-06, with plugin 0.5.0")
+    assert _VERDICT_LINE.match(second.strip("\n").split("\n\n")[1])
+    assert "**Partial: one clause met only in part.**" in record
+    assert "The three faults the skill was changed for after the first run did not come back" in record
+    assert "The ownership rows, the other point to check, did come back" in record
+    flags = answer.split("**Flags**", 1)[1].split("\n**", 1)[0]
+    for code in ("conversions_bought_by_pre_money", "pool_already_large_enough"):
+        assert f"- `{code}` (" in flags, code
+    assert "dilutes the holders before the round, not the A's new money" in flags
+    assert "the unissued pool already met its 12% target, so no new pool was made" in flags
+    for cause in ("drives the gap", "comes mainly from", "extra dilution"):
+        assert cause in _quoted_answer(_section(_RECORDED, text)) and cause not in answer, cause
+
+
+def test_the_company_dr_second_run_s_figures_are_the_calculator_s_and_the_seed_step_cell_is_not() -> None:
+    """Every result figure in the second answer is in the report for the eval's call, its closing zeros aside; the SAFE
+    path's 75.0000% after the seed is today's, as the tool gives that path no figure between today and the A."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-dr-"))
+    text = path.read_text(encoding="utf-8")
+    (example,) = _fences("json", text)
+    inputs = json.loads(example)["inputs"]
+    printed = {
+        (figure.strip("$%").replace(",", "").rstrip("0"), figure.endswith("%"))
+        for figure in _RESULT_FIGURE.findall("\n".join(_report(inputs)))
+    }
+    answer = _quoted_answer(_section(_SECOND_RUN, text)).replace("\N{MINUS SIGN}", "-").replace("-$", "$-")
+    figures = _RESULT_FIGURE.findall(answer.replace("-3.7592 points", "-3.7592%"))
+    ownership = compute_dilution_paths(DilutionPathsInput.model_validate(inputs)).summary.founders_ownership
+
+    assert len(figures) >= _MIN_ANSWER_FIGURES
+    for figure in figures:
+        assert (figure.strip("$%").replace(",", "").rstrip("0"), figure.endswith("%")) in printed, figure
+    assert re.search(r"\| After the seed step +\| 75\.0000% \(the SAFE holds no shares until the A\) +\|", answer)
+    safe_path = [(row.point, row.cells[0].value, row.cells[0].note) for row in ownership]
+    assert [(point, value and f"{Decimal(value.rounded) * 100:.4f}%", note) for point, value, note in safe_path] == [
+        ("today", "75.0000%", None),
+        ("after_round", "47.7592%", None),
+        ("after_round", None, "no such round in this path"),
+        ("final", "47.7592%", None),
+    ]
 
 
 def test_the_tool_it_calls_is_a_calculator_scenario() -> None:
