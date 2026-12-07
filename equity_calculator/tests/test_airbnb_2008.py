@@ -34,7 +34,10 @@ _READ_IN = {"2011"}
 _SCRIPTS = ("slide-7-revenue.sh", "slide-7-fee.sh")
 # (path from the repository root, the "## " heading of the section that shows the exercise, or None for the whole
 # file). A README section that shows the exercise is registered here, so it is held to the same rules.
-_DOCUMENTS: tuple[tuple[str, str | None], ...] = (("examples/airbnb-2008/README.md", None),)
+_DOCUMENTS: tuple[tuple[str, str | None], ...] = (
+    ("examples/airbnb-2008/README.md", None),
+    ("README.md", "See it read a real deck"),
+)
 _CAST = _ROOT / "assets" / "demo-airbnb-2008.cast"
 _RECORDINGS = ("assets/demo-airbnb-2008-dark.gif", "assets/demo-airbnb-2008-light.gif")
 _MAX_BYTES = 2_000_000

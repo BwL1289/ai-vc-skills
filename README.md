@@ -198,6 +198,64 @@ The recording keeps the ask's rows below and cuts each after its figure; in full
 
 </details>
 
+## See it read a real deck
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/demo-airbnb-2008-dark.gif">
+    <img src="assets/demo-airbnb-2008-light.gif" alt="A terminal. The equity calculator checks slide 7 of AirBed&Breakfast's early deck, as a co-founder showed it at MIT Startup Bootcamp in 2011. 10.6M trips at the slide's $20 fee give a SOM of $212,000,000.00 against the slide's $200,000,000.00, a difference of $12,000,000.00 and the verdict mismatch at a tolerance of 2.0000%, with the flag no_horizon_given. The fee worked from its caption, $70 a night for 3 nights at a 10% commission, is $21.00 a trip" width="820">
+  </picture>
+</p>
+
+<p align="center">
+  <sub>A real early deck, AirBed&Breakfast's, read as a partner would have read it then: short excerpts only, and
+  nothing from what happened to the company afterwards.</sub>
+</p>
+
+[`examples/airbnb-2008/`](examples/airbnb-2008/README.md) reads the early pitch deck of AirBed&Breakfast, as Airbnb
+was first called, slide by slide, using only what the slides state. Nathan Blecharczyk, one of its co-founders, showed
+the deck in a public talk at MIT Startup Bootcamp on 24 September 2011, and Business Insider published photos of its
+slides on 27 September 2011
+([the article](https://www.businessinsider.com/airbnb-a-13-billion-dollar-startups-first-ever-pitch-deck-2011-9);
+[archived copy of the 2011 page](https://web.archive.org/web/20120101192428/http://www.businessinsider.com/airbnb-a-13-billion-dollar-startups-first-ever-pitch-deck-2011-9?op=1)).
+Every slide word quoted here was read in those photos.
+
+Slide 7 states a chain: "10.6M" trips, a "$20" average fee and "$200M" of revenue, labelled "2008–2011". From the first
+two the calculator gives $212,000,000.00, a difference of $12,000,000.00 from the third and the verdict `mismatch`. The
+fee worked from its own caption, "$70/night @ 3 nights" at a "10% commission", comes to $21.00 a trip. Either gap could
+be rounding. The questions a partner would have asked are which fee the revenue uses, and whether it is one year's
+revenue or the total for those years. Slides 1 to 10 state no ask, no valuation, no cash and no revenue to date, so the
+calculator's other checks of a deck have nothing to work on, and none is filled in.
+
+<details>
+<summary>Run it yourself</summary>
+
+The inputs are in [`examples/airbnb-2008/`](examples/airbnb-2008/), two scripts, each quoting the slide words its
+inputs come from. The revenue check, `sh examples/airbnb-2008/slide-7-revenue.sh`, runs this command:
+
+```sh
+equity_calculator market_sizing --segment "obtainable-customers=10600000 price=20 price-period-months=12" \
+    --stated-som 200000000
+```
+
+It needs the `equity_calculator` command on your PATH, as the trap above does. `sh examples/airbnb-2008/slide-7-fee.sh`
+works the fee from its caption, and [`examples/airbnb-2008/README.md`](examples/airbnb-2008/README.md) has the rest:
+where the deck comes from, every slide word it quotes, what each script prints and the questions each slide raises.
+The recording keeps the revenue check's rows below and cuts each after its figure; in full, they read:
+
+```text
+  Segment 1: price per unit                         $20.00  given
+  Segment 1: customers to win                   10,600,000  given
+  Tolerance                                        2.0000%  given
+  SOM: the deck says                       $200,000,000.00  given
+  SOM: the calculator gives                $212,000,000.00  total SOM
+  SOM: difference                           $12,000,000.00  computed - stated
+  SOM: verdict                                    mismatch  within the tolerance is consistent
+  A VC is likely to ask                   no_horizon_given  A SOM is given with no year to reach it; a VC is likely to ask by when
+```
+
+</details>
+
 ## Install
 
 ```
