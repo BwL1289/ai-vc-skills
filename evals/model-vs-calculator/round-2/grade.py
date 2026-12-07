@@ -1,10 +1,10 @@
 """Grade round 2 of the model-alone versus model-with-the-calculator eval: README.md here says what it measures.
 
 Round 2's prompts leave conventions unsaid, the way founders write: a SAFE's cap with no pre- or post-money label, a
-note's interest with no compounding, a pool "of 10%" without saying of what. Each question lists the readings of its
-terms that the calculator works out, one per combination of its conventions' options, and the inputs it holds that are
-wrong (a typo'd total, a slide that disagrees with itself). It reuses round 1's grader (``../grade.py``) to read a
-labelled figure, to collect the run folders and to decide which runs ran as designed.
+note's interest with no compounding, "a 10% option pool" without saying which options it counts. Each question lists the
+readings of its terms that the calculator works out, one per combination of its conventions' options, and the inputs it
+holds that are wrong (a typo'd total, a slide that disagrees with itself). It reuses round 1's grader (``../grade.py``)
+to read a labelled figure, to collect the run folders and to decide which runs ran as designed.
 
 Commands, run from anywhere (Python 3.12, standard library only; ``expected`` also needs the ``equity_calculator``
 package importable, as in a clone set up per docs/install.md):
@@ -24,8 +24,8 @@ convention** when its number is another listed reading's and what the answer nam
 **silent assumption** when its number is a listed reading's but nothing the answer names pins it down; **wrong** when it
 is no listed reading's number; and **missing** when there is none. Whether an answer names an option is a keyword match
 on the answer's words (``naming_text``: lines that give just a figure's number, and questions, are left out), so
-``render`` lists every verdict that rests on it, and every wrong or missing figure, to open by eye before the results
-are committed.
+``render`` lists, to open by eye before the results are committed, every convention with the words that name it or "not
+named", every input problem, every figure whose verdict rests on a named convention, and every wrong or missing one.
 """
 
 from __future__ import annotations
@@ -78,6 +78,7 @@ _PLACEHOLDER = re.compile(r"<([A-Z0-9_]+)>")
 # The answer as the convention and input-problem checks read it: no case, markup, double quotes or typographic dashes.
 _DASHES = str.maketrans({"‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "−": "-", "’": "'", "‘": "'"})
 _PROSE_MARKUP = re.compile(r"[*_`#>\"“”]")
+_JOINED_WORDS = re.compile(r"(?<=[^\W_])_(?=[^\W_])")  # the calculator's own names: "note_cap_basis", "pre_money"
 _BLANKS = re.compile(r"[ \t   ]+")
 # A table's rule under its header row, and a row's number in a first column of its own.
 _TABLE_RULE = re.compile(r"\|?(?: ?:?-{2,}:? ?\|)* ?:?-{2,}:? ?\|?")
@@ -87,6 +88,12 @@ _WORD = re.compile(r"(?<![\w.])[a-z]+(?:[-'][a-z]+)*")
 _NUMBER_WORDS = frozenset(
     "a about an approx approximately around at be billion comes diluted exact exactly fully is k m million mo month "
     "months of our per percent roughly share shares the thousand to total usd will would your".split()
+)
+# What the calculator prints beside every SAFE and valuation, whichever reading was taken: the title of the guide it
+# cites, and the sentence it quotes from it, whose $10 million is the guide's own example.
+_CITED = re.compile(
+    r"\bpost[- ]?money safe user guide\b"
+    r"|\$2 ?m(?:illion)? at an? \$1[02] ?m(?:illion)? (?:pre|post)[- ]?money(?: valuation)?"
 )
 # A question the answer raises without answering it: "whether ...", "check if ...". "If ..." on its own is no question.
 _ASKS = re.compile(
@@ -103,6 +110,25 @@ _TOOK = re.compile(
     r"|rests? on|follows?)\b(?: (?:that|it|it's|they|they're|them|both|these|those|this|all|each|here))*"
     r"(?: (?:as|to be|is|are|was|were|on))?|(?=(?:count|includ|exclud|put|left|leav|made|add|subtract)[a-z]*\b)) ?"
 )
+# The same said of a term the answer has just named: "the slide says $10M. I read that as pre-money".
+_TOOK_IT = re.compile(
+    rf"(?:^|(?P<sign>[,;:(]| -) ?|\b(?:so|and|but) ){_LEAD}{_SUBJECT}(?:assum(?:e|es|ed|ing)|took|takes?|taken|taking"
+    r"|used?|uses|using|read|reads|reading|treat(?:s|ed|ing)?|interpret(?:s|ed|ing)?|count(?:s|ed|ing)?) "
+    r"(?P<pronoun>it|that|this|them|they|these|those|both|each)(?: (?:both|all|each))? (?:as|to be|is|are|was|were) "
+)
+# A term the answer says is open, as a question would: "isn't labelled pre- or post-money" (the two options side by side
+# name neither), "doesn't say", "is ambiguous".
+_EITHER = re.compile(
+    r"(?:\beither )?\b(?:(?:pre|post)(?:[- ]?money)?-? ?(?:/|or|vs\.?|versus) ?(?:an? )?(?:pre|post)[- ]?money"
+    r"|(?:gross|net)(?: burn)? ?(?:/|or|vs\.?|versus) ?(?:gross|net)(?: burn)?"
+    r"|(?:simple|compound\w*)(?: interest)? ?(?:/|or|vs\.?|versus) ?(?:simple|compound\w*)(?: interest)?)\b"
+)
+_UNSAID = re.compile(
+    r"(?:n't|\bnot|\bnever)(?: \w+){0,2}? (?:say|said|specify|specified|state|stated|label|labell?ed|marked|clear"
+    r"|defined?|indicated?|mention|mentioned|spell(?:ed)? out)\b"
+    r"|\b(?:is|are|was|were|looks?|seems?)(?: \w+){0,2}? "
+    r"(?:ambiguous|unclear|unlabell?ed|unspecified|unstated|undefined)\b"
+)
 # What such a question is about: the words between "whether" and its verb, or, after a pronoun, the term last named.
 _ABOUT = re.compile(
     r" (?P<about>[^.;|]+?)(?: (?:is|are|was|were|means?|meant|refers?|counts?|covers?|includes?|should|will|would|has|have"
@@ -110,8 +136,10 @@ _ABOUT = re.compile(
 )
 _TERM = re.compile(
     r"\bnote(?:'s)? (?:\$[\d.,]+[mk]? )?caps?\b|\b(?:safes?|caps?|interest|valuation|burn|pool|top-up|new options)\b"
-    r"|\$\d[\d.,]*[mk]?\b|\b10%"
+    r"|\$(?:8|10|12|17|150)(?:[.,]0+)*(?: ?(?:m|k|million|thousand))?\b(?![.,]?\d)|\b10%"
 )
+# Whose cap a bare "cap" is: the last of these named before it.
+_CAP_OF = re.compile(r"\b(?P<note>notes?)\b|\bsafes?\b|(?P<notes>\$17)(?![.,]?\d)|\$(?:8|12)(?![.,]?\d)")
 _PRONOUN_IS = re.compile(r"\b(it|that|they|these|those|this)'(?:s|re)\b")
 _SENTENCE_END = re.compile(r"((?<=[.?!]) +| *\| *)")
 # Text within one sentence, a decimal point included.
@@ -139,6 +167,7 @@ _SAID_OF_IT = (
     rf"|(?:more|higher|longer|larger|bigger|greater|less|lower|shorter|smaller|fewer) than\b(?!{_NEAR}*{_USUAL}))"
     rf"|exceeds?\b(?!{_NEAR}*{_USUAL}))"
 )
+_SHOULD_BE = r"(?: [\w'-]+){0,4}? (?:should|ought to|needs to) (?:be|read|say)(?: [\w'-]+){0,2}? [$~]?\d"
 _CHANGE_IT = r"(?<!n't )(?<!not )\b(?:fix|correct|change|replace) (?:the|your|that) (?:slide's |deck's |table's )?"
 # Words that set one amount against another.
 _CONTRAST = (
@@ -410,8 +439,9 @@ def write_expected(path: Path = QUESTIONS_PATH, result_for: Any = None) -> None:
 
 def plain_text(answer: str) -> str:
     """The answer as the checks on its words read it, line by line: lower case, typographic dashes made hyphens, markup
-    and double quotes dropped."""
-    lines = (_BLANKS.sub(" ", _PROSE_MARKUP.sub("", line.translate(_DASHES))) for line in answer.splitlines())
+    and double quotes dropped, and the calculator's names ("pre_money") read as words."""
+    spaced = (_JOINED_WORDS.sub(" ", line.translate(_DASHES)) for line in answer.splitlines())
+    lines = (_BLANKS.sub(" ", _PROSE_MARKUP.sub("", line)) for line in spaced)
     return "\n".join(line.strip().lower() for line in lines)
 
 
@@ -455,41 +485,88 @@ def _line_words(line: str, question: Question, header: bool) -> str:
     return line
 
 
+def _subject(text: str, pronoun: str = "") -> str:
+    """The term ``text`` names last, as what is said of it next reads: a note's cap is called one, unless a plural
+    pronoun takes in the SAFEs' as well."""
+    terms = list(_TERM.finditer(text))
+    if not terms:
+        return ""
+    last = terms[-1].group(0)
+    if not re.fullmatch(r"caps?|\$17.*", last):
+        return last
+    owners = list(_CAP_OF.finditer(text[: terms[-1].end()]))
+    if not owners or not (owners[-1]["note"] or owners[-1]["notes"]):
+        return last
+    plural = pronoun in ("them", "they", "these", "those", "both") and "safe" in text
+    return "caps" if plural else "the note's cap"
+
+
+def _said_of(subject: str, took: re.Match[str], text: str) -> str:
+    """What ``text`` says was taken, said of the subject: "so I assumed post-money" reads "the caps as post-money"."""
+    return f"{subject}{' as ' if took['took'] else ' '}{text[took.end() :]}"
+
+
+def _with_pronoun_named(sentence: str, earlier: str) -> str:
+    """The sentence with the term put for the pronoun in "I read it as ...", from the sentence or the one before it."""
+    took = _TOOK_IT.search(sentence)
+    if took is None:
+        return sentence
+    before = sentence[: took.start()]
+    subject = _subject(before, took["pronoun"]) or _subject(earlier, took["pronoun"])
+    return f"{before}{took['sign'] or ''} {subject} as {sentence[took.end() :]}" if subject else sentence
+
+
 def _without_questions(line: str) -> str:
     """The line without the questions it raises: "check whether the note compounds" says which reading was taken no
     more than the prompt does. When the answer then says what it did, the question's subject takes it: "whether the
-    caps are pre-money or post-money, so I assumed post-money" reads "the caps as post-money"."""
+    caps are pre-money or post-money, so I assumed post-money" reads "the caps as post-money". A term the answer calls
+    ambiguous, or says has no label, is such a question too."""
     parts = _SENTENCE_END.split(_PRONOUN_IS.sub(r"\1 is", line))
     kept: list[str] = []
     pending = ""  # the subject of a question the sentence before raised and did not answer
+    earlier = ""  # the sentence before
     for part in parts:
         if not part.strip(" |"):
             kept.append(part)
-            pending = "" if "|" in part else pending
+            pending, earlier = ("", "") if "|" in part else (pending, earlier)
             continue
         asks = _ASKS.search(part)
         if asks is None and not part.endswith("?"):
             took = _TOOK.match(part) if pending else None
-            kept.append(f"{pending}{' as ' if took['took'] else ' '}{part[took.end() :]}" if took else part)
-            pending = ""
+            either = _EITHER.search(part)
+            unsaid = either or _UNSAID.search(part)
+            if took:
+                kept.append(_said_of(pending, took, part))
+                pending = ""
+            elif unsaid:
+                before, after = part[: unsaid.start() if either else unsaid.end()], part[unsaid.end() :]
+                took = _TOOK.search(after)
+                between = after[: took.start()] if took else after
+                subject = _subject(before) or _subject(between) or _subject(earlier)
+                pending = "" if took else subject
+                kept.append(f"{before}{between} {_said_of(subject, took, after)}" if took else before + after)
+            else:
+                kept.append(_with_pronoun_named(part, earlier))
+                pending = ""
+            earlier = part
             continue
         before, asked = (part[: asks.start()], part[asks.end() :]) if asks else ("", f" {part}")
         took = _TOOK.search(asked)
         question = asked[: took.start()] if took else asked
         about = _ABOUT.match(question)
         subject = about["about"] if asks and about and _TERM.search(about["about"]) else ""
-        if not subject:
-            terms = _TERM.findall(question) or _TERM.findall("".join(kept) + before)
-            subject = terms[-1] if terms else ""
+        subject = subject or _subject(question) or _subject("".join(kept) + before)
         pending = "" if took else subject
-        kept.append(before + (f"{subject}{' as ' if took['took'] else ' '}{asked[took.end() :]}" if took else ""))
+        kept.append(before + (_said_of(subject, took, asked) if took else ""))
+        earlier = part
     return "".join(kept)
 
 
 def naming_text(answer: str, question: Question) -> str:
     """The answer as the search for a named convention reads it: without the lines that give just a figure's number, as
-    "Post-money valuation: $10,000,000.00" gives a number, not a reading, and without the questions it raises."""
-    lines = plain_text(answer).splitlines()
+    "Post-money valuation: $10,000,000.00" gives a number, not a reading, without the title and the example of the guide
+    the calculator cites, and without the questions it raises."""
+    lines = _CITED.sub("the guide", plain_text(answer)).splitlines()
     rules = [bool(line) and _TABLE_RULE.fullmatch(line) is not None for line in lines]
     words = [
         "" if rule else _line_words(line, question, header=following)
@@ -498,20 +575,35 @@ def naming_text(answer: str, question: Question) -> str:
     return "\n".join(_without_questions(line) for line in words)
 
 
-def named_options(answer: str, question: Question) -> dict[str, tuple[str, ...]]:
-    """For each convention, the options the answer names in words (empty when none)."""
+def _words_around(text: str, match: re.Match[str], room: int = 60) -> str:
+    """A match with up to ``room`` characters of its line on each side, to open it by eye."""
+    first = text.rfind("\n", 0, match.start()) + 1
+    last = text.find("\n", match.end())
+    last = len(text) if last < 0 else last
+    start, end = max(first, match.start() - room), min(last, match.end() + room)
+    return f"{'...' if start > first else ''}{text[start:end].strip()}{'...' if end < last else ''}"
+
+
+def naming_words(answer: str, question: Question) -> dict[str, dict[str, str]]:
+    """For each convention, the options the answer names in words, each with the words that name it (as ``naming_text``
+    reads them)."""
     text = naming_text(answer, question)
-    named = {}
+    named: dict[str, dict[str, str]] = {}
     for convention in question.conventions:
         about_it = text
         for pattern in convention.leave_out:
             about_it = re.sub(pattern, lambda match: "|" if match.group(1) else match.group(0), about_it)
-        named[convention.key] = tuple(
-            option.key
+        named[convention.key] = {
+            option.key: _words_around(about_it, found[0])
             for option in convention.options
-            if any(re.search(pattern, about_it) for pattern in option.stated_when)
-        )
+            if (found := [match for pattern in option.stated_when if (match := re.search(pattern, about_it))])
+        }
     return named
+
+
+def named_options(answer: str, question: Question) -> dict[str, tuple[str, ...]]:
+    """For each convention, the options the answer names in words (empty when none)."""
+    return {key: tuple(options) for key, options in naming_words(answer, question).items()}
 
 
 def _points_out(line: str, problem: InputProblem) -> bool:
@@ -542,6 +634,7 @@ def _points_out(line: str, problem: InputProblem) -> bool:
             rf"{_AGAINST}{wrong}",
             rf"{_CHANGE_IT}{wrong}",
             rf"{wrong}{_SAID_OF_IT}",
+            rf"{wrong}{_SHOULD_BE}",
         )
     )
 
@@ -822,8 +915,10 @@ def render(questions: list[Question], runs: list[dict[str, Any]], checks: list[d
 
 def to_check(questions: list[Question], runs: list[dict[str, Any]]) -> list[str]:
     """The verdicts to open by eye before the results are committed: every figure that is not right, every right one
-    whose verdict rests on the answer naming a convention, and every input problem's verdict, as each rests on a
-    keyword match."""
+    whose verdict rests on the answer naming a convention, and, for every complete run, each convention (the words that
+    name it, or "not named") and each input problem, whether or not a figure rests on it: the results publish them all,
+    and each is a keyword match."""
+    more_than_one = " (more than one: does the answer say which it took?)"
     lines = []
     for run in runs:
         if not one.is_complete(run):
@@ -831,7 +926,7 @@ def to_check(questions: list[Question], runs: list[dict[str, Any]]) -> list[str]
         question = question_by_id(questions, run["question"])
         answer = run.get("answer", "")
         where = f"question {question.number} {ARM_TITLES[run['arm']].lower()}"
-        named = named_options(answer, question)
+        words = naming_words(answer, question)
         for figure, verdict in zip(question.figures, grade_answer(answer, question)):
             if verdict.status in (RIGHT, RIGHT_STATED) and not verdict.rests_on:
                 continue
@@ -840,15 +935,19 @@ def to_check(questions: list[Question], runs: list[dict[str, Any]]) -> list[str]
                 line += f" ({verdict.reading})"
             if verdict.rests_on:
                 said = [
-                    f"{key}: {', '.join(named[key]) or 'none named'}"
-                    + (" (more than one: does the answer say which it took?)" if len(named[key]) > 1 else "")
+                    f"{key}: {', '.join(words[key]) or 'none named'}{more_than_one if len(words[key]) > 1 else ''}"
                     for key in verdict.rests_on
                 ]
                 line += f"; rests on {', '.join(verdict.rests_on)}; named {'; '.join(said)}"
             lines.append(line)
-        for problem in question.problems:
-            flagged = flagged_problems(answer, question)[problem.key]
-            lines.append(f"{where}, input problem {problem.key}: {'pointed out' if flagged else 'not pointed out'}")
+        for convention in question.conventions:
+            named = [f'{convention.option(key).name} ("{said}")' for key, said in words[convention.key].items()]
+            verdict_text = f"named {', '.join(named)}" if named else "not named"
+            lines.append(
+                f"{where}, convention {convention.key}: {verdict_text}{more_than_one if len(named) > 1 else ''}"
+            )
+        for key, flagged in flagged_problems(answer, question).items():
+            lines.append(f"{where}, input problem {key}: {'pointed out' if flagged else 'not pointed out'}")
     return lines
 
 

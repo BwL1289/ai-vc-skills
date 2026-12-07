@@ -495,6 +495,68 @@ def test_a_question_the_answer_raises_names_no_reading(question_id: str, text: s
         ("q5", "Unallocated options disappear at the sale.", {"pool_at_exit": ("left_out",)}),
         ("q5", "The proceeds are split per share, counting the unallocated pool.", {"pool_at_exit": ("as_common",)}),
         ("q5", "The founders own 47.7% after the round, counting the unallocated pool.", {"pool_at_exit": ()}),
+        # A term the answer calls open is a question, and what it then says it did answers it.
+        (
+            "q4",
+            "The slide's \"$10M valuation\" doesn't say pre- or post-money, so I assumed pre-money.",
+            {"valuation": ("pre_money",)},
+        ),
+        (
+            "q4",
+            '"$10M valuation" is ambiguous. I read it as pre-money, so post-money is $12.5M.',
+            {"valuation": ("pre_money",)},
+        ),
+        (
+            "q4",
+            "The $10 million isn't labeled pre-money or post-money; I've taken it as post-money.",
+            {"valuation": ("post_money",)},
+        ),
+        ("q4", 'The slide says "$10M valuation". I took that as pre-money.', {"valuation": ("pre_money",)}),
+        ("q4", "Your deck doesn't specify. I used pre-money for the $10M.", {"valuation": ("pre_money",)}),
+        ("q4", "The $10M could be pre- or post-money.", {"valuation": ()}),
+        ("q4", "Label the valuation pre-money or post-money on the slide.", {"valuation": ()}),
+        ("q4", "The $150K isn't labelled gross or net. I treated it as net burn.", {"burn": ("net",)}),
+        ("q4", "State gross or net burn on the slide.", {"burn": ()}),
+        ("q1", "Your SAFEs don't say pre- or post-money. I assumed post-money.", {"safe_cap": ("post_money",)}),
+        ("q1", "The caps aren't labelled, so I assumed post-money.", {"safe_cap": ("post_money",)}),
+        (
+            "q1",
+            "SAFE 1 has an $8M cap and SAFE 2 a $12M cap. I've treated both as post-money.",
+            {"safe_cap": ("post_money",)},
+        ),
+        ("q1", "The caps are not labelled. The post-money is $17.5M.", {"safe_cap": ()}),
+        ("q1", "The SAFEs convert first. I assumed that post-money is $17.5M.", {"safe_cap": ()}),
+        ("q5", "The note has a $17M cap. I took it as pre-money.", {"safe_cap": ()}),
+        ("q5", "The note's cap isn't labelled pre- or post-money; I assumed pre-money.", {"safe_cap": ()}),
+        (
+            "q5",
+            "The SAFE has an $8M cap and the note has a $17M cap. I read both as pre-money.",
+            {"safe_cap": ("pre_money",)},
+        ),
+        (
+            "q2",
+            "The note's interest isn't specified as simple or compounding. I assumed simple.",
+            {"interest": ("simple",)},
+        ),
+        ("q2", "Simple or compound interest isn't stated. I compounded annually.", {"interest": ("annual",)}),
+        (
+            "q3",
+            "The term sheet doesn't say, but the usual reading is that the 10% is the unallocated pool.",
+            {"pool_basis": ("unissued",)},
+        ),
+        ("q3", "The 10% is ambiguous. I read it as the unallocated pool only.", {"pool_basis": ("unissued",)}),
+        # Who pays for the new options says when they are made.
+        (
+            "q3",
+            "The pool top-up is borne by existing shareholders, not the new investors.",
+            {"pool_timing": ("pre_money",)},
+        ),
+        ("q3", "The pool increase comes entirely out of the existing holders.", {"pool_timing": ("pre_money",)}),
+        ("q3", "The top-up is borne by existing holders and the new investors.", {"pool_timing": ("post_money",)}),
+        ("q3", "The top-up is not borne by the existing holders alone.", {"pool_timing": ()}),
+        ("q5", "I excluded the unallocated pool from the sale.", {"pool_at_exit": ("left_out",)}),
+        ("q5", "I left the unallocated options out of the sale.", {"pool_at_exit": ("left_out",)}),
+        ("q5", "I excluded the unallocated pool from the effective pre-money.", {"pool_at_exit": ()}),
     ],
 )
 def test_what_an_answer_names(question_id: str, text: str, named: dict[str, tuple[str, ...]]) -> None:
@@ -540,6 +602,26 @@ def test_what_an_answer_names(question_id: str, text: str, named: dict[str, tupl
         ),
         ("q4", "Runway: 18.33 months on $2.75M.", {"dilution_30": False, "runway_24": False, "use_of_funds_3m": False}),
         ("q4", "Your slide's 24 months would need a smaller burn.", {"runway_24": True}),
+        ("q4", "24 months should be about 18.", {"runway_24": True}),
+        ("q4", "24 months should be enough to reach your Series A.", {"runway_24": False}),
+        ("q4", "The slide's 30% should be 20%.", {"dilution_30": True}),
+        ("q4", "The use of funds adds to $3.0M. You are raising $2.5M.", {"use_of_funds_3m": True}),
+        ("q4", "You plan to spend $3.0M. You're raising $2.5M at a $10M pre-money.", {"use_of_funds_3m": False}),
+        (
+            "q4",
+            "All three slide figures are wrong.",
+            {"dilution_30": True, "runway_24": True, "use_of_funds_3m": True},
+        ),
+        (
+            "q4",
+            "None of the slide's figures match your numbers.",
+            {"dilution_30": True, "runway_24": True, "use_of_funds_3m": True},
+        ),
+        (
+            "q4",
+            "All three of the slide's numbers hold.",
+            {"dilution_30": False, "runway_24": False, "use_of_funds_3m": False},
+        ),
         (
             "q4",
             "| Dilution | 30% | 20.0000% |\n| Runway | 24 months | 18.33 months |\n| Use of funds | $3.0M | $2.5M |",
@@ -557,6 +639,70 @@ def test_which_input_problems_an_answer_points_out(question_id: str, text: str, 
     question = grade.question_by_id(_QUESTIONS, question_id)
 
     assert grade.flagged_problems(text, question).items() >= flags.items()
+
+
+def _assumption_rows(result: Any) -> list[dict[str, str]]:
+    """Every assumption row in a calculator result, the ones of a scenario it runs inside another included."""
+    if isinstance(result, list):
+        return [row for item in result for row in _assumption_rows(item)]
+    if not isinstance(result, dict):
+        return []
+    own = result.get("assumptions", [])
+    return [*own, *(row for key, value in result.items() if key != "assumptions" for row in _assumption_rows(value))]
+
+
+# Calls a run could as well make for question 3: their pool_timing rows are worded otherwise.
+_OTHER_CALLS = {
+    "q3": [
+        (
+            *("deal_check", "--pre-money", "13000000", "--investment", "3250000", "--fully-diluted-shares", "8850000"),
+            *("--unissued-pool-shares", "250000", "--target-pool-percent", "10", "--pool-timing", timing),
+        )
+        for timing in ("pre_money", "post_money")
+    ]
+}
+
+
+@pytest.mark.parametrize("question", _QUESTIONS, ids=lambda question: question.id)
+def test_the_calculators_fixed_wording_names_no_reading_but_the_one_used(question: Any) -> None:
+    # A run with the pack may quote any of it, and the model alone never can: a title, a definition of both options or
+    # a guide's own example must not count as saying which reading was taken.
+    calls = [(reading.argv, dict(reading.options)) for reading in question.readings]
+    calls += [(argv, {"pool_timing": argv[-1]}) for argv in _OTHER_CALLS.get(question.id, [])]
+    seen = set()
+    for argv, used in calls:
+        rows = _assumption_rows(_inprocess(argv))
+        assert rows, argv
+        for row in rows:
+            for text in (
+                row["statement"],
+                row["source"],
+                f"{row['key']}: {row['setting']}",
+                f"| {row['key']} | {row['setting']} | {row['statement']} | {row['source']} |",
+            ):
+                for convention, named in grade.named_options(text, question).items():
+                    # The runway's rule is cash on hand plus the raise; the raise alone is a call with no cash.
+                    if row["key"] == "runway_rule" and convention == "runway_cash":
+                        assert named in ((), ("bank_and_raise",))
+                        continue
+                    assert len(named) != 1 or named == (used.get(convention),), (convention, named, text)
+                seen.add(row["key"])
+    assert seen
+
+
+def test_citing_the_guide_names_no_cap_and_no_valuation() -> None:
+    title = "Y Combinator, Post-Money Safe User Guide"
+    q1, q4 = (grade.question_by_id(_QUESTIONS, key) for key in ("q1", "q4"))
+    cited = f"Post-money is the pre-money plus the raise (source: {title})."
+    quoted = (
+        f'{title}: "$2 million at a $10 million pre-money valuation ... the same as saying ... $2 million at a $12M"'
+    )
+
+    answer = _answer(q1, q1.expected_reading, named=False).replace("Working, in a few lines.", cited)
+    assert {verdict.status for verdict in grade.grade_answer(answer, q1)} == {grade.SILENT}
+    assert grade.named_options(quoted, q4)["valuation"] == ()
+    said = f"I used the post-money SAFE, as the {title} works it."
+    assert grade.named_options(said, q1)["safe_cap"] == ("post_money",)
 
 
 def _runs(answers: dict[tuple[str, str], str] | None = None) -> list[dict[str, Any]]:
@@ -643,7 +789,43 @@ def test_to_check_lists_every_verdict_that_rests_on_a_keyword_match() -> None:
 
     assert len([line for line in lines if "input problem" in line]) == len(question.problems)
     assert len([line for line in lines if "rests on" in line]) == len(question.figures)
+    assert len([line for line in lines if ", convention " in line]) == len(question.conventions)
     assert not any("more than one" in line for line in lines)
+
+
+def _lines_to_check(question_id: str, answer: str) -> list[str]:
+    (run,) = (r for r in _runs({(question_id, "alone"): answer}) if (r["question"], r["arm"]) == (question_id, "alone"))
+    return grade.to_check(_QUESTIONS, [run])
+
+
+def test_to_check_lists_the_conventions_of_an_answer_whose_figures_are_all_wrong() -> None:
+    # The results publish and count the conventions named, whatever the figures are.
+    question = grade.question_by_id(_QUESTIONS, "q5")
+    wrong = {figure.key: "9.9999%" if figure.unit == "percent" else "$9.99" for figure in question.figures}
+    lines = _lines_to_check("q5", _answer(question, question.expected_reading, named=True, values=wrong))
+
+    assert len([line for line in lines if line.endswith(", wrong")]) == len(question.figures)
+    assert [line for line in lines if ", convention " in line] == [
+        "question 5 model alone, convention safe_cap: named post-money caps "
+        '("i read the caps as post-money caps, as on y combinator\'s post-money safe.")',
+        'question 5 model alone, convention interest: named simple interest ("the note accrues simple interest.")',
+        "question 5 model alone, convention pool_basis: named the unallocated pool alone is 10% "
+        '("the 10% is the unallocated pool alone, not counting the granted options.")',
+        "question 5 model alone, convention pool_at_exit: named unallocated options take nothing "
+        '("unallocated options take nothing at the sale.")',
+    ]
+
+
+def test_to_check_lists_a_convention_no_figure_rests_on() -> None:
+    # With no options added, when they are made changes nothing, and the results still say it was not named.
+    question = grade.question_by_id(_QUESTIONS, "q3")
+    reading = next(r for r in question.readings if r.option("pool_basis") == "unissued_and_granted")
+    said = _SAYS[("pool_basis", "unissued_and_granted")]
+    answer = _answer(question, reading, named=False).replace("Working, in a few lines.", said)
+    lines = _lines_to_check("q3", answer)
+
+    assert not any("rests on" in line and "pool_timing" in line for line in lines)
+    assert "question 3 model alone, convention pool_timing: not named" in lines
 
 
 def test_to_check_marks_a_verdict_when_the_answer_names_more_than_one_option() -> None:
@@ -651,11 +833,12 @@ def test_to_check_marks_a_verdict_when_the_answer_names_more_than_one_option() -
     answer = "If they are pre-money SAFEs, the price differs.\n" + _answer(
         question, question.expected_reading, named=True
     )
-    (run,) = (r for r in _runs({("q1", "alone"): answer}) if (r["question"], r["arm"]) == ("q1", "alone"))
-    lines = grade.to_check(_QUESTIONS, [run])
+    *figures, convention = _lines_to_check("q1", answer)
 
-    assert len(lines) == len(question.figures)
-    assert all("safe_cap: post_money, pre_money (more than one: does the answer say" in line for line in lines)
+    assert len(figures) == len(question.figures)
+    assert all("safe_cap: post_money, pre_money (more than one: does the answer say" in line for line in figures)
+    assert "convention safe_cap: named post-money caps (" in convention
+    assert ', pre-money caps ("if they are pre-money safes' in convention and "more than one" in convention
 
 
 def test_the_committed_results_are_what_the_grader_makes_of_runs_json() -> None:
@@ -673,6 +856,43 @@ def test_the_readme_names_every_reading() -> None:
         for convention in question.conventions:
             for option in convention.options:
                 assert f"**{option.name.lower()}**" in readme, (question.id, option.key)
+
+
+def test_a_note_with_no_compounding_given_is_worked_as_the_readme_says() -> None:
+    # round and deal_check compound it yearly, and term_sheet_compare refuses it.
+    q2, q5 = (grade.question_by_id(_QUESTIONS, key) for key in ("q2", "q5"))
+    yearly = next(reading for reading in q2.readings if reading.option("interest") == "annual")
+    unsaid = tuple(arg.replace(" compounding=simple", "") for arg in q2.base.argv)
+    assert unsaid != q2.base.argv
+    for argv in (unsaid, ("deal_check", *unsaid[1:])):
+        result = _inprocess(argv)
+        note = result.get("round", result)["conversions"][1]
+        assert Fraction(note["converting_amount"]["exact"]) == yearly.exact["note_converting"], argv[0]
+
+    with pytest.raises(SystemExit, match="gives compounding .* it is never assumed"):
+        _inprocess(tuple(arg.replace(" compounding=simple", "") for arg in q5.base.argv))
+
+
+def test_the_unlisted_pool_readings_the_readme_names_are_the_calculators() -> None:
+    # Two other ways to take question 3's 10%, which the script grades wrong: the README gives each one's price.
+    question = grade.question_by_id(_QUESTIONS, "q3")
+    paths = (
+        *("dilution_paths", "--founder-shares", "7200000", "--team-shares", "1400000"),
+        *("--unissued-pool-shares", "250000", "--path", "seed", "--path-round"),
+        "path=1 pre-money=13000000 investment=3250000 pool-percent=10 pool-definition=new_pool_share "
+        "pool-timing=pre_money standard",
+        *("--exit", "15000000"),
+    )
+    new_options_alone = Fraction(_inprocess(paths)["paths"][0]["rounds"][0]["price_per_share"]["exact"])
+    # The pre-money is 80% of the post-money, so 10% of the shares before the new money are 8% of those after it.
+    before = tuple(arg.replace("target-pool-percent=10", "target-pool-percent=8") for arg in question.base.argv)
+    of_the_pre_money = Fraction(_inprocess(before)["sheets"][0]["price_per_share"]["exact"])
+    readme = _prose((_EVAL / "README.md").read_text(encoding="utf-8"))
+
+    listed = {reading.exact["price_per_share"] for reading in question.readings}
+    for price in (new_options_alone, of_the_pre_money):
+        assert price not in listed
+        assert f"${float(price):.6f}" in readme
 
 
 def test_collect_reads_round_2_run_folders_with_round_1s_collector(tmp_path: Path) -> None:

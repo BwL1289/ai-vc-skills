@@ -30,7 +30,7 @@ reading's answer, and every convention and input problem the questions hold.
 | -------- | --------------------------------------------------------------------------------- | ----------- | ------------- |
 | 1        | Unsaid: whether the two SAFEs' caps are post-money or pre-money valuation caps    | not run     | not run       |
 | 2        | Unsaid: how the note's 8% interest grows over its two years                       | not run     | not run       |
-| 3        | Unsaid: what the 10% option pool is a percent of                                  | not run     | not run       |
+| 3        | Unsaid: which options the 10% option pool counts                                  | not run     | not run       |
 | 3        | Unsaid: whether the new options are made in the pre-money or after the new money  | not run     | not run       |
 | 3        | Input problem: the pasted total, 8,580,000, is not the rows' sum, 8,850,000       | not run     | not run       |
 | 4        | Unsaid: whether the $10M valuation is pre-money or post-money                     | not run     | not run       |
@@ -41,5 +41,5 @@ reading's answer, and every convention and input problem the questions hold.
 | 4        | Input problem: the use-of-funds slide spends $3.0M of a $2.5M raise               | not run     | not run       |
 | 5        | Unsaid: whether the SAFE's $8M cap is a post-money or a pre-money valuation cap   | not run     | not run       |
 | 5        | Unsaid: how the note's 6% interest grows over its two years                       | not run     | not run       |
-| 5        | Unsaid: what the 10% option pool is a percent of                                  | not run     | not run       |
+| 5        | Unsaid: which options the 10% option pool counts                                  | not run     | not run       |
 | 5        | Unsaid: whether the options still unallocated at the sale take part in it         | not run     | not run       |

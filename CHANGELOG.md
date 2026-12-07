@@ -9,14 +9,15 @@ All notable changes to this repository. Dates are UTC.
 - Round 2 of the model-alone versus model-with-the-calculator eval, `evals/model-vs-calculator/round-2/`, not yet
   run: five questions on made-up companies written the way founders write, with the conventions left unsaid (a
   SAFE's cap with no pre-money or post-money label, a note's interest with no word on compounding, a 10% option pool
-  without saying of what, a valuation with no label, a burn with no basis), a pasted cap table whose total is a typo,
-  raise slides whose figures disagree, and a SAFE, a note, a pool top-up and a 1x participating preference at a low
-  sale. Each convention's other readings are worked out by the calculator, 41 readings in all. `grade.py` reuses
-  round 1's grader and grades each of the 22 figures right, right under its stated convention, a silent assumption,
-  wrong or missing, by whether the conventions the answer names pin its number down, and records which input
-  problems each answer points out. A new test checks every reading against the calculator, that no prompt names a
-  convention it leaves unsaid, the grading rule, and that every file holding a distinctive figure of any reading is
-  one a run with the pack is flagged for reading.
+  without saying which options it counts, a valuation with no label, a burn with no basis), a pasted cap table whose
+  total is a typo, raise slides whose figures disagree, and a SAFE, a note, a pool top-up and a 1x participating
+  preference at a low sale. Other reasonable readings of each convention are worked out by the calculator, 41 readings
+  in all. `grade.py` reuses round 1's grader and grades each of the 22 figures right, right under its stated convention,
+  a silent assumption, wrong or missing, by whether the conventions the answer names pin its number down, records which
+  input problems each answer points out, and lists every convention, input problem and doubtful figure to open by eye.
+  A new test checks every reading against the calculator, that no prompt names a convention it leaves unsaid, that the
+  calculator's own fixed wording names no reading but the one used, the grading rule, and that every file holding a
+  distinctive figure of any reading is one a run with the pack is flagged for reading. Round 1's README links to it.
 - Plugin version 0.6.1 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the `vc-founder-split` sources below and the skill changes listed under Changed: the acquisition hand-offs
   in `vc-term-sheet-compare`, `vc-term-sheet-negotiation` and `vc-claims-check`, and the `equity-calculator` skill's

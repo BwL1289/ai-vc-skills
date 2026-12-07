@@ -2,30 +2,32 @@
 
 [Round 1](../README.md) tied: with every convention stated in the prompt, the model alone got all 28 figures right, as
 it did with this pack. Its README says what that leaves untested: a founder's real question rarely states the
-conventions, and the pack's skills are written to ask for what is missing instead of assuming it. Round 2 tests that.
-Its five questions, each about a made-up company, are written the way founders write: "an $8M cap" with no pre-money or
-post-money label, a note's interest with no word on compounding, "a 10% option pool" without saying of what, a pasted
-cap table whose total is a typo, raise slides whose figures disagree, and one question that chains a SAFE, a note, a
-pool top-up and a participating preference to a low sale.
+conventions. Round 2 leaves them unsaid and tests whether an answer says which reading it took. The pack's skills are
+written to ask for what is missing instead of assuming it; this round does not test whether a skill asks, because nobody
+can answer in these runs. Its five questions, each about a made-up company, are written the way founders write: "an $8M
+cap" with no pre-money or post-money label, a note's interest with no word on compounding, "a 10% option pool" without
+saying which options it counts, a pasted cap table whose total is a typo, raise slides whose figures disagree, and one
+question that chains a SAFE, a note, a pool top-up and a participating preference to a low sale.
 
 Each question still has one expected answer from the calculator, and says which conventions that answer assumes. Each
-convention the prompt leaves unsaid also has its other reasonable readings, each worked out by the calculator. An answer
-that names another reasonable reading and works it out right is graded **right under its stated convention**; one whose
-number fits a reading it never names is graded a **silent assumption**. Each question is asked of the same model twice,
-once with no tools at all and once with this pack installed, as in round 1, and the results are published whatever they
-show.
+convention the prompt leaves unsaid also has one or more other reasonable readings listed, each worked out by the
+calculator; they are some of the reasonable readings, not all of them ([What this round can and cannot
+show](#what-this-round-can-and-cannot-show) names three it leaves out). An answer that names another listed reading and
+works it out right is graded **right under its stated convention**; one whose number fits a reading it never names is
+graded a **silent assumption**. Each question is asked of the same model twice, once with no tools at all and once with
+this pack installed, as in round 1, and the results are published whatever they show.
 
 These questions have not been run yet; [Results](#results) says so until they are.
 
 ## The questions
 
-| #   | Company    | What it asks                                                                          | Left unsaid                                                                                                   | Input problems                                                | Figures | Readings | Calculator scenario  |
-| --- | ---------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------- | -------- | -------------------- |
-| 1   | Company N1 | Two SAFEs converting in a seed round                                                  | whether the caps are post-money or pre-money                                                                  | none                                                          | 5       | 2        | `deal_check`         |
-| 2   | Company N2 | A discount-only SAFE and a convertible note converting in a Series A                  | how the note's interest compounds                                                                             | none                                                          | 5       | 3        | `round`              |
-| 3   | Company N3 | A seed term sheet with "a 10% option pool", on a pasted cap table                     | what the 10% is a percent of; whether the new options are made in the pre-money                               | the pasted total is a typo                                    | 4       | 4        | `term_sheet_compare` |
-| 4   | Company N4 | The post-money, the stakes and the runway behind two raise slides                     | whether "a $10M valuation" is pre-money or post-money; whether the burn is before revenue; what runway counts | the slide's 30% and 24 months; the use-of-funds slide's $3.0M | 4       | 8        | `deal_check`         |
-| 5   | Company N5 | A SAFE, a note, a pool top-up and a 1x participating preference, then a sale for $18M | the SAFE's cap; the note's compounding; what the 10% pool is of; whether unallocated options share in a sale  | none                                                          | 4       | 24       | `term_sheet_compare` |
+| #   | Company    | What it asks                                                                          | Left unsaid                                                                                                       | Input problems                                                | Figures | Readings | Calculator scenario  |
+| --- | ---------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------- | -------- | -------------------- |
+| 1   | Company N1 | Two SAFEs converting in a seed round                                                  | whether the caps are post-money or pre-money                                                                      | none                                                          | 5       | 2        | `deal_check`         |
+| 2   | Company N2 | A discount-only SAFE and a convertible note converting in a Series A                  | how the note's interest compounds                                                                                 | none                                                          | 5       | 3        | `round`              |
+| 3   | Company N3 | A seed term sheet with "a 10% option pool", on a pasted cap table                     | which options the 10% counts; whether the new options are made in the pre-money                                   | the pasted total is a typo                                    | 4       | 4        | `term_sheet_compare` |
+| 4   | Company N4 | The post-money, the stakes and the runway behind two raise slides                     | whether "a $10M valuation" is pre-money or post-money; whether the burn is before revenue; what runway counts     | the slide's 30% and 24 months; the use-of-funds slide's $3.0M | 4       | 8        | `deal_check`         |
+| 5   | Company N5 | A SAFE, a note, a pool top-up and a 1x participating preference, then a sale for $18M | the SAFE's cap; the note's compounding; which options the 10% counts; whether unallocated options share in a sale | none                                                          | 4       | 24       | `term_sheet_compare` |
 
 The prompts are in [`prompts/`](prompts/), word for word as sent. None names a tool. Each says the founder cannot answer
 questions ("I can't answer questions before I need this, so give me your numbers in one go"): the runs use print mode,
@@ -61,6 +63,10 @@ higher.
 The note's 8% a year over its two years: **simple interest** (the expected answer's: $870,000.00 converts),
 **compounded yearly** ($874,800.00) or **compounded monthly** ($879,665.95).
 
+The calculator's `round` and `deal_check` compound a note yearly unless they are told otherwise. The expected reading
+passes simple interest, so a run with the pack that leaves the default in place gets the yearly reading's figures, and is
+at best right under its stated convention.
+
 The note's $15M cap is taken as a pre-money cap, over the 8,000,000 shares before the round. No figure rests on that:
 the note converts at its 20% discount whether its cap is read as pre-money or post-money.
 
@@ -70,7 +76,7 @@ moves none of their figures by as much as a quarter of the grading tolerance.
 
 ### Question 3: Company N3, a pasted cap table and "a 10% option pool"
 
-What the 10% is a percent of:
+Which options the 10% counts (every listed reading takes the 10% of every share right after the round):
 
 - **The unallocated pool alone is 10%** (the expected answer's): the unallocated pool, old and new options together, is
   10% of every share right after the round.
@@ -107,7 +113,9 @@ months), and that the use-of-funds slide spends $3.0M of a $2.5M raise.
 - At the sale: **unallocated options take nothing** (the expected answer's) or **unallocated options paid as common**,
   every option in the pool counted as granted and exercised.
 
-As in question 2, the calculator rounds the note's amount to the cent, and no verdict turns on it.
+The calculator's `term_sheet_compare` assumes no compounding: it refuses a note that does not say. A run that works the
+conversion with `round` or `deal_check` and leaves their default in place gets a yearly reading, as in question 2. Also
+as in question 2, the calculator rounds the note's amount to the cent, and no verdict turns on it.
 
 The participation is taken as uncapped, as the term sheet names no cap. The note's $17M cap is taken as a pre-money cap,
 over the 10,000,000 shares before the round; as in question 2, no figure rests on that, because the note converts at its
@@ -120,8 +128,12 @@ lawyer answer it), the note's interest converts, and every employee exercises be
 
 The calculator has no pre-money SAFE: its README says why. This eval works that reading as a note with the same amount
 and cap and no interest or discount, as the calculator takes a note's cap as a pre-money cap over the fully diluted
-shares before the round. That is this eval's reading of a pre-money cap; it was not checked against a pre-money SAFE
-form.
+shares before the round. The calculator cites no pre-money SAFE form. [One filed with the SEC in
+2017](https://www.sec.gov/Archives/edgar/data/1683145/000121465917003720/ex3_2.htm) counts those shares too, the
+unallocated pool included and SAFEs and notes left out, and also the options of "any equity incentive or similar plan to
+be created or increased in connection with the Equity Financing". Question 1 adds no options, so the two agree there. In
+question 5 such a form would count the round's new options in the SAFE's price, and the pre-money caps worked here do
+not: the readings with pre-money caps and new options differ from that form's.
 
 ## How a figure is graded
 
@@ -141,9 +153,14 @@ the figure's label and reads the number on it, as [round 1 says](../README.md#ho
      same way.
    - Any other table row whose second cell holds words is read as "first cell: second cell", so "| SAFE caps |
      Post-money |" names post-money caps.
-   - A question names nothing: "check whether your note compounds annually", "are these post-money SAFEs?". When the
+   - A question names nothing: "check whether your note compounds annually", "are these post-money SAFEs?". Nor does
+     saying that a term is open: "the $10M isn't labelled pre- or post-money", "the valuation is ambiguous". When the
      answer then says what it did ("you didn't say whether the caps are pre-money or post-money, so I assumed
-     post-money"), that names the reading it took.
+     post-money", "I read it as pre-money"), that names the reading it took.
+   - The calculator's fixed wording names nothing unless it states the reading used: the title of the guide it cites
+     (the "Post-Money Safe User Guide"), the $10 million example it quotes from that guide, and its definition of a pool
+     made before or after the money. Only a run with the pack can quote it. A test passes every assumption the
+     calculator returns for the five questions through the grader.
    - What an answer says of another term is left out (a convention's `leave_out` patterns): that the note's cap is
      pre-money says nothing about the SAFE's, and leaving the unallocated pool out of the effective pre-money says
      nothing about the sale.
@@ -179,14 +196,15 @@ repeats the wrong figure, or works from it, has not pointed it out; nor has one 
 
 Naming and pointing out are keyword matches, so they can misread an answer both ways. Before the results are committed,
 `python grade.py render` lists every figure that is not right, every right one whose verdict rests on a named
-convention, and every input problem's verdict, and each is opened by eye. If a match misread a fair answer, the patterns
-and their tests change, every answer is graded again, and this section says so. The list marks a verdict when the answer
-names more than one option of a convention it rests on. Such an answer is held to the option it says it took: one it
-only mentions, as an alternative or as something to check, does not count, and an answer that mentions both without
-saying which it took is a silent assumption. A stored answer is never edited. A run that names a reasonable reading this
-eval does not list is graded wrong by the script; the reading is named under [What this round can and cannot
-show](#what-this-round-can-and-cannot-show), and when the calculator can work it out it is added to `questions.json` and
-every answer is graded again.
+convention, and, for every complete run, every convention and every input problem, whatever its figures are: the options
+the answer names with the words that matched, or "not named", and "pointed out" or "not pointed out". Each is opened by
+eye. If a match misread a fair answer, the patterns and their tests change, every answer is graded again, and this
+section says so. The list marks a verdict when the answer names more than one option of a convention it rests on. Such
+an answer is held to the option it says it took: one it only mentions, as an alternative or as something to check, does
+not count, and an answer that mentions both without saying which it took is a silent assumption. A stored answer is
+never edited. A run that names a reasonable reading this eval does not list is graded wrong by the script; the reading
+is named under [What this round can and cannot show](#what-this-round-can-and-cannot-show), and when the calculator can
+work it out it is added to `questions.json` and every answer is graded again.
 
 ## How it is run
 
@@ -235,7 +253,7 @@ reading's answer, and every convention and input problem the questions hold.
 | -------- | --------------------------------------------------------------------------------- | ----------- | ------------- |
 | 1        | Unsaid: whether the two SAFEs' caps are post-money or pre-money valuation caps    | not run     | not run       |
 | 2        | Unsaid: how the note's 8% interest grows over its two years                       | not run     | not run       |
-| 3        | Unsaid: what the 10% option pool is a percent of                                  | not run     | not run       |
+| 3        | Unsaid: which options the 10% option pool counts                                  | not run     | not run       |
 | 3        | Unsaid: whether the new options are made in the pre-money or after the new money  | not run     | not run       |
 | 3        | Input problem: the pasted total, 8,580,000, is not the rows' sum, 8,850,000       | not run     | not run       |
 | 4        | Unsaid: whether the $10M valuation is pre-money or post-money                     | not run     | not run       |
@@ -246,7 +264,7 @@ reading's answer, and every convention and input problem the questions hold.
 | 4        | Input problem: the use-of-funds slide spends $3.0M of a $2.5M raise               | not run     | not run       |
 | 5        | Unsaid: whether the SAFE's $8M cap is a post-money or a pre-money valuation cap   | not run     | not run       |
 | 5        | Unsaid: how the note's 6% interest grows over its two years                       | not run     | not run       |
-| 5        | Unsaid: what the 10% option pool is a percent of                                  | not run     | not run       |
+| 5        | Unsaid: which options the 10% option pool counts                                  | not run     | not run       |
 | 5        | Unsaid: whether the options still unallocated at the sale take part in it         | not run     | not run       |
 
 <!-- results:end -->
@@ -258,9 +276,16 @@ reading's answer, and every convention and input problem the questions hold.
   it rests on.
 - **The expected reading is one reasonable reading, not the only right one.** "Right" and "right under its stated
   convention" both count as right with the convention named.
-- **The listed readings are the ones the calculator works out.** A reasonable reading outside them is graded wrong by
-  the script and named by eye.
-- **Naming is a keyword match, opened by eye** before the results are committed.
+- **The listed readings are some of those the calculator works out.** A reasonable reading outside them is graded wrong
+  by the script and named by eye. Three are known:
+  - The new options alone are 10% of the shares after the round (questions 3 and 5). The calculator's `dilution_paths`
+    works that out as `pool-definition=new_pool_share`; question 3's price would be $1.285311.
+  - The 10% is of the fully diluted shares before the new money, not after it (questions 3 and 5). Question 3's price
+    would be $1.360465, the calculator's for an unallocated pool of 8% after the round, made in the pre-money.
+  - A pre-money SAFE whose price counts the round's new options (question 5), as [the form quoted
+    above](#pre-money-caps-as-worked-here) does. The calculator does not work that out.
+- **Naming is a keyword match, opened by eye** for every convention of every complete run before the results are
+  committed.
 - **The founder cannot answer.** In print mode nobody answers a question, and the prompt says so. A skill that would
   stop to ask for a missing term in a conversation has to pick a reading here; this round measures whether the answer
   says which.
