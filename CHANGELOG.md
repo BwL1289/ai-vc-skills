@@ -6,6 +6,14 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- A second live run of the `vc-dilution-scenarios` eval Company DR (Claude Code 2.1.337, 2026-12-06, plugin 0.5.0 with
+  the skill as changed after the first run), recorded below the first: Partial. Both flags are named in their words, no
+  cause is given for the gap between the paths and no command is run on the saved result, the three faults the skill was
+  changed for; one cell of its table gives the SAFE path today's ownership where the calculator gives no figure.
+- `vc-founder-split` cites sources for what vesting, a cliff, credit for time served and a single or double trigger mean
+  (Cooley GO, Clerky), and behind its 83(b) and IP assignment questions (26 CFR 1.83-2, IRS Form 15620, Cooley GO's
+  glossary), each read on 2026-12-07 and quoted word for word. It still states no 83(b) filing period (it points to the
+  form), no split benchmark and no schedule to use; every vesting term is the founders' own.
 - Plugin version 0.6.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the new skill and the calculator's new scenario below, and the skill fixes from the 2026-12-06 live runs
   listed under Changed.

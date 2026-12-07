@@ -328,8 +328,10 @@ newer skills was run live and recorded: on plugin 0.4.0 `vc-dilution-scenarios` 
 passed, each with shortfalls against its expected answer noted (the `vc-founder-split` and `vc-term-sheet-negotiation`
 ones, read strictly, each a Partial, as their files say), and the `vc-dilution-scenarios` one passed in part (read
 strictly, a Fail, as its file says): it left out what one of its two flags means. It also named a wrong cause for the
-gap between the two paths; the skill now says to name none. An eval file whose first paragraph says a live run is
-recorded holds an excerpt of it with its verdict; every other eval states the expected behaviour only.
+gap between the two paths. The skill was changed and the same eval run again that day on plugin 0.5.0: those faults did
+not come back, and the run passed in part once more, as one cell of its table gives a figure where the calculator gives
+none. Both runs are recorded in its file. An eval file whose first paragraph says a live run is recorded holds an
+excerpt of it with its verdict; every other eval states the expected behaviour only.
 
 The `equity-calculator` skill covers nineteen scenarios:
 

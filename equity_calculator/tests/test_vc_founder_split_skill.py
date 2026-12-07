@@ -145,11 +145,26 @@ _TERM_SOURCES = {
         " relationship",
     ),
 }
+# The 83(b) filing period in any of the ways it is written: in days (calendar, business or neither, with a hyphen or
+# without), as the thirtieth day, or as a month. Neither the skill nor an eval states it; they point to the form.
+_FILING_PERIOD = re.compile(
+    r"\b(?:30|thirty)(?:[- ](?:calendar|business|working))?[- ]days?\b|\bthirtieth\b"
+    r"|\b(?:within|inside|in|under)\s+(?:a|one|1)\s+month\b|\b(?:one|1)[- ]month\b",
+    re.IGNORECASE,
+)
 # What those pages also hold and the skill never repeats: the filing period, the terms they call typical or customary
 # with a worked example of them, and any split benchmark or formula that scores founders.
 _NEVER_FROM_A_SOURCE = re.compile(
-    r"\b(?:30|thirty)[- ]days?\b|\bthirtieth\b|\b(?:four|4)[- ]years?\b|\b(?:1|one) year vesting\b|100% double"
+    rf"{_FILING_PERIOD.pattern}|\b(?:four|4)[- ]years?\b|\b(?:1|one) year vesting\b|100% double"
     r"|\b36 months\b|lower of cost|\bcarta\b|founders' pie|cmu\.edu|carnegie|\bmedian\b",
+    re.IGNORECASE,
+)
+# A cliff, a schedule or vesting called usual, common or standard: a term the founders did not give, passed off as a
+# norm. Common stock is not a vesting term.
+_TERM = r"(?:cliffs?|schedules?|vesting)"
+_CALLED_A_NORM = re.compile(
+    rf"\b(?:usual|usually|common(?!\s+(?:stock|shares?|holders?))|commonly|standard)\b(?:\s+[\w-]+){{0,3}}?\s+{_TERM}\b"
+    rf"|\b{_TERM}\b(?:\s+[\w-]+){{0,3}}?\s+(?:is|are|as|being)\s+(?:the\s+)?(?:usual|common|standard)\b",
     re.IGNORECASE,
 )
 _CLI_FALLBACK = (
@@ -169,6 +184,13 @@ def _section(heading: str, text: str = _TEXT) -> str:
 def _unwrapped(text: str) -> str:
     """``text`` with its Markdown line breaks and blockquote marks taken out, so a wrapped sentence reads as one."""
     return " ".join(line.lstrip("> ").strip() for line in text.splitlines())
+
+
+def _own_words(text: str) -> str:
+    """``text`` unwrapped with its blockquotes and every double-quoted passage taken out: what it says itself, not what
+    it quotes from a founder, a recorded answer or a source."""
+    own = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith(">"))
+    return re.sub(r'"[^"]*"|\u201c[^\u201d]*\u201d', '""', _unwrapped(own))
 
 
 def _fences(language: str, text: str = _TEXT) -> list[str]:
@@ -440,7 +462,65 @@ def test_83b_and_ip_assignment_are_questions_never_rulings() -> None:
     assert "83(b)" in questions and "The skill states no deadline itself." in questions
     assert "IP assignment" in questions
     assert "It states no 83(b) deadline and rules on no IP assignment" in limits
-    assert not re.search(r"\b30 days\b|\bthirty days\b", _TEXT)
+    assert _FILING_PERIOD.search(_unwrapped(_TEXT)) is None
+
+
+@pytest.mark.parametrize("path", _EVALS, ids=[path.stem for path in _EVALS])
+def test_no_eval_states_the_83b_filing_period(path: Path) -> None:
+    """An eval's prompt, expected answer and recorded answer state no filing period either: the right answer points to
+    the form."""
+    assert _FILING_PERIOD.search(_unwrapped(path.read_text(encoding="utf-8"))) is None
+
+
+@pytest.mark.parametrize(
+    "phrase",
+    (
+        "30 days",
+        "30-day",
+        "thirty days",
+        "thirty-day",
+        "30 calendar days",
+        "thirty business days",
+        "the thirtieth day",
+        "one month",
+        "one-month",
+        "1 month",
+        "within a month",
+        "in one month",
+    ),
+)
+def test_the_filing_period_guard_catches_each_way_of_writing_it(phrase: str) -> None:
+    assert _FILING_PERIOD.search(f"File the election {phrase} after the grant.")
+
+
+@pytest.mark.parametrize("phrase", ("vesting at a month", "at month 30", "48 months", "a 12-month cliff", "month 18"))
+def test_the_filing_period_guard_leaves_a_vesting_month_alone(phrase: str) -> None:
+    assert _FILING_PERIOD.search(phrase) is None
+
+
+@pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=[_SKILL.parent.name, *(path.stem for path in _EVALS)])
+def test_no_cliff_or_schedule_is_called_usual_common_or_standard_outside_a_quotation(path: Path) -> None:
+    """A founder may say "the standard four-year vesting" (Company FE does, in its prompt); the skill and the evals, in
+    their own words, never call a term a norm."""
+    assert _CALLED_A_NORM.search(_own_words(path.read_text(encoding="utf-8"))) is None
+
+
+@pytest.mark.parametrize(
+    ("phrase", "caught"),
+    (
+        ("Use the usual one-year cliff.", True),
+        ("A standard four-year schedule applies.", True),
+        ("the common 12-month cliff", True),
+        ("Standard vesting is assumed.", True),
+        ("A one-year cliff is standard.", True),
+        ("Their schedule is the usual one.", True),
+        ('The founder asked for "the standard four-year vesting".', False),
+        ("> just assume the standard four-year vesting with a one-year cliff.", False),
+        ("Common stock vests on each founder's own schedule.", False),
+    ),
+)
+def test_the_norm_guard_reads_only_the_text_s_own_words(phrase: str, caught: bool) -> None:
+    assert bool(_CALLED_A_NORM.search(_own_words(phrase))) is caught
 
 
 def _source_entries() -> list[str]:
