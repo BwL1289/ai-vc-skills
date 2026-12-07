@@ -63,7 +63,8 @@ This skill answers one scenario on its own.
 **MCP tools** (`equity_calculator_mcp`), always the first way to run a scenario. Where tools load on demand, search
 for the scenario's tool by name (`equity_pool_plan`, say) before deciding it is missing. Each scenario tool takes one
 argument, `inputs`, an object with that scenario's fields, and returns the same JSON text as
-`equity_calculator <scenario> --json`:
+`equity_calculator <scenario> --json`, then a Check it yourself text: the command line that prints the same result and
+any playground tab that takes the same inputs, for the answer's Check it yourself part (Limits):
 
 ```json
 { "inputs": { "equity_percent": "7", "outcome_multiplier": "1.10" } }

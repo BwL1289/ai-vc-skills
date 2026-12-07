@@ -980,7 +980,7 @@ def test_with_the_calculator_a_skill_ends_its_answer_with_the_check_it_yourself_
     limits = _section(name, "## Limits")
 
     assert f"{_NO_TOOL} {_CHECK_IT_YOURSELF}" in limits
-    assert _unwrapped(name).count("Check it yourself") == 2
+    assert _unwrapped(name).count(_CHECK_IT_YOURSELF) == 1
 
 
 def test_the_check_it_yourself_part_names_the_text_each_tool_returns_and_the_server_asks_for() -> None:
