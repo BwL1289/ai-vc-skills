@@ -9,13 +9,13 @@
     "id": "854250702",
     "subfolder": "equity_calculator"
   },
-  "version": "0.6.4",
+  "version": "0.6.5",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "equity_calculator",
-      "version": "0.6.4",
+      "version": "0.6.5",
       "runtimeHint": "uvx",
       "runtimeArguments": [
         { "type": "named", "name": "--python", "value": "3.12" }

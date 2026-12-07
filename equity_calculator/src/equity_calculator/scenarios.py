@@ -3,7 +3,9 @@
 A new scenario adds its input and result models to ``ScenarioInput`` / ``ScenarioResult`` in
 ``equity_calculator.schemas.equity``, its own module here, and one overload and one ``case`` below; it also needs a
 ``case`` in ``layout.sheet_for``, entries in the CLI's ``_INPUT_MODELS`` and ``scenarios_help`` (``__main__``) and the
-MCP server's ``_SCENARIOS``, a row in the equity-calculator skill's field table, and the tests' sample lists. The
+MCP server's ``_SCENARIOS``, the tool written out in full in the server's ``_add_scenario_tools`` (its text the same as
+its ``_SCENARIOS`` entry: a test compares them), a row in the equity-calculator skill's field table, and the tests'
+sample lists. The
 documentation then catches up with the code: the count words in both READMEs and the site, the flag-table registry
 (``test_flag_tables``), the calculator skill's description triggers (``test_skill``), and the MCP server's
 ``_INSTRUCTIONS`` and workbook tool text.

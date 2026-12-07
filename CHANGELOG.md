@@ -6,6 +6,21 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.6.5. Five versions move to it together: the plugin's, the marketplace's, the `equity_calculator`
+  package's (its `pyproject.toml` and its `__version__`), `server.json`'s and the one the plugin starts, so an
+  installed copy starts the calculator's server from PyPI as `equity_calculator==0.6.5`. In it, the MCP server writes
+  out each of its 19 scenario tools in full where it adds them (`_add_scenario_tools`): the name, title and
+  description as text in the code, the scenario's input model, and the four safety hints, instead of making the tools
+  in a loop over the scenarios. A reader of the code that never starts the server, such as a directory's code scanner,
+  now sees every tool as a client lists it. Nothing a client sees changes but one hint: the same 19 tools, in the same
+  order, with the same names, titles, descriptions, input schemas and results, and the same server instructions. Each
+  scenario tool now also says it is not destructive (`destructiveHint` false), so every tool, the workbook tool
+  included, gives all four hints. Two tests hold the declarations to the scenario registry (`_SCENARIOS` and the
+  command's `_INPUT_MODELS`): one reads the code and fails when a scenario has no declaration of its own, when one is
+  out of order, or when a name, title, description, input model or hint differs from the registry or is worked out
+  when the code runs; the other checks the same against what a client lists. The README and the website show
+  M8ven's verified badge (`?variant=verified`, the verified mark without a grade) in place of its score badge, with
+  alt text that says what it shows.
 - The README's "See it read a real deck" section, after "See it review a deck": the AirBed&Breakfast reading
   exercise's recording, dark and light, where the deck comes from, slide 7's revenue chain checked ($212,000,000.00
   against the slide's $200M, `mismatch`; the fee from its caption is $21.00 a trip) and the revenue check's command
