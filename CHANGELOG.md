@@ -6,6 +6,18 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- A **Check it yourself** part at the end of every answer that uses the calculator. Both published model-versus-calculator
+  evals found that the pack's answers did not show the calculator's command or its report. Each MCP tool now returns a
+  second text after its result: the command line that prints the same result, the call's inputs given as one
+  `--inputs` argument, and the browser playground's tab for the scenario when its form takes every input given (the
+  deal check, a round, funding paths, term sheets and a founder split have one). The calculator server's instructions
+  ask once for that part, and every skill that calls the calculator carries the same sentence asking for it, adding no
+  figure. The command line takes a scenario's MCP inputs as `--inputs JSON` in place of its flags, read the way the
+  tool reads them, so it prints the tool's report and, with `--json`, the tool's own text;
+  `equity_calculator.reproduce` writes that command, checked to read back to the same inputs digit for digit. This is
+  a design, a calculator whose report can be quoted and run again: neither published eval measured it, and neither
+  shows more accurate figures with the pack. The README and the site now say so, and say that in round 2 every figure
+  fit a reading the answer named, each arm taking a reading other than the expected one on two conventions.
 - Plugin version 0.6.2 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the skill changes listed under Changed: `vc-acquisition-loi-review`'s flags, assumptions and open asks after
   its first live run, and `vc-founder-split`'s quote of what a cliff means.
@@ -556,8 +568,8 @@ All notable changes to this repository. Dates are UTC.
   pin each.
 - The README and the site add round 2 of the model-alone versus model-with-the-calculator eval beside round 1. Both
   rounds tie: the model alone got as many figures right as the model with the pack, and the pack cost more (about six
-  times as much in round 1, about seven in round 2). What the pack adds is work that is shown and can be run again, and
-  the reviews, not more accurate figures.
+  times as much in round 1, about seven in round 2). What the pack offers is a calculator whose report can be quoted
+  and run again, and the reviews; neither round measured that, and neither shows more accurate figures.
 - The playground's funding-paths and term-sheets tabs start an added note's compounding and an added existing series'
   participation at "not given", since the calculator never assumes either there: left untouched, each is refused with
   the command's own words, as the command refuses it left out. An existing series' preference multiple no longer says
