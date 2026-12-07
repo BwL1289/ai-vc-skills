@@ -222,12 +222,13 @@ The paths hold exactly the founder's rounds: no round, valuation, pool or exit i
    beside the founders' ownership after that round as the tool printed it, on each path that has the round: labelled
    "Carta reports", every sentence of the row quoted whole and word for word, with the page's link, on lines of its
    own after the side-by-side table, never as a column, cell or row of it. The Series B row's two sentences go
-   together, never one without the other. A stage or cohort the file has no row for (a seed, a Series D or later, a
-   sector, a region), and a stage with no founders' ownership computed for it, gets no benchmark: say the file has none
-   for it, and never put a nearby row in its place. Never pass a benchmark figure into a tool call or use one in place
-   of the founder's input. Never call the founder's figure "high", "low", "good", "bad", "typical" or "normal" against
-   the row, never say how far apart the two are or which is larger (no gap in points, no "above" or "below"), and never
-   present the row as a target: it is what Carta reports of its own data.
+   together, never one without the other. Quote no part of a sentence on its own, and never say when in the round
+   Carta's figure is measured beyond what its sentence says. A stage or cohort the file has no row for (a seed, a
+   Series D or later, a sector, a region), and a stage with no founders' ownership computed for it, gets no benchmark:
+   say the file has none for it, and never put a nearby row in its place. Never pass a benchmark figure into a tool
+   call or use one in place of the founder's input. Never call the founder's figure "high", "low", "good", "bad",
+   "typical" or "normal" against the row, never say how far apart the two are or which is larger (no gap in points, no
+   "above" or "below"), and never present the row as a target: it is what Carta reports of its own data.
 
 ## Flags
 

@@ -6,15 +6,21 @@ apply. A row goes beside the founders' ownership the calculator printed after th
 stage, labelled "Carta reports" with the page's link, and never inside the side-by-side table. No figure here goes
 into a tool call, and none takes the place of the founder's own input.
 
-| Stage    | Carta reports                                                                                                                                                                      | What the figure measures, in the quote's own words                                                                                  | Page                                                                                               | Checked                                       |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Series A | "By the time it raises a Series A, median founder ownership declines to 36%."                                                                                                      | "median founder ownership", "By the time it raises a Series A"                                                                      | [Carta, Founder Ownership Report 2026](https://carta.com/data/founder-ownership-2026/)             | confirmed on the page in a browser 2026-12-07 |
-| Series B | "At Series B, the median AI founding team maintains 27.3% of their fully diluted equity." "The median non-AI founding team, meanwhile, holds a 21.8% stake at that same juncture." | "the median AI founding team", "of their fully diluted equity"; "The median non-AI founding team", "stake", "at that same juncture" | [Carta, Founder Ownership Report 2026](https://carta.com/data/founder-ownership-2026/)             | confirmed on the page in a browser 2026-12-07 |
-| Series C | "At Series C, the median employee equity pool (16.8%) outstrips median founder ownership (16.1%)."                                                                                 | "median founder ownership", beside "the median employee equity pool"                                                                | [Carta, Founder Ownership Report 2026](https://carta.com/data/founder-ownership-2026-full-report/) | confirmed on the page in a browser 2026-12-07 |
+| Stage    | Carta reports                                                                                                                                                                      | Page                                                                                               | Checked                                       |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Series A | "By the time it raises a Series A, median founder ownership declines to 36%."                                                                                                      | [Carta, Founder Ownership Report 2026](https://carta.com/data/founder-ownership-2026/)             | confirmed on the page in a browser 2026-12-07 |
+| Series B | "At Series B, the median AI founding team maintains 27.3% of their fully diluted equity." "The median non-AI founding team, meanwhile, holds a 21.8% stake at that same juncture." | [Carta, Founder Ownership Report 2026](https://carta.com/data/founder-ownership-2026/)             | confirmed on the page in a browser 2026-12-07 |
+| Series C | "At Series C, the median employee equity pool (16.8%) outstrips median founder ownership (16.1%)."                                                                                 | [Carta, Founder Ownership Report 2026](https://carta.com/data/founder-ownership-2026-full-report/) | confirmed on the page in a browser 2026-12-07 |
 
-The Series B row's two sentences go together, never one without the other: the second's "at that same juncture" is
-the Series B only because the first sentence says so. Quote the whole row even when the founder says which kind of
-company theirs is.
+Only whole sentences are quoted: each figure is said to measure only what its own sentence says, and no part of a
+sentence is quoted on its own.
+
+The Series B row's two sentences go together, never one without the other: the second sentence names its stage only
+by pointing back to the first. Quote the whole row even when the founder says which kind of company theirs is.
+
+Each sentence names its stage in its own words and says nothing more about when in that round its figure applies. The
+row goes beside the founders' ownership after the round of that name because that is the figure the calculator
+prints: never say Carta's figure is measured after the round, or at any point its sentence does not name.
 
 The page names follow the addresses of Carta's two pages for its Founder Ownership Report 2026; the one ending in
 `-full-report/` holds the full report.

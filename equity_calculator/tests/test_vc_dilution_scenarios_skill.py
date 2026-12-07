@@ -769,10 +769,10 @@ def test_each_benchmark_row_quotes_its_confirmed_sentences_whole_with_its_page(s
     address, sentences = _CARTA_ROWS[stage]
     cells = _benchmark_rows()[stage]
 
-    assert len(cells) == 5, cells
+    assert len(cells) == 4, cells
     assert tuple(re.findall(r'"([^"]+)"', cells[1])) == sentences
-    assert cells[3] == f"[{_CARTA_TITLE}]({address})"
-    assert cells[4] == _CONFIRMED
+    assert cells[2] == f"[{_CARTA_TITLE}]({address})"
+    assert cells[3] == _CONFIRMED
 
 
 def test_the_benchmark_file_has_a_row_for_each_confirmed_stage_and_no_other() -> None:
@@ -781,23 +781,20 @@ def test_the_benchmark_file_has_a_row_for_each_confirmed_stage_and_no_other() ->
     assert [cell.strip() for cell in header.strip("|").split("|")] == [
         "Stage",
         "Carta reports",
-        "What the figure measures, in the quote's own words",
         "Page",
         "Checked",
     ]
 
 
-@pytest.mark.parametrize("stage", _CARTA_ROWS)
-def test_what_each_figure_measures_is_quoted_from_its_own_row(stage: str) -> None:
-    """The row says what its figure measures only in its sentences' own words, and states no figure there."""
-    _, sentences = _CARTA_ROWS[stage]
-    cell = _benchmark_rows()[stage][2]
-    fragments = re.findall(r'"([^"]+)"', cell)
+def test_the_benchmark_file_quotes_carta_only_in_whole_sentences() -> None:
+    """Every quoted passage in the file is a whole confirmed sentence or the label the answer gives a row: no part of a
+    sentence is quoted on its own, where it would lose what the rest of the sentence says (a stage, a cohort)."""
+    text = _unwrapped(_BENCHMARKS.read_text(encoding="utf-8"))
+    quoted = [first or second for first, second in _QUOTED.findall(text)]
 
-    assert fragments, stage
-    for fragment in fragments:
-        assert fragment in " ".join(sentences), (stage, fragment)
-    assert not re.search(r"\d", cell), cell
+    assert quoted
+    for passage in quoted:
+        assert passage in _CARTA_SENTENCES or passage == "Carta reports", passage
 
 
 def test_the_benchmark_file_holds_no_figure_but_the_confirmed_rows() -> None:
@@ -831,7 +828,11 @@ def test_the_benchmark_file_says_what_it_leaves_out_and_keeps_the_series_b_sente
     )
     assert "No other figure is included." in text and "no nearby row stands in for it" in text
     assert "The Series B row's two sentences go together, never one without the other" in text
+    assert "the second sentence names its stage only by pointing back to the first" in text
     assert "Quote the whole row even when the founder says which kind of company theirs is." in text
+    assert "Only whole sentences are quoted" in text and "no part of a sentence is quoted on its own" in text
+    assert "Each sentence names its stage in its own words and says nothing more about when in that round" in text
+    assert "never say Carta's figure is measured after the round, or at any point its sentence does not name" in text
     assert "never a norm, a target or a figure to apply" in text
     assert "No figure here goes into a tool call" in text
 
@@ -850,6 +851,10 @@ def test_the_skill_shows_a_benchmark_only_beside_the_result_when_asked_and_never
     assert 'labelled "Carta reports", every sentence of the row quoted whole and word for word' in steps
     assert "never as a column, cell or row of it" in steps
     assert "The Series B row's two sentences go together, never one without the other" in steps
+    assert (
+        "Quote no part of a sentence on its own, and never say when in the round Carta's figure is measured beyond what"
+        " its sentence says" in steps
+    )
     assert "and a stage with no founders' ownership computed for it, gets no benchmark" in steps
     assert "never put a nearby row in its place" in steps
     assert "Never pass a benchmark figure into a tool call or use one in place of the founder's input" in steps
@@ -961,15 +966,28 @@ def test_the_benchmark_eval_sets_the_whole_series_b_row_beside_both_paths_and_ju
     assert "as granted and exercised" in prompt
     assert [len(path["rounds"]) for path in json.loads(example)["inputs"]["paths"]] == [2, 2]
     founders_after_b = next(line for line in excerpt.splitlines() if "Summary, after round 2: founders" in line)
-    assert "30.0000%" in founders_after_b and "28.8000%" in founders_after_b
+    assert "30.0000%" in founders_after_b and "32.0000%" in founders_after_b
     assert 'labelled "Carta reports" with the link' in answer and _CARTA_PAGE in answer
     for sentence in series_b:
         assert f'"{sentence}"' in answer, sentence
     assert "Both sentences go together even though the founder says the company is an AI company" in answer
-    assert 'It sets the row beside the founders\' 30.0000% on "A then B" and 28.8000% on "Bigger A then B"' in answer
+    assert 'It sets the row beside the founders\' 30.0000% on "A then B" and 32.0000% on "Bigger A then B"' in answer
     assert "quotes the founder's 30% as the founder's own figure" in answer
     assert "works no gap between them in points" in answer and "It quotes no other Carta figure." in answer
     assert "It never says which path to take" in answer
     for sentence in _CARTA_SENTENCES:
         if sentence not in series_b:
             assert sentence not in text, sentence
+
+
+def test_no_figure_the_calculator_prints_for_the_benchmark_eval_reads_as_a_carta_figure() -> None:
+    """Every percent the calculator prints for Company DW differs from each Carta figure, so a live answer that rounds
+    one ("36%" for 36.0000%) can never be mistaken for a quote of a row, nor a row for one of the founder's figures."""
+    (path,) = (path for path in _EVALS if path.name.startswith(_BENCHMARK_EVAL))
+    (example,) = _fences("json", path.read_text(encoding="utf-8"))
+    report = "\n".join(_report(json.loads(example)["inputs"]))
+    printed = {Decimal(figure.removesuffix("%")) for figure in _PERCENT.findall(report)}
+    carta = {Decimal(figure.removesuffix("%")) for figure in _CARTA_FIGURES}
+
+    assert printed, path.name
+    assert not printed & carta, sorted(printed & carta)
