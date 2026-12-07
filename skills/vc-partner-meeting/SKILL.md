@@ -113,10 +113,10 @@ lenses" says, so the lenses do not anchor on the numbers or the bank; step 4 the
      question, which reading is meant, quoting both readings in the tool's values, placed in a tier by the same
      judgment as a lens question and not refuted. Only a mismatch under every reading is the calculator's mismatch.
    - Read every code in each tool's `flags` too. Each is a question a partner is likely to ask, so each joins the kept
-     questions as weakens it, with its meaning from the calculator flags table below (a tool call returns codes
-     only), and is not refuted. The two benchmark flags (`runway_below_band`, `dilution_above_band`) rest on the
-     tool's assumption rows (`runway_band`, `dilution_band`): quote the band only as that row gives it, with the
-     source that row gives, as a common benchmark that varies by sector, stage and year, never as a bar to clear.
+     questions as weakens it, with its meaning from the calculator flags table below (over MCP the tool also gives the
+     report's words for it), and is not refuted. The two benchmark flags (`runway_below_band`, `dilution_above_band`)
+     rest on the tool's assumption rows (`runway_band`, `dilution_band`): quote the band only as that row gives it, with
+     the source that row gives, as a common benchmark that varies by sector, stage and year, never as a bar to clear.
    - The founder's runway if no new money comes in: `equity_runway_plan`, with today's cash, one `plan` case of
      today's monthly spend and revenue, and the founder's figure as the top-level `stated_runway_months`:
      `{"inputs": {"cash_on_hand": "...", "cases": [{"name": "plan", "phases": [{"from_month": 1, "gross_burn": "...", "revenue": "..."}]}], "stated_runway_months": "..."}}`.
@@ -170,9 +170,9 @@ lenses" says, so the lenses do not anchor on the numbers or the bank; step 4 the
 
 ## Calculator flags
 
-A tool call returns each flag as a bare code. Where the calculator's mismatches and flags go in the drill, and what each
-code means as a question a partner is likely to ask (the calculator flags table, every `equity_runway_plan` code with
-it), are in [`references/calculator-flags.md`](references/calculator-flags.md); read it when a tool returns either.
+Over MCP each code comes with the report's words. Where the calculator's mismatches and flags go in the drill, and what
+each code means as a question a partner is likely to ask (the calculator flags table, every `equity_runway_plan` code
+with it), are in [`references/calculator-flags.md`](references/calculator-flags.md); read it when a tool returns either.
 
 ## Adversarial review
 

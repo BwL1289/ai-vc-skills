@@ -163,8 +163,9 @@ the bank or the checklist; step 3 then starts at the quote check.
      never assume one, and make no runway call until they are in. A stated runway goes in as text with the document's
      own places, as in `equity_deal_check`: one that is the tool's runway rounded to them is consistent.
    - A tool's mismatch is a diligence question a partner will ask first, so it goes to the top of the ranked list.
-   - Read every code in the tool's `flags` too. Over MCP a flag comes back as a bare code: relay the code with its
-     meaning from this skill's flag tables (section "Flags"), beside the mismatch it explains, or, with no mismatch,
+   - Read every code in the tool's `flags` too (over MCP the tool also gives each one raised the report's words, in
+     its What each flag means text). Relay the code with its meaning from this skill's flag tables (section "Flags"),
+     beside the mismatch it explains, or, with no mismatch,
      as a kept question at slows it, not refuted. A flag that rests on a benchmark band quotes the band only as the
      tool's assumption row gives it, with the source that row gives, never as a bar to clear.
    - What no tool checks: whether the cap table's rows add up to its total, and any percent of the company the

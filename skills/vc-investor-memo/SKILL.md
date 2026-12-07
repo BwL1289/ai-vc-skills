@@ -207,9 +207,9 @@ The round's figures are checked once, as the vc-deal-math skill describes:
   `rounded` value two places to the right, keeping every digit (0.200000 is 20.0000%). That is notation, not a
   calculation; never round it.
 - Each code in `flags` goes into the fix list, after the computed mismatches and with no tier, as a question a partner
-  is likely to ask, and into Numbers. Over MCP a flag comes back as a bare code: give it with its meaning from this
-  skill's flag table ("Flags"). The benchmark flags (`dilution_above_band`, `runway_below_band`) are common
-  benchmarks, not rules: say so and quote the tool's assumption row with the source that row gives.
+  is likely to ask, and into Numbers, with its meaning from this skill's flag table ("Flags"); over MCP the tool also
+  gives each one raised the report's words. The benchmark flags (`dilution_above_band`, `runway_below_band`) are
+  common benchmarks, not rules: say so and quote the tool's assumption row with the source that row gives.
 
 Part of what `equity_deal_check` prints for Company BM (made up: $3,000,000 at a $12,000,000 pre-money, a pool topped
 up to 10% in the pre-money, founders with 8,000,000 of 10,000,000 shares, and the memo's "founders keep 59%" and

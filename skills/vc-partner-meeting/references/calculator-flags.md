@@ -2,8 +2,8 @@
 
 The vc-partner-meeting skill reads this file when a tool returns a mismatch or a flag, and when it writes the answer's
 Numbers; its own "Calculator flags" section and its Answering section link here. Where each mismatch and flag goes in
-the drill comes first; then what the answer's Numbers hold; then, since a tool call returns each flag as a bare code,
-what each code means, as a question a partner is likely to ask.
+the drill comes first; then what the answer's Numbers hold; then what each code means, as a question a partner is
+likely to ask (over MCP a tool also gives each code raised the report's words, in its What each flag means text).
 
 ## Where the calculator's mismatches and flags go
 

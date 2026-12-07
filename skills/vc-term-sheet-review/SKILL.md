@@ -366,7 +366,8 @@ Lead with the reminder, then the terms, then the money, then what a later reader
 3. **The money:**
    - `equity_deal_check`: the headline valuation beside the effective pre-money, the founders' percent after, the
      pool, each SAFE or note, and every mismatch with the founder's belief in the tool's values; each flag as its code
-     with its meaning from the flag table below (over MCP the tool returns the code alone).
+     with its meaning from the flag table below (over MCP the tool also gives each one raised the report's words, in
+     its What each flag means text).
    - The pool counted in the pre-money beside the post-money, from `equity_pool`, when it ran: the what-if column's
      investor ownership with its own price and post-money, saying it holds the pre-money fixed.
    - **Exit table:** Exit value, Where it comes from, the new series' choice, its payout, the common payout under the

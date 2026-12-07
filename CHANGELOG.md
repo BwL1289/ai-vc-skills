@@ -612,9 +612,12 @@ All notable changes to this repository. Dates are UTC.
   words the tool's What each flag means text gives, and with the command line points to the report without `--json`;
   it no longer says a meaning was not read for a code its copy of `vc-deal-math` step 7 lacks, and reads that copy only
   for a flag the result gave no words for. `vc-deal-math` step 7 quotes the tool's words and keeps its own for a result
-  with none (the command's `--json`). Every skill that said the MCP result gives flag codes only, or that no sentence
-  comes with them, now says it gives the report's words; each flag table still says what a flag means for the founder
-  and what to do, in the skill's own words.
+  with none (the command's `--json`). Every skill that said the MCP result gives flag codes only, a bare code or the
+  codes alone, or that no sentence comes with them, now says it gives the report's words; each flag table still says
+  what a flag means for the founder and what to do, in the skill's own words. A review found seven such sentences left
+  after the first pass, in `vc-term-sheet-negotiation`, `vc-term-sheet-review`, `vc-investor-memo`,
+  `vc-diligence-questions` and `vc-partner-meeting` (its flag page too); they now say the same, and a test fails when
+  any skill page says a tool call gives a flag with no words.
 - The calculator's MCP server starts from PyPI, as `equity_calculator mcp`, and no install line names the `mcp` extra:
   - The plugin starts it at exactly the plugin's own version
     (`uvx --python 3.12 --from equity_calculator==<version> equity_calculator mcp`), and the `claude mcp add` line in the
