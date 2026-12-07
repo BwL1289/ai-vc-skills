@@ -298,12 +298,12 @@ prints. That is a change of notation, not a calculation.
 - Cooley GO, "Founder Basics: Founder's Stock, Vesting and Founder Departures" (2014, last reviewed 1 April 2022), read
   2026-12-07: https://www.cooleygo.com/founder-basics-founders-stock/
   What four terms mean. Vesting: "if the Founder leaves the company before the stock is fully vested, the company has
-  the right to buy back the unvested shares". A cliff, in its one-year example: "the individual must be with the company
-  for a year to vest the first increment". Credit for time served (a negative start month in the call): "Often Founders
-  are given some retroactive vesting credit for work done before the company was incorporated." Acceleration: a single
-  trigger "accelerates the vesting of any unvested shares as of the time of the sale"; a double trigger does so "if the
-  company is sold and the employee is terminated without cause within some time period following the closing of the
-  sale."
+  the right to buy back the unvested shares". A cliff: the time a founder "must be with the company" before they "vest
+  the first increment", its length the founders' own, from their stock agreement. Credit for time served (a negative
+  start month in the call): "Often Founders are given some retroactive vesting credit for work done before the company
+  was incorporated." Acceleration: a single trigger "accelerates the vesting of any unvested shares as of the time of
+  the sale"; a double trigger does so "if the company is sold and the employee is terminated without cause within some
+  time period following the closing of the sale."
 - Clerky, "What are customary stock vesting terms for startup founders?" (last updated 6 March 2024), read 2026-12-07:
   https://help.clerky.com/article/1736-what-are-customary-stock-vesting-terms-for-startup-founders
   Credit for time served again: terms may "credit the founder for at least some of the time spent working full-time on

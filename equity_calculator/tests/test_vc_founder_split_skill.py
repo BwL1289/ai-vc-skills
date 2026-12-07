@@ -112,13 +112,17 @@ _NO_COMPARISON = (
 # The sources read for what a vesting term means and for the 83(b) and IP assignment questions: each page's address and
 # every quotation its entry holds, word for word as the page had it on the day it was read. A quotation that is not
 # here was not checked against its page.
+# The cliff's meaning is quoted in two pieces of the sentence read on the Cooley GO page, leaving out the length its
+# example gives, so that no length reads as part of what a cliff is.
+_COOLEY_CLIFF_SENTENCE = "the individual must be with the company for a year to vest the first increment"
+_COOLEY_CLIFF_PIECES = ("must be with the company", "vest the first increment")
 _READ_ON = "read 2026-12-07"
 _TERM_SOURCES = {
     "https://www.cooleygo.com/founder-basics-founders-stock/": (
         "Founder Basics: Founder's Stock, Vesting and Founder Departures",
         "if the Founder leaves the company before the stock is fully vested, the company has the right to buy back the"
         " unvested shares",
-        "the individual must be with the company for a year to vest the first increment",
+        *_COOLEY_CLIFF_PIECES,
         "Often Founders are given some retroactive vesting credit for work done before the company was incorporated.",
         "accelerates the vesting of any unvested shares as of the time of the sale",
         "if the company is sold and the employee is terminated without cause within some time period following the"
@@ -145,8 +149,9 @@ _TERM_SOURCES = {
         " relationship",
     ),
 }
-# The 83(b) filing period in any of the ways it is written: in days (calendar, business or neither, with a hyphen or
-# without), as the thirtieth day, or as a month. Neither the skill nor an eval states it; they point to the form.
+# Spans of time the skill, its evals and the pages that describe the pack never state, however they are spelled: a
+# count of days (calendar, business or neither, with a hyphen or without), an ordinal day, or a month. For when to file,
+# the skill points to the form.
 _FILING_PERIOD = re.compile(
     r"\b(?:30|thirty)(?:[- ](?:calendar|business|working))?[- ]days?\b|\bthirtieth\b"
     r"|\b(?:within|inside|in|under)\s+(?:a|one|1)\s+month\b|\b(?:one|1)[- ]month\b",
@@ -155,7 +160,7 @@ _FILING_PERIOD = re.compile(
 # What those pages also hold and the skill never repeats: the filing period, the terms they call typical or customary
 # with a worked example of them, and any split benchmark or formula that scores founders.
 _NEVER_FROM_A_SOURCE = re.compile(
-    rf"{_FILING_PERIOD.pattern}|\b(?:four|4)[- ]years?\b|\b(?:1|one) year vesting\b|100% double"
+    rf"{_FILING_PERIOD.pattern}|\b(?:four|4)[- ]years?\b|\b(?:1|one)[- ]year\b|\bfor a year\b|100% double"
     r"|\b36 months\b|lower of cost|\bcarta\b|founders' pie|cmu\.edu|carnegie|\bmedian\b",
     re.IGNORECASE,
 )
@@ -512,7 +517,7 @@ def test_no_public_page_states_the_83b_filing_period(path: Path) -> None:
     ),
 )
 def test_the_filing_period_guard_catches_each_way_of_writing_it(phrase: str) -> None:
-    assert _FILING_PERIOD.search(f"File the election {phrase} after the grant.")
+    assert _FILING_PERIOD.search(f"The meeting moved {phrase} later.")
 
 
 @pytest.mark.parametrize("phrase", ("vesting at a month", "at month 30", "48 months", "a 12-month cliff", "month 18"))
@@ -571,6 +576,35 @@ def test_each_term_source_is_dated_and_quotes_only_what_was_read_on_its_page(add
 
     assert _READ_ON in entry
     assert tuple(re.findall(r'"([^"]+)"', entry)) == _TERM_SOURCES[address]
+
+
+def test_the_cliff_is_quoted_by_its_meaning_never_by_the_length_of_the_articles_example() -> None:
+    """Cooley GO's sentence gives a cliff's meaning by way of an example's length; the skill quotes the meaning in two
+    pieces of that sentence and leaves the length out, and nowhere states a one-year or a year-long cliff."""
+    (entry,) = (
+        entry for entry in _source_entries() if "https://www.cooleygo.com/founder-basics-founders-stock/" in entry
+    )
+    text = _unwrapped(_TEXT)
+
+    for piece in _COOLEY_CLIFF_PIECES:
+        assert piece in _COOLEY_CLIFF_SENTENCE and f'"{piece}"' in entry, piece
+    assert "for a year" in _COOLEY_CLIFF_SENTENCE
+    for length in ("one-year", "one year", "1-year", "for a year"):
+        assert length not in text.lower(), length
+    assert "its length the founders' own, from their stock agreement" in entry
+
+
+@pytest.mark.parametrize(
+    ("phrase", "caught"),
+    (
+        ("a one-year cliff", True),
+        ("a 1 year cliff", True),
+        ("stay for a year", True),
+        ("credited a year before", False),
+    ),
+)
+def test_the_source_guard_catches_a_cliffs_length_in_a_year(phrase: str, caught: bool) -> None:
+    assert bool(_NEVER_FROM_A_SOURCE.search(phrase)) is caught
 
 
 def test_the_term_sources_give_meanings_and_questions_never_a_term_a_period_or_a_benchmark() -> None:

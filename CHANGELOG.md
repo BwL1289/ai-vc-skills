@@ -39,9 +39,10 @@ All notable changes to this repository. Dates are UTC.
   in `vc-term-sheet-compare`, `vc-term-sheet-negotiation` and `vc-claims-check`, and the `equity-calculator` skill's
   routing paragraph.
 - A second live run of the `vc-dilution-scenarios` eval Company DR (Claude Code 2.1.337, 2026-12-06, plugin 0.5.0 with
-  the skill as changed after the first run), recorded below the first: Partial. Both flags are named in their words, no
-  cause is given for the gap between the paths and no command is run on the saved result, the three faults the skill was
-  changed for; one cell of its table gives the SAFE path today's ownership where the calculator gives no figure.
+  the skill as changed after the first run), recorded below the first: Partial. None of the three faults the skill was
+  changed for came back: it names both flags in their words, gives no cause for the gap between the paths and runs no
+  command on the saved result. One cell of its table gives the SAFE path today's ownership where the calculator gives no
+  figure.
 - `vc-founder-split` cites sources for what vesting, a cliff, credit for time served and a single or double trigger mean
   (Cooley GO, Clerky), and behind its 83(b) and IP assignment questions (26 CFR 1.83-2, IRS Form 15620, Cooley GO's
   glossary), each read on 2026-12-07 and quoted word for word. It still states no 83(b) filing period (it points to the
@@ -541,6 +542,9 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- `vc-founder-split` quotes Cooley GO for what a cliff means without the length of the article's example, in two pieces
+  of the sentence read, and its tests catch a cliff's length in a year ("one-year", "for a year") anywhere in the skill.
+  The example sentence the filing-period test reads its spellings in no longer speaks of the election.
 - `vc-acquisition-loi-review`, after the Company XD run listed under Added: the flags come in a section of their own,
   each code named in the table's words even when the escrow convention's section already gives its figures; the
   assumptions in a section of their own, each with the source the result gives it and every `unverified` one said; the
