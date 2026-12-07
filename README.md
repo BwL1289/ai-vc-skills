@@ -7,6 +7,7 @@
   <a href="#install"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757"></a>
   <a href="docs/install.md"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-6e7681"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
+  <a href="https://m8ven.ai/mcp/bwl1289-ai-vc-skills-tvkqyj?s=readme"><img alt="M8ven Score" src="https://m8ven.ai/badge/mcp/bwl1289-ai-vc-skills-tvkqyj"></a>
 </p>
 
 <p align="center">
