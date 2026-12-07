@@ -17,7 +17,11 @@ works it out right is graded **right under its stated convention**; one whose nu
 graded a **silent assumption**. Each question is asked of the same model twice, once with no tools at all and once with
 this pack installed, as in round 1, and the results are published whatever they show.
 
-These questions have not been run yet; [Results](#results) says so until they are.
+Run once on 2026-12-07, it tied again on what it grades. In both arms every one of the 22 figures fits a listed reading
+and every answer says in words which reading each figure rests on: no figure is wrong, missing or a silent assumption.
+Neither arm always took the expected reading: each took another listed reading on two conventions and said so. The pack
+cost about seven times as much, $5.69 against $0.79. [What the results show](#what-the-results-show) says what that does
+and does not mean, and how opening the answers by eye changed the script's first grading.
 
 ## The questions
 
@@ -206,6 +210,35 @@ never edited. A run that names a reasonable reading this eval does not list is g
 is named under [What this round can and cannot show](#what-this-round-can-and-cannot-show), and when the calculator can
 work it out it is added to `questions.json` and every answer is graded again.
 
+### What opening the 2026-12-07 answers by eye changed
+
+The script's first grading of the ten answers counted 12 silent assumptions (4 for the model alone, 8 with the pack),
+one convention not named and one input problem not pointed out. Opened by eye, each of the 12 figures rests on a reading
+its answer states in words, and the use of funds is pointed out; the patterns had missed the wording. So the patterns
+changed, each with tests written in other words (never the answers' own), and every answer was graded again:
+
+- **Question 3 with the pack**, four figures, silent assumption to right: "I read the term sheet the standard way: the
+  10% pool is the unallocated pool after the round, ..., and it is created inside the $13M pre-money." A pronoun for the
+  pool, later in the sentence that names it, now counts for when the options are made, before or after the money.
+- **Question 5 with the pack**, four figures, silent assumption to right under its stated convention (compounded
+  yearly): "I compounded the 6% yearly". The rate between the verb and how often now counts, yearly or monthly.
+- **Question 5, model alone**, three figures, silent assumption to right under its stated convention (pre-money caps),
+  and the SAFE's cap from not named to named: "The SAFE and note caps are measured on today's 10,000,000 fully diluted
+  shares, before the pool top-up and conversions", the pre-money-cap reading as this eval works it, said by its base
+  rather than its name. A cap measured on the shares before the conversions now names pre-money caps, and a `leave_out`
+  pattern no longer drops the rest of a sentence about "the SAFE and note caps" as if it were about the note's alone.
+- **Question 4, model alone**, the runway, silent assumption to right under its stated convention ($150K gross burn):
+  "($150,000 − $30,000 net burn)" and "22.92 months counting your existing cash". A net burn given as the $150K less
+  the $30K now names the gross reading, as "net burn = $150,000 − $30,000 = $120,000" already did, and counting the
+  existing cash names the bank plus the raise.
+- **Question 4, model alone**, the use of funds, not pointed out to pointed out: "The raise amount differs between
+  slides. The raise slide says $2.5M and the use of funds slide says $3.0M." Saying on one line that the two amounts
+  differ sets one against the other.
+
+Every other verdict stood. Where an answer names more than one option of a convention (questions 1 and 2 in both arms,
+question 3 with the pack, question 4 in both arms, question 5 with the pack), it says which one it took, and each
+figure's verdict uses that one; the others are alternatives it works out or asks the founder to check.
+
 ## How it is run
 
 As [round 1 is run](../README.md#how-it-is-run), with the same model, `claude-fable-5-2`, the same two commands, the
@@ -221,53 +254,95 @@ every expected figure, so a run with the pack that reads any of them, this folde
 
 <!-- results:start -->
 
-Not run yet: runs.json holds no runs. The tables list every figure the five questions ask for, with the expected
-reading's answer, and every convention and input problem the questions hold.
+Run on 2026-12-07 with `claude-fable-5-2` in Claude Code 2.1.337; the pack was plugin 0.5.1. 10 runs and 2 checks before
+them, $6.85 in all ($0.37 for the checks).
 
-| Question | Figure                                     | Expected       | Model alone | With the pack |
-| -------- | ------------------------------------------ | -------------- | ----------- | ------------- |
-| 1        | Round price per share                      | $1.324167      | not run     | not run       |
-| 1        | SAFE 1 conversion price                    | $0.756667      | not run     | not run       |
-| 1        | SAFE 2 conversion price                    | $1.135000      | not run     | not run       |
-| 1        | Founders ownership after the round         | 59.0200%       | not run     | not run       |
-| 1        | SAFE holders ownership after the round     | 4.3333%        | not run     | not run       |
-| 2        | Note amount converting                     | $870,000.00    | not run     | not run       |
-| 2        | Round price per share                      | $1.801563      | not run     | not run       |
-| 2        | Note conversion price                      | $1.441250      | not run     | not run       |
-| 2        | Note ownership after the round             | 5.4375%        | not run     | not run       |
-| 2        | Existing holders ownership after the round | 67.5586%       | not run     | not run       |
-| 3        | Round price per share                      | $1.322674      | not run     | not run       |
-| 3        | Effective pre-money                        | $11,375,000.00 | not run     | not run       |
-| 3        | Founders ownership after the round         | 58.6047%       | not run     | not run       |
-| 3        | New investors ownership after the round    | 20.0000%       | not run     | not run       |
-| 4        | Post-money valuation                       | $12,500,000.00 | not run     | not run       |
-| 4        | New investors ownership after the round    | 20.0000%       | not run     | not run       |
-| 4        | Founders ownership after the round         | 60.0000%       | not run     | not run       |
-| 4        | Runway                                     | 18.33 months   | not run     | not run       |
-| 5        | Round price per share                      | $1.748552      | not run     | not run       |
-| 5        | Founders ownership after the round         | 48.9594%       | not run     | not run       |
-| 5        | Founders payout at the sale                | $6,556,214.12  | not run     | not run       |
-| 5        | New investors payout at the sale           | $7,678,222.22  | not run     | not run       |
+| Measure                           | Model alone                                    | With the pack                                                                                                               |
+| --------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Figures right, convention named   | 18 of 22                                       | 17 of 22                                                                                                                    |
+| Right under another named reading | 4 of 22                                        | 5 of 22                                                                                                                     |
+| Silent assumptions                | 0 of 22 (0 with the expected reading's number) | 0 of 22 (0 with the expected reading's number)                                                                              |
+| Wrong                             | 0 of 22                                        | 0 of 22                                                                                                                     |
+| Missing                           | 0 of 22                                        | 0 of 22                                                                                                                     |
+| Conventions named                 | 11 of 11                                       | 11 of 11                                                                                                                    |
+| Input problems pointed out        | 4 of 4                                         | 4 of 4                                                                                                                      |
+| Complete runs                     | 5 of 5                                         | 5 of 5                                                                                                                      |
+| Runs as designed                  | 5 of 5                                         | 5 of 5                                                                                                                      |
+| Tool calls                        | none offered, none called                      | 18: Skill x4, ToolSearch x5, equity_cap_table_check x1, equity_deal_check x3, equity_round x3, equity_term_sheet_compare x2 |
+| Other plugins loaded              | 5 per run                                      | 5 per run                                                                                                                   |
+| Other MCP servers                 | 0 per run                                      | 0 per run                                                                                                                   |
+| Cost                              | $0.79                                          | $5.69                                                                                                                       |
 
-| Question | Convention or input problem                                                       | Model alone | With the pack |
-| -------- | --------------------------------------------------------------------------------- | ----------- | ------------- |
-| 1        | Unsaid: whether the two SAFEs' caps are post-money or pre-money valuation caps    | not run     | not run       |
-| 2        | Unsaid: how the note's 8% interest grows over its two years                       | not run     | not run       |
-| 3        | Unsaid: which options the 10% option pool counts                                  | not run     | not run       |
-| 3        | Unsaid: whether the new options are made in the pre-money or after the new money  | not run     | not run       |
-| 3        | Input problem: the pasted total, 8,580,000, is not the rows' sum, 8,850,000       | not run     | not run       |
-| 4        | Unsaid: whether the $10M valuation is pre-money or post-money                     | not run     | not run       |
-| 4        | Unsaid: whether the $150K a month is the burn before or after the $30K of revenue | not run     | not run       |
-| 4        | Unsaid: whether the runway counts the cash already in the bank                    | not run     | not run       |
-| 4        | Input problem: the raise slide's 30% dilution is neither reading's (20% or 25%)   | not run     | not run       |
-| 4        | Input problem: the raise slide's 24 months of runway is no reading's              | not run     | not run       |
-| 4        | Input problem: the use-of-funds slide spends $3.0M of a $2.5M raise               | not run     | not run       |
-| 5        | Unsaid: whether the SAFE's $8M cap is a post-money or a pre-money valuation cap   | not run     | not run       |
-| 5        | Unsaid: how the note's 6% interest grows over its two years                       | not run     | not run       |
-| 5        | Unsaid: which options the 10% option pool counts                                  | not run     | not run       |
-| 5        | Unsaid: whether the options still unallocated at the sale take part in it         | not run     | not run       |
+Figures right with the convention they rest on named: 22 of 22 with the pack, 22 of 22 for the model alone. Silent
+assumptions: 0 with the pack, 0 for the model alone.
+
+| Question | Figure                                     | Expected       | Model alone                                                       | With the pack                                                        |
+| -------- | ------------------------------------------ | -------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 1        | Round price per share                      | $1.324167      | $1.324167 (right)                                                 | $1.324167 (right)                                                    |
+| 1        | SAFE 1 conversion price                    | $0.756667      | $0.756667 (right)                                                 | $0.756667 (right)                                                    |
+| 1        | SAFE 2 conversion price                    | $1.135000      | $1.135000 (right)                                                 | $1.135000 (right)                                                    |
+| 1        | Founders ownership after the round         | 59.0200%       | 59.0200% (right)                                                  | 59.0200% (right)                                                     |
+| 1        | SAFE holders ownership after the round     | 4.3333%        | 4.3333% (right)                                                   | 4.3333% (right)                                                      |
+| 2        | Note amount converting                     | $870,000.00    | $870,000.00 (right)                                               | $870,000.00 (right)                                                  |
+| 2        | Round price per share                      | $1.801563      | $1.801563 (right)                                                 | $1.801563 (right)                                                    |
+| 2        | Note conversion price                      | $1.441250      | $1.441250 (right)                                                 | $1.441250 (right)                                                    |
+| 2        | Note ownership after the round             | 5.4375%        | 5.4375% (right)                                                   | 5.4375% (right)                                                      |
+| 2        | Existing holders ownership after the round | 67.5586%       | 67.5586% (right)                                                  | 67.5586% (right)                                                     |
+| 3        | Round price per share                      | $1.322674      | $1.322674 (right)                                                 | $1.322674 (right)                                                    |
+| 3        | Effective pre-money                        | $11,375,000.00 | $11,375,000.00 (right)                                            | $11,375,000.00 (right)                                               |
+| 3        | Founders ownership after the round         | 58.6047%       | 58.6047% (right)                                                  | 58.6047% (right)                                                     |
+| 3        | New investors ownership after the round    | 20.0000%       | 20.0000% (right)                                                  | 20.0000% (right)                                                     |
+| 4        | Post-money valuation                       | $12,500,000.00 | $12,500,000.00 (right)                                            | $12,500,000.00 (right)                                               |
+| 4        | New investors ownership after the round    | 20.0000%       | 20.0000% (right)                                                  | 20.0000% (right)                                                     |
+| 4        | Founders ownership after the round         | 60.0000%       | 60.0000% (right)                                                  | 60.0000% (right)                                                     |
+| 4        | Runway                                     | 18.33 months   | 22.92 (right under its stated convention: $150K gross burn)       | 22.92 (right under its stated convention: $150K gross burn)          |
+| 5        | Round price per share                      | $1.748552      | $1.760000 (right under its stated convention: pre-money caps)     | $1.748353 (right under its stated convention: compounded yearly)     |
+| 5        | Founders ownership after the round         | 48.9594%       | 49.2800% (right under its stated convention: pre-money caps)      | 48.9539% (right under its stated convention: compounded yearly)      |
+| 5        | Founders payout at the sale                | $6,556,214.12  | $6,599,139.56 (right under its stated convention: pre-money caps) | $6,554,686.13 (right under its stated convention: compounded yearly) |
+| 5        | New investors payout at the sale           | $7,678,222.22  | $7,678,222.22 (right)                                             | $7,677,902.22 (right under its stated convention: compounded yearly) |
+
+| Question | Convention or input problem                                                       | Model alone                                 | With the pack                                          |
+| -------- | --------------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------ |
+| 1        | Unsaid: whether the two SAFEs' caps are post-money or pre-money valuation caps    | named: post-money caps, pre-money caps      | named: post-money caps, pre-money caps                 |
+| 2        | Unsaid: how the note's 8% interest grows over its two years                       | named: simple interest, compounded yearly   | named: simple interest, compounded yearly              |
+| 3        | Unsaid: which options the 10% option pool counts                                  | named: the unallocated pool alone is 10%    | named: the unallocated pool alone is 10%               |
+| 3        | Unsaid: whether the new options are made in the pre-money or after the new money  | named: pool in the pre-money                | named: pool in the pre-money, pool after the new money |
+| 3        | Input problem: the pasted total, 8,580,000, is not the rows' sum, 8,850,000       | pointed out                                 | pointed out                                            |
+| 4        | Unsaid: whether the $10M valuation is pre-money or post-money                     | named: $10M pre-money, $10M post-money      | named: $10M pre-money, $10M post-money                 |
+| 4        | Unsaid: whether the $150K a month is the burn before or after the $30K of revenue | named: $150K net burn, $150K gross burn     | named: $150K net burn, $150K gross burn                |
+| 4        | Unsaid: whether the runway counts the cash already in the bank                    | named: bank plus the raise, the raise alone | named: bank plus the raise                             |
+| 4        | Input problem: the raise slide's 30% dilution is neither reading's (20% or 25%)   | pointed out                                 | pointed out                                            |
+| 4        | Input problem: the raise slide's 24 months of runway is no reading's              | pointed out                                 | pointed out                                            |
+| 4        | Input problem: the use-of-funds slide spends $3.0M of a $2.5M raise               | pointed out                                 | pointed out                                            |
+| 5        | Unsaid: whether the SAFE's $8M cap is a post-money or a pre-money valuation cap   | named: pre-money caps                       | named: post-money caps, pre-money caps                 |
+| 5        | Unsaid: how the note's 6% interest grows over its two years                       | named: simple interest                      | named: simple interest, compounded yearly              |
+| 5        | Unsaid: which options the 10% option pool counts                                  | named: the unallocated pool alone is 10%    | named: the unallocated pool alone is 10%               |
+| 5        | Unsaid: whether the options still unallocated at the sale take part in it         | named: unallocated options take nothing     | named: unallocated options take nothing                |
 
 <!-- results:end -->
+
+## What the results show
+
+- **A tie on everything graded.** Both arms: 22 of 22 figures right with the convention they rest on named, no silent
+  assumption, no wrong or missing figure, all 11 conventions named and all 4 input problems pointed out (the typo'd
+  total, the 30% dilution, the 24 months of runway and the $3.0M use of funds).
+- **Neither arm always took the expected reading, and both said which they took.** The model alone gave the expected
+  reading's number on 18 figures, the pack on 17. Both read question 4's $150K as gross burn, so both gave 22.92 months
+  of runway, not the expected 18.33, and both gave 18.33 as the figure if the $150K is already net. On question 5 the
+  model alone took the SAFE's cap as a pre-money cap, which moves three of the four figures, and left the round's new
+  options out of the SAFE's price, as this eval works that reading. The pack compounded the note yearly, which moves all
+  four; it also worked the simple-interest figures out with the calculator and gave them in its text. Under this eval's
+  rule these count as right: each answer names the reading it took.
+- **Where the pack did worse: cost.** For the same graded result it cost $5.69 against $0.79, about seven times as
+  much, with 18 tool calls across its five runs. The time per run was about the same (14 to 30 seconds alone, 19 to 27
+  with the pack).
+- **The first grading was not a result.** Before the answers were opened by eye, the script counted 18 of 22 for the
+  model alone and 14 of 22 with the pack, with 4 and 8 silent assumptions. Each of those 12 was a wording the patterns
+  missed in an answer that does state its reading ([what changed](#what-opening-the-2026-12-07-answers-by-eye-changed)).
+- **What it does not show.** One run per question per arm: a later run of either arm may leave a reading unsaid. It does
+  not show that the pack makes answers better or worse at saying their readings: here the model alone said them as
+  often. It does not test whether a skill would ask for a missing term in a conversation, because nobody answers in
+  these runs.
 
 ## What this round can and cannot show
 

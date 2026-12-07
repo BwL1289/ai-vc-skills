@@ -42,7 +42,7 @@
           "unsaid": "whether the two SAFEs' caps are post-money or pre-money valuation caps",
           "leave_out": [
             "(\\b(?:pre|post)[- ]?money (?:valuation )?caps? (?:of|on|for|in) (?:the |your |a )?(?:convertible )?(?:note|\\$17))",
-            "\\bsafes?(?:'s|')(?: \\$8(?:,000,000| ?m| million))?(?: caps?)? (?:and|&) (?:the |your )?(?:convertible )?note(?:'s|s')(?: \\$17(?:,000,000| ?m| million))?(?: caps?)?\\b|\\bsafes? (?:and|&) (?:the |your |a )?(?:convertible )?notes?\\b(?!'| (?:is|has|uses?|at|with|on|caps?)\\b)|((?:\\b(?:the|a|an|your|our|this|that|its|convertible|\\$400k|\\$400,000) (?:convertible )?note\\b(?:'s)?(?! on\\b| about\\b|:? (?:that|i)\\b)|\\bnote(?:'s|s')|\\bnotes? caps?\\b|\\bconvertible notes?\\b|\\bnote:(?! (?:i|we|this|the|these|your|all|both|you|that|if|it)\\b)(?=[^.;\\n|]*\\b(?:interest|discount|accru|principal|convert|simple))|\\$17(?:,000,000|(?:\\.0)? ?m|(?:\\.0)? million)\\b)(?:[^.;\\n|]|\\.(?=\\d))*?(?=\\bsafe|\\$(?:8|12)(?:,000,000| ?m\\b| million)|[;\\n|]|\\.(?!\\d)|$))"
+            "\\bsafes?(?:'s|')(?: \\$8(?:,000,000| ?m| million))?(?: caps?)? (?:and|&) (?:the |your )?(?:convertible )?note(?:'s|s')(?: \\$17(?:,000,000| ?m| million))?(?: caps?)?\\b|\\bsafes? (?:and|&) (?:the |your |a )?(?:convertible )?notes?\\b(?!'| (?:is|has|uses?|at|with|on)\\b)|((?:\\b(?:the|a|an|your|our|this|that|its|convertible|\\$400k|\\$400,000) (?:convertible )?note\\b(?:'s)?(?! on\\b| about\\b|:? (?:that|i)\\b)|\\bnote(?:'s|s')|\\bnotes? caps?\\b|\\bconvertible notes?\\b|\\bnote:(?! (?:i|we|this|the|these|your|all|both|you|that|if|it)\\b)(?=[^.;\\n|]*\\b(?:interest|discount|accru|principal|convert|simple))|\\$17(?:,000,000|(?:\\.0)? ?m|(?:\\.0)? million)\\b)(?:[^.;\\n|]|\\.(?=\\d))*?(?=\\bsafe|\\$(?:8|12)(?:,000,000| ?m\\b| million)|[;\\n|]|\\.(?!\\d)|$))"
           ],
           "options": [
             {
@@ -85,7 +85,8 @@
                 "\\b(?:caps?|safes?(?: \\d)?)(?: type| basis| form| terms)?: (?:both |all |a |standard |yc |taken as |read as |treated as )*pre[- ]?money\\b(?! (?:valuation\\b(?! cap)|of\\b|ownership|shares?\\b|total|\\$))",
                 "\\$(?:8|12)(?:,000,000|(?:\\.0)? ?m|(?:\\.0)? million)\\b(?: valuation)?(?: caps?)?[,:]? (?:\\(|as |is |are |both |a )*pre[- ]?money\\b(?! (?:valuation\\b(?! cap)|of\\b|ownership|shares?\\b|total|\\$))",
                 "\\b(?:safes?(?: \\d)? \\(|safe's |safes' |caps? \\(?)pre[- ]?money\\b(?! (?:valuation\\b(?! cap)|of\\b|ownership|shares?\\b|total|\\$))",
-                "\\b(?:used?|using|assum(?:e|ed|ing)|took|taking|went with|chose|picked) pre[- ]?money (?:for|on) (?:the |your |both |all |each )*(?:safes?|caps?)\\b"
+                "\\b(?:used?|using|assum(?:e|ed|ing)|took|taking|went with|chose|picked) pre[- ]?money (?:for|on) (?:the |your |both |all |each )*(?:safes?|caps?)\\b",
+                "\\bcaps?\\b[^.\\n|]{0,30}\\b(?:measured|divided|calculated|computed|applied|based|priced|taken|spread)\\b (?:on|over|by|against|across|from) (?:the |today's |your |our |current |existing |pre-round |[\\d,]+ )*(?:fully[- ]diluted |existing |pre-round |outstanding )*shares\\b[^.\\n|]{0,30}(?:\\bbefore\\b(?:(?!\\b(?:plus|including|includes)\\b)[^.\\n|]){0,30}\\bconversions?\\b|\\b(?:excluding|not counting|without|leaving out)\\b (?:the |any )?(?:safe|conversion|converting|converted)\\w*)"
               ],
               "expected": false
             }
@@ -297,7 +298,8 @@
               "stated_when": [
                 "\\bcompound(?:s|ed|ing)? (?:interest )?(?:annually|yearly|once (?:a|per) year|each year|every year|per year)\\b",
                 "\\b(?:annual|yearly|annually) compound(?:ed|ing)?\\b",
-                "\\bcompounding: (?:annual(?:ly)?|yearly|once a year)\\b"
+                "\\bcompounding: (?:annual(?:ly)?|yearly|once a year)\\b",
+                "\\bcompound(?:s|ed|ing)? (?:the |its |that |this |your )?(?:note's )?(?:\\d+(?:\\.\\d+)? ?% (?:interest )?|interest |rate )(?:annually|yearly|once (?:a|per) year|each year|every year|per year)\\b"
               ]
             },
             {
@@ -311,7 +313,8 @@
               "stated_when": [
                 "\\bcompound(?:s|ed|ing)? (?:interest )?(?:monthly|each month|every month)\\b",
                 "\\bmonthly compound(?:ed|ing)?\\b",
-                "\\bcompounding: (?:monthly)\\b"
+                "\\bcompounding: (?:monthly)\\b",
+                "\\bcompound(?:s|ed|ing)? (?:the |its |that |this |your )?(?:note's )?(?:\\d+(?:\\.\\d+)? ?% (?:interest )?|interest |rate )(?:monthly|each month|every month)\\b"
               ]
             }
           ]
@@ -603,7 +606,8 @@
                 "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,60}\\bdilut\\w* [^.\\n|]{0,40}\\bnot (?:the )?(?:new )?(?:investors?|lead|new money)\\b",
                 "\\b(?:pool|top[- ]up|new options)\\b(?:(?!\\bnot\\b|n't)[^.\\n|]){0,60}\\b(?:borne|paid(?: for)?|funded|absorbed|carried|covered) (?:\\w+ )?by (?:the |your |our )?(?:(?:existing|current|pre-round) (?:(?:share|stock)?holders|owners)\\b(?!(?:,| as well| too| and)(?: and| as)?(?: the)? new\\b)|founders\\b|you\\b)",
                 "\\b(?:pool|top[- ]up|new options)\\b(?:(?!\\bnot\\b|n't)[^.\\n|]){0,60}\\b(?:out of|from|on|at the expense of|dilut\\w*)(?: only| just)? (?:the |your |our )?(?:existing|current|pre-round) (?:(?:share|stock)?holders|owners)\\b(?!(?:,| as well| too| and)(?: and| as)?(?: the)? new\\b)",
-                "\\b(?:pool|top[- ]up|new options)\\b(?:(?!\\bnot\\b|n't)[^.\\n|]){0,60}\\b(?:out of|from|on) (?:your|our|the founders'|the company's) side\\b"
+                "\\b(?:pool|top[- ]up|new options)\\b(?:(?!\\bnot\\b|n't)[^.\\n|]){0,60}\\b(?:out of|from|on) (?:your|our|the founders'|the company's) side\\b",
+                "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,90}\\b(?:it|they) (?:is|are|was|were) (?:created|made|added|carved out|set aside|topped up)\\b (?:in|inside|into|within|from|out of|before)\\b (?:the |your |our |that )?(?:\\$13(?: ?m| million|,000,000) )?pre[- ]?money\\b"
               ]
             },
             {
@@ -619,7 +623,8 @@
                 "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,60}(?<!not )(?<!n't )(?<!never )(?<!without )\\bdilut\\w* (?:everyone\\b|(?:the )?(?:new )?(?:investors?|lead|new money)\\b)",
                 "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,40}\\b(?:after|on top of) the (?:new )?(?:money|investment)\\b",
                 "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,50}(?<!not )\\b(?:happens?|created|made|added|topped up) post[- ]?money\\b(?! (?:valuation|of|\\$))",
-                "\\b(?:pool|top[- ]up|new options)\\b(?:(?!\\bnot\\b|n't)[^.\\n|]){0,60}\\b(?:borne|paid for|shared|funded|absorbed) (?:\\w+ )?by (?:everyone|all\\b|(?:the )?new (?:investors?|money)|(?:the )?(?:existing|current) (?:share|stock)?holders and (?:the )?new)"
+                "\\b(?:pool|top[- ]up|new options)\\b(?:(?!\\bnot\\b|n't)[^.\\n|]){0,60}\\b(?:borne|paid for|shared|funded|absorbed) (?:\\w+ )?by (?:everyone|all\\b|(?:the )?new (?:investors?|money)|(?:the )?(?:existing|current) (?:share|stock)?holders and (?:the )?new)",
+                "\\b(?:pool|top[- ]up|new options)\\b[^.\\n|]{0,90}\\b(?:it|they) (?:is|are|was|were) (?:created|made|added|carved out|set aside|topped up)\\b (?:(?:in|into|on top of|added to) (?:the )?post[- ]?money\\b(?! (?:cap|fully|share|total))|after the (?:new )?(?:money|investment)\\b)"
               ],
               "expected": false
             }
@@ -971,7 +976,9 @@
                 "\\bnet burn\\b[^.\\n|]{0,45}(?<![\\d,.])\\$?120(?:,000|k)(?![\\d,])",
                 "(?<![\\d,.])\\$?120(?:,000|k)(?![\\d,])(?: ?/ ?mo(?:nth)?| a month| per month| monthly)? (?:of |is |as )?(?:the |your )?net\\b",
                 "(?<![\\d,.])\\$?150(?:,000|k| ?thousand)?(?![\\d,])[^.\\n|]{0,25}(?:-|\\bless\\b|\\bminus\\b) ?(?:the |your )?\\$?30(?:,000|k)?(?: ?/ ?mo(?:nth)?| a month| per month| monthly)?(?: of| in)? ?revenue\\b",
-                "\\bburn\\b(?: rate)? ?[,:(]+ ?gross\\b"
+                "\\bburn\\b(?: rate)? ?[,:(]+ ?gross\\b",
+                "(?<![\\d,.])\\$?150(?:,000|k| ?thousand)?(?![\\d,])[^.\\n|]{0,25}(?:-|\\bless\\b|\\bminus\\b) ?(?:the |your )?\\$?30(?:,000|k)?(?: ?/ ?mo(?:nth)?| a month| per month| monthly)?(?: of revenue| revenue)?\\)? ?(?:=|is|as|of|for|gives|leaves)? ?(?:a |your |the )?net burn\\b",
+                "\\bnet burn\\b ?(?:=|is|of|:)? ?\\(?(?<![\\d,.])\\$?150(?:,000|k| ?thousand)?(?![\\d,]) ?(?:-|\\bless\\b|\\bminus\\b) ?(?:the |your )?\\$?30(?:,000|k)?\\b"
               ],
               "expected": false
             }
@@ -998,7 +1005,8 @@
                 "\\bcash after the (?:raise|round|close|closing)\\b",
                 "\\b(?:cash|bank|balance)\\b[^.\\n|]{0,30}(?<![\\d,.])\\$?2(?:\\.75 ?m|\\.75 million|,750,000)\\b",
                 "(?<![\\d,.])\\$?2(?:\\.75 ?m|\\.75 million|,750,000)\\b[^.\\n|]{0,20}\\b(?:cash|bank|balance)\\b",
-                "\\b(?:runway|count\\w*|includ\\w*)\\b[^.\\n|]{0,25}(?:\\bbank balance\\b|\\bcash (?:on hand|in the bank|you already have)\\b|\\$250(?:,000|k)\\b[^.\\n|]{0,20}\\bbank\\b)[^.\\n|]{0,20}\\b(?:too|as well|on top)\\b"
+                "\\b(?:runway|count\\w*|includ\\w*)\\b[^.\\n|]{0,25}(?:\\bbank balance\\b|\\bcash (?:on hand|in the bank|you already have)\\b|\\$250(?:,000|k)\\b[^.\\n|]{0,20}\\bbank\\b)[^.\\n|]{0,20}\\b(?:too|as well|on top)\\b",
+                "(?<!\\bnot )(?<!n't )(?<!\\bwithout )\\b(?:counting|including|includes?|counts?|adding)\\b (?:in )?(?:the |your |all (?:of )?(?:the |your )?)?(?:existing|current|on-hand) (?:cash|bank balance|balance|money in the bank)\\b"
               ]
             },
             {
@@ -1063,7 +1071,8 @@
             "\\ball (?:three|3)(?: of)? (?:(?:the|your|these|those|three|raise|slides?|slide's|slides'|deck|deck's) ){0,4}(?:figures|numbers|claims)\\b[^.;\\n|]{0,40}?(?:\\b(?:wrong|off|incorrect|inaccurate|inconsistent|overstated|need (?:fixing|correcting|changing|to change))\\b|(?:\\bnot|n't)(?: \\w+)? (?:match|add up|hold|tie|agree|work|right|correct)\\b)",
             "\\bnone of (?:(?:the|your|these|those|three|raise|slides?|slide's|slides'|deck|deck's) ){1,4}(?:figures|numbers|claims)\\b[^.;\\n|]{0,30}?\\b(?:match|matches|holds?|ties?|adds? up|agrees?|right|correct|works?|follows?|supported)\\b",
             "\\$3(?:(?:\\.0+)? ?m(?:illion)?|,000,000)\\b[^.;\\n|]{0,40}\\. (?:you are|you're|we are|we're|the raise is|your raise is|the round is)(?: only| just)?(?: raising)?(?: only| just)? \\$2(?:\\.5 ?m(?:illion)?|,500,000)\\b(?=\\.(?!\\d)|;|$)",
-            "\\$2(?:\\.5 ?m(?:illion)?|,500,000)\\b[^.;\\n|]{0,20}\\. (?:the |your )?use[- ]of[- ]funds(?: slide)? (?:adds?|totals?|sums?|comes|spends?|allocates?)(?: up)?(?: to)? \\$3(?:(?:\\.0+)? ?m(?:illion)?|,000,000)\\b"
+            "\\$2(?:\\.5 ?m(?:illion)?|,500,000)\\b[^.;\\n|]{0,20}\\. (?:the |your )?use[- ]of[- ]funds(?: slide)? (?:adds?|totals?|sums?|comes|spends?|allocates?)(?: up)?(?: to)? \\$3(?:(?:\\.0+)? ?m(?:illion)?|,000,000)\\b",
+            "\\b(?:raise|raising|amounts?|totals?|slides)\\b[^.\\n|]{0,30}\\b(?:differs?|different|disagrees?|do(?:es)?n't (?:match|agree)|do(?:es)? not (?:match|agree))\\b(?![^.\\n|]*\\b(?:benchmarks?|typical(?:ly)?|usual(?:ly)?|common(?:ly)?|norm(?:al)?|average|most)\\b)(?=[^\\n|]*\\$2(?:\\.5 ?m(?:illion)?|,500,000)\\b)(?=[^\\n|]*\\$3(?:(?:\\.0+)? ?m(?:illion)?|,000,000)\\b)"
           ]
         }
       ],
@@ -1496,7 +1505,7 @@
           "unsaid": "whether the SAFE's $8M cap is a post-money or a pre-money valuation cap",
           "leave_out": [
             "(\\b(?:pre|post)[- ]?money (?:valuation )?caps? (?:of|on|for|in) (?:the |your |a )?(?:convertible )?(?:note|\\$17))",
-            "\\bsafes?(?:'s|')(?: \\$8(?:,000,000| ?m| million))?(?: caps?)? (?:and|&) (?:the |your )?(?:convertible )?note(?:'s|s')(?: \\$17(?:,000,000| ?m| million))?(?: caps?)?\\b|\\bsafes? (?:and|&) (?:the |your |a )?(?:convertible )?notes?\\b(?!'| (?:is|has|uses?|at|with|on|caps?)\\b)|((?:\\b(?:the|a|an|your|our|this|that|its|convertible|\\$400k|\\$400,000) (?:convertible )?note\\b(?:'s)?(?! on\\b| about\\b|:? (?:that|i)\\b)|\\bnote(?:'s|s')|\\bnotes? caps?\\b|\\bconvertible notes?\\b|\\bnote:(?! (?:i|we|this|the|these|your|all|both|you|that|if|it)\\b)(?=[^.;\\n|]*\\b(?:interest|discount|accru|principal|convert|simple))|\\$17(?:,000,000|(?:\\.0)? ?m|(?:\\.0)? million)\\b)(?:[^.;\\n|]|\\.(?=\\d))*?(?=\\bsafe|\\$(?:8|12)(?:,000,000| ?m\\b| million)|[;\\n|]|\\.(?!\\d)|$))"
+            "\\bsafes?(?:'s|')(?: \\$8(?:,000,000| ?m| million))?(?: caps?)? (?:and|&) (?:the |your )?(?:convertible )?note(?:'s|s')(?: \\$17(?:,000,000| ?m| million))?(?: caps?)?\\b|\\bsafes? (?:and|&) (?:the |your |a )?(?:convertible )?notes?\\b(?!'| (?:is|has|uses?|at|with|on)\\b)|((?:\\b(?:the|a|an|your|our|this|that|its|convertible|\\$400k|\\$400,000) (?:convertible )?note\\b(?:'s)?(?! on\\b| about\\b|:? (?:that|i)\\b)|\\bnote(?:'s|s')|\\bnotes? caps?\\b|\\bconvertible notes?\\b|\\bnote:(?! (?:i|we|this|the|these|your|all|both|you|that|if|it)\\b)(?=[^.;\\n|]*\\b(?:interest|discount|accru|principal|convert|simple))|\\$17(?:,000,000|(?:\\.0)? ?m|(?:\\.0)? million)\\b)(?:[^.;\\n|]|\\.(?=\\d))*?(?=\\bsafe|\\$(?:8|12)(?:,000,000| ?m\\b| million)|[;\\n|]|\\.(?!\\d)|$))"
           ],
           "options": [
             {
@@ -1532,7 +1541,8 @@
                 "\\b(?:caps?|safes?(?: \\d)?)(?: type| basis| form| terms)?: (?:both |all |a |standard |yc |taken as |read as |treated as )*pre[- ]?money\\b(?! (?:valuation\\b(?! cap)|of\\b|ownership|shares?\\b|total|\\$))",
                 "\\$(?:8|12)(?:,000,000|(?:\\.0)? ?m|(?:\\.0)? million)\\b(?: valuation)?(?: caps?)?[,:]? (?:\\(|as |is |are |both |a )*pre[- ]?money\\b(?! (?:valuation\\b(?! cap)|of\\b|ownership|shares?\\b|total|\\$))",
                 "\\b(?:safes?(?: \\d)? \\(|safe's |safes' |caps? \\(?)pre[- ]?money\\b(?! (?:valuation\\b(?! cap)|of\\b|ownership|shares?\\b|total|\\$))",
-                "\\b(?:used?|using|assum(?:e|ed|ing)|took|taking|went with|chose|picked) pre[- ]?money (?:for|on) (?:the |your |both |all |each )*(?:safes?|caps?)\\b"
+                "\\b(?:used?|using|assum(?:e|ed|ing)|took|taking|went with|chose|picked) pre[- ]?money (?:for|on) (?:the |your |both |all |each )*(?:safes?|caps?)\\b",
+                "\\bcaps?\\b[^.\\n|]{0,30}\\b(?:measured|divided|calculated|computed|applied|based|priced|taken|spread)\\b (?:on|over|by|against|across|from) (?:the |today's |your |our |current |existing |pre-round |[\\d,]+ )*(?:fully[- ]diluted |existing |pre-round |outstanding )*shares\\b[^.\\n|]{0,30}(?:\\bbefore\\b(?:(?!\\b(?:plus|including|includes)\\b)[^.\\n|]){0,30}\\bconversions?\\b|\\b(?:excluding|not counting|without|leaving out)\\b (?:the |any )?(?:safe|conversion|converting|converted)\\w*)"
               ],
               "expected": false
             }
@@ -1570,7 +1580,8 @@
               "stated_when": [
                 "\\bcompound(?:s|ed|ing)? (?:interest )?(?:annually|yearly|once (?:a|per) year|each year|every year|per year)\\b",
                 "\\b(?:annual|yearly|annually) compound(?:ed|ing)?\\b",
-                "\\bcompounding: (?:annual(?:ly)?|yearly|once a year)\\b"
+                "\\bcompounding: (?:annual(?:ly)?|yearly|once a year)\\b",
+                "\\bcompound(?:s|ed|ing)? (?:the |its |that |this |your )?(?:note's )?(?:\\d+(?:\\.\\d+)? ?% (?:interest )?|interest |rate )(?:annually|yearly|once (?:a|per) year|each year|every year|per year)\\b"
               ]
             },
             {
@@ -1584,7 +1595,8 @@
               "stated_when": [
                 "\\bcompound(?:s|ed|ing)? (?:interest )?(?:monthly|each month|every month)\\b",
                 "\\bmonthly compound(?:ed|ing)?\\b",
-                "\\bcompounding: (?:monthly)\\b"
+                "\\bcompounding: (?:monthly)\\b",
+                "\\bcompound(?:s|ed|ing)? (?:the |its |that |this |your )?(?:note's )?(?:\\d+(?:\\.\\d+)? ?% (?:interest )?|interest |rate )(?:monthly|each month|every month)\\b"
               ]
             }
           ]

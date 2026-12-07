@@ -6,8 +6,14 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
-- Round 2 of the model-alone versus model-with-the-calculator eval, `evals/model-vs-calculator/round-2/`, not yet
-  run: five questions on made-up companies written the way founders write, with the conventions left unsaid (a
+- Round 2 of the model-alone versus model-with-the-calculator eval, `evals/model-vs-calculator/round-2/`, run once
+  on 2026-12-07 for $6.85. It tied on everything it grades: in both arms all 22 figures fit a listed reading and every
+  answer named the reading each figure rests on, all 11 conventions were named and all 4 input problems pointed out.
+  Each arm took a reading other than the expected one on two conventions and said so; the pack cost about seven times
+  as much ($5.69 against $0.79). The script's first grading counted 12 silent assumptions (4 for the model alone, 8
+  with the pack); opened by eye, each answer stated its reading in wording the patterns missed, so the patterns and
+  their tests changed and every answer was graded again, as the README lists. The eval: five questions on made-up
+  companies written the way founders write, with the conventions left unsaid (a
   SAFE's cap with no pre-money or post-money label, a note's interest with no word on compounding, a 10% option pool
   without saying which options it counts, a valuation with no label, a burn with no basis), a pasted cap table whose
   total is a typo, raise slides whose figures disagree, and a SAFE, a note, a pool top-up and a 1x participating

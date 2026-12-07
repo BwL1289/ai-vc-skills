@@ -557,6 +557,45 @@ def test_a_question_the_answer_raises_names_no_reading(question_id: str, text: s
         ("q5", "I excluded the unallocated pool from the sale.", {"pool_at_exit": ("left_out",)}),
         ("q5", "I left the unallocated options out of the sale.", {"pool_at_exit": ("left_out",)}),
         ("q5", "I excluded the unallocated pool from the effective pre-money.", {"pool_at_exit": ()}),
+        # Ways of saying the reading that the first runs' answers used and the patterns missed, put in other words.
+        ("q5", "The SAFE and note caps are both pre-money caps.", {"safe_cap": ("pre_money",)}),
+        (
+            "q5",
+            "Both caps are measured on the 10,000,000 fully diluted shares you have today, before the conversions.",
+            {"safe_cap": ("pre_money",)},
+        ),
+        (
+            "q1",
+            "Each cap is divided by today's 10,000,000 shares, excluding the SAFE shares.",
+            {"safe_cap": ("pre_money",)},
+        ),
+        ("q1", "Each cap is divided by the shares before the round plus the SAFE shares.", {"safe_cap": ()}),
+        ("q5", "I compounded the 6% annually.", {"interest": ("annual",)}),
+        ("q2", "We compound the 8% interest monthly.", {"interest": ("monthly",)}),
+        (
+            "q3",
+            "The 10% is the unallocated pool after the round, as a share of every share, and it is made inside the "
+            "pre-money.",
+            {"pool_timing": ("pre_money",)},
+        ),
+        (
+            "q3",
+            "The 10% pool is the unallocated options alone, and it is added after the new money.",
+            {"pool_timing": ("post_money",)},
+        ),
+        (
+            "q3",
+            "The 10% pool is the unallocated options after the round, and it is not made inside the pre-money.",
+            {"pool_timing": ()},
+        ),
+        ("q4", "Runway: ($250K + $2.5M) / ($150K - $30K net burn).", {"burn": ("gross",), "runway_cash": ()}),
+        ("q4", "Net burn is $150,000 less $30,000.", {"burn": ("gross",)}),
+        (
+            "q4",
+            "That is 18.33 months counting your existing cash, and 16.67 months on the raise alone.",
+            {"runway_cash": ("bank_and_raise", "raise_only")},
+        ),
+        ("q4", "That is 16.67 months, not counting your existing cash.", {"runway_cash": ("raise_only",)}),
     ],
 )
 def test_what_an_answer_names(question_id: str, text: str, named: dict[str, tuple[str, ...]]) -> None:
@@ -632,6 +671,22 @@ def test_what_an_answer_names(question_id: str, text: str, named: dict[str, tupl
             "q4",
             "The round is 30% dilution.\nYou get 24 months of runway.\nYou spend $3.0M on the plan.",
             {"dilution_30": False, "runway_24": False, "use_of_funds_3m": False},
+        ),
+        # Saying the two amounts differ sets one against the other.
+        (
+            "q4",
+            "The amount differs from slide to slide. One has the $2.5M raise, the other spends $3.0M.",
+            {"use_of_funds_3m": True},
+        ),
+        (
+            "q4",
+            "The two amounts don't match. The raise slide has $2.5M and the use of funds has $3.0M.",
+            {"use_of_funds_3m": True},
+        ),
+        (
+            "q4",
+            "Your raise differs from a typical seed round. You raise $2.5M and plan to spend $3.0M.",
+            {"use_of_funds_3m": False},
         ),
     ],
 )
