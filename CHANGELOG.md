@@ -6,6 +6,9 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.6.3 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the calculator's Check it yourself text and `--inputs` argument below, and the skill changes listed under
+  Changed: every calculator skill's Check it yourself sentence and `vc-acquisition-loi-review`'s carve-out question.
 - A **Check it yourself** part at the end of every answer that uses the calculator. Both published model-versus-calculator
   evals found that the pack's answers did not show the calculator's command or its report. Each MCP tool now returns a
   second text after its result: the command line that prints the same result, the call's inputs given as one
@@ -558,6 +561,19 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- Every skill that calls the calculator carries, in its Limits right after the sentence for a session without the
+  calculator, one more sentence word for word: end the answer with a short Check it yourself part, quoting exactly
+  the command line each call's result gives for the figures used (with the command-line fallback, the command run)
+  and any playground tab it names, adding no figure. The template and the contributing guide carry it for a new
+  skill. To stay under their line caps, `vc-investor-memo` and `vc-prospective-investor-update` rewrap a paragraph
+  each, the latter's floor-claim sentence drops "instead", and `vc-partner-meeting` joins two pairs of Limits bullets
+  and calls a missing input "never a guess".
+- `vc-acquisition-loi-review`: the `carve_out_paid_by_buyer` row asks the lawyer who is in a buyer's plan and on what
+  terms, and the lawyer's list asks it; as a question for the founder it clashed with the rule that nothing else is
+  asked once every call has run. A test holds every "What to ask or prepare" cell to a question for the lawyer or the
+  accountant, or a step-1 input.
+- Round 2's grader lists, for a right figure in its check by eye, only the named conventions whose other option
+  changes that figure (a post-money valuation no longer "rests on" the burn). No verdict or result changed.
 - `vc-founder-split` quotes Cooley GO for what a cliff means without the length of the article's example, in two pieces
   of the sentence read, and its tests catch a cliff's length in a year ("one-year", "for a year") anywhere in the skill.
   The example sentence the filing-period test reads its spellings in no longer speaks of the election.
