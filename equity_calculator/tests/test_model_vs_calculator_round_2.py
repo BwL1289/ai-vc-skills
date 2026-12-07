@@ -894,6 +894,17 @@ def test_to_check_lists_every_verdict_that_rests_on_a_keyword_match() -> None:
     assert not any("more than one" in line for line in lines)
 
 
+def test_a_right_figure_rests_only_on_the_named_conventions_that_move_it() -> None:
+    """Naming the burn does not make a post-money valuation rest on it: the list for the check by eye names, of the
+    conventions an answer names, only those whose other option changes that figure."""
+    stored = [run for run in grade.one.load_runs(grade.RUNS_PATH) if run["question"] == "q4" and run["arm"] == "alone"]
+    lines = {line.split(": read ", 1)[0]: line for line in grade.to_check(_QUESTIONS, stored) if "rests on" in line}
+
+    assert "; rests on valuation; named valuation:" in lines["question 4 model alone, Post-money valuation"]
+    assert "; rests on burn, runway_cash; named burn:" in lines["question 4 model alone, Runway"]
+    assert not any("rests on" in line and "burn" in line for key, line in lines.items() if "Runway" not in key)
+
+
 def _lines_to_check(question_id: str, answer: str) -> list[str]:
     (run,) = (r for r in _runs({(question_id, "alone"): answer}) if (r["question"], r["arm"]) == (question_id, "alone"))
     return grade.to_check(_QUESTIONS, [run])

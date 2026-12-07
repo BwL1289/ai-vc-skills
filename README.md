@@ -332,10 +332,10 @@ gap between the two paths down mainly to the seed's pool, which the calculator d
 and the same eval run again that day on plugin 0.5.0: those faults did not come back, and the run passed in part once
 more, as one cell of its table gives a figure where the calculator gives none. Both runs are recorded in its file. On
 2026-12-07, on plugin 0.6.0, the first eval of `vc-acquisition-loi-review` (Company XD) was run live and recorded: it
-passed, with shortfalls against its expected answer noted: it gave no flags section, quoted no assumption's source,
-asked for three things its one call did not need and said what an escrow usually secures; the skill now covers each. An
-eval file whose first paragraph says a live run is recorded holds an excerpt of it with its verdict; every other eval
-states the expected behaviour only.
+passed (read strictly, a Partial, as its file says), with shortfalls against its expected answer noted: it gave no flags
+section, quoted no assumption's source, asked for three things its one call did not need and said what an escrow usually
+secures; the skill now covers each. An eval file whose first paragraph says a live run is recorded holds an excerpt of
+it with its verdict; every other eval states the expected behaviour only.
 
 The `equity-calculator` skill covers nineteen scenarios:
 

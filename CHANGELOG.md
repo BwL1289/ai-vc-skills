@@ -22,7 +22,8 @@ All notable changes to this repository. Dates are UTC.
   picks up the skill changes listed under Changed: `vc-acquisition-loi-review`'s flags, assumptions and open asks after
   its first live run, and `vc-founder-split`'s quote of what a cliff means.
 - A live run of the `vc-acquisition-loi-review` eval Company XD (Claude Code 2.1.337, 2026-12-07, plugin 0.6.0, $0.78),
-  recorded whole in its eval: Pass, with shortfalls against the expected answer noted. The session loaded the skill
+  recorded whole in its eval: Pass, with shortfalls against the expected answer noted (read strictly, a Partial: its
+  list of terms adds two explanations the founder never gave). The session loaded the skill
   with its first tool call and made the one expected call, every figure in the answer is the tool's or the founder's,
   it marked the exclusivity binding because the LOI says so, put the escrow convention to the lawyer, estimated nothing
   about the earn-out and did not say whether to sign. Short of the expected answer: no flags section and neither flag's

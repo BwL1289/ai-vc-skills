@@ -456,3 +456,67 @@ def test_the_company_xd_run_is_recorded_as_a_pass_and_the_skill_asks_for_what_it
     assert "nothing else is asked once every call has run" in answering
     assert '"usually against the buyer\'s claims"' in recorded
     assert "never say what a term usually does or secures" in steps
+
+
+# The flags whose row asks the founder for an input, and the words naming that input in step 1's list (input 6, the
+# cap table): every other ask in the table is a question for the lawyer or the accountant.
+_INPUT_ASKS = {
+    "no_series_given": "each preferred series",
+    "no_option_lines_given": "each line of options vested or accelerated at close",
+}
+
+
+def _ask_problem(code: str, cell: str) -> str | None:
+    """What is wrong with a flag row's "What to ask or prepare" cell, or None: an ask goes to the lawyer or the
+    accountant, unless the row is one that asks the founder for a step-1 input."""
+    if code in _INPUT_ASKS:
+        return None
+    if re.search(r"\bask\b|\bquestion\b", cell, re.IGNORECASE) and not re.search(
+        r"\bthe (?:lawyer|accountant)\b", cell
+    ):
+        return "asks, but not the lawyer or the accountant"
+    for asked in re.findall(r"\bAsk (\w+ \w+)", cell):
+        if asked not in ("the lawyer", "the accountant"):
+            return f"asks {asked!r}"
+    return None
+
+
+def test_every_ask_in_the_flag_table_is_for_the_lawyer_or_the_accountant_or_a_step_1_input() -> None:
+    """Step 8 asks nothing once every call has run but an input step 1 lists; a row that asked the founder something
+    else (who is in a buyer's carve-out plan) told the agent two things at once."""
+    inputs = _unwrapped(_section("## Inputs"))
+    asks = {}
+    for row in _section("## Flags").splitlines():
+        if row.startswith("| `"):
+            code, _, prepare = (cell.strip() for cell in row.strip("|").split("|"))
+            asks[code.strip("`")] = prepare
+
+    assert set(asks) == set(get_args(AcquisitionFlag))
+    assert {code: _ask_problem(code, cell) for code, cell in asks.items() if _ask_problem(code, cell)} == {}
+    assert all(_INPUT_ASKS[code] in inputs for code in _INPUT_ASKS)
+    # The row as it read before: an ask of the founder that is not an input.
+    before = "Ask who is in the plan and on what terms; a founder in it is a conflict question."
+    assert _ask_problem("carve_out_paid_by_buyer", before) == "asks, but not the lawyer or the accountant"
+    # A cell that names the lawyer once still may not ask the founder something else.
+    assert (
+        _ask_problem("carve_out_paid_by_buyer", "Ask the lawyer what it secures; Ask who is in it.") == "asks 'who is'"
+    )
+
+
+def test_the_company_xd_record_says_why_its_terms_clause_holds_and_that_read_strictly_it_is_a_partial() -> None:
+    """Its list of terms added two explanations the founder never gave: the record says why the clause is held as met
+    and, as the other borderline records do, that read strictly the run is a Partial, in the eval, README and site."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-xd-"))
+    text = path.read_text(encoding="utf-8")
+    opening = _unwrapped(text.split("\n## ", 1)[0])
+    recorded = _unwrapped(_section(_RECORDED, text))
+    readme = _unwrapped((_ROOT / "README.md").read_text(encoding="utf-8"))
+    site = " ".join(re.sub(r"<[^>]+>", " ", (_ROOT / "docs" / "index.html").read_text(encoding="utf-8")).split())
+
+    assert 'The recorded run is a Pass with shortfalls, and read strictly a Partial (see "Recorded answer").' in opening
+    assert "The terms clause is held as met because every term is quoted as the founder gave it" in recorded
+    assert "Read strictly, that clause is met only in part, which would make the run a Partial." in recorded
+    assert "(Company XD) was run live and recorded: it passed (read strictly, a Partial, as its file says)" in readme
+    assert "vc-acquisition-loi-review eval was run live: it passed (read strictly, a Partial)" in site
+    prose = [line for line in text.split("\n## Expected tool call", 1)[0].splitlines() if not line.startswith(">")]
+    assert all(len(line) <= _LINE_WIDTH for line in prose)
