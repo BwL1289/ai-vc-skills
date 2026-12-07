@@ -33,6 +33,18 @@ All notable changes to this repository. Dates are UTC.
   the opt-in browser check covers the new tab. The calculator's own Check it yourself text does not link this tab yet:
   its table of tabs is package source, which changes only in a release. No version changes: nothing an installed copy
   runs changed.
+- The README's opening and the site's hero now lead with term sheets. First, work you can check: the calculator's
+  option-pool shuffle, SAFEs and notes stacked into a priced round, and a priced round set beside a convertible note,
+  each calculator call with the command line that prints the same result, which the skills ask every answer to end
+  with, in a Check it yourself part. Then the three term-sheet skills, `vc-term-sheet-review`,
+  `vc-term-sheet-compare` and `vc-term-sheet-negotiation`, all in preview, and then the breadth from the raise to the
+  sale: ownership, the cap table, the rest of a raise and `vc-acquisition-loi-review`. Where the opening speaks of
+  accuracy it links both rounds of the model-vs-calculator eval and claims no gain: a model with no tools tied the
+  pack on round 1's 28 figures and on round 2's 22. The banner, dark and light, now reads "Term sheets worked exactly,
+  from the raise to the sale" over the trap round's effective pre-money, $10,058,823.53, in place of the investor
+  test, and the site's description tags lead the same way. `test_readme_opening.py` holds the opening, the hero and
+  the banners to that order, and every figure they show to what the trap's command prints. No version changes:
+  nothing an installed copy runs changed.
 - The README's "See it read a real deck" section, after "See it review a deck": the AirBed&Breakfast reading
   exercise's recording, dark and light, where the deck comes from, slide 7's revenue chain checked ($212,000,000.00
   against the slide's $200M, `mismatch`; the fee from its caption is $21.00 a trip) and the revenue check's command
