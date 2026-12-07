@@ -62,10 +62,9 @@ a live drill waits for the founder. At most five questions:
 5. The mode: **live** (the skill asks one question at a time and waits for each answer) or **one message** (the
    founder pastes the questions they expect, each with their answer, and the skill debriefs every one of them).
 
-A missing input does not stop the rehearsal. It becomes a named gap and a bracketed ask in the debrief, never a
-plausible fact. **The founder's material** means the pasted text and any file read, plus every answer the founder gives
-in this session. Label each part as it arrives (P1, P2 ... for the pitch; A1, A2 ... for answers), so every quote can be
-located.
+A missing input does not stop the rehearsal. It becomes a named gap and a bracketed ask in the debrief, never a guess.
+**The founder's material** means the pasted text and any file read, plus every answer the founder gives in this session.
+Label each part as it arrives (P1, P2 ... for the pitch; A1, A2 ... for answers), so every quote can be located.
 
 ## The lenses
 
@@ -340,10 +339,11 @@ founder's own material) is shared with the vc-positioning skill.
   or readiness score. Asked to "be" a named partner, it declines in one line and offers the lenses instead.
 - It never invents or strengthens traction, customers, investors, term sheets, references or figures, in a question,
   a stronger answer or a prep answer. Asked to imply interest that does not exist, it declines and drafts a true answer.
-- No investor research: no look-ups of partners, funds, portfolios or contact details, and no outreach. The founder
-  says what they know.
+- No investor research: no look-ups of partners, funds, portfolios or contact details, and no outreach. The founder says
+  what they know. It works from the founder's text and sends nothing anywhere.
 - No arithmetic outside the equity calculator's tools, in any part of the answer; runway with no raise comes from
-  `equity_runway_plan`.
-- When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
-  in that tool's place: none worked by hand and none from a worked example, a made-up company's result.
-- It works from the founder's text and sends nothing anywhere.
+  `equity_runway_plan`. When neither the calculator's MCP tool for a call nor its command line runs in the session, say
+  so and give no figure in that tool's place: none worked by hand and none from a worked example, a made-up company's
+  result. When it runs, end the answer with a short **Check it yourself** part: for each call whose figures the answer
+  uses, the command line its Check it yourself text gives (with the fallback, the command run), quoted exactly, and any
+  playground tab that text names, where the founder can enter the same inputs; the part adds no figure.

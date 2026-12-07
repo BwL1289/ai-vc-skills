@@ -343,7 +343,10 @@ not.
   Rule of 40 and the magic number go to the vc-metrics-readiness skill as well. Growth rates are quoted as stated with
   "not checked: no tool computes this".
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
-  in that tool's place: none worked by hand and none from a worked example, a made-up company's result.
+  in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
+  end the answer with a short **Check it yourself** part: for each call whose figures the answer uses, the command line
+  its Check it yourself text gives (with the fallback, the command run), quoted exactly, and any playground tab that
+  text names, where the founder can enter the same inputs; the part adds no figure.
 - It checks the arithmetic of the figures the founder gives, pasted or in a file the agent can read in this session. It
   opens no folder of files, reads no figure off a chart or a picture, and sends nothing anywhere. A term sheet goes to
   the vc-term-sheet-review skill.

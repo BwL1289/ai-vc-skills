@@ -222,7 +222,10 @@ notation, not a calculation.
   material states it or a tool returned it; quote both figures as stated instead ("from 2,000 to 4,500", never "more
   than doubled"). The requested pool less the plan's comes from the tool's difference column only.
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
-  in that tool's place: none worked by hand and none from a worked example, a made-up company's result.
+  in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
+  end the answer with a short **Check it yourself** part: for each call whose figures the answer uses, the command line
+  its Check it yourself text gives (with the fallback, the command run), quoted exactly, and any playground tab that
+  text names, where the founder can enter the same inputs; the part adds no figure.
 - Every grant, start month and share count is the founder's. It never supplies a typical grant, a typical pool size
   or a buffer, and it quotes no benchmark pool size: none is applied.
 - It never role-plays or speaks as a named investor or firm, and never names a firm as a fit. Asked to "be" the

@@ -69,7 +69,9 @@ skills/<skill-name>/
 1. **Numbers come from tools.** Call the `equity_calculator` MCP tools for every figure; never let the model do
    arithmetic in its head. Show the MCP call first and the command only as the fallback, labelled "Only when the tool is
    not in the session (search for it by name first), the same call from the command line". A skill that calls the
-   calculator also carries, in its Limits, the pack's sentence for a session where neither runs (pinned in
+   calculator also carries, in its Limits, the pack's sentence for a session where neither runs and, right after it,
+   the one that ends every answer with a short **Check it yourself** part: the command line each call's result gives
+   (its inputs as one `--inputs` argument), so the founder can print the same figures again (both pinned in
    `equity_calculator/tests/test_pack_shared_rules.py`), and a new worked example uses made-up inputs no eval uses, so a
    figure from it cannot pass for a tool's output (that test lists the older examples that still share an eval's
    inputs). Quote figures from a user's document as the document states them.

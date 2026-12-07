@@ -187,8 +187,7 @@ draft written at step 8.
    definition or lowlight the founder did not give is a bracketed ask (`[runway definition]`), never this skill's words;
    a moved target is named under "Last time we said", with the old and new targets as quoted.
 9. **Run the reader pass** (below) on the draft it judges (the founder's draft as given in review mode): attack, check
-   the quotes, refute, rank. Revise the draft for every kept finding, using only the founder's facts or a bracketed
-   ask.
+   the quotes, refute, rank. Revise the draft for every kept finding, using only the founder's facts or a bracketed ask.
 10. **Check before answering.** Every figure is quoted as stated or comes from a tool; every lowlight the founder gave
     is in the draft; every figure and definition this period's current-investor update also gives is word for word the
     same as there; every metric an earlier update reported is in the line or said to be dropped; every last-time item
@@ -274,8 +273,7 @@ months, never "about two years"); never round again or recompute. A refusal is t
 reason. A mismatch on an exact claim is a figure to fix before sending, never softened, when the claim is above the
 printed runway. A mismatch with the claim below the printed runway understates it: the update may keep it or state the
 printed runway, and it goes in the minor tier at most. An exact claim the verdict row calls consistent may stay as the
-founder wrote it, and the Numbers section gives the printed runway. A claim stated as a floor follows the rule above
-instead.
+founder wrote it, and the Numbers section gives the printed runway. A claim stated as a floor follows the rule above.
 
 | Flag                         | What it means for the founder                                                                         | What the update does                                                                                         |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -491,7 +489,10 @@ pattern table gives their sources, not re-read for this one, so here they are un
 - No arithmetic outside the equity calculator's tools: no growth rates, changes, totals, conversions or charts. Stated
   figures are compared as written.
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
-  in that tool's place: none worked by hand and none from a worked example, a made-up company's result.
+  in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
+  end the answer with a short **Check it yourself** part: for each call whose figures the answer uses, the command line
+  its Check it yourself text gives (with the fallback, the command run), quoted exactly, and any playground tab that
+  text names, where the founder can enter the same inputs; the part adds no figure.
 - The runway is the founder's plan worked by the tool: flat spend and revenue within each phase, no fees, interest or
   collection lag. It applies no runway benchmark of its own.
 - It never role-plays or speaks as a named investor, firm or author; asked to, it offers the public guides above.
