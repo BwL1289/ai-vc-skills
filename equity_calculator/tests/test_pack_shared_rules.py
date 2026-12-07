@@ -70,6 +70,15 @@ These sentences are copied into several skills and must stay identical there:
   without the tool, after a search for it by name (the calculator skill labels its examples in its own words); a
   pointer in a sentence calls it the "command-line fallback, after a search for the tool by name", so a skill that
   prints no command line still says to search first, and the calculator skill's description names the MCP tools first.
+- A Check it yourself part. In both published model-versus-calculator evals the pack's stored answers gave neither the
+  calculator's command nor its report, so a founder could not check a figure. Each calculator tool now returns, after
+  its result, a Check it yourself text: the calculator's version, the command line that prints the same result (the
+  call's inputs as one ``--inputs`` argument) and, when the browser playground's form takes those inputs, a link that
+  opens its tab with exactly them; the server's instructions say, near their start, to end an answer with that part.
+  Every skill that names a calculator tool carries, in its Limits right after the sentence for a session without the
+  calculator, the same sentence word for word: end the answer, after any Close, with that part, quoting each command
+  and its version exactly (with the command-line fallback, the command run) and naming the link, adding no figure.
+  The template carries it for a new skill.
 - A worked example that cannot pass for the founder's result. The option-pool and raise-plan skills' worked examples
   used their evals' exact inputs, so a run that quoted them gave the eval's right figures with no tool run. Both now
   use made-up inputs no eval uses, with fresh calculator output. Six older worked examples still share an eval's
@@ -94,7 +103,10 @@ from pathlib import Path
 from typing import get_args
 
 import pytest
+from equity_calculator.mcp_server import _INSTRUCTIONS as _SERVER_INSTRUCTIONS
 from equity_calculator.mcp_server import _SCENARIOS
+from equity_calculator.reproduce import check_it_yourself
+from equity_calculator.schemas.equity import InvestorInput
 from equity_calculator.schemas.equity_instrument_compare import InstrumentFlag
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -359,6 +371,13 @@ _NOT_BLIND = {
 _NO_TOOL = (
     "When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no"
     " figure in that tool's place: none worked by hand and none from a worked example, a made-up company's result."
+)
+# What a skill that calls the calculator says right after that, for a session where it runs: the answer ends with the
+# Check it yourself part each tool's second text describes (equity_calculator.reproduce).
+_CHECK_IT_YOURSELF = (
+    "When it runs, end the answer, after any Close, with a short **Check it yourself** part: for each call whose"
+    " figures the answer uses, the command line and version its Check it yourself text gives (with the fallback, the"
+    " command run), quoted exactly, and any playground link it names; the part adds no figure."
 )
 # Every tool the calculator's MCP server registers, and its command: a skill that names either calls the calculator.
 _CALCULATOR_TOOLS = re.compile(r"\bequity_(?:" + "|".join(_SCENARIOS) + r"|workbook)\b|\bequity_calculator [a-z_<]")
@@ -955,10 +974,30 @@ def test_without_the_calculator_a_skill_gives_no_figure_in_its_place(name: str) 
     assert _unwrapped(name).count("When neither") == 1
 
 
+@pytest.mark.parametrize("name", sorted(_calculator_skills()))
+def test_with_the_calculator_a_skill_ends_its_answer_with_the_check_it_yourself_part(name: str) -> None:
+    """In both published evals the pack's stored answers gave neither the calculator's command nor its report: each
+    skill that calls it now ends its answer, after its Close, with the command that prints each figure it used, right
+    after the no-tool sentence."""
+    limits = _section(name, "## Limits")
+
+    assert f"{_NO_TOOL} {_CHECK_IT_YOURSELF}" in limits
+    assert _unwrapped(name).count(_CHECK_IT_YOURSELF) == 1
+
+
+def test_the_check_it_yourself_part_names_the_text_each_tool_returns_and_the_server_asks_for() -> None:
+    model = InvestorInput.model_validate({"equity_percent": "7", "outcome_multiplier": "1.10"})
+    instructions = _SERVER_INSTRUCTIONS
+
+    assert check_it_yourself(model).startswith("Check it yourself. ")
+    assert "Check it yourself text" in _CHECK_IT_YOURSELF and "Check it yourself part" in instructions
+    assert "adds no figure" in _CHECK_IT_YOURSELF and "adds no figure" in instructions
+
+
 def test_the_template_carries_the_no_tool_sentence_and_puts_the_mcp_tool_first() -> None:
     template = " ".join(line.strip() for line in (_ROOT / "template" / "SKILL.md.template").read_text().splitlines())
 
-    assert _NO_TOOL in template
+    assert f"{_NO_TOOL} {_CHECK_IT_YOURSELF}" in template
     assert "the MCP tool first, the command line only as the fallback" in template
 
 

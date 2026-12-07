@@ -455,6 +455,9 @@ unverified. The question bank is the vc-partner-meeting skill's own list, also u
 - No arithmetic outside the equity calculator's tools. The cap table's own sums and today's percents are quoted, not
   computed.
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
-  in that tool's place: none worked by hand and none from a worked example, a made-up company's result.
+  in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
+  end the answer, after any Close, with a short **Check it yourself** part: for each call whose figures the answer uses,
+  the command line and version its Check it yourself text gives (with the fallback, the command run), quoted exactly,
+  and any playground link it names; the part adds no figure.
 - It works from the founder's text and document list, opens no folder of files, uploads nothing and sends nothing
   anywhere.

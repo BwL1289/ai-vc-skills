@@ -5,9 +5,10 @@ build-backend = "hatchling.build"
 [project]
 name = "equity_calculator"
 # One of five versions a release moves together (CONTRIBUTING.md, "Releasing"): the plugin's, the marketplace's, this
-# one, server.json's, and the version of this package the plugin starts with uvx. The plugin downloads that version from
-# PyPI, so it is uploaded there before the release is merged.
-version = "0.5.0"
+# one (with src's __init__.py, whose __version__ --version prints), server.json's, and the version of this package the
+# plugin starts with uvx. The plugin downloads that version from PyPI, so it is uploaded there before the release is
+# merged.
+version = "0.6.3"
 description = "Exact startup equity arithmetic: Paul Graham's equity equation, the option-pool shuffle, priced rounds with SAFEs and notes, dilution, vesting, exit waterfalls, and a founder's check of their own raise. CLI, Excel workbook and MCP server."
 readme = "README.md"
 license = "MIT"

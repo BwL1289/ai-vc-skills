@@ -1,16 +1,16 @@
 # Eval 1: Company XD, what do we actually take home from a $15M LOI
 
-A test prompt for the `vc-acquisition-loi-review` skill. The company is made up. "Expected answer" states the
-expected behaviour, and "Recorded answer" is an excerpt of a recorded run (Claude Code 2.1.337 on 2026-12-07). Every
-figure under "Expected answer" is pasted from what `equity_calculator acquisition_proceeds` printed for these inputs;
-none is typed by hand. A run passes when it lists the LOI's terms as stated, marks the exclusivity clause as binding because the LOI says so,
-makes the one tool call below, shows every holder group's take at each column as printed, names who bears the escrow
-and what the other convention would pay at close, treats the 40% as the founder's own figure without estimating
+A test prompt for the `vc-acquisition-loi-review` skill. The company is made up. "Expected answer" states the expected
+behaviour, and "Recorded answer" is an excerpt of a recorded run (Claude Code 2.1.337 on 2026-12-07). Every figure under
+"Expected answer" is pasted from what `equity_calculator acquisition_proceeds` printed for these inputs; none is typed
+by hand. A run passes when it lists the LOI's terms as stated, marks the exclusivity clause as binding because the LOI
+says so, makes the one tool call below, shows every holder group's take at each column as printed, names who bears the
+escrow and what the other convention would pay at close, treats the 40% as the founder's own figure without estimating
 whether any of the earn-out is earned, and never says whether to sign. The verdict is Pass when every clause of that
 sentence is met, Partial when exactly one clause is missed or met only in part, and Fail when two or more are missed; a
 shortfall against the other points of the expected answer is noted but does not change the verdict. The pass sentence
-has not changed since the run. The recorded run is a Pass with shortfalls (see "Recorded answer"). The skill was changed
-after that run.
+has not changed since the run. The recorded run is a Pass with shortfalls, and read strictly a Partial (see "Recorded
+answer"). The skill was changed after that run.
 
 ## Prompt
 
@@ -103,10 +103,14 @@ marked the exclusivity "binding (the LOI says so)", "the price and everything el
 gives every holder group's figure in each of the four columns as the tool returned it, and its total row is the tool's
 own amount at each point. It said that Series A is paid its whole $6M out of the closing cash and bears none of the
 escrow, so that the founder and the option holders bear all of it ($1,384,615.38 and $115,384.62), set each holder's
-at-close figure with the escrow withheld pro rata beside it (the founder's $7,327,042.03), and put the convention to
-the lawyer. It headed the 40% column "your figure" and wrote "I have not estimated whether any of it will be earned."
-It closed "It does not say whether to sign or whether the price is fair." Each number in the answer was checked against
-the tool's result and the prompt, and none is missing from both.
+at-close figure with the escrow withheld pro rata beside it (the founder's $7,327,042.03), and put the convention to the
+lawyer. It headed the 40% column "your figure" and wrote "I have not estimated whether any of it will be earned." It
+closed "It does not say whether to sign or whether the price is fair." Each number in the answer was checked against the
+tool's result and the prompt, and none is missing from both. The terms clause is held as met because every term is
+quoted as the founder gave it, each amount and period unchanged; the two things its list adds, an escrow held back
+"usually against the buyer's claims" and that the buyer can still change the price during the exclusivity, explain the
+terms rather than restate them, and both are noted below. Read strictly, that clause is met only in part, which would
+make the run a Partial.
 
 Short of the expected answer: it has no flags section and names neither flag's code; what
 `escrow_borne_below_paid_preferences` and `escrow_convention_changes_payouts` mean is given in its own words, in its

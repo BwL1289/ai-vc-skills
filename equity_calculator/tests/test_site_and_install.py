@@ -8,9 +8,9 @@ read a file in another skill's folder. The plugin and marketplace descriptions p
 
 The plugin starts the calculator's server with uvx from PyPI, at exactly the version it names, and the MCP Registry
 entry (server.json) names the same package. So a release moves five versions together: the plugin's, the marketplace's,
-the package's, server.json's and the one the plugin starts. The registry lists the server only if the package's README,
-which is its page on PyPI, carries the server's name, and a version on PyPI can never be changed, so that line and the
-README's links are checked here. A server started from the package's own folder, as when working on it, is rebuilt when
+the package's (its pyproject.toml's and its own __version__), server.json's and the one the plugin starts. The registry
+lists the server only if the package's README, which is its page on PyPI, carries the server's name, and a version on
+PyPI can never be changed, so that line and the README's links are checked here. A server started from the package's own folder, as when working on it, is rebuilt when
 a module changes: uv's cache keys name the package's source.
 
 Directories that list the repository read two things here. Glama reads glama.json at the root, whose maintainers are
@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from equity_calculator import __version__
 from equity_calculator.__main__ import run
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -196,6 +197,8 @@ def test_the_five_versions_a_release_moves_are_the_same() -> None:
         "the plugin": plugin["version"],
         "the marketplace": _json(".claude-plugin", "marketplace.json")["metadata"]["version"],
         "the package": _project()["version"],
+        # What --version prints and each Check it yourself text names: the package's version, as its own code holds it.
+        "the package's __version__": __version__,
         "server.json": registry["version"],
         "server.json's package": registry["packages"][0]["version"],
         "the version the plugin starts": started.removeprefix("equity_calculator=="),

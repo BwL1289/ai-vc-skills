@@ -262,7 +262,10 @@ skill's own, unverified.
   than doubled"). A difference between two sheets comes from the tool's difference column only, with a reference
   sheet the founder named.
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
-  in that tool's place: none worked by hand and none from a worked example, a made-up company's result.
+  in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
+  end the answer, after any Close, with a short **Check it yourself** part: for each call whose figures the answer uses,
+  the command line and version its Check it yourself text gives (with the fallback, the command run), quoted exactly,
+  and any playground link it names; the part adds no figure.
 - Control terms are quoted, never weighed: no score, no "founder-friendly", no "market". No market-survey share of
   deals appears in the answer.
 - Dividends, anti-dilution, redemption, pay-to-play, warrants and debt or fees ahead of shareholders in a sale are not

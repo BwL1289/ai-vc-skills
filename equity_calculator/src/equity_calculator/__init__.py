@@ -127,3 +127,7 @@ While saving, the Excel library also writes and deletes a short-lived file in th
 (``TMPDIR`` if set), so that folder must be writable. ``mcp_server`` says what the MCP SDK under the server reads
 from the environment.
 """
+
+# The package's version, the same as pyproject.toml's (a test checks it): ``equity_calculator --version`` prints it, and
+# each MCP tool's Check it yourself text names it, so a founder can run the command with the version that worked it.
+__version__ = "0.6.3"

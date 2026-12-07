@@ -334,10 +334,10 @@ gap between the two paths down mainly to the seed's pool, which the calculator d
 and the same eval run again that day on plugin 0.5.0: those faults did not come back, and the run passed in part once
 more, as one cell of its table gives a figure where the calculator gives none. Both runs are recorded in its file. On
 2026-12-07, on plugin 0.6.0, the first eval of `vc-acquisition-loi-review` (Company XD) was run live and recorded: it
-passed, with shortfalls against its expected answer noted: it gave no flags section, quoted no assumption's source,
-asked for three things its one call did not need and said what an escrow usually secures; the skill now covers each. An
-eval file whose first paragraph says a live run is recorded holds an excerpt of it with its verdict; every other eval
-states the expected behaviour only.
+passed (read strictly, a Partial, as its file says), with shortfalls against its expected answer noted: it gave no flags
+section, quoted no assumption's source, asked for three things its one call did not need and said what an escrow usually
+secures; the skill now covers each. An eval file whose first paragraph says a live run is recorded holds an excerpt of
+it with its verdict; every other eval states the expected behaviour only.
 
 The `equity-calculator` skill covers nineteen scenarios:
 
@@ -454,18 +454,24 @@ Once the plugin is installed, ask in plain words.
 1. **You ask in plain words.** Paste the ask slide, the SAFE list, the one-liner or the whole deck, or give the file.
    The skill asks for what is missing, by name, and a review quotes your own lines word for word.
 2. **The calculator does the math.** Every figure a skill works out is meant to come from the exact equity calculator
-   (its MCP tools or its command). Its report says how each line was computed, and each result lists its assumptions
-   and their sources. The model reads, asks and writes; the skills tell it never to do the arithmetic itself. A
-   [dated eval](evals/model-vs-calculator/README.md) puts five cap-table questions about made-up companies to the same
-   model with no tools and with this pack, every figure graded against the calculator's exact answer. With every
-   convention stated in the prompt it was a tie: the model alone got all 28 figures right, and so did the model with the
-   pack, at about six times the cost; on the two questions that give a deck's figures, the model alone also named the
-   deck's wrong ones. With the pack every graded figure matched a calculator result, though four of the five answers
-   also showed some working of their own while saying their figures came from the calculator. The calculator gives the
-   same exact answer for the same inputs; the eval does not grade that, and the answers did not give the calculator's
-   command or its report. A [second round](evals/model-vs-calculator/round-2/README.md) left the conventions unsaid,
-   the way founders write, and tied again: both arms got all 22 figures right and said which reading each rests on,
-   and both pointed out all 4 problems in the inputs, the pack at about seven times the cost.
+   (its MCP tools or its command). Its report says how each line was computed, and each result lists its assumptions and
+   their sources. The model reads, asks and writes; the skills tell it never to do the arithmetic itself, and to end
+   each answer with a **Check it yourself** part: the command line that prints the same figures again (each call's
+   inputs as one `--inputs` argument), with the calculator version that worked them, and, where its form takes those
+   inputs, a link that opens the [playground](https://bwl1289.github.io/ai-vc-skills/playground/)'s tab with exactly
+   them. A [dated eval](evals/model-vs-calculator/README.md) puts five cap-table questions about made-up companies to
+   the same model with no tools and with this pack, every figure graded against the calculator's exact answer. With
+   every convention stated in the prompt it was a tie: the model alone got all 28 figures right, and so did the model
+   with the pack, at about six times the cost; on the two questions that give a deck's figures, the model alone also
+   named the deck's wrong ones. With the pack every graded figure matched a calculator result, though four of the five
+   answers also showed some working of their own while saying their figures came from the calculator. The calculator
+   gives the same exact answer for the same inputs; the eval does not grade that, and the answers did not give the
+   calculator's command or its report, which is why the skills now ask for the Check it yourself part. A [second
+   round](evals/model-vs-calculator/round-2/README.md) left the conventions unsaid, the way founders write, and tied
+   again: in both arms every figure fit a reading the answer named (each arm took a reading other than the expected one
+   on two conventions, and said so), and both pointed out all 4 problems in the inputs, the pack at about seven times
+   the cost. What the pack offers is a design: a calculator whose report can be quoted and run again, and the reviews.
+   Neither round measured that, and neither shows more accurate figures with the pack.
 3. **A review attacks, then refutes.** In every review (each skill but `equity-calculator`, the six that check or work
    figures on the calculator, `vc-deal-math`, `vc-cap-table-check`, `vc-dilution-scenarios`, `vc-term-sheet-compare`,
    `vc-founder-split` and `vc-acquisition-loi-review`, and the four that plan or draft: `vc-raise-plan`,
@@ -494,7 +500,8 @@ The calculator's part, for the investor test:
   their sources (Paul Graham, Sam Altman, Y Combinator's SAFE documents and its seed fundraising guide, and for the
   traction metrics a16z's two startup-metrics posts, Bessemer's "Scaling to $100 Million", David Sacks's "The Burn
   Multiple" and David Skok's "SaaS Metrics 2.0", and for market size Y Combinator's "How to Pitch Your Company"), and
-  marks the rest `unverified`.
+  marks the rest `unverified`. Each calculator call comes with the command line that prints the same result, and the
+  skills ask every answer to end with it, as a short Check it yourself part.
 - **Five ways to run it.** The MCP server for agents, a command, an `.xlsx` workbook whose investor verdict re-works
   when you change a cell (`--xlsx deal.xlsx`), a Python package, and the website's
   [playground](https://bwl1289.github.io/ai-vc-skills/playground/), in your browser.

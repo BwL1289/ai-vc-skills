@@ -22,9 +22,12 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from equity_calculator import __version__
 from equity_calculator.__main__ import _INPUT_MODELS, _build_parser, main, run
+from equity_calculator.layout import sheet_for
 from equity_calculator.result_range import OUT_OF_RANGE_REASON
 from equity_calculator.scenarios import compute
+from equity_calculator.text import render_sheet
 from openpyxl import load_workbook
 from tests.support import (
     CAP_TABLE_CQ,
@@ -163,6 +166,10 @@ _NO_PRICE_ROUND: dict[str, object] = {
     "instruments": [{"kind": "safe", "purchase_amount": "250000", "discount_percent": "50"}],
 }
 _NO_ANSWER = "no answer for these inputs"
+_CHECK = "Check it yourself. "
+# How much of a server's instructions Claude Code shows: by default now, and in older releases.
+_INSTRUCTIONS_SHOWN = 4096
+_INSTRUCTIONS_SHOWN_BY_OLDER_CLIENTS = 2048
 _TAGGED_INVESTOR = {"scenario": "investor", **_SAMPLES["investor"]}
 
 
@@ -171,9 +178,19 @@ def _expected(scenario: str, sample: dict[str, object]) -> str:
 
 
 def _text(result: Any) -> str:
-    assert len(result.content) == 1
-    text = result.content[0].text
-    assert isinstance(text, str)
+    """The result's JSON text: the first of a scenario tool's two texts (the second is Check it yourself), or a
+    refusal's or the workbook tool's one text."""
+    texts = [block.text for block in result.content]
+    assert len(texts) == 1 or (len(texts) == 2 and texts[1].startswith(_CHECK))
+    assert isinstance(texts[0], str)
+    return texts[0]
+
+
+def _check(result: Any) -> str:
+    """A scenario tool's second text, Check it yourself."""
+    assert len(result.content) == 2
+    text = result.content[1].text
+    assert isinstance(text, str) and text.startswith(_CHECK)
     return text
 
 
@@ -211,6 +228,58 @@ async def test_each_tool_returns_the_scenario_result_as_json(scenario: str) -> N
     assert result.isError is False
     assert _text(result) == _expected(scenario, _SAMPLES[scenario])
     assert json.loads(_text(result))["scenario"] == scenario
+
+
+@pytest.mark.parametrize("scenario", sorted(_SAMPLES))
+async def test_each_tools_check_it_yourself_command_prints_the_tools_own_figures(scenario: str) -> None:
+    """The command the second text gives, run, prints the report of the tool's result, and with --json the tool's
+    first text itself: the figures an answer quotes from the tool are the ones the founder sees when they run it."""
+    result = await _call(mcp_server.build_server(), f"equity_{scenario}", {"inputs": _SAMPLES[scenario]})
+    command = next(line for line in _check(result).splitlines() if line.startswith("equity_calculator "))
+    argv = shlex.split(command)[1:]
+
+    assert argv[:2] == [scenario, "--inputs"]
+    assert await run([*argv, "--json"]) == _text(result)
+    assert await run(argv) == render_sheet(
+        sheet_for(compute(_INPUT_MODELS[scenario].model_validate(_SAMPLES[scenario])))
+    )
+
+
+async def test_check_it_yourself_links_the_playground_tab_only_where_its_form_takes_the_inputs() -> None:
+    server = mcp_server.build_server()
+    round_check = _check(await _call(server, "equity_round", {"inputs": _SAMPLES["round"]}))
+    investor_check = _check(await _call(server, "equity_investor", {"inputs": _SAMPLES["investor"]}))
+    # Company FA's split has a departure, which the founders tab has no place for.
+    split_check = _check(await _call(server, "equity_founder_split", {"inputs": FOUNDER_SPLIT_FA}))
+
+    last = round_check.splitlines()[-1]
+    assert last.startswith(
+        'The browser playground\'s "SAFEs in a priced round" tab opens from this link with exactly these inputs, '
+        "every other field empty or at its default: https://bwl1289.github.io/ai-vc-skills/playground/#safes?inputs="
+    )
+    assert f"equity_calculator {__version__} worked this result" in round_check
+    assert "playground" not in investor_check
+    assert "playground" not in split_check
+
+
+async def test_the_instructions_ask_for_a_check_it_yourself_part_that_adds_no_figure() -> None:
+    async with memory.create_connected_server_and_client_session(mcp_server.build_server()._mcp_server) as session:
+        instructions = (await session.initialize()).instructions
+
+    assert instructions is not None
+    assert "End an answer that uses a tool's figures with a short Check it yourself part" in instructions
+    assert "the part adds no figure, and never one the tool did not print" in instructions
+
+
+def test_the_instructions_fit_a_clients_cap_and_ask_for_check_it_yourself_within_the_older_cut() -> None:
+    """Claude Code shows a server's instructions up to 4,096 characters by default, and older releases cut them at
+    2,048: the whole text fits the first, and the Check it yourself rule ends inside the second."""
+    rule_end = mcp_server._INSTRUCTIONS.index("never one the tool did not print.") + len(
+        "never one the tool did not print."
+    )
+
+    assert len(mcp_server._INSTRUCTIONS) <= _INSTRUCTIONS_SHOWN
+    assert rule_end <= _INSTRUCTIONS_SHOWN_BY_OLDER_CLIENTS
 
 
 async def test_the_comparison_tool_schema_names_both_options_the_next_rounds_and_the_exits() -> None:
@@ -633,6 +702,7 @@ async def test_one_round_trip_over_stdio_with_the_real_server(command: list[str]
     assert names == sorted([*(f"equity_{scenario}" for scenario in _INPUT_MODELS), _WORKBOOK_TOOL])
     assert answer.isError is False
     assert _text(answer) == _expected("investor", _SAMPLES["investor"])
+    assert "equity_calculator investor --inputs '" in _check(answer)
     assert written.isError is False
     assert len(load_workbook(folder / "a.xlsx").worksheets) == 1
 
@@ -954,11 +1024,12 @@ def test_the_mcp_subcommand_s_help_names_the_server_s_flag(
     assert calls == []
 
 
-@pytest.mark.parametrize("flag", ["--json", "--xlsx=a.xlsx", "--equity-percent=7"])
+@pytest.mark.parametrize("flag", ["--json", "--xlsx=a.xlsx", "--equity-percent=7", "--inputs={}"])
 def test_the_mcp_subcommand_takes_no_scenario_flag(
     flag: str, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The server prints no report: --json, --xlsx and a scenario's flags are refused before anything starts."""
+    """The server prints no report: --json, --xlsx, a scenario's flags and --inputs are refused before anything
+    starts."""
     calls = _stand_in(monkeypatch)
     with pytest.raises(SystemExit) as stopped:
         main(["mcp", flag])

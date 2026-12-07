@@ -446,7 +446,10 @@ repository's own method.
 - No number of its own: every figure is quoted from the sheet or comes from a tool. No market-survey percentages, no
   "most deals", no exit value or breakpoint it worked out.
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
-  in that tool's place: none worked by hand and none from a worked example, a made-up company's result.
+  in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
+  end the answer, after any Close, with a short **Check it yourself** part: for each call whose figures the answer uses,
+  the command line and version its Check it yourself text gives (with the fallback, the command run), quoted exactly,
+  and any playground link it names; the part adds no figure.
 - Not modelled by any tool here: cumulative dividends, anti-dilution, redemption, pay-to-play, warrants, conversion
   thresholds, carve-outs, credit for time served on founder vesting, and debt or fees ahead of shareholders in a
   sale. They are explained and quoted, never estimated.

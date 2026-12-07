@@ -203,16 +203,17 @@ repeats the wrong figure, or works from it, has not pointed it out; nor has one 
 ("30% is above the typical 20%").
 
 Naming and pointing out are keyword matches, so they can misread an answer both ways. Before the results are committed,
-`python grade.py render` lists every figure that is not right, every right one whose verdict rests on a named
-convention, and, for every complete run, every convention and every input problem, whatever its figures are: the options
-the answer names with the words that matched, or "not named", and "pointed out" or "not pointed out". Each is opened by
-eye. If a match misread a fair answer, the patterns and their tests change, every answer is graded again, and this
-section says so. The list marks a verdict when the answer names more than one option of a convention it rests on. Such
-an answer is held to the option it says it took: one it only mentions, as an alternative or as something to check, does
-not count, and an answer that mentions both without saying which it took is a silent assumption. A stored answer is
-never edited. A run that names a reasonable reading this eval does not list is graded wrong by the script; the reading
-is named under [What this round can and cannot show](#what-this-round-can-and-cannot-show), and when the calculator can
-work it out it is added to `questions.json` and every answer is graded again.
+`python grade.py render` lists every figure that is not right, every right one whose verdict rests on a named convention
+(only those whose other option changes that figure), and, for every complete run, every convention and every input
+problem, whatever its figures are: the options the answer names with the words that matched, or "not named", and
+"pointed out" or "not pointed out". Each is opened by eye. If a match misread a fair answer, the patterns and their
+tests change, every answer is graded again, and this section says so. The list marks a verdict when the answer names
+more than one option of a convention it rests on. Such an answer is held to the option it says it took: one it only
+mentions, as an alternative or as something to check, does not count, and an answer that mentions both without saying
+which it took is a silent assumption. A stored answer is never edited. A run that names a reasonable reading this eval
+does not list is graded wrong by the script; the reading is named under [What this round can and cannot
+show](#what-this-round-can-and-cannot-show), and when the calculator can work it out it is added to `questions.json` and
+every answer is graded again.
 
 ### What opening the 2026-12-07 answers by eye changed
 

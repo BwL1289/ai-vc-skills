@@ -24,11 +24,35 @@ All notable changes to this repository. Dates are UTC.
   loads the MCP SDK only when it runs, so a scenario never does. Tests check the listing, that it reaches the same
   entry point as `equity_calculator_mcp` (with a stand-in server, so nothing waits on stdin), and one real round trip
   over stdio through each command.
+- Plugin version 0.6.3 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the calculator's Check it yourself text and `--inputs` argument below, and the skill changes listed under
+  Changed: every calculator skill's Check it yourself sentence and `vc-acquisition-loi-review`'s carve-out question.
+- A **Check it yourself** part at the end of every answer that uses the calculator. In both published
+  model-versus-calculator evals the pack's stored answers gave neither the calculator's command nor its report. Each MCP
+  tool now returns a second text after its result: the calculator's version, the command line that prints the same
+  result (the call's inputs given as one `--inputs` argument), what that command needs (`equity_calculator` on PATH, at
+  that version or later, and the `pip install` line for it, since the plugin's server does not install the command) and,
+  when the browser playground's form takes every input given (the deal check, a round, funding paths, term sheets and a
+  founder split have a tab), a link that opens the tab with exactly those inputs. The link carries the same JSON after
+  the tab's id (`#safes?inputs=...`), and the page fills the tab with it, every other field empty or at its default,
+  never the tab's made-up example: typed over the example, 28 of the 39 calls in the evals and skills whose text links a
+  tab kept fields the call left out and worked another case. A test runs the page's own code on every such call and
+  checks the form prints the tool's report. `equity_calculator --version` prints the version, which `__version__` holds
+  beside the other three. The calculator server's instructions ask for that part before anything else, inside the first
+  2,048 characters older clients show (a test keeps the whole under 4,096), and every skill that calls the calculator
+  carries the same sentence asking for it after its Close, adding no figure. The command line takes a scenario's MCP
+  inputs as `--inputs JSON` in place of its flags, read the way the tool reads them, so it prints the tool's report and,
+  with `--json`, the tool's own text; `equity_calculator.reproduce` writes that command, checked to read back to the
+  same inputs digit for digit. This is a design, a calculator whose report can be quoted and run again: neither
+  published eval measured it, and neither shows more accurate figures with the pack. The README and the site now say so,
+  and say that in round 2 every figure fit a reading the answer named, each arm taking a reading other than the expected
+  one on two conventions.
 - Plugin version 0.6.2 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the skill changes listed under Changed: `vc-acquisition-loi-review`'s flags, assumptions and open asks after
   its first live run, and `vc-founder-split`'s quote of what a cliff means.
 - A live run of the `vc-acquisition-loi-review` eval Company XD (Claude Code 2.1.337, 2026-12-07, plugin 0.6.0, $0.78),
-  recorded whole in its eval: Pass, with shortfalls against the expected answer noted. The session loaded the skill
+  recorded whole in its eval: Pass, with shortfalls against the expected answer noted (read strictly, a Partial: its
+  list of terms adds two explanations the founder never gave). The session loaded the skill
   with its first tool call and made the one expected call, every figure in the answer is the tool's or the founder's,
   it marked the exclusivity binding because the LOI says so, put the escrow convention to the lawyer, estimated nothing
   about the earn-out and did not say whether to sign. Short of the expected answer: no flags section and neither flag's
@@ -578,6 +602,19 @@ All notable changes to this repository. Dates are UTC.
     the MCP SDK", and an `--output-dir` that cannot be used is refused without the `equity_calculator_mcp:` prefix.
 - The package README works away from the repository, as its PyPI page: its links are full addresses, and it links to the
   install guide for the plugin, the other clients and a clone.
+- Every skill that calls the calculator carries, in its Limits right after the sentence for a session without the
+  calculator, one more sentence word for word: end the answer, after any Close, with a short Check it yourself part,
+  quoting exactly the command line and version each call's result gives for the figures used (with the command-line
+  fallback, the command run) and any playground link it names, adding no figure. The template and the contributing guide
+  carry it for a new skill. To stay under their line caps, `vc-investor-memo` and `vc-prospective-investor-update`
+  rewrap a paragraph each, the latter's floor-claim sentence drops "instead", and `vc-partner-meeting` joins two pairs
+  of Limits bullets and calls a missing input "never a guess".
+- `vc-acquisition-loi-review`: the `carve_out_paid_by_buyer` row asks the lawyer who is in a buyer's plan and on what
+  terms, and the lawyer's list asks it; as a question for the founder it clashed with the rule that nothing else is
+  asked once every call has run. A test holds every "What to ask or prepare" cell to a question for the lawyer or the
+  accountant, or a step-1 input.
+- Round 2's grader lists, for a right figure in its check by eye, only the named conventions whose other option
+  changes that figure (a post-money valuation no longer "rests on" the burn). No verdict or result changed.
 - `vc-founder-split` quotes Cooley GO for what a cliff means without the length of the article's example, in two pieces
   of the sentence read, and its tests catch a cliff's length in a year ("one-year", "for a year") anywhere in the skill.
   The example sentence the filing-period test reads its spellings in no longer speaks of the election.
@@ -589,8 +626,8 @@ All notable changes to this repository. Dates are UTC.
   pin each.
 - The README and the site add round 2 of the model-alone versus model-with-the-calculator eval beside round 1. Both
   rounds tie: the model alone got as many figures right as the model with the pack, and the pack cost more (about six
-  times as much in round 1, about seven in round 2). What the pack adds is work that is shown and can be run again, and
-  the reviews, not more accurate figures.
+  times as much in round 1, about seven in round 2). What the pack offers is a calculator whose report can be quoted
+  and run again, and the reviews; neither round measured that, and neither shows more accurate figures.
 - The playground's funding-paths and term-sheets tabs start an added note's compounding and an added existing series'
   participation at "not given", since the calculator never assumes either there: left untouched, each is refused with
   the command's own words, as the command refuses it left out. An existing series' preference multiple no longer says
