@@ -78,13 +78,20 @@ _HANDOFF_SKILLS = (
     "vc-cap-table-check",
     "vc-deal-math",
     "equity-calculator",
+    "vc-acquisition-loi-review",
 )
-# The README marks these four preview; the compare skill marks the same four in its own hand-offs.
+# The README marks these five preview; the compare skill marks the same five in its own hand-offs.
 _PREVIEW_HANDOFFS = (
     "the vc-term-sheet-review skill (preview)",
     "the vc-term-sheet-compare skill (preview)",
     "the vc-option-pool-plan skill (preview)",
     "the vc-cap-table-check skill (preview)",
+    "the vc-acquisition-loi-review skill (preview)",
+)
+# A buyer for the whole company is not an investor buying new shares: its LOI goes to the acquisition skill.
+_ACQUISITION_HANDOFF = (
+    "An acquisition LOI (a buyer for the whole company, not an investor buying new shares), and what each holder takes"
+    " home from it: the vc-acquisition-loi-review skill (preview)."
 )
 # Words that would make the skill propose, judge or speak for the other side; each is absent from the skill's text.
 _PROPOSING_WORDS = (
@@ -336,6 +343,11 @@ def test_every_skill_it_hands_off_to_exists_and_preview_ones_are_marked() -> Non
         assert (_ROOT / "skills" / name / "SKILL.md").is_file(), name
     for handoff in _PREVIEW_HANDOFFS:
         assert handoff in handoffs, handoff
+
+
+def test_a_buyer_for_the_whole_company_goes_to_the_acquisition_loi_review() -> None:
+    """A sale of the company is not a round: the skill compares or counters none of its terms and hands its LOI on."""
+    assert _ACQUISITION_HANDOFF in _unwrapped(_section("## When to use it"))
 
 
 def test_the_packs_shared_sentences_are_here_word_for_word() -> None:

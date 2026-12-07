@@ -6,6 +6,18 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.6.1 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
+  picks up the `vc-founder-split` sources below and the skill changes listed under Changed: the acquisition hand-offs
+  in `vc-term-sheet-compare`, `vc-term-sheet-negotiation` and `vc-claims-check`, and the `equity-calculator` skill's
+  routing paragraph.
+- A second live run of the `vc-dilution-scenarios` eval Company DR (Claude Code 2.1.337, 2026-12-06, plugin 0.5.0 with
+  the skill as changed after the first run), recorded below the first: Partial. Both flags are named in their words, no
+  cause is given for the gap between the paths and no command is run on the saved result, the three faults the skill was
+  changed for; one cell of its table gives the SAFE path today's ownership where the calculator gives no figure.
+- `vc-founder-split` cites sources for what vesting, a cliff, credit for time served and a single or double trigger mean
+  (Cooley GO, Clerky), and behind its 83(b) and IP assignment questions (26 CFR 1.83-2, IRS Form 15620, Cooley GO's
+  glossary), each read on 2026-12-07 and quoted word for word. It still states no 83(b) filing period (it points to the
+  form), no split benchmark and no schedule to use; every vesting term is the founders' own.
 - Plugin version 0.6.0 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the new skill and the calculator's new scenario below, and the skill fixes from the 2026-12-06 live runs
   listed under Changed.
@@ -501,6 +513,25 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The playground's funding-paths and term-sheets tabs start an added note's compounding and an added existing series'
+  participation at "not given", since the calculator never assumes either there: left untouched, each is refused with
+  the command's own words, as the command refuses it left out. An existing series' preference multiple no longer says
+  an empty one means 1 (it is refused). A card says a month's unit once ("vesting, months 48" on the founder split,
+  where it said "48 months" after the label) and the month asked about as "month 18"; the founder-split card has a
+  heading of its own naming what it shows, as the report's heading names vesting, a departure and the equal split,
+  which the card leaves out. Tests cover each.
+- `vc-term-sheet-compare`, `vc-term-sheet-negotiation` and `vc-claims-check` hand an acquisition LOI (a buyer for the
+  whole company) to `vc-acquisition-loi-review`; `vc-claims-check` keeps a customer's or partner's letter of intent as a
+  claim. Tests pin each hand-off.
+- The site's opening paragraph and the `equity-calculator` skill's routing paragraph name an offer to buy the company
+  beside a fundraise, so reading an acquisition LOI is no longer called part of a raise. Tests pin both.
+- The README and the site describe the first live run of Company DR in its record's words: it named neither flag, left
+  one flag's meaning out, and put the gap between the paths down mainly to the seed's pool, which the calculator does
+  not bear out.
+- `vc-founder-split`'s tests catch a stated 83(b) filing period in any spelling, in the skill, in each of its evals and
+  on the pages that describe the pack (the README, this changelog, the site, the install guide and the playground), and
+  fail when the skill or an eval, in its own words, calls a cliff, a schedule or vesting usual, common, standard,
+  typical, customary, normal or the norm; a founder's prompt may still say it.
 - Skill fixes from the 2026-12-06 live runs of the four newer skills, each pinned by a test. `vc-dilution-scenarios` and
   `vc-term-sheet-compare` never name the cause of a gap between two paths or sheets beyond a flag's own meaning, and run
   the tool again with that one term changed when the founder asks; `vc-term-sheet-negotiation` does the same when a

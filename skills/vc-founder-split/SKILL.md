@@ -63,11 +63,11 @@ the founder**, the open asks under that name; a live drill waits for the founder
    stock as a share count instead. With a fully diluted total it is required.
 4. **Each founder's vesting terms, from their stock agreement:** the schedule in months, the cliff, the month their
    vesting starts counted from the split (negative for time credited before it), the acceleration term (none, a single
-   trigger or a double trigger, with its percent), or that their stock is fully vested at issue. Never fill a term in
-   with a typical schedule: the tool flags a term left out, and a figure that reads it is not worked. The tool reads an
-   acceleration percent as a percent of the shares still unvested when the trigger fires, never of the whole grant, so
-   for a percent below 100 ask what it is of, as the stock agreement says (at 100 both readings vest every unvested
-   share). A percent of the whole grant is worked as step 4 says, never turned into the tool's reading by hand.
+   trigger or a double trigger, with its percent), or that their stock is fully vested at issue. Never fill a term in,
+   and supply no typical schedule: the tool flags a term left out, and a figure that reads it is not worked. The tool
+   reads an acceleration percent as a percent of the shares still unvested when the trigger fires, never of the whole
+   grant, so for a percent below 100 ask what it is of, as the stock agreement says (at 100 both readings vest every
+   unvested share). A percent of the whole grant is worked as step 4 says, never turned into the tool's reading by hand.
 5. **The months:** the month to work vesting at, when the founders want vested shares; a change of control month, when
    they want a sale worked; a departure, as which founder leaves and the month, counted from the split. When that
    founder has a double trigger and leaves at or after the sale, ask whether their stock agreement counts that
@@ -245,7 +245,8 @@ The tool works arithmetic on the founders' terms. These are the questions its re
 lawyer or accountant can settle; ask the ones the founders' situation calls for, and never answer them yourself:
 
 - 83(b): does any founder's stock need an 83(b) election, by when must it be filed and counted from which date, and has
-  it been filed? The skill states no deadline itself.
+  it been filed? The skill states no deadline itself. Asked for one, point to "When to File" in the instructions of IRS
+  Form 15620 (Sources) and keep the question for the lawyer or accountant.
 - IP assignment: does each founder's agreement assign to the company what they built for it, including work done before
   the company existed?
 - Vesting: what start date does each stock agreement give, and does it credit time before the split?
@@ -294,12 +295,42 @@ prints. That is a change of notation, not a calculation.
 - Sam Altman, "Employee Equity" (18 April 2014): https://blog.samaltman.com/employee-equity
   The source the calculator's `vesting_rule` and `fully_diluted_basis` rows give, for the vesting schedule's shape
   and for measuring a stake against the fully diluted shares. The skill never uses it as a schedule to apply.
+- Cooley GO, "Founder Basics: Founder's Stock, Vesting and Founder Departures" (2014, last reviewed 1 April 2022), read
+  2026-12-07: https://www.cooleygo.com/founder-basics-founders-stock/
+  What four terms mean. Vesting: "if the Founder leaves the company before the stock is fully vested, the company has
+  the right to buy back the unvested shares". A cliff, in its one-year example: "the individual must be with the company
+  for a year to vest the first increment". Credit for time served (a negative start month in the call): "Often Founders
+  are given some retroactive vesting credit for work done before the company was incorporated." Acceleration: a single
+  trigger "accelerates the vesting of any unvested shares as of the time of the sale"; a double trigger does so "if the
+  company is sold and the employee is terminated without cause within some time period following the closing of the
+  sale."
+- Clerky, "What are customary stock vesting terms for startup founders?" (last updated 6 March 2024), read 2026-12-07:
+  https://help.clerky.com/article/1736-what-are-customary-stock-vesting-terms-for-startup-founders
+  Credit for time served again: terms may "credit the founder for at least some of the time spent working full-time on
+  the startup prior to the issuance of the founder's shares."
+- 26 CFR 1.83-2, read 2026-12-07: https://www.law.cornell.edu/cfr/text/26/1.83-2
+  Behind the 83(b) question. The person performing the services "may elect to include in gross income under section
+  83(b) the excess (if any) of the fair market value of the property at the time of transfer" over what was paid for it.
+- IRS Form 15620, "Section 83(b) Election" (Rev. 4-2025), read 2026-12-07: https://www.irs.gov/pub/irs-pdf/f15620.pdf
+  Where the 83(b) question points. "When to File" in its instructions gives the filing period, and this skill never
+  repeats it; a copy also goes to "the person for whom the services are performed".
+- Cooley GO glossary, "Inventions Assignment Agreement", read 2026-12-07:
+  https://www.cooleygo.com/glossary/inventions-assignment-agreement/
+  Behind the IP assignment question. Founders typically see these provisions "in both an initial intellectual property
+  assignment agreement" when the company is formed and "in a CIIAA or independent contractor agreement entered into in
+  connection with their ongoing service relationship" (a CIIAA is a confidential information and invention assignment
+  agreement).
 
-Not read for this skill, so never quoted: any data on how founders split equity, any advice on what split is fair,
-any formula that scores founders' contributions, and any source on founder stock agreements (vesting start credit,
-repurchase of unvested shares, which departures count for a double trigger), on the 83(b) election or on IP
-assignment. Those stay questions for the founders' lawyer or accountant. The flag meanings, the two departure views
-and the conversation draft are this skill's own judgment, unverified.
+Quote the last five only to say what a term means, or beside the question they stand behind, never as the founders'
+terms. The Cooley GO and Clerky articles also describe schedules, cliffs and acceleration they call typical or
+customary: none is a term to use, and every vesting term stays the founders' own, from their stock agreement. What
+that agreement says (its start date, its buy-back price, which departures count for a double trigger), whether an
+83(b) election is needed and what an IP assignment covers stay questions for the founders' lawyer or accountant. No
+source here changes the result's assumption rows: one marked `unverified` is still called that.
+
+Never quoted: any data on how founders split equity, any advice on what split is fair, and any formula that scores
+founders' contributions. The flag meanings, the two departure views and the conversation draft are this skill's own
+judgment, unverified.
 
 ## Limits
 

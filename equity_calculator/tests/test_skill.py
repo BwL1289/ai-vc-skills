@@ -99,6 +99,17 @@ def test_it_hands_a_founders_review_to_the_skill_built_for_it_and_asks_for_the_t
     assert "never as an assumed figure" in text and "State any value you had to assume" not in text
 
 
+def test_an_offer_to_buy_the_company_is_routed_as_its_own_question_never_as_part_of_a_raise() -> None:
+    """The acquisition LOI review sits in the routing paragraph, so its opening names a sale beside a raise."""
+    text = " ".join(line.strip() for line in _TEXT.splitlines())
+
+    assert (
+        "A founder's question about a whole raise, or about an offer to buy the company, goes to the review built"
+        " for it" in text
+    )
+    assert "an acquisition LOI read term by term" in text and "to the vc-acquisition-loi-review skill (preview)" in text
+
+
 def test_a_priced_round_against_a_note_goes_to_the_deal_math_skill_and_its_answer_follows_step_7() -> None:
     """A live run of a priced round against a note loaded this skill, never vc-deal-math, and so missed step 7: the mode
     in words, the summary first, B - A for ownership, the flag codes, and no figure of its own. This skill now routes

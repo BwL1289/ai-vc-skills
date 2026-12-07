@@ -32,6 +32,9 @@ looks anything up, and never adds evidence, figures or facts the founder did not
   - The story, the one-liner and the say-and-avoid list: the vc-positioning skill.
   - The competition map and slide, built from the founder's own competitors: the vc-competitive-landscape skill
     (preview).
+  - An acquisition LOI (a buyer for the whole company, not a customer or partner), and what each holder takes home
+    from it: the vc-acquisition-loi-review skill (preview). A customer's or partner's letter of intent stays here, as a
+    claim.
 
 ## Inputs
 

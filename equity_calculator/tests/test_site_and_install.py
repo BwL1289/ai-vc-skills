@@ -122,6 +122,16 @@ def test_the_site_counts_the_scenarios_as_the_readme_does() -> None:
     assert _number(site.group(1)) == _number(readme.group(1))
 
 
+def test_the_site_s_lede_names_an_offer_to_buy_the_company_beside_a_fundraise() -> None:
+    """The lede lists reading an acquisition LOI, which is not part of a fundraise, so it names both."""
+    match = re.search(r'<p class="lede">(.*?)</p>', _site(), re.DOTALL)
+
+    assert match is not None
+    lede = " ".join(match.group(1).split())
+    assert "the money and the story of a fundraise, and of an offer to buy the company, from the founder's side" in lede
+    assert "an acquisition LOI read term by term" in lede
+
+
 def test_the_site_has_its_two_calculator_examples() -> None:
     assert [command.split()[1] for command, _ in _EXAMPLES] == ["investor", "deal_check"]
 
