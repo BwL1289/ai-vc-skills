@@ -28,7 +28,7 @@
   versioned script, `count.v5.js`, pinned to the hash GoatCounter publishes for it, so your browser runs it only if its
   bytes match, and that script sends one request a visit to the pack's counter, `eugoinc.goatcounter.com`: a fixed path,
   `/ai-vc-skills/playground/`, in place of the page's address, any query string the address has (the playground writes
-  none), the page you came from, the page's title and your screen's size. It never sends what follows the #, where a
+  none), the page you came from, the page's title and your screen's size; like any web request, it also reaches GoatCounter with your IP address and browser details. It never sends what follows the #, where a
   link carries a calculator answer's inputs, and it counts nothing from localhost. The site's main page has no counter.
   The page's Content-Security-Policy lets it load and fetch only its own files, that one CDN folder, that one script and
   that one count address. What you type is worked in the page and sent nowhere.
