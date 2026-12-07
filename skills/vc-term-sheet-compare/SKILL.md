@@ -35,6 +35,8 @@ never says which sheet to sign.
   - The cap table tied out before any comparison (totals, percents, SAFEs outstanding): the vc-cap-table-check skill
     (preview).
   - A priced round weighed against a convertible note, or a deck's ask checked: the vc-deal-math skill.
+  - An acquisition LOI (a buyer for the whole company, not an investor buying new shares), and what each holder takes
+    home from it: the vc-acquisition-loi-review skill (preview).
   - One scenario on its own (one waterfall, one round, one pool): the equity-calculator skill.
 
 ## Inputs

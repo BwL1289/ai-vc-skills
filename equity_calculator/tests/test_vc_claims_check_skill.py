@@ -41,7 +41,14 @@ _FENCE = re.compile(r"^( *)```([a-z]*)\n(.*?)^\1```$", re.MULTILINE | re.DOTALL)
 _TOOL_NAME = re.compile(r"`(equity_[a-z_]+)`")
 _TOOL_PREFIX = "equity_"
 _WORKBOOK_TOOL = "equity_workbook"
-_HANDOFF_SKILLS = ("vc-deal-math", "equity-calculator", "vc-positioning", "vc-metrics-readiness", "vc-market-sizing")
+_HANDOFF_SKILLS = (
+    "vc-deal-math",
+    "equity-calculator",
+    "vc-positioning",
+    "vc-metrics-readiness",
+    "vc-market-sizing",
+    "vc-acquisition-loi-review",
+)
 _DESCRIPTION_LIMIT = 1024
 _LINE_LIMIT = 500
 _TRIGGERS = (
@@ -146,6 +153,21 @@ def test_every_skill_it_hands_off_to_exists_and_vc_positioning_points_back() -> 
         assert name in _TEXT
         assert (_ROOT / "skills" / name / "SKILL.md").is_file(), name
     assert "vc-claims-check" in _section("## When to use it", _POSITIONING)
+
+
+def test_a_buyer_s_loi_goes_to_the_acquisition_review_and_a_customer_s_stays_a_claim() -> None:
+    """Both are called an LOI: a buyer for the whole company goes to the acquisition skill, which sends a customer's or
+    partner's letter of intent back here."""
+    handoffs = _unwrapped(_section("## When to use it"))
+    acquisition = (_ROOT / "skills" / "vc-acquisition-loi-review" / "SKILL.md").read_text(encoding="utf-8")
+
+    assert (
+        "An acquisition LOI (a buyer for the whole company, not a customer or partner), and what each holder takes home"
+        " from it: the vc-acquisition-loi-review skill (preview). A customer's or partner's letter of intent stays"
+        " here, as a claim." in handoffs
+    )
+    assert "letter of intent" in _section("## The six classes")
+    assert "the vc-claims-check skill (preview)" in _unwrapped(_section("## When to use it", acquisition))
 
 
 def test_the_classes_and_verdicts_are_the_fixed_words_with_an_order() -> None:

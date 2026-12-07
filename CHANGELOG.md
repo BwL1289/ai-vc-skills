@@ -509,6 +509,18 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- `vc-term-sheet-compare`, `vc-term-sheet-negotiation` and `vc-claims-check` hand an acquisition LOI (a buyer for the
+  whole company) to `vc-acquisition-loi-review`; `vc-claims-check` keeps a customer's or partner's letter of intent as a
+  claim. Tests pin each hand-off.
+- The site's opening paragraph and the `equity-calculator` skill's routing paragraph name an offer to buy the company
+  beside a fundraise, so reading an acquisition LOI is no longer called part of a raise. Tests pin both.
+- The README and the site describe the first live run of Company DR in its record's words: it named neither flag, left
+  one flag's meaning out, and put the gap between the paths down mainly to the seed's pool, which the calculator does
+  not bear out.
+- `vc-founder-split`'s tests catch the 83(b) filing period however it is written (30 calendar days, thirty-day, the
+  thirtieth day, one month, within a month) in the skill and in each of its evals, and fail when the skill or an eval,
+  in its own words, calls a cliff, a schedule or vesting usual, common or standard; a founder's prompt may still say
+  it.
 - Skill fixes from the 2026-12-06 live runs of the four newer skills, each pinned by a test. `vc-dilution-scenarios` and
   `vc-term-sheet-compare` never name the cause of a gap between two paths or sheets beyond a flag's own meaning, and run
   the tool again with that one term changed when the founder asks; `vc-term-sheet-negotiation` does the same when a
