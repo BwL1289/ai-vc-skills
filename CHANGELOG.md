@@ -71,7 +71,8 @@ All notable changes to this repository. Dates are UTC.
   evals, and guard against judging a figure by the row, whether it is called normal or strong or said to exceed, trail
   or sit over the row, a median or a cohort of founders, in the text's own words or in a passage it quotes. A new eval,
   Company DW, asks "is my 30% after Series B normal?" on two paths through a Series B, and none of the percents the
-  calculator prints for it equals a Carta figure. The site's card for the skill and the README's row say so.
+  calculator prints for it equals a Carta figure, even rounded to that figure's places. The site's card for the
+  skill and the README's row now say it can quote what Carta reports after a Series A, B or C.
 - Plugin version 0.6.3 (the plugin's, the marketplace's and the `equity_calculator` package's), so an installed copy
   picks up the calculator's Check it yourself text and `--inputs` argument below, and the skill changes listed under
   Changed: every calculator skill's Check it yourself sentence and `vc-acquisition-loi-review`'s carve-out question.

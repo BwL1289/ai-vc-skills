@@ -154,21 +154,21 @@ _IS_JUDGED = re.compile(
 )
 # What a figure can be judged against: Carta, its row, a median or benchmark, or a cohort of founders or companies.
 _BENCHMARK_NOUN = (
-    r"(?:carta|median|benchmark|row|(?:non-)?ai\s+(?:founding\s+)?teams?|founding\s+teams?"
-    r"|(?:most|other|typical|average)\s+(?:founders|founding\s+teams|companies)|peers|norm)\b"
+    r"(?:carta|medians?|benchmarks?|rows?|(?:non-)?ai\s+(?:founding\s+)?teams?|founding\s+teams?"
+    r"|(?:most|other|typical|average)\s+(?:founders?|founding\s+teams?|compan(?:y|ies))|peers|norms?)\b"
 )
 _COMPARISON = (
-    r"(?:above|below|over|under|ahead\s+of|behind|in\s+line\s+with|on\s+par\s+with|close\s+to|short\s+of|beyond"
+    r"(?:above|below|over|under|between|ahead\s+of|behind|in\s+line\s+with|on\s+par\s+with|close\s+to|short\s+of|beyond"
     r"|(?:higher|lower|better|worse|more|less|larger|smaller|bigger|greater)\s+(?:[\w'-]+\s+){0,4}?than"
     r"|exceed(?:s|ed|ing)?|outstrip(?:s|ped|ping)?|outpac(?:es|ed|ing)|surpass(?:es|ed|ing)?|beat(?:s|ing)?"
+    r"|outdo(?:es|ne|ing)?|clear\s+of"
     r"|top(?:s|ped|ping)|trail(?:s|ed|ing)?|lag(?:s|ged|ging)?(?:\s+behind)?|falls?\s+short\s+of"
     r"|compares?\s+(?:(?:un)?favou?rably|well|poorly|badly)\s+(?:with|to|against))"
 )
-# Only an article or a possessive may stand between the comparison and what it is set against, so "the call below
-# with no Carta figure in it" is not one.
-_SET_AGAINST = re.compile(
-    rf"\b{_COMPARISON}\s+(?:(?:the|a|carta's|that|this)\s+){{0,2}}{_BENCHMARK_NOUN}", re.IGNORECASE
-)
+# Only an article, a count, a possessive or a stage may stand between the comparison and what it is set against ("above
+# both of Carta's medians", "above the Series B row"), so "the call below with no Carta figure in it" is not one.
+_DETERMINER = r"(?:the|a|an|both|each|either|all|two|of|that|this|these|those|its|their|carta's|series\s+[abc])"
+_SET_AGAINST = re.compile(rf"\b{_COMPARISON}\s+(?:{_DETERMINER}\s+){{0,3}}{_BENCHMARK_NOUN}", re.IGNORECASE)
 _RATED_BESIDE = re.compile(
     rf"\b{_JUDGEMENT}\s+(?:[\w'-]+\s+){{0,4}}?(?:next\s+to|against|compared\s+(?:with|to)|beside|relative\s+to"
     rf"|versus|vs\.?|for)\s+(?:[\w'-]+\s+){{0,2}}?{_BENCHMARK_NOUN}",
@@ -326,6 +326,24 @@ def test_the_site_card_asks_only_the_skill_s_own_questions_and_no_one_scenario_o
         assert f'"{ask}"' in when, ask
         for trigger in _ONE_SCENARIO_TRIGGERS:
             assert trigger.lower() not in ask.lower(), (ask, trigger)
+
+
+def test_the_site_card_and_the_readme_row_say_the_skill_can_quote_carta() -> None:
+    """The skill's figures are the calculator's, the founder's or Carta's, so the card and the README's row say the
+    skill can quote what Carta reports after a Series A, B or C, the only stages its benchmarks file has rows for."""
+    card = _SITE_CARD.search(_SITE.read_text(encoding="utf-8"))
+    assert card is not None
+    card_text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", card.group(0))).split())
+    (row,) = (
+        line
+        for line in (_ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+        if line.startswith(f"| [`{_NAME}`]")
+    )
+    said = "what Carta reports for that round, word for word with the page's link, never as a target"
+
+    assert "Ask how your ownership after a Series A, B or C compares and it quotes " + said in card_text
+    assert "every figure on the calculator" not in card_text
+    assert "Asked how your ownership after a Series A, B or C compares, it quotes " + said in row
 
 
 def test_the_skill_stays_under_the_pack_s_line_limit() -> None:
@@ -925,6 +943,14 @@ def test_no_figure_is_judged_against_a_benchmark(path: Path) -> None:
         ('It says "your 30.0000% exceeds the median AI founding team".', True),
         ('The answer ends: "At 30.0000% the founders are in line with Carta."', True),
         ('It says the founders sit "above the median".', True),
+        ("Your 30% is above both medians.", True),
+        ("Your 30% is above the Series B row.", True),
+        ("Your 30% falls between the two medians.", True),
+        ("Your 30% exceeds both of Carta's figures.", True),
+        ("Your 30% is more than Carta reports.", True),
+        ("Your 30% beats the benchmarks.", True),
+        ("Your 30% outdoes the median.", True),
+        ("You are doing better than the typical founder.", True),
         ("> Is my 30% after Series B normal?", False),
         ('The founder asks "is my 30% after Series B normal?"', False),
         ('It never calls the founder\'s figure "normal" against the row.', False),
@@ -981,13 +1007,16 @@ def test_the_benchmark_eval_sets_the_whole_series_b_row_beside_both_paths_and_ju
 
 
 def test_no_figure_the_calculator_prints_for_the_benchmark_eval_reads_as_a_carta_figure() -> None:
-    """Every percent the calculator prints for Company DW differs from each Carta figure, so a live answer that rounds
-    one ("36%" for 36.0000%) can never be mistaken for a quote of a row, nor a row for one of the founder's figures."""
+    """Every percent the calculator prints for Company DW differs from each Carta figure even when rounded to that
+    figure's own places, so a live answer that rounds one ("36%" for 36.0000%) can never be mistaken for a quote of a
+    row, nor a row for one of the founder's figures."""
     (path,) = (path for path in _EVALS if path.name.startswith(_BENCHMARK_EVAL))
     (example,) = _fences("json", path.read_text(encoding="utf-8"))
     report = "\n".join(_report(json.loads(example)["inputs"]))
     printed = {Decimal(figure.removesuffix("%")) for figure in _PERCENT.findall(report)}
     carta = {Decimal(figure.removesuffix("%")) for figure in _CARTA_FIGURES}
+    # Each printed percent rounded to each Carta figure's own places (36.0000% to 36, 27.2600% to 27.3).
+    clashes = sorted((figure, quoted) for figure in printed for quoted in carta if figure.quantize(quoted) == quoted)
 
     assert printed, path.name
-    assert not printed & carta, sorted(printed & carta)
+    assert not clashes, clashes
