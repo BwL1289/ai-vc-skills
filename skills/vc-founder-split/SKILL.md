@@ -341,7 +341,10 @@ judgment, unverified.
   material states it or a tool returned it; quote both figures as stated instead ("from 2,000 to 4,500", never "more
   than doubled"). The founders' split less the equal split is not shown: neither is a reference for the other.
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
-  in that tool's place: none worked by hand and none from a worked example, a made-up company's result.
+  in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
+  end the answer, after any Close, with a short **Check it yourself** part: for each call whose figures the answer uses,
+  the command line and version its Check it yourself text gives (with the fallback, the command run), quoted exactly,
+  and any playground link it names; the part adds no figure.
 - Every percent, point, share count, vesting term, month and estimate is the founders'. It supplies no typical split,
   vesting schedule, cliff, pool size or acceleration term, and quotes no benchmark: none is applied. The `vesting_rule`
   assumption's source is quoted as the source of the formula's shape only, never offered as a schedule to use.

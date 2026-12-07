@@ -246,16 +246,15 @@ same question from the founder's side: "If all goes well, what will you have bui
    call `equity_pool`, only for share counts: the same round with `share_rounding` set to `whole_shares`. Its
    `pre_money` is `equity_deal_check`'s `pre_money` ("Pre-money valuation (V)"), passed on, never subtracted by hand.
    Take `investor_shares` and the `existing_holders` row from `pool_in_pre_money` (or `pool_in_post_money`, by the
-   round's pool timing). A whole share count comes back as `"2714285.000"`; pass it as the integer `2714285`
-   (notation, not rounding). Every price, valuation and percent in the memo comes from the round's tool (whole shares
-   move the pool's figures by cents, $10,500,000.83 against $10,500,000.00 for Company BM's effective pre-money). When
-   SAFEs or notes convert in this priced round, the calculator's converted shares are fractional and
-   `equity_waterfall` takes whole shares: run the waterfall only with the pro forma cap table's counts. Without them,
-   say "not run: the waterfall needs whole share counts; send the pro forma cap table" and ask for it. With no pool
-   top-up, no tool prints share counts (`equity_pool` refuses a `target_pool_percent` of 0): use the pro forma's
-   counts, or the same string. When the round itself is a SAFE or note, run no waterfall, pro forma or not, and say
-   "not run: a SAFE or note holds no shares until the priced round it converts in, so this round has no payout to
-   show"; step 7 says what the memo gives instead.
+   round's pool timing). A whole share count comes back as `"2714285.000"`; pass it as the integer `2714285` (notation,
+   not rounding). Every price, valuation and percent in the memo comes from the round's tool (whole shares move the
+   pool's figures by cents, $10,500,000.83 against $10,500,000.00 for Company BM's effective pre-money). When SAFEs or
+   notes convert in this priced round, the calculator's converted shares are fractional and `equity_waterfall` takes
+   whole shares: run the waterfall only with the pro forma cap table's counts. Without them, say "not run: the waterfall
+   needs whole share counts; send the pro forma cap table" and ask for it. With no pool top-up, no tool prints share
+   counts (`equity_pool` refuses a `target_pool_percent` of 0): use the pro forma's counts, or the same string. When the
+   round itself is a SAFE or note, run no waterfall, pro forma or not, and say "not run: a SAFE or note holds no shares
+   until the priced round it converts in, so this round has no payout to show"; step 7 says what the memo gives instead.
 3. **`common_shares`:** the issued common that takes part in a sale (the founders' shares, other issued common, and
    granted options only when the founder says to count them as exercised). The unissued pool and unexercised options
    are left out: the tool's `exit_is_shared_amount` assumption (unverified) has `common_shares` count only the common
@@ -492,6 +491,9 @@ review (attack, then refute with the founder's own material) is this repository'
   vc-metrics-readiness and vc-market-sizing skills (LTV and the Rule of 40 included); growth rates are quoted; a
   later round's payout at an exit is not checked.
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
-  in that tool's place: none worked by hand and none from a worked example, a made-up company's result.
+  in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
+  end the answer, after any Close, with a short **Check it yourself** part: for each call whose figures the answer uses,
+  the command line and version its Check it yourself text gives (with the fallback, the command run), quoted exactly,
+  and any playground link it names; the part adds no figure.
 - The dissent pass predicts likely objections from the memo's text; a real partnership may raise others.
 - It works from the founder's material and sends nothing anywhere.

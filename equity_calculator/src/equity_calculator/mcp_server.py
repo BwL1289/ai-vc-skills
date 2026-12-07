@@ -7,10 +7,15 @@ Each scenario is one tool, ``equity_<scenario>`` (``equity_investor``, ``equity_
 ``equity_runway_plan``, ``equity_metrics_check``, ``equity_market_sizing``, ``equity_instrument_compare``,
 ``equity_pool_plan``, ``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``,
 ``equity_term_sheet_compare``, ``equity_founder_split``, ``equity_acquisition_proceeds``). A tool takes one argument,
-``inputs``: that scenario's input model (``equity_calculator.schemas``). It returns exactly the text
-``equity_calculator <scenario> --json`` prints: the result model as JSON, exact fractions and labelled assumptions
-included. An input the model refuses, or one it accepts that has no answer (``equity_calculator.errors``), comes back
-as a tool error that says why. The arithmetic runs on a worker thread, so a large round never stalls the server.
+``inputs``: that scenario's input model (``equity_calculator.schemas``). It returns two texts. The first is exactly
+the text ``equity_calculator <scenario> --json`` prints: the result model as JSON, exact fractions and labelled
+assumptions included. The second, ``Check it yourself``, names the calculator's version and gives the command line
+that prints the same result (``equity_calculator <scenario> --inputs '<the inputs as JSON>'``), what that command
+needs and, when the browser playground has a tab for the scenario whose form takes every input given, a link that
+opens that tab with exactly those inputs (``equity_calculator.reproduce``). The server's instructions ask, before
+anything else, for an answer to end with that part, so a client that shows only their first 2,048 characters still
+asks for it. An input the model refuses, or one it accepts that has no answer (``equity_calculator.errors``), comes
+back as a tool error that says why. The arithmetic runs on a worker thread, so a large round never stalls the server.
 
 With ``--output-dir DIR`` the server adds one more tool, ``equity_workbook``: it works a scenario and writes its
 formatted workbook as a NEW ``.xlsx`` file inside DIR. The file name must be a bare name (no folder, no ``..``, no
@@ -52,6 +57,7 @@ except ModuleNotFoundError as error:  # the optional extra is missing
 
 from equity_calculator.errors import EquityComputeError
 from equity_calculator.layout import sheet_for
+from equity_calculator.reproduce import check_it_yourself
 from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity import (
     AcquisitionProceedsInput,
@@ -103,8 +109,10 @@ _DIGITS_ADVICE = (
 )
 _RESULT_NOTE = (
     "Returns the exact result as JSON text, the same text `equity_calculator {scenario} --json` prints: every value, "
-    "the exact fractions, and the labelled assumptions with their sources. An input with no answer comes back as a "
-    "tool error that says why."
+    "the exact fractions, and the labelled assumptions with their sources. A second text, Check it yourself, gives "
+    "the calculator's version, the command line that prints the same result and, when the browser playground's form "
+    "takes these inputs, a link that opens its tab with them. An input with no answer comes back as a tool error that "
+    "says why."
 )
 
 # Each scenario: its input model, a title and what it answers (the formula and its source in a few words).
@@ -439,7 +447,12 @@ _SCENARIOS: dict[str, tuple[type[ScenarioInput], str, str]] = {
 }
 
 _INSTRUCTIONS = (
-    "Exact startup-equity arithmetic. Pick the tool for the question: equity_investor (should we sell stock for this "
+    "Exact startup-equity arithmetic. Each result is followed by a Check it yourself text: the calculator's version, "
+    "the command line that prints the same result, what that command needs and, where the browser playground takes "
+    "the same inputs, a link that opens its tab with them. End an answer that uses a tool's figures with a short "
+    "Check it yourself part, after everything else: for each call whose figures the answer uses, that command, "
+    "quoted exactly, with the version the text names, and that link when one is named; the part adds no figure, and "
+    "never one the tool did not print. Pick the tool for the question: equity_investor (should we sell stock for this "
     "deal?), equity_employee (the most a hire is worth), equity_pool (option-pool shuffle), equity_round (priced "
     "round with SAFEs and notes), equity_dilution (one holder through rounds), equity_vesting (a grant at a month), "
     "equity_waterfall (who gets what of an exit), equity_deal_check (a founder's raise checked: valuation, ownership "
@@ -481,12 +494,15 @@ def _refusal(error: ArithmeticError | ValueError) -> ToolError:
     return ToolError(_OUT_OF_RANGE)
 
 
-def _work(inputs: ScenarioInput) -> str:
-    """The result of ``inputs`` as the CLI's ``--json`` text (blocking: run on a worker thread)."""
+def _work(inputs: ScenarioInput) -> tuple[str, str]:
+    """The result of ``inputs`` as the CLI's ``--json`` text, then the Check it yourself text (blocking: run on a
+    worker thread)."""
     try:
-        return compute(inputs).model_dump_json(indent=_JSON_INDENT)
+        result = compute(inputs).model_dump_json(indent=_JSON_INDENT)
     except (ArithmeticError, ValueError) as error:  # EquityComputeError is a ValueError
         raise _refusal(error) from None
+
+    return result, check_it_yourself(inputs)
 
 
 def _workbook(inputs: ScenarioInput) -> Workbook:
@@ -501,14 +517,15 @@ def _workbook(inputs: ScenarioInput) -> Workbook:
         raise _refusal(error) from None
 
 
-def _scenario_tool(model: type[ScenarioInput]) -> Callable[[ScenarioInput], Awaitable[str]]:
-    """The tool function for one scenario: its ``inputs`` argument is annotated with that scenario's model."""
+def _scenario_tool(model: type[ScenarioInput]) -> Callable[[ScenarioInput], Awaitable[tuple[str, str]]]:
+    """The tool function for one scenario: its ``inputs`` argument is annotated with that scenario's model. It returns
+    two texts, which the SDK sends as two text blocks: the result, then Check it yourself."""
 
-    async def tool(inputs: ScenarioInput) -> str:
+    async def tool(inputs: ScenarioInput) -> tuple[str, str]:
         return await asyncio.to_thread(_work, inputs)
 
     # The SDK builds each tool's argument schema from its annotations: give this one the scenario's own model.
-    tool.__annotations__ = {"inputs": model, "return": str}
+    tool.__annotations__ = {"inputs": model, "return": tuple[str, str]}
 
     return tool
 

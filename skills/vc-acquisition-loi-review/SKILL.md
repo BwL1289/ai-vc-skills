@@ -193,7 +193,7 @@ same meaning beside each flag, with the run's figures; the MCP result does not. 
 | `partial_earn_out_not_given`          | An earn-out is given with no part the founder expects, so only none and all of it are shown.                                                     | Offer a run at the founder's own figure, if they have one; never suggest a part.                                                                       |
 | `headline_counts_earn_out`            | The headline counts an earn-out that may never be paid; `uses.price_less_earn_out_inside` is the price without it.                               | Quote both figures as the result gives them.                                                                                                           |
 | `carve_out_comes_from_price`          | A carve-out is paid out of the price before any holder; each holder's `carve_out_cost_at_close` and `carve_out_cost_at_most` show what it bears. | Ask the lawyer whether the carve-out shares the escrow and the earn-out.                                                                               |
-| `carve_out_paid_by_buyer`             | The carve-out is the buyer's own plan, outside the price: it lowers no holder's take and is in no total.                                         | Ask who is in the plan and on what terms; a founder in it is a conflict question.                                                                      |
+| `carve_out_paid_by_buyer`             | The carve-out is the buyer's own plan, outside the price: it lowers no holder's take and is in no total.                                         | Ask the lawyer who is in the plan and on what terms; a founder in it is a conflict question.                                                           |
 | `stock_consideration`                 | Some of the price is the buyer's stock, valued at the LOI's figure; its value at close and later can differ.                                     | A question for the accountant (tax) and the lawyer (any lock-up or how it is valued).                                                                  |
 | `no_series_given`                     | No preferred series was given, so every dollar is shared as common.                                                                              | Ask whether the company has sold preferred stock; if so, ask for each series' terms.                                                                   |
 | `no_option_lines_given`               | No option line was given, so no option holder takes part.                                                                                        | Ask whether vested or accelerated options are cashed out at close; if so, ask for each.                                                                |
@@ -247,7 +247,8 @@ For the company's lawyer:
   the earn-out if the buyer changes the plan?
 - The founder's own retention or employment package: does it conflict with negotiating the price for every holder,
   should the board or a committee without the founder approve it, and must it be disclosed to the other holders?
-- Is the carve-out paid out of the price, and does it share the escrow and the earn-out?
+- Is the carve-out paid out of the price, and does it share the escrow and the earn-out? When the buyer pays it on top,
+  who is in it and on what terms, and is a founder in it a conflict?
 - What happens to unvested options, and to options whose strike is above the price per share at close?
 - Does the charter's waterfall govern this sale as structured?
 - What is each SAFE or note owed at this sale, when any is outstanding?
@@ -287,7 +288,10 @@ explanation of an LOI term is this skill's own, unverified; the LOI's own words 
   material states it or a tool returned it; quote both figures as stated instead ("from 2,000 to 4,500", never "more
   than doubled").
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
-  in that tool's place: none worked by hand and none from a worked example, a made-up company's result.
+  in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
+  end the answer, after any Close, with a short **Check it yourself** part: for each call whose figures the answer uses,
+  the command line and version its Check it yourself text gives (with the fallback, the command run), quoted exactly,
+  and any playground link it names; the part adds no figure.
 - It never estimates whether an earn-out will be earned, never picks the founder's expected part, and never blends the
   columns into one expected figure.
 - It never researches or looks up the acquirer, never speaks as the acquirer or as any named investor, firm or person,

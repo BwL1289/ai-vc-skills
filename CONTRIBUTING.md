@@ -69,7 +69,9 @@ skills/<skill-name>/
 1. **Numbers come from tools.** Call the `equity_calculator` MCP tools for every figure; never let the model do
    arithmetic in its head. Show the MCP call first and the command only as the fallback, labelled "Only when the tool is
    not in the session (search for it by name first), the same call from the command line". A skill that calls the
-   calculator also carries, in its Limits, the pack's sentence for a session where neither runs (pinned in
+   calculator also carries, in its Limits, the pack's sentence for a session where neither runs and, right after it,
+   the one that ends every answer with a short **Check it yourself** part: the command line each call's result gives
+   (its inputs as one `--inputs` argument), so the founder can print the same figures again (both pinned in
    `equity_calculator/tests/test_pack_shared_rules.py`), and a new worked example uses made-up inputs no eval uses, so a
    figure from it cannot pass for a tool's output (that test lists the older examples that still share an eval's
    inputs). Quote figures from a user's document as the document states them.
@@ -114,10 +116,13 @@ CI runs the validator, the pre-commit hooks and pytest on every pull request.
 
 ## Releasing
 
-Every release bumps three versions together, to the same number: `version` in
+Every release bumps four versions together, to the same number: `version` in
 [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), `metadata.version` in
-[`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json), and `version` in
-[`equity_calculator/pyproject.toml`](equity_calculator/pyproject.toml); a test fails when they differ. The plugin starts
+[`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json), `version` in
+[`equity_calculator/pyproject.toml`](equity_calculator/pyproject.toml) and `__version__` in
+[`equity_calculator/src/equity_calculator/__init__.py`](equity_calculator/src/equity_calculator/__init__.py), which
+`equity_calculator --version` prints and each tool's Check it yourself text names; a test fails when they differ. After
+the `__init__.py` change, rebuild the playground's copy (`python scripts/build_playground_bundle.py`). The plugin starts
 the calculator's server with `uvx` from that package's folder, and uv reuses its cached build of a folder until a file
 in the package's cache keys changes. A plugin loaded from one folder that is updated in place (a clone pulled with git)
 kept an old server that way, without the newest tools, while the package's `pyproject.toml` stayed the same from

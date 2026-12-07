@@ -894,6 +894,17 @@ def test_to_check_lists_every_verdict_that_rests_on_a_keyword_match() -> None:
     assert not any("more than one" in line for line in lines)
 
 
+def test_a_right_figure_rests_only_on_the_named_conventions_that_move_it() -> None:
+    """Naming the burn does not make a post-money valuation rest on it: the list for the check by eye names, of the
+    conventions an answer names, only those whose other option changes that figure."""
+    stored = [run for run in grade.one.load_runs(grade.RUNS_PATH) if run["question"] == "q4" and run["arm"] == "alone"]
+    lines = {line.split(": read ", 1)[0]: line for line in grade.to_check(_QUESTIONS, stored) if "rests on" in line}
+
+    assert "; rests on valuation; named valuation:" in lines["question 4 model alone, Post-money valuation"]
+    assert "; rests on burn, runway_cash; named burn:" in lines["question 4 model alone, Runway"]
+    assert not any("rests on" in line and "burn" in line for key, line in lines.items() if "Runway" not in key)
+
+
 def _lines_to_check(question_id: str, answer: str) -> list[str]:
     (run,) = (r for r in _runs({(question_id, "alone"): answer}) if (r["question"], r["arm"]) == (question_id, "alone"))
     return grade.to_check(_QUESTIONS, [run])
@@ -1079,3 +1090,19 @@ def test_every_file_holding_a_distinctive_expected_figure_is_answer_key() -> Non
         holders = [name for name, data in texts.items() if wanted in data]
         assert holders, text
         assert [name for name in holders if not grade.one.is_answer_key(name)] == [], text
+
+
+@pytest.mark.parametrize("page", ["README.md", "docs/index.html", "CHANGELOG.md"])
+def test_the_public_pages_describe_the_design_and_claim_no_gain_either_round_measured(page: str) -> None:
+    """Neither round measured the pack's shown work, and in round 2 "right" includes right under a named reading: the
+    pages describe the design, say neither round measured it, and give round 2's figures with their readings."""
+    text = _prose(re.sub(r"<[^>]+>", " ", (_ROOT / page).read_text(encoding="utf-8")))
+
+    assert "all 22 figures right" not in text
+    assert "work that is shown" not in text
+    assert "a calculator whose report can be quoted and run again" in text
+    assert re.search(r"neither (?:round|published eval) measured", text, re.IGNORECASE)
+    assert "neither shows more accurate figures" in text
+    if page != "CHANGELOG.md":
+        assert "every figure fit a reading the answer named" in text
+        assert "reading other than the expected one on two conventions, and said so" in text

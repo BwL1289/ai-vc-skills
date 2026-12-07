@@ -750,7 +750,10 @@ def grade_figure(answer: str, question: Question, figure: Any, named: dict[str, 
         pinned, kept, _ = pinned_by(question, reading, figure, named)
         if pinned:
             status = RIGHT if expected_number else RIGHT_STATED
-            used = () if every_same else kept
+            # Of the conventions the answer names, only those whose other option changes this figure: naming the
+            # burn does not make a post-money valuation rest on it.
+            moves = rests_on(question, reading, figure)
+            used = () if every_same else tuple(key for key in kept if key in moves)
             return Verdict(shown, status, _difference(question, reading, kept), expected_number, (), used)
     reading = matches[0]
     _, kept, unstated = pinned_by(question, reading, figure, named)

@@ -410,7 +410,10 @@ this skill's own judgment, unverified.
 - No arithmetic outside the equity calculator's tools: no months added, runways subtracted or amounts divided by hand,
   and no gap to a required raise or difference between two options stated, in prose, a table or an ask.
 - When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no figure
-  in that tool's place: none worked by hand and none from a worked example, a made-up company's result.
+  in that tool's place: none worked by hand and none from a worked example, a made-up company's result. When it runs,
+  end the answer, after any Close, with a short **Check it yourself** part: for each call whose figures the answer uses,
+  the command line and version its Check it yourself text gives (with the fallback, the command run), quoted exactly,
+  and any playground link it names; the part adds no figure.
 - It never builds a case the founder did not state, by merging two of theirs or by a second call.
 - The plan is a model: spend and revenue are flat inside each phase, the raise lands at once, and fees, interest and
   late payments are left out. Say so beside the results.

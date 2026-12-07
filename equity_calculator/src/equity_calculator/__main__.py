@@ -95,7 +95,11 @@ own split of founder stock, or what each holder takes home from an acquisition L
         [--option-treatment cash_out|net_exercise] --outstanding-safes-and-notes N
 
 Every scenario also takes ``--json`` (print the whole result model, exact fractions included, instead of the
-report) and ``--xlsx PATH`` (also write the formatted workbook to PATH; the report then names it). The report is
+report) and ``--xlsx PATH`` (also write the formatted workbook to PATH; the report then names it). In place of its
+flags, a scenario takes ``--inputs JSON``: the same object its MCP tool takes as ``inputs``, read as the tool reads it,
+so ``equity_calculator round --inputs '{"fully_diluted_shares":"10000000",...}'`` prints the report of the result the
+``equity_round`` tool returns for those inputs (``--json`` prints the tool's text itself); ``--json`` and ``--xlsx``
+may come with it, no other flag. ``equity_calculator.reproduce`` writes that command for a tool call. The report is
 the command's whole output, so it goes to stdout. Numbers may carry ``$``, ``_`` and commas that separate thousands
 (``$8,000,000``). A comma before exactly three digits, after a first group that does not start with 0, is always read
 as thousands, so ``1,250`` is 1250; any other comma (``7,5``, ``0,500``, ``8,00,000``) is refused. A percent may
@@ -123,12 +127,14 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import re
 import sys
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any, get_args
 
+from equity_calculator import __version__
 from equity_calculator.cli_acquisition_proceeds import acquisition_proceeds_arguments
 from equity_calculator.cli_arguments import (
     cap_table_check_arguments,
@@ -155,6 +161,7 @@ from equity_calculator.cli_runway_plan import Places, runway_plan_fields
 from equity_calculator.cli_term_sheet_compare import term_sheet_compare_arguments
 from equity_calculator.errors import EquityComputeError
 from equity_calculator.layout import sheet_for
+from equity_calculator.reproduce import INPUTS_FLAG
 from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity import (
     AcquisitionProceedsInput,
@@ -218,20 +225,68 @@ _TOO_SHORT = "too_short"
 _FLAG_JOIN = "/"
 # A repeated flag's items are numbered from 1 in a refusal, in the order given.
 _ORDINAL_START = 1
+_INPUTS_HELP = (
+    f"Or, in place of the flags, {INPUTS_FLAG} JSON: the same object the scenario's MCP tool takes as inputs, read as "
+    "the tool reads it, so the report is the tool's result; --json and --xlsx may come with it, no other flag."
+)
 
 
-def _build_parser() -> argparse.ArgumentParser:
+def _outputs_parser() -> argparse.ArgumentParser:
+    """The flags every scenario takes, whichever way its inputs come: ``--json`` and ``--xlsx``."""
     outputs = argparse.ArgumentParser(add_help=False)
     outputs.add_argument("--json", action="store_true", help="Print the whole result as JSON instead of the report.")
     outputs.add_argument(
         "--xlsx", type=parse_workbook_path, help="Also write the formatted workbook to this .xlsx path."
     )
 
+    return outputs
+
+
+def _inputs_parser() -> argparse.ArgumentParser:
+    """The parser for a scenario given as ``--inputs JSON``, in place of its flags."""
+    outputs = _outputs_parser()
+    parser = argparse.ArgumentParser(prog=_PROG, description=_INPUTS_HELP)
+    scenarios = parser.add_subparsers(dest="scenario", required=True)
+    for name in _INPUT_MODELS:
+        scenario = scenarios.add_parser(name, parents=[outputs], description=_INPUTS_HELP)
+        scenario.add_argument(INPUTS_FLAG, required=True, metavar="JSON", help=_INPUTS_HELP)
+
+    return parser
+
+
+def _gives_inputs(argv: Sequence[str]) -> bool:
+    """Whether ``argv`` gives a scenario's inputs as ``--inputs JSON`` rather than as its flags."""
+    return any(part == INPUTS_FLAG or part.startswith(f"{INPUTS_FLAG}=") for part in argv[1:])
+
+
+def _read_inputs(model: type[ScenarioInput], text: str) -> ScenarioInput:
+    """``--inputs``' JSON read as the MCP tool reads its ``inputs``: the JSON's values, then the scenario's model."""
+    try:
+        given = json.loads(text)
+    except json.JSONDecodeError as error:
+        raise SystemExit(f"{INPUTS_FLAG}: not JSON ({error.msg} at character {error.pos})") from None
+    if not isinstance(given, dict):
+        raise SystemExit(f"{INPUTS_FLAG}: must be a JSON object of the scenario's fields, as its MCP tool takes it")
+    try:
+        return model.model_validate(given)
+    except ValidationError as error:
+        lines = []
+        for failure in error.errors(include_url=False):
+            message = failure["msg"].removeprefix(_VALUE_ERROR_PREFIX)
+            place = ".".join(str(part) for part in failure["loc"])
+            lines.append(f"{INPUTS_FLAG} {place}: {message}" if place else f"{INPUTS_FLAG}: {message}")
+        raise SystemExit("\n".join(lines)) from None
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    outputs = _outputs_parser()
+
     parser = argparse.ArgumentParser(
         prog=_PROG,
         description="Should we trade stock, what does a round do to the cap table, who gets what of an exit? "
         "Exact arithmetic; reads nothing; writes the --xlsx file (and missing folders) using a short-lived temp file.",
     )
+    parser.add_argument("--version", action="version", version=f"{_PROG} {__version__}")
     scenarios = parser.add_subparsers(dest="scenario", required=True)
     scenarios_help = (
         ("investor", "Paul Graham's test: is the stake worth what the deal adds? R = (1 - n)·m", investor_arguments),
@@ -315,7 +370,9 @@ def _build_parser() -> argparse.ArgumentParser:
         ),
     )
     for name, summary, add_arguments in scenarios_help:
-        add_arguments(scenarios.add_parser(name, parents=[outputs], help=summary, description=summary))
+        add_arguments(
+            scenarios.add_parser(name, parents=[outputs], help=summary, description=summary, epilog=_INPUTS_HELP)
+        )
 
     return parser
 
@@ -415,26 +472,32 @@ async def run(argv: Sequence[str] | None = None) -> str:
     """Parse ``argv``, work the scenario and return its printout (``main`` writes it; tests await this).
 
     Raises ``SystemExit`` with a message for a bad argument, an input the model refuses (or, for a runway plan, a
-    ``--raise-use-of-funds`` line naming a raise not given), an input with no answer
+    ``--raise-use-of-funds`` line naming a raise not given; or ``--inputs`` that is not a JSON object), an input with
+    no answer
     (``equity_calculator.errors``), an unwritable workbook, or a workbook value too large for a cell
     (``ResultOutOfRange``).
     """
-    parser = _build_parser()
-    args = parser.parse_args(argv)
-    model = _INPUT_MODELS[args.scenario]
-    given = {
-        name: value
-        for name, value in vars(args).items()
-        if name not in (*_OUTPUT_FLAGS, "scenario") and value is not None
-    }
-    places: Places = {}
-    shape = _SHAPES.get(args.scenario)
-    if shape is not None:
-        given, places = shape(given)
-    try:
-        inputs = model.model_validate(given)
-    except ValidationError as error:
-        raise SystemExit(_input_error(model, _flags_by_field(parser, args.scenario), error, places)) from None
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if _gives_inputs(arguments):
+        args = _inputs_parser().parse_args(arguments)
+        inputs = _read_inputs(_INPUT_MODELS[args.scenario], args.inputs)
+    else:
+        parser = _build_parser()
+        args = parser.parse_args(arguments)
+        model = _INPUT_MODELS[args.scenario]
+        given = {
+            name: value
+            for name, value in vars(args).items()
+            if name not in (*_OUTPUT_FLAGS, "scenario") and value is not None
+        }
+        places: Places = {}
+        shape = _SHAPES.get(args.scenario)
+        if shape is not None:
+            given, places = shape(given)
+        try:
+            inputs = model.model_validate(given)
+        except ValidationError as error:
+            raise SystemExit(_input_error(model, _flags_by_field(parser, args.scenario), error, places)) from None
 
     try:
         result = compute(inputs)

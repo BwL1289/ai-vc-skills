@@ -10,6 +10,9 @@
 // A card entry takes every report row with its label, every row that starts with its "starts", or every row that
 // matches its "pattern": a row whose label holds something typed (a founder's number and role) needs the pattern.
 // A tab whose card shows only part of the report gives the card a "card_heading" of its own, naming that part.
+//
+// A link "#<tab id>?inputs=<JSON>" (the calculator's Check it yourself text writes one) opens that tab with exactly
+// those inputs, every other field empty or at its default; inputs it cannot place leave the made-up example.
 
 const CARD_LINE = "Exact arithmetic on your inputs. Not advice.";
 // The last line of the card, so a shared image leads back to the pack.
@@ -46,11 +49,90 @@ const FIELD_WORDS = new Set(["instruments", "investment", "mfn"]);
 const FIELDS_OR_WORD =
   /((?<=give exactly one of )[\w, ]+(?= \(got )|(?<=\()\w+(?=\)))|\w+/g;
 const PLAYGROUND_DIR = "/home/pyodide/playground";
+// A link to a tab can carry inputs, as the calculator's Check it yourself text writes it: "#<tab id>?inputs=<the
+// command's --inputs JSON, percent-encoded>". The tab then shows exactly those inputs, never its made-up example.
+const LINK = /^#([\w-]+)(?:\?inputs=(.*))?$/s;
+const LINK_FILLED =
+  "Filled in from the link: only the inputs it gives, every other field empty or at its default. Run the " +
+  "calculator to see the result.";
+const LINK_UNREAD =
+  "The link's inputs could not be read, so the form shows the made-up example: ";
+const LINK_UNPLACED =
+  "This tab has no place for some of the link's inputs, so the form shows the made-up example; the command line " +
+  "takes them all. Not placed: ";
 const pins = JSON.parse(document.getElementById("pyodide-pins").textContent);
 
 let specs = null;
 let calculator = null;
 let stopLoading = null;
+
+/** The tab a link names and the inputs it carries: inputs null when it carries none, error set when they do not
+ * read as a JSON object. */
+function linkTarget(hash) {
+  const match = LINK.exec(hash);
+  if (!match) return { id: null, inputs: null, error: null };
+  if (match[2] === undefined)
+    return { id: match[1], inputs: null, error: null };
+  try {
+    const inputs = JSON.parse(decodeURIComponent(match[2]));
+    if (inputs === null || typeof inputs !== "object" || Array.isArray(inputs))
+      return { id: match[1], inputs: null, error: "not a JSON object" };
+    return { id: match[1], inputs, error: null };
+  } catch (error) {
+    return { id: match[1], inputs: null, error: error.message };
+  }
+}
+
+/** A call's inputs as a form of these fields takes them, and every input given (not null) that the form has no place
+ * for, as its path. A list item's kind becomes the entry of "items" with that tag (an untagged item, its list's entry
+ * with none), as an example names it. A field the inputs leave out stays out, so the form shows it empty. */
+function asFormValues(fieldSpecs, inputs, path = "") {
+  const values = {};
+  const unplaced = [];
+  const byName = new Map(fieldSpecs.map((spec) => [spec.name, spec]));
+  const isObject = (value) =>
+    value !== null && typeof value === "object" && !Array.isArray(value);
+  for (const [name, value] of Object.entries(inputs)) {
+    if (value === null) continue;
+    const spec = byName.get(name);
+    const at = `${path}${name}`;
+    if (spec === undefined) {
+      unplaced.push(at);
+    } else if (spec.kind === "object") {
+      if (!isObject(value)) {
+        unplaced.push(at);
+        continue;
+      }
+      const inner = asFormValues(spec.fields, value, `${at}.`);
+      values[name] = inner.values;
+      unplaced.push(...inner.unplaced);
+    } else if (spec.kind === "list") {
+      if (!Array.isArray(value)) {
+        unplaced.push(at);
+        continue;
+      }
+      values[name] = [];
+      value.forEach((item, index) => {
+        const { kind = null, ...fields } = isObject(item) ? item : {};
+        const entry = spec.items.find((key) => specs.items[key].tag === kind);
+        if (!isObject(item) || entry === undefined) {
+          unplaced.push(`${at}.${index}`);
+          return;
+        }
+        const inner = asFormValues(
+          specs.items[entry].fields,
+          fields,
+          `${at}.${index}.`,
+        );
+        values[name].push({ kind: entry, ...inner.values });
+        unplaced.push(...inner.unplaced);
+      });
+    } else {
+      values[name] = value;
+    }
+  }
+  return { values, unplaced };
+}
 
 // ---------- Loading Pyodide and the calculator ----------
 
@@ -877,10 +959,27 @@ function buildTab(tab, tabButton, panel) {
     );
   });
 
+  /** Show exactly a link's inputs, every other field empty or at its default. Inputs that do not read, or that the
+   * form has no place for, leave the example in place, and the status says so. */
+  function fillFromLink(target) {
+    if (target.error !== null) {
+      say(`${LINK_UNREAD}${target.error}.`);
+      return;
+    }
+    const { values, unplaced } = asFormValues(tab.fields, target.inputs);
+    if (unplaced.length > 0) {
+      say(`${LINK_UNPLACED}${unplaced.join(", ")}.`);
+      return;
+    }
+    fill(values);
+    onChange();
+    say(LINK_FILLED);
+  }
+
   fill(tab.example);
   state.example = JSON.stringify(form());
   onChange();
-  return { tabButton, panel };
+  return { tabButton, panel, fillFromLink };
 }
 
 function cardInputs(controls) {
@@ -1172,9 +1271,11 @@ async function main() {
       }
     });
   });
-  const wanted =
-    tabs.find((each) => `#${each.id}` === location.hash) ?? tabs[0];
-  selectTab(tabs, wanted, false);
+  const target = linkTarget(location.hash);
+  const wanted = tabs.find((each) => each.id === target.id);
+  selectTab(tabs, wanted ?? tabs[0], false);
+  if (wanted && (target.inputs !== null || target.error !== null))
+    wanted.fillFromLink(target);
 }
 
 pinFetches();
