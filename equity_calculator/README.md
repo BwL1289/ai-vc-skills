@@ -113,7 +113,7 @@ same flag.
 
 | Tool                                                                                                                                                                                                                                                                                                                                                                                                                                     | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `equity_investor`, `equity_employee`, `equity_pool`, `equity_round`, `equity_dilution`, `equity_vesting`, `equity_waterfall`, `equity_deal_check`, `equity_runway_plan`, `equity_metrics_check`, `equity_market_sizing`, `equity_instrument_compare`, `equity_pool_plan`, `equity_raise_pipeline`, `equity_cap_table_check`, `equity_dilution_paths`, `equity_term_sheet_compare`, `equity_founder_split`, `equity_acquisition_proceeds` | One per scenario, read-only. It takes one argument, `inputs`, holding that scenario's fields (the names `--json` shows under `inputs`), and returns two texts: exactly the text `equity_calculator <scenario> --json` prints, then Check it yourself: the calculator's version, the command line that prints the same result (`equity_calculator <scenario> --inputs '<the inputs as JSON>'`), what that command needs and, where the browser playground's form takes those inputs, a link that opens its tab with exactly them.                                    |
+| `equity_investor`, `equity_employee`, `equity_pool`, `equity_round`, `equity_dilution`, `equity_vesting`, `equity_waterfall`, `equity_deal_check`, `equity_runway_plan`, `equity_metrics_check`, `equity_market_sizing`, `equity_instrument_compare`, `equity_pool_plan`, `equity_raise_pipeline`, `equity_cap_table_check`, `equity_dilution_paths`, `equity_term_sheet_compare`, `equity_founder_split`, `equity_acquisition_proceeds` | One per scenario, read-only. It takes one argument, `inputs`, holding that scenario's fields (the names `--json` shows under `inputs`), and returns two texts, or three when the result raises a flag: exactly the text `equity_calculator <scenario> --json` prints, then, with a flag raised, What each flag means (each code in `flags` with the words the report prints beside it), then Check it yourself: the calculator's version, the command line that prints the same result (`equity_calculator <scenario> --inputs '<the inputs as JSON>'`), what that command needs and, where the browser playground's form takes those inputs, a link that opens its tab with exactly them.                                    |
 | `equity_workbook`                                                                                                                                                                                                                                                                                                                                                                                                                        | Only when the server runs with `--output-dir DIR`. It works any scenario (`inputs` with its `scenario` tag) and writes the workbook as a new `.xlsx` file in DIR. `file_name` must be a bare name with no control, format or surrogate character; a name that would land outside DIR, an existing file and a link are refused, and so is an answer too large for a workbook cell (no file is made). While saving, the Excel library also writes and deletes a short-lived file in the system's temporary folder (`TMPDIR` if set), so that folder must be writable. |
 
 An input the model refuses, or a valid one with no answer (a round with no positive price, say), comes back as a tool
@@ -965,8 +965,8 @@ exit values. It never says which path to take.
    `no_raise_path`, `pool_already_large_enough`, `pool_grants_not_given`, `pool_in_post_money_dilutes_investor`,
    `post_money_read_before_pool`, `conversions_bought_by_pre_money`, `discount_beat_cap`, `note_interest_converts`,
    `note_interest_approximate`, `mfn_safe_on_given_terms`, `down_round`, `below_existing_series_price`,
-   `participating_series` and `founders_paid_nothing`. The report prints each one's meaning beside it; the
-   vc-dilution-scenarios skill's flag table gives the same meanings for an MCP result.
+   `participating_series` and `founders_paid_nothing`. The report prints each one's meaning beside it, and the MCP
+   tool returns the same words with its result; the vc-dilution-scenarios skill's flag table adds what to do.
 
 ### Priced term sheets compared (the round's and the waterfall's rules; the comparison's own unverified)
 
@@ -1051,8 +1051,8 @@ percents, points or share counts are the founders' own.
    `rounding_tie_broken_by_order`, `founder_rounded_to_zero_shares`, `no_reserve_given`, `reserve_rounded`,
    `vesting_not_given`, `vesting_field_missing`, `acceleration_not_given`, `vesting_terms_differ`,
    `founder_fully_vested_at_issue`, `no_as_of_month_given`, `acceleration_fired`, `departure_before_cliff`,
-   `departure_after_as_of_month` and `departure_not_worked`. The report prints each one's meaning beside it; the
-   vc-founder-split skill's flag table gives the same meanings for an MCP result.
+   `departure_after_as_of_month` and `departure_not_worked`. The report prints each one's meaning beside it, and the
+   MCP tool returns the same words with its result; the vc-founder-split skill's flag table adds what to do.
 
 ### Acquisition proceeds (NVCA model charter for the escrow conventions; one merger agreement for the option cash-out; the rest unverified)
 
@@ -1116,7 +1116,8 @@ whether to sign.
     `conversion_changes_between_points`, `options_not_in_the_money_at_close`, `options_not_in_the_money_at_most`,
     `partial_earn_out_not_given`, `headline_counts_earn_out`, `carve_out_comes_from_price`, `carve_out_paid_by_buyer`,
     `stock_consideration`, `no_series_given` and `no_option_lines_given`. The report prints each one's meaning beside
-    it; the vc-acquisition-loi-review skill's flag table gives the same meanings for an MCP result.
+    it, and the MCP tool returns the same words with its result; the vc-acquisition-loi-review skill's flag table adds
+    what to do.
 
 </details>
 
