@@ -6,6 +6,11 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- The README's "See it read a real deck" section, after "See it review a deck": the AirBed&Breakfast reading
+  exercise's recording, dark and light, where the deck comes from, slide 7's revenue chain checked ($212,000,000.00
+  against the slide's $200M, `mismatch`; the fee from its caption is $21.00 a trip) and the revenue check's command
+  and rows. `test_airbnb_2008.py` now holds the section to the exercise's rules, as `test_deck_demo.py` holds "See it
+  review a deck". No version changes: nothing an installed copy runs changed.
 - Plugin version 0.6.4, the first release uploaded to PyPI. Five versions move to it together: the plugin's, the
   marketplace's, the `equity_calculator` package's (its `pyproject.toml` and its `__version__`), `server.json`'s and
   the one the plugin starts, so an installed copy starts the calculator's server from PyPI as
