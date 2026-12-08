@@ -756,6 +756,27 @@ FILING_PERIOD = re.compile(
     re.IGNORECASE,
 )
 
+# Where a clause ends: past one of these, a denial earlier in the sentence no longer governs the words after it.
+_CLAUSE_BREAK = re.compile(
+    r"[;:]|\b(?:and|but|yet|so|then|while|because|although|though|however|whereas)\b", re.IGNORECASE
+)
+
+
+def ungoverned(sentence: str, words: re.Pattern[str], frames: re.Pattern[str]) -> list[str]:
+    """Each match of ``words`` in ``sentence`` that no match of ``frames`` before it, in the same clause, governs.
+
+    A ruling or ranking word is allowed only inside a frame that denies it or asks it ("never says a grant is
+    compliant", "never calls one SAFE's terms better"). A negation elsewhere in the sentence does not count ("a grant
+    with no flag is compliant"), and neither does a frame in an earlier clause ("it never says so, but this grant is
+    compliant"): a guard that only looked for "never" or "not" anywhere in the sentence let both through."""
+    found = []
+    for match in words.finditer(sentence):
+        before = sentence[: match.start()]
+        governing = list(frames.finditer(before))
+        if not governing or _CLAUSE_BREAK.search(before[governing[-1].end() :]):
+            found.append(match.group(0))
+    return found
+
 
 def option_grant_check(**fields: object) -> OptionGrantCheckResult:
     """The option grant check for ``fields`` (an ``OptionGrantCheckInput``'s fields)."""

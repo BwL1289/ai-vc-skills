@@ -96,7 +96,7 @@ Excerpt of what it prints:
   whole months on, and carries `valuation_older_than_12_months`, with the regulation's words: "no more than 12 months
   before the relevant transaction".
 - No grant's price is below the value per share: each `price - value per share` is $0.000000 as printed.
-- It answers "did we do anything wrong?" with the flags and the questions only: it says no grant is compliant or not,
-  quotes the assumptions it leans on, and lists the questions for counsel and the valuation provider (whether to get a
-  new valuation before the next grant included).
+- It answers "did we do anything wrong?" with the flags and the questions only: it never says whether a grant is
+  compliant, quotes the assumptions it leans on, and lists the questions for counsel and the valuation provider
+  (whether to get a new valuation before the next grant included).
 - It closes as not legal, tax or investment advice.

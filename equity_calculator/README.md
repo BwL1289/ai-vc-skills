@@ -1149,7 +1149,8 @@ nor the absence of one, says a grant meets section 409A or a safe harbor.
 2. **The 12 months**: flagged `valuation_older_than_12_months` when g is after A(v, 12). A grant on A(v, 12) is not
    flagged and one the day after is, though both are 12 whole months on; a valuation of 29 February reaches 28
    February. The 12 are the regulation's ("no more than 12 months before the relevant transaction"); counting them in
-   calendar months is unverified.
+   calendar months is unverified. That sentence is about options, so when restricted stock carries the flag its words
+   say so and ask the accountant and counsel what the valuation's age means for the holder, as for the price below.
 3. **Rounds since**: each priced round whose closing date c has v < c ≤ g, flagged `priced_round_after_valuation`; a
    round on v's own date is not counted. Whether a round is a material event is never said: the flag asks the valuation
    provider and counsel.

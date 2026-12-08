@@ -24,6 +24,7 @@ from equity_calculator.__main__ import run
 from equity_calculator.schemas.equity_cap_table_check import CapTableCheckInput
 from equity_calculator.schemas.equity_round import RoundInput
 from pydantic import BaseModel
+from tests.support import ungoverned
 
 _ROOT = Path(__file__).resolve().parents[2]
 _NAME = "vc-safe-stack-check"
@@ -59,6 +60,13 @@ _TRIGGERS = (
 )
 # A term called usual, typical or the like is a norm the founder did not give.
 _NORM_WORD = re.compile(r"\b(?:typical(?:ly)?|customar(?:y|ily)|normal(?:ly)?|the norm|usual(?:ly)?|standard)\b", re.I)
+# A word that ranks or recommends a SAFE, an offer or its terms. In the skill's own words it is allowed only inside a
+# frame that denies saying it ("never calls one instrument's terms better or worse", "never say which SAFE to sign"); a
+# founder's question in quotes ("Which of these two SAFE offers is better?") is the founder's, not the skill's.
+_RANKING = re.compile(
+    r"\b(?:best|better|worse|worst|should sign|recommend(?:s|ed|ing|ations?)?|preferable|more favou?rable)\b", re.I
+)
+_RANKING_FRAME = re.compile(r"\bnever\s+(?:calls?|says?)\b", re.I)
 # A notice or filing period in days, weeks or months, in figures or words.
 _PERIOD = re.compile(
     r"\b(?:\d+|one|two|three|five|seven|ten|fifteen|twenty|thirty|sixty|ninety)[- ](?:calendar[- ]|business[- ])?"
@@ -196,6 +204,37 @@ def test_it_picks_ranks_and_scores_no_safe() -> None:
     assert '"Which SAFE should I sign next?"' in when and "the skill picks and ranks no SAFE" in when
     assert "It never picks, ranks or scores a SAFE, a note or an offer, never says which SAFE to sign next" in limits
     assert "Never call a later instrument's terms better, lower or more favourable" in _section("## Steps")
+
+
+def _rankings(text: str) -> list[str]:
+    """Each sentence of ``text``, in its own words, with a ranking word no denial in its own clause governs."""
+    return [
+        sentence
+        for sentence in re.split(r"(?<=[.?!])\s+", _own_words(text))
+        if ungoverned(sentence, _RANKING, _RANKING_FRAME)
+    ]
+
+
+@pytest.mark.parametrize(
+    "planted",
+    [
+        "SAFE 4's terms are better than SAFE 3's.",
+        "The skill never calls a SAFE better, but SAFE 1 is the best of the four.",
+        "We recommend the founder take the discount-only SAFE.",
+        "The founder should sign SAFE 2 next; it is never a question of price.",
+        "Never mind the cap: SAFE 4 is worse for the founder.",
+    ],
+)
+def test_the_ranking_guard_catches_a_ranking_word_no_denial_governs(planted: str) -> None:
+    """The guard once read three fixed sentences, so a ranking anywhere else in the skill went unseen."""
+    assert _rankings(planted) == [planted]
+
+
+@pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=lambda path: path.name)
+def test_no_sentence_ranks_or_recommends_a_safe_in_its_own_words(path: Path) -> None:
+    """The whole page, its description and every eval's expected answer included: a ranking word appears only inside a
+    denial or in the founder's quoted words."""
+    assert _rankings(path.read_text(encoding="utf-8")) == []
 
 
 def test_a_stack_no_tool_converts_waits_for_the_lawyer() -> None:
