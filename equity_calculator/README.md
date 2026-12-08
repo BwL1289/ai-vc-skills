@@ -1172,14 +1172,14 @@ arithmetic. Every seat, threshold and holding is the founder's own, from the vot
 nothing reads the agreement, and no figure or flag says a seat, a vote, a quorum or a consent is valid or what happens
 to a seat.
 
-| Symbol | Meaning                                                                                                    |
-| ------ | ---------------------------------------------------------------------------------------------------------- |
-| N      | the board's size: the total number of directors                                                            |
-| H      | the designating group's holding: its shares of the class or classes named, or its as-converted total       |
-| S      | a share threshold, as given                                                                                |
-| p      | a percent threshold, as a share of the whole (10% is 1/10)                                                 |
-| O      | the outstanding capital stock on an as-converted basis, as given; never the groups' totals added up        |
-| Q      | the quorum used: the one the charter or bylaws set, or the majority                                        |
+| Symbol | Meaning                                                                                              |
+| ------ | ---------------------------------------------------------------------------------------------------- |
+| N      | the board's size: the total number of directors                                                      |
+| H      | the designating group's holding: its shares of the class or classes named, or its as-converted total |
+| S      | a share threshold, as given                                                                          |
+| p      | a percent threshold, as a share of the whole (10% is 1/10)                                           |
+| O      | the outstanding capital stock on an as-converted basis, as given; never the groups' totals added up  |
+| Q      | the quorum used: the one the charter or bylaws set, or the majority                                  |
 
 1. **A share threshold**: H - S, flagged `below_threshold` below 0. A holding equal to S is not flagged.
 2. **A percent threshold**: the fewest whole shares at or above p·O, ⌈p·O⌉; then H - ⌈p·O⌉, flagged below 0. A
