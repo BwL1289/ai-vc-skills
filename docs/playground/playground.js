@@ -25,7 +25,7 @@
 
 const CARD_LINE = "Exact arithmetic on your inputs, not advice.";
 // The card's last line: the pack's name as plain text, with no address, link or call to action.
-const CARD_SOURCE = "ai-vc-skills";
+const CARD_SOURCE = "founder-deal-skills";
 const MORE_INPUTS = "More inputs (optional)";
 // The import map pins this file to a hash it does not have, so a browser that checks import-map hashes refuses it.
 const INTEGRITY_PROBE = "./integrity-probe.mjs";

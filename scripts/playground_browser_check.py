@@ -63,7 +63,7 @@ CDN = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/"
 # It counts nothing from 127.0.0.1, so this check sees the script load but never a count.
 COUNTER_SCRIPT = "https://gc.zgo.at/count.v5.js"
 COUNTER_ENDPOINT = "https://eugoinc.goatcounter.com/count"
-COUNTER_PATH = "/ai-vc-skills/playground/"
+COUNTER_PATH = "/founder-deal-skills/playground/"
 FIRST_RUN_TIMEOUT_MS = 180_000
 RUN_TIMEOUT_MS = 30_000
 MOBILE_WIDTH = 375
@@ -128,7 +128,7 @@ PERCENTS_OFF_REFUSAL = (
 )
 # The card's last two lines, as playground.js draws them.
 CARD_LINE = "Exact arithmetic on your inputs, not advice."
-CARD_SOURCE = "ai-vc-skills"
+CARD_SOURCE = "founder-deal-skills"
 # The exit tab: its made-up sale, the founders' (the common stock's) take-home there, and an edited price.
 EXIT_PRICE = "$465,000,000"
 EXIT_COMMON = ("Common stock's payout", "$0.00")

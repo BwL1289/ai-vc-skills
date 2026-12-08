@@ -387,7 +387,7 @@ async def test_check_it_yourself_links_the_playground_tab_only_where_its_form_ta
     last = round_check.splitlines()[-1]
     assert last.startswith(
         'The browser playground\'s "SAFEs in a priced round" tab opens from this link with exactly these inputs, '
-        "every other field empty or at its default: https://bwl1289.github.io/ai-vc-skills/playground/#safes?inputs="
+        "every other field empty or at its default: https://bwl1289.github.io/founder-deal-skills/playground/#safes?inputs="
     )
     assert f"equity_calculator {__version__} worked this result" in round_check
     assert "playground" not in investor_check

@@ -124,16 +124,17 @@ _IMPORT_MAP = re.compile(r'<script type="importmap">(.*?)</script>', re.DOTALL)
 _PINS = re.compile(r'<script type="application/json" id="pyodide-pins">(.*?)</script>', re.DOTALL)
 _CSP = re.compile(r'<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"', re.DOTALL)
 _URL = re.compile(r"https?://[^\s\"'`<>)]+")
-_REPOSITORY = "https://github.com/BwL1289/ai-vc-skills"
+_REPOSITORY = "https://github.com/BwL1289/founder-deal-skills"
 _VARIABLE = re.compile(r"(--[\w-]+):\s*([^;]+);")
 _DARK = "@media (prefers-color-scheme: dark)"
 _CARD_LINE = "Exact arithmetic on your inputs, not advice."
 # The pack's name alone, as plain text: no address, link or call to action.
-_CARD_SOURCE = "ai-vc-skills"
+_CARD_SOURCE = "founder-deal-skills"
 # What the card may never say: an address, a link, a call to action or a score.
 _PROMOTION = re.compile(r"https?:|www\.|\.io\b|github|powered by|\bstars?\b|\bfollow\b|\bscore\b", re.IGNORECASE)
 _PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
-_CANONICAL = re.compile(r'<link rel="canonical" href="https://([^"]+?)/?" />')
+# The formatter puts each attribute on its own line once the tag is longer than its line.
+_CANONICAL = re.compile(r'<link\s+rel="canonical"\s+href="https://([^"]+?)/?"\s*/>')
 _NOTHING_LEAVES = "Nothing you type leaves this page"
 # GoatCounter's visit counter: its versioned script, pinned to the hash GoatCounter publishes for count.v5.js (equal to
 # the sha384 of the file it serves), and the one address it sends a visit to.

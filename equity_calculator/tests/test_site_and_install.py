@@ -70,7 +70,7 @@ _PAIRS = (
     "`vc-diligence-questions` reads `vc-partner-meeting`'s question bank, so load both folders.",
     "`vc-prospective-investor-update` reads `vc-current-investor-update`'s metric rules file, so load both folders.",
 )
-_COPY_EVERY_FOLDER = "cp -r ai-vc-skills/skills/* ~/.claude/skills/"
+_COPY_EVERY_FOLDER = "cp -r founder-deal-skills/skills/* ~/.claude/skills/"
 _LOAD_EVERY_FOLDER = "every folder under `skills/`"
 _STILL_TO_COME = "to come"
 
@@ -172,7 +172,7 @@ def test_the_plugin_descriptions_promise_nothing_still_to_come() -> None:
 
 # The one image the site loads from elsewhere: the M8ven verified badge (its verified-only variant, with no grade),
 # which the listing serves live. Any other remote image fails the test below.
-_REMOTE_IMAGES = frozenset({"https://m8ven.ai/badge/mcp/bwl1289/ai-vc-skills?variant=verified"})
+_REMOTE_IMAGES = frozenset({"https://m8ven.ai/badge/mcp/bwl1289/founder-deal-skills?variant=verified"})
 
 
 def test_every_image_the_site_shows_is_served_from_its_own_folder() -> None:
@@ -274,13 +274,15 @@ def test_the_package_readme_names_the_repository_only_in_github_addresses() -> N
     """A published page cannot be changed, and GitHub redirects a renamed repository's addresses, not install lines."""
     text = _PACKAGE_README.read_text(encoding="utf-8")
 
-    assert "ai-vc-skills" not in re.sub(r"(?<=[(\"])https://github\.com/BwL1289/ai-vc-skills(?=[/#)\"])", "", text)
+    assert "founder-deal-skills" not in re.sub(
+        r"(?<=[(\"])https://github\.com/BwL1289/founder-deal-skills(?=[/#)\"])", "", text
+    )
 
 
 def test_the_package_links_survive_a_rename_of_the_repository() -> None:
     """A published version's links cannot be changed; GitHub redirects a renamed repository's own pages only."""
     for label, url in _project()["urls"].items():
-        assert url.startswith("https://github.com/BwL1289/ai-vc-skills"), label
+        assert url.startswith("https://github.com/BwL1289/founder-deal-skills"), label
 
 
 def test_an_edited_module_rebuilds_a_server_started_from_the_folder() -> None:

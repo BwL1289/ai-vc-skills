@@ -30,7 +30,7 @@ from pydantic import BaseModel, ValidationError
 
 PROGRAM = "equity_calculator"
 INPUTS_FLAG = "--inputs"
-PLAYGROUND = "https://bwl1289.github.io/ai-vc-skills/playground/"
+PLAYGROUND = "https://bwl1289.github.io/founder-deal-skills/playground/"
 # The README's install line for the command alone: the plugin's server, started with uvx, does not put it on PATH.
 INSTALL = "pip install equity_calculator"
 # What comes after a tab's id in a link that carries inputs; playground.js reads the rest as the --inputs JSON.

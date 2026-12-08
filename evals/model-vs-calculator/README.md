@@ -71,6 +71,12 @@ UV_NO_CACHE=1 ENABLE_CLAUDEAI_MCP_SERVERS=false claude -p "$(cat prompt.txt)" --
     --output-format stream-json --verbose --max-budget-usd 3 > transcript.jsonl < /dev/null
 ```
 
+The runs were made when the pack was called `ai-vc-skills`, the name in the command's tool prefix and the one the
+grader looks for. The pack is now Founder Deal Skills, and a run of it allows
+`mcp__plugin_founder-deal-skills_equity_calculator__*` instead. The grader's three names change to the new ones only
+together with new runs that replace these: changed alone, every recorded run with the pack would read as having
+made no calculator call.
+
 Before the ten runs, two checks, each capped at $0.30, confirm that the plugin loads, that its calculator server is
 starting or up and that a ToolSearch in the session finds the calculator's tools (`check-plugin/`; a plugin's server is
 often still starting when the session begins, and then the session's start line lists none of its tools, so the

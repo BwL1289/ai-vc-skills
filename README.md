@@ -1,13 +1,13 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img alt="AI VC skills: term sheets worked exactly, from the raise to the sale. A $12M pre-money with the pool and two SAFEs inside it is an effective pre-money of $10,058,823.53" src="assets/banner-light.svg" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img alt="Founder Deal Skills: term sheets worked exactly, from the raise to the sale. A $12M pre-money with the pool and two SAFEs inside it is an effective pre-money of $10,058,823.53" src="assets/banner-light.svg" width="100%"></picture></p>
 
 <p align="center">
-  <a href="https://github.com/BwL1289/ai-vc-skills/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/BwL1289/ai-vc-skills/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/BwL1289/founder-deal-skills/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/BwL1289/founder-deal-skills/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3fb950"></a>
   <a href="#skills"><img alt="Skills: 26" src="https://img.shields.io/badge/skills-26-C9470D"></a>
   <a href="#install"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757"></a>
   <a href="docs/install.md"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-6e7681"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
-  <a href="https://m8ven.ai/mcp/bwl1289-ai-vc-skills-tvkqyj?s=readme"><img alt="M8ven Live: continuously verified" src="https://m8ven.ai/badge/mcp/bwl1289-ai-vc-skills-tvkqyj?variant=verified"></a>
+  <a href="https://m8ven.ai/mcp/bwl1289/founder-deal-skills?s=readme"><img alt="M8ven Live: continuously verified" src="https://m8ven.ai/badge/mcp/bwl1289/founder-deal-skills?variant=verified"></a>
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://bwl1289.github.io/ai-vc-skills/">Website</a> ·
+  <a href="https://bwl1289.github.io/founder-deal-skills/">Website</a> ·
   <a href="#install">Install</a> ·
   <a href="#skills">Skills</a> ·
   <a href="#what-you-can-ask">What you can ask</a> ·
@@ -32,7 +32,7 @@
   <sub>A real run. The prompt asks for five short lines, so the answer shortens the calculator's figures.</sub>
 </p>
 
-**AI VC skills** are agent skills for founders, and they start at the term sheet. The exact equity calculator works the
+**Founder Deal Skills** are agent skills for founders, and they start at the term sheet. The exact equity calculator works the
 option-pool shuffle (a pool topped up inside the pre-money lowers the price per share), SAFEs and notes stacked into a
 priced round, and a priced round set beside a convertible note, to each exit you name. Its report says how each line was
 computed, each result lists its assumptions and their sources, and each calculator call comes with the command line that
@@ -88,7 +88,7 @@ Works with Claude Code (as a plugin), Claude Desktop, Cursor and any client that
   round sells 20%, which checks out, and the founders keep 68%; the calculator gives 60.0000%.</sub>
 </p>
 
-Run it yourself, no install: [the same round in your browser](https://bwl1289.github.io/ai-vc-skills/playground/#trap).
+Run it yourself, no install: [the same round in your browser](https://bwl1289.github.io/founder-deal-skills/playground/#trap).
 
 The headline holds: the new investors get 20.0000%, so the deck's 20% is `consistent`. The founders' figure is not. The
 $12M pre-money buys more than the pre-round holders' shares: it also pays for the unissued pool already there, the new
@@ -283,11 +283,11 @@ The recording keeps the revenue check's rows below and cuts each after its figur
 ```
 # Pick one route: the first two commands, or the plugin line below them
 # Any agent (Claude Code, Codex, Cursor and more): every skill
-npx -y skills add BwL1289/ai-vc-skills
+npx -y skills add BwL1289/founder-deal-skills
 # Claude Code: the calculator's MCP server, for the skills' figures (needs uv; other clients: docs/install.md)
 claude mcp add equity_calculator -- uvx --python 3.12 equity_calculator@latest mcp
 # Or, in Claude Code (recommended), the plugin: the skills and the server together
-claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-vc-skills@ai-vc-skills
+claude plugin marketplace add BwL1289/founder-deal-skills && claude plugin install founder-deal-skills@founder-deal-skills
 ```
 
 - **The [skills](https://www.npmjs.com/package/skills) installer** asks which skills to install and for which agents:
@@ -297,8 +297,8 @@ claude plugin marketplace add BwL1289/ai-vc-skills && claude plugin install ai-v
 - **The plugin** (Claude Code, recommended) adds every skill and the calculator's MCP server, which starts with
   [`uv`](https://docs.astral.sh/uv/)'s `uvx` (install uv first) from
   [PyPI](https://pypi.org/project/equity_calculator/), at the plugin's own version. Ask your first question in a new
-  session. Inside a session the same two steps are `/plugin marketplace add BwL1289/ai-vc-skills` and
-  `/plugin install ai-vc-skills@ai-vc-skills`.
+  session. Inside a session the same two steps are `/plugin marketplace add BwL1289/founder-deal-skills` and
+  `/plugin install founder-deal-skills@founder-deal-skills`.
 
 <details>
 <summary><b>Claude Desktop, Cursor and other MCP clients</b></summary>
@@ -539,7 +539,7 @@ Once the plugin is installed, ask in plain words.
    their sources. The model reads, asks and writes; the skills tell it never to do the arithmetic itself, and to end
    each answer with a **Check it yourself** part: the command line that prints the same figures again (each call's
    inputs as one `--inputs` argument), with the calculator version that worked them, and, where its form takes those
-   inputs, a link that opens the [playground](https://bwl1289.github.io/ai-vc-skills/playground/)'s tab with exactly
+   inputs, a link that opens the [playground](https://bwl1289.github.io/founder-deal-skills/playground/)'s tab with exactly
    them. A [dated eval](evals/model-vs-calculator/README.md) puts five cap-table questions about made-up companies to
    the same model with no tools and with this pack, every figure graded against the calculator's exact answer. With
    every convention stated in the prompt it was a tie: the model alone got all 28 figures right, and so did the model
@@ -585,11 +585,11 @@ The calculator's part, for the investor test:
   skills ask every calculator answer to end with it, as a short Check it yourself part.
 - **Five ways to run it.** The MCP server for agents, a command, an `.xlsx` workbook whose investor verdict re-works
   when you change a cell (`--xlsx deal.xlsx`), a Python package, and the website's
-  [playground](https://bwl1289.github.io/ai-vc-skills/playground/), in your browser.
+  [playground](https://bwl1289.github.io/founder-deal-skills/playground/), in your browser.
 - **On your side.** You are always the founder. The skills never play an investor or speak as a named person or
   firm.
 - **Local.** The server runs on your machine and makes no network calls ([SECURITY.md](SECURITY.md)). The website's
-  [playground](https://bwl1289.github.io/ai-vc-skills/playground/) runs the same calculator in your browser: it
+  [playground](https://bwl1289.github.io/founder-deal-skills/playground/) runs the same calculator in your browser: it
   downloads Python (Pyodide) from a CDN, and your browser checks each file against a pinned hash (one too old to check
   them all is told so and downloads nothing, but for one rare case in SECURITY.md); nothing you type leaves your
   browser. The playground counts visits with GoatCounter, with no cookies: the page's address without the inputs after
@@ -661,7 +661,7 @@ The formulas, their sources, every flag and a worked example per scenario are in
 - [ ] `vc-investor-fit-check`: founders weigh whether a fund has the time and reserves to follow on and what conflicts
       a strategic investor brings (planned)
 
-Want a skill that is not here? [Request it](https://github.com/BwL1289/ai-vc-skills/issues/new?template=skill_request.yml).
+Want a skill that is not here? [Request it](https://github.com/BwL1289/founder-deal-skills/issues/new?template=skill_request.yml).
 
 ## Project structure
 
@@ -674,7 +674,7 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/ai-vc-ski
 | [`evals/`](evals/)                         | Test prompts per skill: the prompt, the expected tool call and the expected answer. Calculator calls and excerpts are pasted from real output and re-checked by the tests; each file's first paragraph says whether it also holds a recorded answer from a live run, with its verdict. The folder also holds [`model-vs-calculator/`](evals/model-vs-calculator/), a dated eval of the model alone against the model with this pack. |
 | [`template/`](template/)                   | `SKILL.md.template`, the starting point for a new skill: copy it into the new folder as `SKILL.md`.                                                                                                                                                                                                                                                                                                                                  |
 | [`scripts/`](scripts/)                     | `validate_skills.py`, which checks every skill in CI, and that no file outside `skills/` is named `SKILL.md`; `build_playground_bundle.py`, which rebuilds the playground's copy of the calculator, and `playground_browser_check.py`, its opt-in browser check.                                                                                                                                                                     |
-| [`docs/`](docs/)                           | [Install guide per client](docs/install.md), the [website](https://bwl1289.github.io/ai-vc-skills/)'s one page, `index.html`, and the [playground](https://bwl1289.github.io/ai-vc-skills/playground/) (`playground/`), which runs the calculator in the browser.                                                                                                                                                                    |
+| [`docs/`](docs/)                           | [Install guide per client](docs/install.md), the [website](https://bwl1289.github.io/founder-deal-skills/)'s one page, `index.html`, and the [playground](https://bwl1289.github.io/founder-deal-skills/playground/) (`playground/`), which runs the calculator in the browser.                                                                                                                                                      |
 | [`examples/`](examples/)                   | Inputs for the recordings in this README and on the site, as commands anyone can rerun (`option-pool-shuffle.sh`; `deck-demo/`, a made-up seed deck with one script per calculator check; and [`airbnb-2008/`](examples/airbnb-2008/README.md), a reading exercise on a real early deck, AirBed&Breakfast's, with two scripts for slide 7's revenue chain), and `recording/`, the scripts that record them.                          |
 | [`AGENTS.md`](AGENTS.md)                   | Instructions for AI coding agents working on this repository.                                                                                                                                                                                                                                                                                                                                                                        |
 
@@ -710,8 +710,8 @@ The repository was called `opensource-content` until November 2026; GitHub redir
 
 The repository started in October 2024 with a 284-line script that worked Paul Graham's investor test for two real
 decisions at Eugo: an offer for a share of the company and a hire's grant. In November 2026 it became the exact
-equity calculator, then the first of the AI VC skills. The original script is at
-[`src/equity_equation/` in commit 8748071](https://github.com/BwL1289/ai-vc-skills/tree/87480719db0871c6b467a16437919d1df84055ed/src/equity_equation).
+equity calculator, then the first of the Founder Deal Skills. The original script is at
+[`src/equity_equation/` in commit 8748071](https://github.com/BwL1289/founder-deal-skills/tree/87480719db0871c6b467a16437919d1df84055ed/src/equity_equation).
 
 ## License and credits
 
