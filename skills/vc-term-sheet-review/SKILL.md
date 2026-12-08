@@ -53,6 +53,8 @@ the founder did not give. It always tells the founder to have a lawyer review th
   - The protection the company gives the director the sheet seats (the charter's exculpation, the bylaws'
     indemnification, an indemnification agreement and D&O insurance), from the company's own documents: the
     vc-director-protection-check skill (preview).
+  - The board once the round has closed (each seat, who designates it and its threshold set against the holdings, the
+    quorum, votes and consents): the vc-board-after-round skill (preview).
 
 ## Inputs
 

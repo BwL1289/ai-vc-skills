@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import assert_never, overload
 
 from equity_calculator.acquisition_proceeds import compute_acquisition_proceeds
+from equity_calculator.board_check import compute_board_check
 from equity_calculator.cap_table_check import compute_cap_table_check
 from equity_calculator.deal_check import compute_deal_check
 from equity_calculator.dilution import compute_dilution
@@ -35,6 +36,8 @@ from equity_calculator.runway_plan import compute_runway_plan
 from equity_calculator.schemas.equity import (
     AcquisitionProceedsInput,
     AcquisitionProceedsResult,
+    BoardCheckInput,
+    BoardCheckResult,
     CapTableCheckInput,
     CapTableCheckResult,
     DealCheckInput,
@@ -181,6 +184,11 @@ def compute(inputs: OptionGrantCheckInput) -> OptionGrantCheckResult:
     ...
 
 
+@overload
+def compute(inputs: BoardCheckInput) -> BoardCheckResult:
+    ...
+
+
 def compute(inputs: ScenarioInput) -> ScenarioResult:
     """The worked result of ``inputs``' scenario.
 
@@ -236,5 +244,7 @@ def compute(inputs: ScenarioInput) -> ScenarioResult:
             return compute_acquisition_proceeds(inputs)
         case OptionGrantCheckInput():
             return compute_option_grant_check(inputs)
+        case BoardCheckInput():
+            return compute_board_check(inputs)
         case _:
             assert_never(inputs)

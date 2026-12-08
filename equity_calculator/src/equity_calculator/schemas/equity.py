@@ -17,6 +17,7 @@ from decimal import Decimal
 from typing import Annotated, Literal
 
 from equity_calculator.schemas.equity_acquisition_proceeds import AcquisitionProceedsInput, AcquisitionProceedsResult
+from equity_calculator.schemas.equity_board_check import BoardCheckInput, BoardCheckResult
 from equity_calculator.schemas.equity_cap_table_check import CapTableCheckInput, CapTableCheckResult
 from equity_calculator.schemas.equity_common import (
     MODEL_CONFIG,
@@ -57,6 +58,8 @@ from pydantic import BaseModel, Field, model_validator
 __all__ = [
     "AcquisitionProceedsInput",
     "AcquisitionProceedsResult",
+    "BoardCheckInput",
+    "BoardCheckResult",
     "CapTableGroup",
     "CapTableRow",
     "DealCheckInput",
@@ -277,6 +280,7 @@ ScenarioInput = (
     | FounderSplitInput
     | AcquisitionProceedsInput
     | OptionGrantCheckInput
+    | BoardCheckInput
 )
 ScenarioResult = (
     InvestorResult
@@ -299,6 +303,7 @@ ScenarioResult = (
     | FounderSplitResult
     | AcquisitionProceedsResult
     | OptionGrantCheckResult
+    | BoardCheckResult
 )
 
 EquityInput = Annotated[ScenarioInput, Field(discriminator="scenario")]

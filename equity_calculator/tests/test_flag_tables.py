@@ -22,6 +22,7 @@ from typing import get_args
 
 import pytest
 from equity_calculator.schemas.equity_acquisition_proceeds import AcquisitionFlag
+from equity_calculator.schemas.equity_board_check import BoardFlag
 from equity_calculator.schemas.equity_cap_table_check import CapTableFlag
 from equity_calculator.schemas.equity_deal_check import DealFlag
 from equity_calculator.schemas.equity_dilution_paths import DilutionPathsFlag
@@ -40,6 +41,7 @@ _SKILLS = _ROOT / "skills"
 # Every scenario that returns flags, and the codes its schema says it can return.
 _FLAGS: dict[str, frozenset[str]] = {
     "acquisition_proceeds": frozenset(get_args(AcquisitionFlag)),
+    "board_check": frozenset(get_args(BoardFlag)),
     "cap_table_check": frozenset(get_args(CapTableFlag)),
     "deal_check": frozenset(get_args(DealFlag)),
     "dilution_paths": frozenset(get_args(DilutionPathsFlag)),
@@ -86,6 +88,7 @@ class _Table:
 
 
 _TABLES = (
+    _Table("vc-board-after-round/SKILL.md", "## Flags", "Flag", ("board_check",)),
     _Table("vc-cap-table-check/SKILL.md", "## Flags", "Flag", ("cap_table_check",)),
     _Table(
         "vc-current-investor-update/SKILL.md",

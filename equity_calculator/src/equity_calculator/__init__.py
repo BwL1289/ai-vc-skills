@@ -7,7 +7,8 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
 ``equity_dilution``, ``equity_vesting``, ``equity_waterfall``, ``equity_deal_check``, ``equity_runway_plan``,
 ``equity_metrics_check``, ``equity_market_sizing``, ``equity_instrument_compare``, ``equity_pool_plan``,
 ``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``, ``equity_term_sheet_compare``,
-``equity_founder_split``, ``equity_acquisition_proceeds``, ``equity_option_grant_check``).
+``equity_founder_split``, ``equity_acquisition_proceeds``, ``equity_option_grant_check``,
+``equity_board_check``).
 
   - ``exact``       — exact arithmetic, display rounding, the money split that adds up to the cent;
   - ``equation``    — PG's test, R = (1 - n)·m, and its inverse for a hire, n = (i - 1)/i;
@@ -80,6 +81,10 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
     date: the valuation's age in days and whole months, the priced rounds since, the price less the value, flags;
   - ``assumptions_option_grant_check`` — the grant check's labelled assumptions (26 CFR 1.409A-1 quoted for the 12
     months and the exercise price, the rest unverified or a question for counsel);
+  - ``board_check`` — a board after a round: each seat's designating group against its threshold, the seats per
+    designator, the quorum and its floor, the votes a majority of those present needs, the consents without a meeting;
+  - ``assumptions_board_check`` — the board check's labelled assumptions (8 Del. C. § 141(b) and the opening of
+    § 141(f) quoted, the NVCA model voting agreement's threshold forms in short phrases, the rest unverified);
   - ``scenarios``   — ``compute``: any scenario's input to its result;
   - ``result_range`` — the size limit on an answer: no value a spreadsheet cell cannot hold reaches a workbook;
   - ``sheet_parts`` — ``Line`` and ``Sheet``, the parts every report is built from;
@@ -104,6 +109,7 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
   - ``layout_acquisition_proceeds`` — the report lines of an acquisition LOI's proceeds (the Acquisition proceeds
     sheet);
   - ``layout_option_grant_check`` — the report lines of an option grant check (the Option grant check sheet);
+  - ``layout_board_check`` — the report lines of a board check (the Board check sheet);
   - ``text``        — the CLI's printed report;
   - ``workbook``    — the formatted Excel workbook (real formulas, number formats, verdict colours);
   - ``cli_numbers`` — the CLI's number readers (amounts, percents, whole counts, customers, investors, the workbook
@@ -120,10 +126,11 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
   - ``cli_founder_split`` — a founder split's flags and ``--founder``'s terms;
   - ``cli_acquisition_proceeds`` — an acquisition LOI's flags and ``--option``'s terms (``--series`` is ``--class``'s);
   - ``cli_option_grant_check`` — an option grant check's ``--valuation``, ``--priced-round`` and ``--grant``;
+  - ``cli_board_check`` — a board check's ``--board-size``, ``--seat``, ``--holder-group`` and optional totals;
   - ``__main__``    — the CLI, ``equity_calculator investor|employee|pool|round|dilution|vesting|waterfall|deal_check|
     runway_plan|metrics_check|market_sizing|instrument_compare|pool_plan|raise_pipeline|cap_table_check|
-    dilution_paths|term_sheet_compare|founder_split|acquisition_proceeds|option_grant_check [--json]
-    [--xlsx PATH]``, and
+    dilution_paths|term_sheet_compare|founder_split|acquisition_proceeds|option_grant_check|board_check
+    [--json] [--xlsx PATH]``, and
     ``equity_calculator mcp``, which starts the MCP server;
   - ``mcp_server``  — the MCP server, ``equity_calculator mcp [--output-dir DIR]`` or
     ``equity_calculator_mcp [--output-dir DIR]``: one tool per scenario over stdio.

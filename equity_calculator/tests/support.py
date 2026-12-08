@@ -18,6 +18,7 @@ from equity_calculator.schemas.equity import (
     PoolInput,
     PoolResult,
 )
+from equity_calculator.schemas.equity_board_check import BoardCheckInput, BoardCheckResult
 from equity_calculator.schemas.equity_cap_table_check import CapTableCheckInput, CapTableCheckResult
 from equity_calculator.schemas.equity_common import (
     MAX_ADJUSTED_EXPONENT,
@@ -759,3 +760,73 @@ FILING_PERIOD = re.compile(
 def option_grant_check(**fields: object) -> OptionGrantCheckResult:
     """The option grant check for ``fields`` (an ``OptionGrantCheckInput``'s fields)."""
     return compute(OptionGrantCheckInput.model_validate(fields))
+
+
+# Company KS, made up: a board of 5 after its Series A, four seats named in the voting agreement. The Series A investors
+# designate one while they hold at least 1,200,000 shares of Series A Preferred (they hold 2,400,000), the seed
+# investors one while they hold at least 12.5% of the outstanding capital stock on an as-converted basis (1,100,000 of
+# 9,200,000, under it), the founders one with no threshold, and the other directors one by mutual agreement.
+BOARD_KS: dict[str, object] = {
+    "board_size": 5,
+    "seats": [
+        {
+            "label": "Preferred Director 1",
+            "designated_by": "Series A investors",
+            "threshold_shares": 1_200_000,
+            "threshold_class": "Series A Preferred",
+        },
+        {"label": "Preferred Director 2", "designated_by": "Seed investors", "threshold_percent": "12.5"},
+        {"label": "Common Director", "designated_by": "Founders"},
+        {"label": "Independent Director", "designated_by": "Mutual agreement of the other directors"},
+    ],
+    "holdings": [
+        {
+            "label": "Founders",
+            "shares_by_class": [{"share_class": "Common", "shares": 5_400_000}],
+            "as_converted_shares": 5_400_000,
+        },
+        {
+            "label": "Employees",
+            "shares_by_class": [{"share_class": "Common", "shares": 300_000}],
+            "as_converted_shares": 300_000,
+        },
+        {
+            "label": "Series A investors",
+            "shares_by_class": [{"share_class": "Series A Preferred", "shares": 2_400_000}],
+            "as_converted_shares": 2_400_000,
+        },
+        {
+            "label": "Seed investors",
+            "shares_by_class": [{"share_class": "Series Seed Preferred", "shares": 1_100_000}],
+            "as_converted_shares": 1_100_000,
+        },
+    ],
+}
+# Company KS as the command takes it.
+BOARD_KS_ARGV = [
+    "board_check",
+    "--board-size",
+    "5",
+    "--seat",
+    'Preferred Director 1: designated-by="Series A investors" threshold-shares=1,200,000'
+    ' threshold-class="Series A Preferred"',
+    "--seat",
+    'Preferred Director 2: designated-by="Seed investors" threshold-percent=12.5',
+    "--seat",
+    "Common Director: designated-by=Founders",
+    "--seat",
+    'Independent Director: designated-by="Mutual agreement of the other directors"',
+    "--holder-group",
+    'Founders: as-converted-shares=5,400,000 holding="Common=5,400,000"',
+    "--holder-group",
+    'Employees: as-converted-shares=300,000 holding="Common=300,000"',
+    "--holder-group",
+    'Series A investors: as-converted-shares=2,400,000 holding="Series A Preferred=2,400,000"',
+    "--holder-group",
+    'Seed investors: as-converted-shares=1,100,000 holding="Series Seed Preferred=1,100,000"',
+]
+
+
+def board_check(**fields: object) -> BoardCheckResult:
+    """The board check for ``fields`` (a ``BoardCheckInput``'s fields)."""
+    return compute(BoardCheckInput.model_validate(fields))

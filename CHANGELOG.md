@@ -25,6 +25,30 @@ All notable changes to this repository. Dates are UTC.
   indemnification agreement good enough?", among them) and a test file of its own. `vc-term-sheet-review` hands
   director protection to it, and it hands the term sheet back and the board after the round to `vc-board-after-round`.
   The README, the site, AGENTS.md and both plugin descriptions list it.
+- `vc-board-after-round` (preview) and the calculator's twenty-first scenario, `board_check` (MCP tool
+  `equity_board_check`, command `board_check` with `--board-size`, `--seat`, `--holder-group`,
+  `--outstanding-as-converted-shares` and `--quorum-override`, and a "Board check" workbook sheet). For founders after a
+  priced round: each seat the voting agreement names, with who designates it and its ownership threshold, written as a
+  number of shares of a named class or as a percent of the outstanding capital stock on an as-converted basis (the two
+  forms the NVCA model voting agreement offers), is set against the designating group's holding after the round. A
+  percent threshold is turned into the fewest whole shares at or above it, so the difference is exact: a holding one
+  share under reads -1 even where both percents round to the same four places. Below it is flagged `below_threshold`
+  ("ask counsel what the voting agreement says happens to this seat"). The board's arithmetic under 8 Del. C. § 141(b):
+  the quorum (a majority of the total number of directors), the floor no bylaw quorum may go below (a third, rounded up
+  to whole directors, unverified), a quorum the charter or bylaws set flagged below a majority (`quorum_below_majority`)
+  or below the floor (`quorum_below_floor`), and the votes a majority of the directors present needs for each number
+  present; under § 141(f), the consents action without a meeting needs, counted as every director (unverified). More
+  seats than directors, a quorum larger than the board, a threshold over 100%, negative shares and a threshold whose
+  group or class is not among the holdings are refused. A 300-case seeded check against a brute force and property tests
+  cover it. The skill lists the seats, runs the tool on the holdings (from the founder's cap table, or from
+  `equity_cap_table_check` or `equity_round` output), shows the § 141(b) and (f) arithmetic and the records § 142(a)
+  asks for, for a Delaware corporation only, and hands votes and consents to the lawyer. It quotes the Delaware Code word
+  for word with its links and the NVCA model voting agreement in short attributed phrases, and adapts OpenAgreements'
+  CC BY 4.0 practice guide and reviewer checklist on the voting agreement, credited in its Sources and the README. It
+  never says a seat, vote or consent is valid, never advises how to vote and never drafts minutes or consents. Five
+  evals, among them "can the investors take over our board?". `vc-cap-table-check`, `vc-term-sheet-review` and the
+  calculator skill hand the board to it; it hands a director's indemnification and D&O insurance to
+  `vc-director-protection-check`. Counts move to 29 skills and 21 calculator tools; no version number changes.
 - Plugin version 0.7.0. The five versions move to 0.7.0 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so an
   installed copy starts the calculator's server from PyPI as `equity_calculator==0.7.0`. It adds two skills,
