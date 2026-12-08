@@ -6,7 +6,7 @@
     <title>Founder Deal Skills</title>
     <meta
       name="description"
-      content="Agent skills for founders, term sheets first: the option-pool shuffle, stacked SAFEs and notes, and a priced round against a note, worked exactly, each result with the command that prints it again; then your ownership, your cap table, the rest of your raise and an offer to buy the company."
+      content="Agent skills for founders, from first split to final sale: own, prepare, raise, negotiate, govern and sell, worked from your side of the table. Computed figures come from an exact equity calculator that runs on your machine, each with the command that prints it again."
     />
     <link
       rel="canonical"
@@ -28,11 +28,11 @@
     <meta property="og:site_name" content="Founder Deal Skills" />
     <meta
       property="og:title"
-      content="Founder Deal Skills: term sheets worked exactly, from the raise to the sale"
+      content="Founder Deal Skills: from first split to final sale, worked from your side"
     />
     <meta
       property="og:description"
-      content="Agent skills for founders, term sheets first: the option-pool shuffle, stacked SAFEs and notes, and a priced round against a note, worked exactly, each result with the command that prints it again; then your ownership, your cap table, the rest of your raise and an offer to buy the company."
+      content="Agent skills for founders, from first split to final sale: own, prepare, raise, negotiate, govern and sell, worked from your side of the table. Computed figures come from an exact equity calculator that runs on your machine, each with the command that prints it again."
     />
     <meta
       property="og:url"
@@ -51,11 +51,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Founder Deal Skills: term sheets worked exactly, from the raise to the sale"
+      content="Founder Deal Skills: from first split to final sale, worked from your side"
     />
     <meta
       name="twitter:description"
-      content="Agent skills for founders, term sheets first: the option-pool shuffle, stacked SAFEs and notes, and a priced round against a note, worked exactly, each result with the command that prints it again; then your ownership, your cap table, the rest of your raise and an offer to buy the company."
+      content="Agent skills for founders, from first split to final sale: own, prepare, raise, negotiate, govern and sell, worked from your side of the table. Computed figures come from an exact equity calculator that runs on your machine, each with the command that prints it again."
     />
     <meta
       name="twitter:image"
@@ -647,6 +647,242 @@
         margin: 0;
       }
 
+      /* Hero: the six stages, the proof strip and the trap */
+      .hero {
+        background: radial-gradient(
+          60rem 30rem at 88% -12%,
+          var(--accent-soft),
+          transparent 70%
+        );
+      }
+      .pitch span {
+        white-space: nowrap;
+      }
+      .pitch i {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .proof {
+        list-style: none;
+        margin: 24px 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 660px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+      .proof li {
+        padding: 11px 15px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.4;
+        min-width: 0;
+      }
+      .proof li + li {
+        border-left: 1px solid var(--border);
+      }
+      .proof b {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--text);
+        font-size: 12.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .trap {
+        margin: 16px 0 0;
+        max-width: 660px;
+        padding: 12px 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 12px 12px 0;
+        font-size: 15.5px;
+        line-height: 1.55;
+      }
+      .trap-label {
+        display: block;
+        margin-bottom: 2px;
+        color: var(--accent);
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .trap b {
+        font-family: var(--mono);
+        font-size: 0.94em;
+      }
+      .trap a {
+        display: inline-block;
+        margin-top: 4px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .trust {
+        margin: 20px 0 0;
+        line-height: 0;
+      }
+
+      /* What it covers: six stage cards with their skills as chips */
+      .kicker {
+        margin: 0 0 6px;
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 650;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .legend-dot,
+      .chip.preview::before {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        vertical-align: middle;
+        flex: none;
+      }
+      .chip.preview::before {
+        content: "";
+      }
+      .stages {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .stage {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+        min-width: 0;
+      }
+      .stage-num {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .stage h3 {
+        margin-top: 4px;
+        font-size: 1.4rem;
+        letter-spacing: -0.02em;
+      }
+      .stage > p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .chips {
+        list-style: none;
+        margin: 16px 0 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        max-width: 100%;
+        padding: 4px 10px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface-2);
+        color: var(--text);
+        font-size: 13px;
+        line-height: 1.4;
+        text-decoration: none;
+      }
+      .chip code {
+        background: none;
+        padding: 0;
+        font-size: 12.5px;
+        overflow-wrap: anywhere;
+      }
+      .chip.coming code {
+        overflow-wrap: normal;
+      }
+      a.chip:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .chip.coming {
+        background: transparent;
+        border-style: dashed;
+        color: var(--muted);
+      }
+      .chips-label {
+        flex-basis: 100%;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .calc-strip {
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+        padding: 16px 20px;
+        background: var(--accent-soft);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+      .calc-strip p {
+        flex: 1 1 320px;
+        margin: 0;
+        font-size: 15px;
+      }
+      .chip.calc {
+        background: var(--surface);
+        font-weight: 600;
+      }
+      .fine-print {
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .card-head {
+        scroll-margin-top: 20px;
+      }
+      .card:has(> .card-head:target) {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 980px) {
+        .stages {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
       @media (max-width: 820px) {
         .hero {
           padding: 40px 0 44px;
@@ -668,6 +904,19 @@
         }
         .link-list {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 600px) {
+        .stages,
+        .proof {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .proof li + li {
+          border-left: 0;
+          border-top: 1px solid var(--border);
+        }
+        .stage {
+          padding: 18px;
         }
       }
       @media (max-width: 480px) {
@@ -736,43 +985,38 @@
       <div class="hero">
         <div class="wrap">
           <div>
-            <p class="eyebrow">Term sheets, worked exactly</p>
+            <p class="eyebrow">For founders · from first split to final sale</p>
             <h1>Founder Deal Skills</h1>
-            <p>
-              <a
-                href="https://m8ven.ai/mcp/bwl1289/founder-deal-skills?s=docs"
-                rel="noopener"
-                ><img
-                  src="https://m8ven.ai/badge/mcp/bwl1289/founder-deal-skills?variant=verified"
-                  alt="M8ven Live: continuously verified"
-                  height="20"
-              /></a>
-            </p>
             <p class="pitch">
-              Read your term sheet with math you can check: every calculator
-              result comes with the command that prints it again.
+              <span>Own<i>.</i></span> <span>Prepare<i>.</i></span>
+              <span>Raise<i>.</i></span> <span>Negotiate<i>.</i></span>
+              <span>Govern<i>.</i></span> <span>Sell<i>.</i></span>
             </p>
             <p class="lede">
-              Twenty-eight skills for Claude and any MCP client that work
-              through the money and the story of a fundraise, and of an offer to
-              buy the company, from the founder's side of the table. They start
-              at the term sheet: the option-pool shuffle, SAFEs and notes
-              stacked into a priced round, and a priced round set beside a
-              convertible note, worked exactly; then, in three skills in
-              preview, a term sheet you were offered read in plain words, two to
-              four set side by side, and your own counter worked beside the
-              offer. The rest runs from the raise to the sale: your ownership
-              through rounds, your founder stock split from your own split, your
-              cap table tied out, your SAFEs and notes listed before a priced
-              round, each option or restricted stock grant checked against the
-              valuation in effect when it was made, your option pool sized from
-              your hiring plan, your deck's ask checked against itself, your
-              raise planned from your own investor list, your intro emails
-              drafted, your passes debriefed, skeptical reviews of your deck,
-              messaging, claims, competition, metrics, market size, round and
-              investor updates that keep only the objections your own material
-              cannot answer, and an acquisition LOI read term by term with what
-              each holder takes home.
+              Twenty-eight skills for Claude and any MCP client that take you
+              through your equity, your raise and your sale, from your side of
+              the table.
+            </p>
+            <ul class="proof" aria-label="How every figure is worked">
+              <li>
+                <b>Exact</b> Figures from the calculator, worked in fractions
+              </li>
+              <li>
+                <b>Checkable</b> Each result with the command that prints it
+                again
+              </li>
+              <li>
+                <b>Local</b> The calculator runs on your machine, no network
+                calls
+              </li>
+            </ul>
+            <p class="trap">
+              <span class="trap-label">The trap it catches</span>
+              $12M pre-money, with the pool and two SAFEs inside: an effective
+              <b>$10,058,823.53</b>. The founders keep <b>60.0000%</b>, not the
+              68% the deck says. <br /><a href="playground/#trap"
+                >Run it in your browser →</a
+              >
             </p>
             <div class="cta">
               <a class="button primary" href="#install">Install the plugin</a>
@@ -788,6 +1032,16 @@
                 >What do I take home at this exit?</a
               >
             </div>
+            <p class="trust">
+              <a
+                href="https://m8ven.ai/mcp/bwl1289/founder-deal-skills?s=docs"
+                rel="noopener"
+                ><img
+                  src="https://m8ven.ai/badge/mcp/bwl1289/founder-deal-skills?variant=verified"
+                  alt="M8ven Live: continuously verified"
+                  height="20"
+              /></a>
+            </p>
           </div>
           <img
             class="hero-mark"
@@ -798,6 +1052,276 @@
           />
         </div>
       </div>
+
+      <section id="covers" class="covers" aria-labelledby="covers-title">
+        <div class="wrap">
+          <p class="kicker">What it covers</p>
+          <h2 id="covers-title">Six stages, one standard</h2>
+          <p class="section-intro">
+            In the order a founder lives them. Click a skill to see its card;
+            <span class="legend-dot" aria-hidden="true"></span> marks a skill in
+            preview.
+          </p>
+          <ol class="stages">
+            <li class="stage">
+              <span class="stage-num" aria-hidden="true">01</span>
+              <h3>Own</h3>
+              <p>
+                Split founder stock, tie out the cap table, put your SAFEs in
+                order, check every grant and see what each funding path leaves
+                you.
+              </p>
+              <ul class="chips" aria-label="Own: skills">
+                <li>
+                  <a class="chip preview" href="#skill-vc-founder-split"
+                    ><code>vc-founder-split</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li>
+                  <a class="chip preview" href="#skill-vc-cap-table-check"
+                    ><code>vc-cap-table-check</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li>
+                  <a class="chip preview" href="#skill-vc-safe-stack-check"
+                    ><code>vc-safe-stack-check</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li>
+                  <a class="chip preview" href="#skill-vc-option-grant-hygiene"
+                    ><code>vc-option-grant-hygiene</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li>
+                  <a class="chip preview" href="#skill-vc-dilution-scenarios"
+                    ><code>vc-dilution-scenarios</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="stage">
+              <span class="stage-num" aria-hidden="true">02</span>
+              <h3>Prepare</h3>
+              <p>
+                Size the round, then get the story and the numbers right before
+                an investor reads them.
+              </p>
+              <ul class="chips" aria-label="Prepare: skills">
+                <li>
+                  <a class="chip" href="#skill-vc-round-sizing"
+                    ><code>vc-round-sizing</code></a
+                  >
+                </li>
+                <li>
+                  <a class="chip" href="#skill-vc-deal-math"
+                    ><code>vc-deal-math</code></a
+                  >
+                </li>
+                <li>
+                  <a class="chip" href="#skill-vc-positioning"
+                    ><code>vc-positioning</code></a
+                  >
+                </li>
+                <li>
+                  <a class="chip" href="#skill-vc-deck-review"
+                    ><code>vc-deck-review</code></a
+                  >
+                </li>
+                <li>
+                  <a class="chip preview" href="#skill-vc-claims-check"
+                    ><code>vc-claims-check</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li>
+                  <a class="chip preview" href="#skill-vc-metrics-readiness"
+                    ><code>vc-metrics-readiness</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li>
+                  <a class="chip" href="#skill-vc-market-sizing"
+                    ><code>vc-market-sizing</code></a
+                  >
+                </li>
+                <li>
+                  <a class="chip preview" href="#skill-vc-competitive-landscape"
+                    ><code>vc-competitive-landscape</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li>
+                  <a class="chip" href="#skill-vc-taste-check"
+                    ><code>vc-taste-check</code></a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="stage">
+              <span class="stage-num" aria-hidden="true">03</span>
+              <h3>Raise</h3>
+              <p>
+                Plan from your own list, draft the intros, rehearse, and learn
+                from each pass. It drafts; you send.
+              </p>
+              <ul class="chips" aria-label="Raise: skills">
+                <li>
+                  <a class="chip preview" href="#skill-vc-raise-plan"
+                    ><code>vc-raise-plan</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li>
+                  <a class="chip preview" href="#skill-vc-intro-email"
+                    ><code>vc-intro-email</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="chip preview"
+                    href="#skill-vc-prospective-investor-update"
+                    ><code>vc-prospective-investor-update</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li>
+                  <a class="chip" href="#skill-vc-partner-meeting"
+                    ><code>vc-partner-meeting</code></a
+                  >
+                </li>
+                <li>
+                  <a class="chip" href="#skill-vc-diligence-questions"
+                    ><code>vc-diligence-questions</code></a
+                  >
+                </li>
+                <li>
+                  <a class="chip" href="#skill-vc-investor-memo"
+                    ><code>vc-investor-memo</code></a
+                  >
+                </li>
+                <li>
+                  <a class="chip preview" href="#skill-vc-pass-debrief"
+                    ><code>vc-pass-debrief</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="stage">
+              <span class="stage-num" aria-hidden="true">04</span>
+              <h3>Negotiate</h3>
+              <p>
+                Read a term sheet in plain words, set offers side by side, size
+                the pool and work the counter you choose.
+              </p>
+              <ul class="chips" aria-label="Negotiate: skills">
+                <li>
+                  <a class="chip preview" href="#skill-vc-term-sheet-review"
+                    ><code>vc-term-sheet-review</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li>
+                  <a class="chip preview" href="#skill-vc-term-sheet-compare"
+                    ><code>vc-term-sheet-compare</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="chip preview"
+                    href="#skill-vc-term-sheet-negotiation"
+                    ><code>vc-term-sheet-negotiation</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li>
+                  <a class="chip preview" href="#skill-vc-option-pool-plan"
+                    ><code>vc-option-pool-plan</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li class="chips-label" aria-hidden="true">Coming</li>
+                <li>
+                  <span class="chip coming"
+                    ><code>protective-provisions map</code
+                    ><span class="sr-only">, coming</span></span
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="stage">
+              <span class="stage-num" aria-hidden="true">05</span>
+              <h3>Govern</h3>
+              <p>
+                Keep your current investors informed, each update tied out to
+                the last.
+              </p>
+              <ul class="chips" aria-label="Govern: skills">
+                <li>
+                  <a
+                    class="chip preview"
+                    href="#skill-vc-current-investor-update"
+                    ><code>vc-current-investor-update</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+                <li class="chips-label" aria-hidden="true">Coming</li>
+                <li>
+                  <span class="chip coming"
+                    ><code>vc-board-after-round</code
+                    ><span class="sr-only">, coming</span></span
+                  >
+                </li>
+                <li>
+                  <span class="chip coming"
+                    ><code>vc-director-protection-check</code
+                    ><span class="sr-only">, coming</span></span
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="stage">
+              <span class="stage-num" aria-hidden="true">06</span>
+              <h3>Sell</h3>
+              <p>
+                Read an acquisition offer term by term, with what each holder
+                takes home.
+              </p>
+              <ul class="chips" aria-label="Sell: skills">
+                <li>
+                  <a
+                    class="chip preview"
+                    href="#skill-vc-acquisition-loi-review"
+                    ><code>vc-acquisition-loi-review</code
+                    ><span class="sr-only">, preview</span></a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ol>
+          <div class="calc-strip">
+            <a class="chip calc" href="#skill-equity-calculator"
+              ><code>equity-calculator</code></a
+            >
+            <p>
+              <b>The exact math every stage calls.</b> It runs on your machine,
+              makes no network calls, and each result comes with the command
+              that prints it again.
+            </p>
+          </div>
+          <p class="fine-print">
+            It never picks a term sheet, a funding path or a split for you. Not
+            investment, legal or tax advice.
+          </p>
+        </div>
+      </section>
 
       <section id="demo" aria-labelledby="demo-title">
         <div class="wrap">
@@ -979,7 +1503,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
           </p>
           <div class="cards">
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-equity-calculator">
                 <h3><code>equity-calculator</code></h3>
                 <span class="badge available">Available</span>
               </div>
@@ -1023,7 +1547,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-deal-math">
                 <h3><code>vc-deal-math</code></h3>
                 <span class="badge available">Available</span>
               </div>
@@ -1051,7 +1575,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-positioning">
                 <h3><code>vc-positioning</code></h3>
                 <span class="badge available">Available</span>
               </div>
@@ -1079,7 +1603,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-claims-check">
                 <h3><code>vc-claims-check</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1105,7 +1629,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-deck-review">
                 <h3><code>vc-deck-review</code></h3>
                 <span class="badge available">Available</span>
               </div>
@@ -1131,7 +1655,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-partner-meeting">
                 <h3><code>vc-partner-meeting</code></h3>
                 <span class="badge available">Available</span>
               </div>
@@ -1156,7 +1680,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-taste-check">
                 <h3><code>vc-taste-check</code></h3>
                 <span class="badge available">Available</span>
               </div>
@@ -1181,7 +1705,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-round-sizing">
                 <h3><code>vc-round-sizing</code></h3>
                 <span class="badge available">Available</span>
               </div>
@@ -1207,7 +1731,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-term-sheet-review">
                 <h3><code>vc-term-sheet-review</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1232,7 +1756,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-diligence-questions">
                 <h3><code>vc-diligence-questions</code></h3>
                 <span class="badge available">Available</span>
               </div>
@@ -1257,7 +1781,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-current-investor-update">
                 <h3><code>vc-current-investor-update</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1282,7 +1806,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-metrics-readiness">
                 <h3><code>vc-metrics-readiness</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1308,7 +1832,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-investor-memo">
                 <h3><code>vc-investor-memo</code></h3>
                 <span class="badge available">Available</span>
               </div>
@@ -1332,7 +1856,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-market-sizing">
                 <h3><code>vc-market-sizing</code></h3>
                 <span class="badge available">Available</span>
               </div>
@@ -1357,7 +1881,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-prospective-investor-update">
                 <h3><code>vc-prospective-investor-update</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1382,7 +1906,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-competitive-landscape">
                 <h3><code>vc-competitive-landscape</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1409,7 +1933,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-raise-plan">
                 <h3><code>vc-raise-plan</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1436,7 +1960,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-intro-email">
                 <h3><code>vc-intro-email</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1462,7 +1986,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-pass-debrief">
                 <h3><code>vc-pass-debrief</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1488,7 +2012,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-option-pool-plan">
                 <h3><code>vc-option-pool-plan</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1514,7 +2038,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-cap-table-check">
                 <h3><code>vc-cap-table-check</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1541,7 +2065,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-safe-stack-check">
                 <h3><code>vc-safe-stack-check</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1568,7 +2092,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-dilution-scenarios">
                 <h3><code>vc-dilution-scenarios</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1602,7 +2126,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-term-sheet-compare">
                 <h3><code>vc-term-sheet-compare</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1628,7 +2152,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-term-sheet-negotiation">
                 <h3><code>vc-term-sheet-negotiation</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1654,7 +2178,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-founder-split">
                 <h3><code>vc-founder-split</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1680,7 +2204,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-acquisition-loi-review">
                 <h3><code>vc-acquisition-loi-review</code></h3>
                 <span class="badge preview">Preview</span>
               </div>
@@ -1705,7 +2229,7 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
-              <div class="card-head">
+              <div class="card-head" id="skill-vc-option-grant-hygiene">
                 <h3><code>vc-option-grant-hygiene</code></h3>
                 <span class="badge preview">Preview</span>
               </div>

@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img alt="Founder Deal Skills: term sheets worked exactly, from the raise to the sale. A $12M pre-money with the pool and two SAFEs inside it is an effective pre-money of $10,058,823.53" src="assets/banner-light.svg" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img alt="Founder Deal Skills: from first split to final sale, worked from your side. A $12M pre-money with the pool and two SAFEs inside it is an effective pre-money of $10,058,823.53" src="assets/banner-light.svg" width="100%"></picture></p>
 
 <p align="center">
   <a href="https://github.com/BwL1289/founder-deal-skills/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/BwL1289/founder-deal-skills/actions/workflows/ci.yml/badge.svg"></a>
@@ -11,13 +11,17 @@
   <a href="https://m8ven.ai/mcp/bwl1289/founder-deal-skills?s=readme"><img alt="M8ven Live: continuously verified" src="https://m8ven.ai/badge/mcp/bwl1289/founder-deal-skills?variant=verified"></a>
 </p>
 
+<h3 align="center">Own. Prepare. Raise. Negotiate. Govern. Sell.</h3>
+
 <p align="center">
-  <b>Read your term sheet with math you can check: the option-pool shuffle, stacked SAFEs and notes, and a priced round against a note, worked exactly, each result with the command that prints it again. Then your ownership, your cap table, the rest of your raise and an offer to buy the company.</b>
+  Twenty-eight skills for Claude and any MCP client that take you through your equity, your raise and your sale, from your side of the table.
 </p>
 
 <p align="center">
   <a href="https://bwl1289.github.io/founder-deal-skills/">Website</a> ·
+  <a href="#what-it-covers">What it covers</a> ·
   <a href="#install">Install</a> ·
+  <a href="#see-it-catch-a-trap">Demos</a> ·
   <a href="#skills">Skills</a> ·
   <a href="#what-you-can-ask">What you can ask</a> ·
   <a href="#how-it-works">How it works</a> ·
@@ -33,47 +37,128 @@
   <sub>A real run. The prompt asks for five short lines, so the answer shortens the calculator's figures.</sub>
 </p>
 
-**Founder Deal Skills** are agent skills for founders, and they start at the term sheet. The exact equity calculator works the
-option-pool shuffle (a pool topped up inside the pre-money lowers the price per share), SAFEs and notes stacked into a
-priced round, and a priced round set beside a convertible note, to each exit you name. Its report says how each line was
-computed, each result lists its assumptions and their sources, and each calculator call comes with the command line that
-prints the same result. The skills ask every calculator answer to end with it, in a short **Check it yourself** part,
-with the calculator version that worked the figures. The [trap below](#see-it-catch-a-trap) is a made-up seed round's
-term-sheet math: a $12M pre-money that also pays for the option pool and the shares two SAFEs convert into is an
+**The trap it catches.** A made-up seed round at a $12M pre-money, with the option pool and two SAFEs inside it, is an
 effective pre-money of $10,058,823.53, and the founders keep 60.0000%, not the 68% the deck says.
+[See it below](#see-it-catch-a-trap), or [run it in your browser](https://bwl1289.github.io/founder-deal-skills/playground/#trap).
 
-Three skills, all in preview, read the term sheets themselves.
-[`vc-term-sheet-review`](skills/vc-term-sheet-review/SKILL.md) explains each term of a sheet you were offered in plain
-words, marks it against a published standard and clean Series A term sheet and runs an exit waterfall at low and high
-exits. [`vc-term-sheet-compare`](skills/vc-term-sheet-compare/SKILL.md) sets two to four priced term sheets side by
-side on your own cap table, never ranked. [`vc-term-sheet-negotiation`](skills/vc-term-sheet-negotiation/SKILL.md)
-works the counter you choose beside the sheet as offered and proposes no term, figure or trade of its own. None says
-whether to sign.
+- **Exact.** The skills take every figure about your company from the equity calculator, worked in exact fractions,
+  or from your own material.
+- **Checkable.** The calculator's report says how each line was computed, each result lists its assumptions and their
+  sources, and each calculator call comes with the command line that prints the same result. The skills ask every
+  calculator answer to end with it, in a short **Check it yourself** part, with the calculator version that worked the
+  figures.
+- **Local.** The calculator runs on your machine and makes no network calls.
+- **On your side.** You are always the founder. An investor's view is only a lens the reviews apply: the skills never
+  screen deals and never speak as a named investor or firm.
 
-From there the pack covers the rest of a raise, then the sale. For your ownership, it sets up to four funding paths side
-by side to each exit, splits your founder stock from your own split, sizes the option pool your hiring plan needs,
-checks each option or restricted stock grant against the valuation in effect when it was made, ties out your cap table
-before an investor's lawyers do and lists your SAFEs and notes before a priced round. For the raise, it checks your
-deck's ask and its claims, reviews your deck, messaging, metrics, market size, round size and investor updates, shows
-the judgment behind what you built, builds your competition map, plans your raise from your own investor list, drafts
-the emails that open investor conversations, learns from the passes you get, rehearses your partner meeting, prepares
-you for diligence and drafts the memo your champion partner is likely to write. For an offer to buy the company,
-[`vc-acquisition-loi-review`](skills/vc-acquisition-loi-review/SKILL.md) (preview) reads an acquisition LOI term by
-term, with what each holder takes home. In every review, skeptical passes raise the strongest objections to your
-material, then a refute pass drops each one that your own material answers or that rests on a fact you did not give.
-What is left is what you still need to fix, answer or take to your lawyer.
-
-The skills tell the model to take every figure about your company from the calculator or from your own material and
-never to do the arithmetic itself. That is about work you can check, not a claim that a model gets the math wrong: in
+Taking the figures from the calculator is about work you can check, not a claim that a model gets the math wrong: in
 the pack's own [dated eval](evals/model-vs-calculator/README.md), with every convention stated, a model with no tools
 got all 28 figures right, as the same model did with the pack, and a
 [second round](evals/model-vs-calculator/round-2/README.md), with the conventions left unsaid, tied again: in both
 arms each of its 22 figures fit a reading the answer named. [How it works](#how-it-works) says what each round does and
-does not show. An investor's view is only a lens the reviews apply: the skills never screen deals and never speak as a
-named investor or firm.
+does not show.
 
-Works with Claude Code (as a plugin), Claude Desktop, Cursor and any client that speaks
-[MCP](https://modelcontextprotocol.io) or reads [Agent Skills](https://agentskills.io).
+It never picks a term sheet, a funding path or a split for you. Not investment, legal or tax advice. It works with
+Claude Code (as a plugin), Claude Desktop, Cursor and any client that speaks [MCP](https://modelcontextprotocol.io) or
+reads [Agent Skills](https://agentskills.io).
+
+## What it covers
+
+Six stages, in the order a founder lives them. Most of the skills are in preview: the [Skills](#skills) tables mark
+which.
+
+| Stage            | What it does                                                                                                                                             | Skills                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Own**       | Split founder stock, tie out the cap table,<br>put your SAFEs in order, check every grant<br>and see what each funding path leaves you.                  | [`vc-founder-split`](skills/vc-founder-split/SKILL.md)<br>[`vc-cap-table-check`](skills/vc-cap-table-check/SKILL.md)<br>[`vc-safe-stack-check`](skills/vc-safe-stack-check/SKILL.md)<br>[`vc-option-grant-hygiene`](skills/vc-option-grant-hygiene/SKILL.md)<br>[`vc-dilution-scenarios`](skills/vc-dilution-scenarios/SKILL.md)                                                                                                                                                                                                       |
+| **2. Prepare**   | Size the round, then get the story and<br>the numbers right before an investor<br>reads them.                                                            | [`vc-round-sizing`](skills/vc-round-sizing/SKILL.md)<br>[`vc-deal-math`](skills/vc-deal-math/SKILL.md)<br>[`vc-positioning`](skills/vc-positioning/SKILL.md)<br>[`vc-deck-review`](skills/vc-deck-review/SKILL.md)<br>[`vc-claims-check`](skills/vc-claims-check/SKILL.md)<br>[`vc-metrics-readiness`](skills/vc-metrics-readiness/SKILL.md)<br>[`vc-market-sizing`](skills/vc-market-sizing/SKILL.md)<br>[`vc-competitive-landscape`](skills/vc-competitive-landscape/SKILL.md)<br>[`vc-taste-check`](skills/vc-taste-check/SKILL.md) |
+| **3. Raise**     | Plan from your own list, draft the intros,<br>rehearse, and learn from each pass.<br>It drafts; you send.                                                | [`vc-raise-plan`](skills/vc-raise-plan/SKILL.md)<br>[`vc-intro-email`](skills/vc-intro-email/SKILL.md)<br>[`vc-prospective-investor-update`](skills/vc-prospective-investor-update/SKILL.md)<br>[`vc-partner-meeting`](skills/vc-partner-meeting/SKILL.md)<br>[`vc-diligence-questions`](skills/vc-diligence-questions/SKILL.md)<br>[`vc-investor-memo`](skills/vc-investor-memo/SKILL.md)<br>[`vc-pass-debrief`](skills/vc-pass-debrief/SKILL.md)                                                                                     |
+| **4. Negotiate** | Read a term sheet in plain words, set offers<br>side by side, size the pool and work<br>the counter you choose.                                          | [`vc-term-sheet-review`](skills/vc-term-sheet-review/SKILL.md)<br>[`vc-term-sheet-compare`](skills/vc-term-sheet-compare/SKILL.md)<br>[`vc-term-sheet-negotiation`](skills/vc-term-sheet-negotiation/SKILL.md)<br>[`vc-option-pool-plan`](skills/vc-option-pool-plan/SKILL.md)<br>_coming:_ a protective-provisions map<br>in `vc-term-sheet-review`                                                                                                                                                                                   |
+| **5. Govern**    | Keep your current investors informed,<br>each update tied out to the last.                                                                               | [`vc-current-investor-update`](skills/vc-current-investor-update/SKILL.md)<br>_coming:_ `vc-board-after-round`<br>_coming:_ `vc-director-protection-check`                                                                                                                                                                                                                                                                                                                                                                             |
+| **6. Sell**      | Read an acquisition offer term by term,<br>with what each holder takes home.                                                                             | [`vc-acquisition-loi-review`](skills/vc-acquisition-loi-review/SKILL.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| **Every stage**  | The exact math every stage calls. It runs<br>on your machine, makes no network calls,<br>and each result comes with the command<br>that prints it again. | [`equity-calculator`](skills/equity-calculator/SKILL.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+
+## Install
+
+The skills are plain instructions; they tell the model to take every number from the `equity_calculator` MCP server,
+which runs on your own machine and makes no network calls.
+
+### Claude Code (recommended)
+
+```
+/plugin marketplace add BwL1289/founder-deal-skills
+/plugin install founder-deal-skills@founder-deal-skills
+```
+
+This adds every skill and the calculator's MCP server, which starts with [`uv`](https://docs.astral.sh/uv/)'s `uvx`
+from [PyPI](https://pypi.org/project/equity_calculator/), at the plugin's own version, so install uv first. Then ask
+your first question in a new session. From a terminal, the same two steps are:
+
+```
+claude plugin marketplace add BwL1289/founder-deal-skills
+claude plugin install founder-deal-skills@founder-deal-skills
+```
+
+### Other agents and MCP clients
+
+The skills, for Codex, Cursor, Claude Code and other agents, with the [skills](https://www.npmjs.com/package/skills)
+installer. It asks which skills to install and for which agents, and installs the skill folders side by side, but not
+the calculator:
+
+```
+npx -y skills add BwL1289/founder-deal-skills
+```
+
+The calculator's MCP server:
+
+```
+pip install equity_calculator
+```
+
+Then add the server to the client's MCP settings:
+
+```json
+{
+  "mcpServers": {
+    "equity_calculator": { "command": "equity_calculator_mcp" }
+  }
+}
+```
+
+In Claude Code without the plugin, add the server with this line instead; it starts the server with `uvx`, so install
+uv first:
+
+```
+claude mcp add equity_calculator -- uvx --python 3.12 equity_calculator@latest mcp
+```
+
+Take every skill the installer offers, or load every folder under `skills/` by hand wherever your client reads skills,
+side by side, because two skills read a file in another skill's folder:
+
+- `vc-diligence-questions` reads `vc-partner-meeting`'s question bank, so load both folders.
+- `vc-prospective-investor-update` reads `vc-current-investor-update`'s metric rules file, so load both folders.
+
+The install includes the MCP SDK; a line that names the `mcp` extra (`equity_calculator[mcp]`) still works. Step by
+step for each client: [the install guide](docs/install.md).
+
+<details>
+<summary><b>Command line and Python</b></summary>
+
+```
+pip install equity_calculator
+equity_calculator investor --equity-percent 7 --outcome-multiplier 1.10
+```
+
+```python
+from decimal import Decimal
+
+from equity_calculator.scenarios import compute
+from equity_calculator.schemas.equity import InvestorInput
+
+result = compute(InvestorInput(equity_percent=Decimal("7"), outcome_multiplier=Decimal("1.10")))
+print(result.verdict, result.value_ratio.exact)  # accept 1023/1000
+```
+
+</details>
 
 ## See it catch a trap
 
@@ -280,149 +365,72 @@ The recording keeps the revenue check's rows below and cuts each after its figur
 
 </details>
 
-## Install
-
-```
-# Pick one route: the first two commands, or the plugin line below them
-# Any agent (Claude Code, Codex, Cursor and more): every skill
-npx -y skills add BwL1289/founder-deal-skills
-# Claude Code: the calculator's MCP server, for the skills' figures (needs uv; other clients: docs/install.md)
-claude mcp add equity_calculator -- uvx --python 3.12 equity_calculator@latest mcp
-# Or, in Claude Code (recommended), the plugin: the skills and the server together
-claude plugin marketplace add BwL1289/founder-deal-skills && claude plugin install founder-deal-skills@founder-deal-skills
-```
-
-- **The [skills](https://www.npmjs.com/package/skills) installer** asks which skills to install and for which agents:
-  take every skill, since two of them read a file in another skill's folder (below). It installs the skill folders
-  side by side, but not the calculator, so add its MCP server too: the `claude mcp add` line above in Claude Code
-  (install uv first), or as under "Claude Desktop, Cursor and other MCP clients" below in other clients.
-- **The plugin** (Claude Code, recommended) adds every skill and the calculator's MCP server, which starts with
-  [`uv`](https://docs.astral.sh/uv/)'s `uvx` (install uv first) from
-  [PyPI](https://pypi.org/project/equity_calculator/), at the plugin's own version. Ask your first question in a new
-  session. Inside a session the same two steps are `/plugin marketplace add BwL1289/founder-deal-skills` and
-  `/plugin install founder-deal-skills@founder-deal-skills`.
-
-<details>
-<summary><b>Claude Desktop, Cursor and other MCP clients</b></summary>
-
-```
-pip install equity_calculator
-```
-
-```json
-{
-  "mcpServers": {
-    "equity_calculator": { "command": "equity_calculator_mcp" }
-  }
-}
-```
-
-The install includes the MCP SDK; a line that names the `mcp` extra (`equity_calculator[mcp]`) still works. Add the
-server to the client's MCP settings, then load `skills/equity-calculator/`, `skills/vc-deal-math/`,
-`skills/vc-positioning/`, `skills/vc-claims-check/`, `skills/vc-deck-review/`, `skills/vc-partner-meeting/`, `skills/vc-taste-check/`, `skills/vc-round-sizing/`, `skills/vc-term-sheet-review/`, `skills/vc-diligence-questions/`, `skills/vc-current-investor-update/`, `skills/vc-metrics-readiness/`, `skills/vc-investor-memo/`, `skills/vc-market-sizing/`, `skills/vc-prospective-investor-update/`, `skills/vc-competitive-landscape/`, `skills/vc-raise-plan/`, `skills/vc-intro-email/`, `skills/vc-pass-debrief/`, `skills/vc-option-pool-plan/`, `skills/vc-dilution-scenarios/`, `skills/vc-term-sheet-compare/`, `skills/vc-term-sheet-negotiation/`, `skills/vc-founder-split/`, `skills/vc-acquisition-loi-review/`, `skills/vc-option-grant-hygiene/`, `skills/vc-cap-table-check/` and `skills/vc-safe-stack-check/` where the client reads skills.
-`vc-diligence-questions` reads `vc-partner-meeting`'s question bank, so load both folders.
-`vc-prospective-investor-update` reads `vc-current-investor-update`'s metric rules file, so load both folders.
-Step by step for each client: [docs/install.md](docs/install.md).
-
-</details>
-
-<details>
-<summary><b>Command line and Python</b></summary>
-
-```
-pip install equity_calculator
-equity_calculator investor --equity-percent 7 --outcome-multiplier 1.10
-```
-
-```python
-from decimal import Decimal
-
-from equity_calculator.scenarios import compute
-from equity_calculator.schemas.equity import InvestorInput
-
-result = compute(InvestorInput(equity_percent=Decimal("7"), outcome_multiplier=Decimal("1.10")))
-print(result.verdict, result.value_ratio.exact)  # accept 1023/1000
-```
-
-</details>
-
 ## Skills
 
-| Skill                                                                              | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Status       |
-| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| [`equity-calculator`](skills/equity-calculator/SKILL.md)                           | Twenty equity scenarios worked exactly: the investor test, a hire's grant, the option-pool shuffle, SAFEs and notes in a priced round, dilution, vesting, exit waterfalls, a check of a raise's numbers, how long a raise lasts on a plan, a check of traction metrics, a market size built bottom-up, a priced round now set beside a convertible note now, the pool a hiring plan needs beside a term sheet's ask, what is left of a round with the term sheets a funnel is expected to give, a cap table tied out against itself, up to four funding paths side by side to each exit, one to four priced term sheets set side by side, the founders' own split of founder stock, what each holder takes home from an acquisition LOI, and each option or restricted stock grant set beside the valuation in effect at its grant date. | ✅ Available |
-| [`vc-deal-math`](skills/vc-deal-math/SKILL.md)                                     | For founders: checks your own deck's ask before a VC does (valuation, ownership after the round, the pool top-up, the SAFE stack, runway, use of funds), every figure on the calculator.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | ✅ Available |
-| [`vc-positioning`](skills/vc-positioning/SKILL.md)                                 | For founders: tightens your raise's messaging before you go out, with an adversarial review (skeptical lenses attack it, then a judge drops what your own material already answers), a say-and-avoid list and a prep script for a session with an existing investor.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | ✅ Available |
-| [`vc-claims-check`](skills/vc-claims-check/SKILL.md)                               | For founders: checks every claim in your deck, one-pager and narrative before a VC does (a source you can show, figures that agree, patterns a VC discounts), with a skeptic that picks what a partner checks first and a refute pass that keeps only grounded attacks.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 🧪 Preview   |
-| [`vc-deck-review`](skills/vc-deck-review/SKILL.md)                                 | For founders: reads your deck the way a partner will before the meeting: ten dimensions marked by the evidence the deck shows, first- and last-slide rules, competition at four levels, a ranked fix list from an adversarial review, and which kind of investor the story fits. No score, no named firms.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | ✅ Available |
-| [`vc-partner-meeting`](skills/vc-partner-meeting/SKILL.md)                         | For founders: rehearses a partner meeting: the hardest questions your own material leaves open, asked one at a time or in one message, prep for what a partner checks around the meeting, and a debrief with a stronger answer per weak one, built only from what you said.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | ✅ Available |
-| [`vc-taste-check`](skills/vc-taste-check/SKILL.md)                                 | For founders: shows the judgment behind what you built (your product, brand and scope decisions and what you said no to), flags choices that read as generic, AI-sounding, copied or polished over, runs the same attack-and-refute review, and turns what survives into why-we-built-it-this-way lines for the deck and the meeting.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | ✅ Available |
-| [`vc-round-sizing`](skills/vc-round-sizing/SKILL.md)                               | For founders: sizes your raise on your own plan: how long each amount lasts on plan and in a downside, which milestone month its cash reaches with time to raise the next round, the smallest raise that gets there, and raise-now against wait side by side, every figure on the calculator or from your own plan.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | ✅ Available |
-| [`vc-term-sheet-review`](skills/vc-term-sheet-review/SKILL.md)                     | For founders: reads a term sheet you were offered in plain words, marks each term against YC's standard and clean Series A term sheet, runs the round and an exit waterfall at low and high exits on the calculator, and ends with questions for your lawyer. Never says whether to sign.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 🧪 Preview   |
-| [`vc-diligence-questions`](skills/vc-diligence-questions/SKILL.md)                 | For founders: prepares you for a fund's due diligence after the first meeting: the questions your own material leaves open, by area, ranked by how much each answer moves the decision, with draft answers from your own material and a data-room checklist scaled to your stage.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | ✅ Available |
-| [`vc-current-investor-update`](skills/vc-current-investor-update/SKILL.md)         | For founders: writes or reviews your monthly or quarterly update to your current investors so it builds trust before the next raise: the same metrics and definitions every time, lowlights told straight, every figure and promise tied out to the last update, runway from the calculator, and a reader pass that flags spin and missing bad news.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 🧪 Preview   |
-| [`vc-metrics-readiness`](skills/vc-metrics-readiness/SKILL.md)                     | For founders: checks your traction metrics before a VC does: ARR against run-rate, gross and net retention, logo and revenue churn, CAC payback, burn multiple, LTV and LTV/CAC, the Rule of 40, the magic number; agreement across deck, model and update; which metrics your stage expects; a ranked fix list from an adversarial review. No score.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 🧪 Preview   |
-| [`vc-investor-memo`](skills/vc-investor-memo/SKILL.md)                             | For founders: drafts the internal investment memo your champion partner is likely to write for the partnership: the case in one shape, the round and the outcome case on the calculator from your own exit assumptions (no fund math), and a dissent pass that finds the holes first.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | ✅ Available |
-| [`vc-market-sizing`](skills/vc-market-sizing/SKILL.md)                             | For founders: builds your market size bottom-up (who buys, how many, what each pays, how many you can win), every assumption with your source, checked against the deck and any top-down figure, with sensitivity on the shakiest assumption and an adversarial review of inflation, a SOM with no path and double counting.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | ✅ Available |
-| [`vc-prospective-investor-update`](skills/vc-prospective-investor-update/SKILL.md) | For founders: writes or reviews the short update you send the investors you hope to raise from, so they see a line, not a dot: the same metrics and definitions every time, each earlier value side by side as stated, last update's promises tied out, one ask, runway from the calculator when you show it, and a reader pass that flags spin and moved goalposts.                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 🧪 Preview   |
-| [`vc-competitive-landscape`](skills/vc-competitive-landscape/SKILL.md)             | For founders: builds your competition map and slide before a VC builds one about you: the competitors you name at four levels (direct, indirect, adjacent, and substitutes, doing nothing included), three to five buying axes with their anchors stated first and every placement yours, a why-customers-pick-us line per competitor, the answer to "what if the big platform builds this?", and an adversarial review. Looks nothing up.                                                                                                                                                                                                                                                                                                                                                                                               | 🧪 Preview   |
-| [`vc-raise-plan`](skills/vc-raise-plan/SKILL.md)                                   | For founders: plans your raise from your own investor list: tiers it by your own criteria, each attribute with your source, batches first meetings so they land within a few weeks of each other, dates the plan from the start-raising month and keeps a tracker, with what is left of the round and the term sheets your funnel is expected to give from the calculator. Never names a firm as a fit; sends nothing.                                                                                                                                                                                                                                                                                                                                                                                                                   | 🧪 Preview   |
-| [`vc-intro-email`](skills/vc-intro-email/SKILL.md)                                 | For founders: writes the emails that open investor conversations from your own material: a forwardable intro blurb with a note asking your contact for the intro, a cold email and two follow-ups, each short with one ask and every figure as you gave it, and a reader pass that flags hype words, claims with no source and figures that disagree. Sends nothing, looks nobody up.                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 🧪 Preview   |
-| [`vc-pass-debrief`](skills/vc-pass-debrief/SKILL.md)                               | For founders: learns from the passes VCs send: each pass quoted word for word and grouped by the reason given, common readings labelled unverified (never what the investor meant), each reason mapped to its fix or skill, every come-back-when condition beside your own figure, and a short reply per pass that keeps the door open. Sends nothing.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 🧪 Preview   |
-| [`vc-option-pool-plan`](skills/vc-option-pool-plan/SKILL.md)                       | For founders: sizes the option pool your own hiring plan needs until the next round and sets it beside the pool a term sheet asks for: the price per share, the effective pre-money, your ownership and the pool left at the next round, both ways on the calculator, with one evidence line for the pool conversation. Never says which pool to accept.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 🧪 Preview   |
-| [`vc-cap-table-check`](skills/vc-cap-table-check/SKILL.md)                         | For founders: ties out your cap table before an investor's lawyers do: every class added up to the fully diluted shares, each class's and holder's percent beside the shares behind it, issued against authorised shares, the SAFEs and notes not yet converted and the share held by people who have left, every figure on the calculator; previews your SAFEs converting at your next round. Never rules on legal validity: it lists the questions for your lawyer.                                                                                                                                                                                                                                                                                                                                                                    | 🧪 Preview   |
-| [`vc-safe-stack-check`](skills/vc-safe-stack-check/SKILL.md)                       | For founders: lists your SAFEs and notes before a priced round, from your own list: each one's form as you state it, the uncapped and MFN instruments with those issued after each MFN holder set beside it, the side letters to find and whether the board's approval of each issuance is on file, every judgment a question for your lawyer; what the stack converts into comes from the calculator. Never picks a SAFE, never reproduces or edits SAFE text, and reads no edited SAFE.                                                                                                                                                                                                                                                                                                                                                | 🧪 Preview   |
-| [`vc-dilution-scenarios`](skills/vc-dilution-scenarios/SKILL.md)                   | For founders: up to four funding paths side by side from your own cap table: the cash each raises, your ownership after every priced round and your take-home at each exit through the preference waterfall, including a sale the preferences take whole. Asked how your ownership after a Series A, B or C compares, it quotes what Carta reports for that round, word for word with the page's link, never as a target. A SAFE no round converts is not computed. Never picks a path.                                                                                                                                                                                                                                                                                                                                                  | 🧪 Preview   |
-| [`vc-term-sheet-compare`](skills/vc-term-sheet-compare/SKILL.md)                   | For founders: sets two to four priced term sheets side by side on your own cap table: the price per share, the effective pre-money, who owns what after each round and who gets what at each exit you name, every figure on the calculator, in your order; flags sheets that raise different amounts, quotes the control terms side by side and ends with questions for your lawyer. Never ranks the sheets or says which to sign.                                                                                                                                                                                                                                                                                                                                                                                                       | 🧪 Preview   |
-| [`vc-term-sheet-negotiation`](skills/vc-term-sheet-negotiation/SKILL.md)           | For founders: works the counter you choose to a term sheet you were offered: every term and figure is yours, each version runs on the calculator beside the sheet as offered (price, ownership, who gets what at each exit), control terms are quoted side by side, and a partner's read tests whether your numbers and reasons hold before it drafts your email or call script in your words. Never proposes a term, figure or trade, or says what to accept.                                                                                                                                                                                                                                                                                                                                                                           | 🧪 Preview   |
-| [`vc-founder-split`](skills/vc-founder-split/SKILL.md)                             | For founders: splits your founder stock from your own percents, points or share counts: each founder's whole shares, their share of the founder stock and of the fully diluted shares with the option pool counted, vesting at a month on each founder's own terms and what returns to the company if one of you leaves, beside the equal split as arithmetic, every figure on the calculator; weighs a co-founder's stake with Paul Graham's equity equation on your own estimate. Never picks a split: 83(b) timing and IP assignment go to your lawyer or accountant as questions.                                                                                                                                                                                                                                                    | 🧪 Preview   |
-| [`vc-acquisition-loi-review`](skills/vc-acquisition-loi-review/SKILL.md)           | For founders: reads an acquisition LOI term by term in plain words and shows what each holder group takes home on the calculator: the founders, the other common, each preferred series and each option line, at close, with the escrow released, at your own expected part of the earn-out and at most, under the escrow convention your charter states. Marks the parts the LOI says bind, and puts tax, stock in the price and your own retention package to your accountant and lawyer. Never says whether to sign.                                                                                                                                                                                                                                                                                                                  | 🧪 Preview   |
-| [`vc-option-grant-hygiene`](skills/vc-option-grant-hygiene/SKILL.md)               | For founders, early employees and anyone holding a grant: sets each stock option or restricted stock grant beside the valuation in effect at its grant date on the calculator, with the valuation's age, the priced rounds since and the price against the value per share, and flags what the regulation's words make a question. Explains each flag with its source, adds an 83(b) section for restricted stock and early exercise, and ends with questions for counsel, the valuation provider and the accountant. Never estimates a fair market value, never says a grant is compliant, a round is a material event or whether to file an 83(b) election.                                                                                                                                                                            | 🧪 Preview   |
+Grouped by stage, as under [What it covers](#what-it-covers). Each links to its `SKILL.md`.
 
-`vc-claims-check`, `vc-term-sheet-review`, `vc-current-investor-update`, `vc-metrics-readiness`, `vc-prospective-investor-update`, `vc-competitive-landscape`, `vc-raise-plan`, `vc-intro-email`, `vc-pass-debrief`, `vc-option-pool-plan`, `vc-cap-table-check`, `vc-dilution-scenarios`, `vc-term-sheet-compare`, `vc-term-sheet-negotiation`, `vc-founder-split`, `vc-acquisition-loi-review`, `vc-option-grant-hygiene` and `vc-safe-stack-check` are in preview until they have been checked on
-real decks and meetings. The calculator's arithmetic is tested; the reviews' wording may change. The `vc-positioning` and
-`vc-claims-check` evals, all but the newer Company BK one, were run in live Claude Code sessions on 2026-11-22, and
-each of those files holds an excerpt of its recorded answer with a verdict against its pass sentence: two passed and
-five passed in part. Pass means every clause
-of that sentence was met, Partial that exactly one was missed or met only in part, and Fail that two or more were
-missed. When a pass sentence changed after its run, the verdict counts the clauses it had then, and the file says
-which clauses changed and how the run reads against today's sentence.
-Two were run again after a skill fix, as their files say. One run each is a small sample. On 2026-11-23 one
-eval of every other review skill then in the pack except `vc-deal-math` was run live too. On 2026-11-24 one eval each
-of five of the six skills added that day (`vc-competitive-landscape`, `vc-raise-plan`, `vc-intro-email`,
-`vc-pass-debrief` and `vc-option-pool-plan`) was run live and recorded: four passed, each with a shortfall against its
-expected answer noted, and one passed in part. Later that day, on plugin 0.3.5, one eval each of `vc-positioning`
-(Company BK), `vc-metrics-readiness` (Company DL), `vc-cap-table-check` (Company CQ) and `vc-deal-math` (Company DX) was
-run live and recorded: three passed, each with shortfalls against its expected answer noted, and the `vc-deal-math` one
-failed, with three clauses met only in part, because its session loaded the `equity-calculator` skill instead. Run
-again on plugin 0.3.7 after a fix to the `equity-calculator` skill, that `vc-deal-math` eval passed, with shortfalls
-noted, though its session again loaded the `equity-calculator` skill and answered from that skill's own copy of the
-comparison's rules. Run once more on plugin 0.3.9, after a fix to the hand-off between the two skills, it passed again,
-with shortfalls noted, and its session loaded `vc-deal-math` for the first time; its file records that run and describes
-the two before it. On 2026-12-06, on plugin 0.3.14, three more live runs aimed at what no earlier run had reached, and
-all of them got there: the `vc-deal-math` eval Company HA, asked through the `equity-calculator` skill, passed, with
-shortfalls noted, and its session loaded `vc-deal-math` by that skill's opening line; a comparison run with only the
-`equity-calculator` skill installed, kept in no eval file, passed in part: it named each flag by its code, but relayed
-only two of the four word for word in that skill's copy of the meanings and cut the other two down to the case at hand;
-and the `vc-deal-math` eval Company HC, a SAFE offer weighed against a priced round, failed: its session loaded
-`vc-deal-math` first and it passed no SAFE to the comparison tool as a note, but it worked out two tool inputs itself
-(the pool's 7.5% from the founder's 750,000 of 10,000,000 shares, and its own long decimal for a tool's exact 1/6) and
-put the 7.5% in a table of its own. The same day, on plugin 0.3.15, a `vc-term-sheet-review` eval (Company AV) was run
-live and recorded: it passed in part (read strictly, a Fail, as its file says), because it worked out the founders' part
-of common's payout by hand, which no tool splits; the skill now says not to. The same day the first eval of each of four
-newer skills was run live and recorded: on plugin 0.4.0 `vc-dilution-scenarios` (Company DR) and `vc-term-sheet-compare`
-(Company TC), and on plugin 0.5.0 `vc-founder-split` (Company FD) and `vc-term-sheet-negotiation` (Company NG). Three
-passed, each with shortfalls against its expected answer noted (the `vc-founder-split` and `vc-term-sheet-negotiation`
-ones, read strictly, each a Partial, as their files say), and the `vc-dilution-scenarios` one passed in part (read
-strictly, a Fail, as its file says): it named neither of its two flags and left one flag's meaning out, and it put the
-gap between the two paths down mainly to the seed's pool, which the calculator does not bear out. The skill was changed
-and the same eval run again that day on plugin 0.5.0: those faults did not come back, and the run passed in part once
-more, as one cell of its table gives a figure where the calculator gives none. Both runs are recorded in its file. On
-2026-12-07, on plugin 0.6.0, the first eval of `vc-acquisition-loi-review` (Company XD) was run live and recorded: it
-passed (read strictly, a Partial, as its file says), with shortfalls against its expected answer noted: it gave no flags
-section, quoted no assumption's source, asked for three things its one call did not need and said what an escrow usually
-secures; the skill now covers each. An eval file whose first paragraph says a live run is recorded holds an excerpt of
-it with its verdict; every other eval states the expected behaviour only.
+### 1. Own
+
+| Skill                                                                | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Status     |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| [`vc-founder-split`](skills/vc-founder-split/SKILL.md)               | For founders: splits your founder stock from your own percents, points or share counts: each founder's whole shares, their share of the founder stock and of the fully diluted shares with the option pool counted, vesting at a month on each founder's own terms and what returns to the company if one of you leaves, beside the equal split as arithmetic, every figure on the calculator; weighs a co-founder's stake with Paul Graham's equity equation on your own estimate. Never picks a split: 83(b) timing and IP assignment go to your lawyer or accountant as questions.                                                                         | 🧪 Preview |
+| [`vc-cap-table-check`](skills/vc-cap-table-check/SKILL.md)           | For founders: ties out your cap table before an investor's lawyers do: every class added up to the fully diluted shares, each class's and holder's percent beside the shares behind it, issued against authorised shares, the SAFEs and notes not yet converted and the share held by people who have left, every figure on the calculator; previews your SAFEs converting at your next round. Never rules on legal validity: it lists the questions for your lawyer.                                                                                                                                                                                         | 🧪 Preview |
+| [`vc-safe-stack-check`](skills/vc-safe-stack-check/SKILL.md)         | For founders: lists your SAFEs and notes before a priced round, from your own list: each one's form as you state it, the uncapped and MFN instruments with those issued after each MFN holder set beside it, the side letters to find and whether the board's approval of each issuance is on file, every judgment a question for your lawyer; what the stack converts into comes from the calculator. Never picks a SAFE, never reproduces or edits SAFE text, and reads no edited SAFE.                                                                                                                                                                     | 🧪 Preview |
+| [`vc-option-grant-hygiene`](skills/vc-option-grant-hygiene/SKILL.md) | For founders, early employees and anyone holding a grant: sets each stock option or restricted stock grant beside the valuation in effect at its grant date on the calculator, with the valuation's age, the priced rounds since and the price against the value per share, and flags what the regulation's words make a question. Explains each flag with its source, adds an 83(b) section for restricted stock and early exercise, and ends with questions for counsel, the valuation provider and the accountant. Never estimates a fair market value, never says a grant is compliant, a round is a material event or whether to file an 83(b) election. | 🧪 Preview |
+| [`vc-dilution-scenarios`](skills/vc-dilution-scenarios/SKILL.md)     | For founders: up to four funding paths side by side from your own cap table: the cash each raises, your ownership after every priced round and your take-home at each exit through the preference waterfall, including a sale the preferences take whole. Asked how your ownership after a Series A, B or C compares, it quotes what Carta reports for that round, word for word with the page's link, never as a target. A SAFE no round converts is not computed. Never picks a path.                                                                                                                                                                       | 🧪 Preview |
+
+### 2. Prepare
+
+| Skill                                                                  | What it does                                                                                                                                                                                                                                                                                                                                                                                                                               | Status       |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| [`vc-round-sizing`](skills/vc-round-sizing/SKILL.md)                   | For founders: sizes your raise on your own plan: how long each amount lasts on plan and in a downside, which milestone month its cash reaches with time to raise the next round, the smallest raise that gets there, and raise-now against wait side by side, every figure on the calculator or from your own plan.                                                                                                                        | ✅ Available |
+| [`vc-deal-math`](skills/vc-deal-math/SKILL.md)                         | For founders: checks your own deck's ask before a VC does (valuation, ownership after the round, the pool top-up, the SAFE stack, runway, use of funds), every figure on the calculator.                                                                                                                                                                                                                                                   | ✅ Available |
+| [`vc-positioning`](skills/vc-positioning/SKILL.md)                     | For founders: tightens your raise's messaging before you go out, with an adversarial review (skeptical lenses attack it, then a judge drops what your own material already answers), a say-and-avoid list and a prep script for a session with an existing investor.                                                                                                                                                                       | ✅ Available |
+| [`vc-deck-review`](skills/vc-deck-review/SKILL.md)                     | For founders: reads your deck the way a partner will before the meeting: ten dimensions marked by the evidence the deck shows, first- and last-slide rules, competition at four levels, a ranked fix list from an adversarial review, and which kind of investor the story fits. No score, no named firms.                                                                                                                                 | ✅ Available |
+| [`vc-claims-check`](skills/vc-claims-check/SKILL.md)                   | For founders: checks every claim in your deck, one-pager and narrative before a VC does (a source you can show, figures that agree, patterns a VC discounts), with a skeptic that picks what a partner checks first and a refute pass that keeps only grounded attacks.                                                                                                                                                                    | 🧪 Preview   |
+| [`vc-metrics-readiness`](skills/vc-metrics-readiness/SKILL.md)         | For founders: checks your traction metrics before a VC does: ARR against run-rate, gross and net retention, logo and revenue churn, CAC payback, burn multiple, LTV and LTV/CAC, the Rule of 40, the magic number; agreement across deck, model and update; which metrics your stage expects; a ranked fix list from an adversarial review. No score.                                                                                      | 🧪 Preview   |
+| [`vc-market-sizing`](skills/vc-market-sizing/SKILL.md)                 | For founders: builds your market size bottom-up (who buys, how many, what each pays, how many you can win), every assumption with your source, checked against the deck and any top-down figure, with sensitivity on the shakiest assumption and an adversarial review of inflation, a SOM with no path and double counting.                                                                                                               | ✅ Available |
+| [`vc-competitive-landscape`](skills/vc-competitive-landscape/SKILL.md) | For founders: builds your competition map and slide before a VC builds one about you: the competitors you name at four levels (direct, indirect, adjacent, and substitutes, doing nothing included), three to five buying axes with their anchors stated first and every placement yours, a why-customers-pick-us line per competitor, the answer to "what if the big platform builds this?", and an adversarial review. Looks nothing up. | 🧪 Preview   |
+| [`vc-taste-check`](skills/vc-taste-check/SKILL.md)                     | For founders: shows the judgment behind what you built (your product, brand and scope decisions and what you said no to), flags choices that read as generic, AI-sounding, copied or polished over, runs the same attack-and-refute review, and turns what survives into why-we-built-it-this-way lines for the deck and the meeting.                                                                                                      | ✅ Available |
+
+### 3. Raise
+
+| Skill                                                                              | What it does                                                                                                                                                                                                                                                                                                                                                                                                           | Status       |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| [`vc-raise-plan`](skills/vc-raise-plan/SKILL.md)                                   | For founders: plans your raise from your own investor list: tiers it by your own criteria, each attribute with your source, batches first meetings so they land within a few weeks of each other, dates the plan from the start-raising month and keeps a tracker, with what is left of the round and the term sheets your funnel is expected to give from the calculator. Never names a firm as a fit; sends nothing. | 🧪 Preview   |
+| [`vc-intro-email`](skills/vc-intro-email/SKILL.md)                                 | For founders: writes the emails that open investor conversations from your own material: a forwardable intro blurb with a note asking your contact for the intro, a cold email and two follow-ups, each short with one ask and every figure as you gave it, and a reader pass that flags hype words, claims with no source and figures that disagree. Sends nothing, looks nobody up.                                  | 🧪 Preview   |
+| [`vc-prospective-investor-update`](skills/vc-prospective-investor-update/SKILL.md) | For founders: writes or reviews the short update you send the investors you hope to raise from, so they see a line, not a dot: the same metrics and definitions every time, each earlier value side by side as stated, last update's promises tied out, one ask, runway from the calculator when you show it, and a reader pass that flags spin and moved goalposts.                                                   | 🧪 Preview   |
+| [`vc-partner-meeting`](skills/vc-partner-meeting/SKILL.md)                         | For founders: rehearses a partner meeting: the hardest questions your own material leaves open, asked one at a time or in one message, prep for what a partner checks around the meeting, and a debrief with a stronger answer per weak one, built only from what you said.                                                                                                                                            | ✅ Available |
+| [`vc-diligence-questions`](skills/vc-diligence-questions/SKILL.md)                 | For founders: prepares you for a fund's due diligence after the first meeting: the questions your own material leaves open, by area, ranked by how much each answer moves the decision, with draft answers from your own material and a data-room checklist scaled to your stage.                                                                                                                                      | ✅ Available |
+| [`vc-investor-memo`](skills/vc-investor-memo/SKILL.md)                             | For founders: drafts the internal investment memo your champion partner is likely to write for the partnership: the case in one shape, the round and the outcome case on the calculator from your own exit assumptions (no fund math), and a dissent pass that finds the holes first.                                                                                                                                  | ✅ Available |
+| [`vc-pass-debrief`](skills/vc-pass-debrief/SKILL.md)                               | For founders: learns from the passes VCs send: each pass quoted word for word and grouped by the reason given, common readings labelled unverified (never what the investor meant), each reason mapped to its fix or skill, every come-back-when condition beside your own figure, and a short reply per pass that keeps the door open. Sends nothing.                                                                 | 🧪 Preview   |
+
+### 4. Negotiate
+
+| Skill                                                                    | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Status     |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| [`vc-term-sheet-review`](skills/vc-term-sheet-review/SKILL.md)           | For founders: reads a term sheet you were offered in plain words, marks each term against YC's standard and clean Series A term sheet, runs the round and an exit waterfall at low and high exits on the calculator, and ends with questions for your lawyer. Never says whether to sign.                                                                                                                                                                      | 🧪 Preview |
+| [`vc-term-sheet-compare`](skills/vc-term-sheet-compare/SKILL.md)         | For founders: sets two to four priced term sheets side by side on your own cap table: the price per share, the effective pre-money, who owns what after each round and who gets what at each exit you name, every figure on the calculator, in your order; flags sheets that raise different amounts, quotes the control terms side by side and ends with questions for your lawyer. Never ranks the sheets or says which to sign.                             | 🧪 Preview |
+| [`vc-term-sheet-negotiation`](skills/vc-term-sheet-negotiation/SKILL.md) | For founders: works the counter you choose to a term sheet you were offered: every term and figure is yours, each version runs on the calculator beside the sheet as offered (price, ownership, who gets what at each exit), control terms are quoted side by side, and a partner's read tests whether your numbers and reasons hold before it drafts your email or call script in your words. Never proposes a term, figure or trade, or says what to accept. | 🧪 Preview |
+| [`vc-option-pool-plan`](skills/vc-option-pool-plan/SKILL.md)             | For founders: sizes the option pool your own hiring plan needs until the next round and sets it beside the pool a term sheet asks for: the price per share, the effective pre-money, your ownership and the pool left at the next round, both ways on the calculator, with one evidence line for the pool conversation. Never says which pool to accept.                                                                                                       | 🧪 Preview |
+
+### 5. Govern
+
+| Skill                                                                      | What it does                                                                                                                                                                                                                                                                                                                                         | Status     |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| [`vc-current-investor-update`](skills/vc-current-investor-update/SKILL.md) | For founders: writes or reviews your monthly or quarterly update to your current investors so it builds trust before the next raise: the same metrics and definitions every time, lowlights told straight, every figure and promise tied out to the last update, runway from the calculator, and a reader pass that flags spin and missing bad news. | 🧪 Preview |
+
+### 6. Sell
+
+| Skill                                                                    | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Status     |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| [`vc-acquisition-loi-review`](skills/vc-acquisition-loi-review/SKILL.md) | For founders: reads an acquisition LOI term by term in plain words and shows what each holder group takes home on the calculator: the founders, the other common, each preferred series and each option line, at close, with the escrow released, at your own expected part of the earn-out and at most, under the escrow convention your charter states. Marks the parts the LOI says bind, and puts tax, stock in the price and your own retention package to your accountant and lawyer. Never says whether to sign. | 🧪 Preview |
+
+### The calculator every stage calls
+
+| Skill                                                    | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Status       |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| [`equity-calculator`](skills/equity-calculator/SKILL.md) | Twenty equity scenarios worked exactly: the investor test, a hire's grant, the option-pool shuffle, SAFEs and notes in a priced round, dilution, vesting, exit waterfalls, a check of a raise's numbers, how long a raise lasts on a plan, a check of traction metrics, a market size built bottom-up, a priced round now set beside a convertible note now, the pool a hiring plan needs beside a term sheet's ask, what is left of a round with the term sheets a funnel is expected to give, a cap table tied out against itself, up to four funding paths side by side to each exit, one to four priced term sheets set side by side, the founders' own split of founder stock, what each holder takes home from an acquisition LOI, and each option or restricted stock grant set beside the valuation in effect at its grant date. | ✅ Available |
 
 The `equity-calculator` skill covers twenty scenarios:
 
@@ -449,11 +457,71 @@ The `equity-calculator` skill covers twenty scenarios:
 | `acquisition_proceeds` | An acquisition LOI states a headline price. What does each holder group take home at close, with the escrow released and with the earn-out earned?                                                                         |
 | `option_grant_check`   | Each option or restricted stock grant beside the valuation in effect at its grant date: how old is the valuation, has a priced round closed since, and is the price below the value per share? Flags only, never a ruling. |
 
+### Preview and the live runs
+
+`vc-claims-check`, `vc-term-sheet-review`, `vc-current-investor-update`, `vc-metrics-readiness`,
+`vc-prospective-investor-update`, `vc-competitive-landscape`, `vc-raise-plan`, `vc-intro-email`, `vc-pass-debrief`,
+`vc-option-pool-plan`, `vc-cap-table-check`, `vc-dilution-scenarios`, `vc-term-sheet-compare`,
+`vc-term-sheet-negotiation`, `vc-founder-split`, `vc-acquisition-loi-review`, `vc-option-grant-hygiene` and
+`vc-safe-stack-check` are in preview until they have been checked on real decks and meetings. The calculator's
+arithmetic is tested; the reviews' wording may change. The `vc-positioning` and `vc-claims-check` evals, all but the
+newer Company BK one, were run in live Claude Code sessions on 2026-11-22, and each of those files holds an excerpt of
+its recorded answer with a verdict against its pass sentence: two passed and five passed in part. Pass means every
+clause of that sentence was met, Partial that exactly one was missed or met only in part, and Fail that two or more were
+missed. When a pass sentence changed after its run, the verdict counts the clauses it had then, and the file says which
+clauses changed and how the run reads against today's sentence. Two were run again after a skill fix, as their files
+say. One run each is a small sample. On 2026-11-23 one eval of every other review skill then in the pack except
+`vc-deal-math` was run live too. On 2026-11-24 one eval each of five of the six skills added that day
+(`vc-competitive-landscape`, `vc-raise-plan`, `vc-intro-email`, `vc-pass-debrief` and `vc-option-pool-plan`) was run
+live and recorded: four passed, each with a shortfall against its expected answer noted, and one passed in part. Later
+that day, on plugin 0.3.5, one eval each of `vc-positioning` (Company BK), `vc-metrics-readiness` (Company DL),
+`vc-cap-table-check` (Company CQ) and `vc-deal-math` (Company DX) was run live and recorded: three passed, each with
+shortfalls against its expected answer noted, and the `vc-deal-math` one failed, with three clauses met only in part,
+because its session loaded the `equity-calculator` skill instead. Run again on plugin 0.3.7 after a fix to the
+`equity-calculator` skill, that `vc-deal-math` eval passed, with shortfalls noted, though its session again loaded the
+`equity-calculator` skill and answered from that skill's own copy of the comparison's rules. Run once more on plugin
+0.3.9, after a fix to the hand-off between the two skills, it passed again, with shortfalls noted, and its session
+loaded `vc-deal-math` for the first time; its file records that run and describes the two before it. On 2026-12-06, on
+plugin 0.3.14, three more live runs aimed at what no earlier run had reached, and all of them got there: the
+`vc-deal-math` eval Company HA, asked through the `equity-calculator` skill, passed, with shortfalls noted, and its
+session loaded `vc-deal-math` by that skill's opening line; a comparison run with only the `equity-calculator` skill
+installed, kept in no eval file, passed in part: it named each flag by its code, but relayed only two of the four word
+for word in that skill's copy of the meanings and cut the other two down to the case at hand; and the `vc-deal-math`
+eval Company HC, a SAFE offer weighed against a priced round, failed: its session loaded `vc-deal-math` first and it
+passed no SAFE to the comparison tool as a note, but it worked out two tool inputs itself (the pool's 7.5% from the
+founder's 750,000 of 10,000,000 shares, and its own long decimal for a tool's exact 1/6) and put the 7.5% in a table of
+its own. The same day, on plugin 0.3.15, a `vc-term-sheet-review` eval (Company AV) was run live and recorded: it passed
+in part (read strictly, a Fail, as its file says), because it worked out the founders' part of common's payout by hand,
+which no tool splits; the skill now says not to. The same day the first eval of each of four newer skills was run live
+and recorded: on plugin 0.4.0 `vc-dilution-scenarios` (Company DR) and `vc-term-sheet-compare` (Company TC), and on
+plugin 0.5.0 `vc-founder-split` (Company FD) and `vc-term-sheet-negotiation` (Company NG). Three passed, each with
+shortfalls against its expected answer noted (the `vc-founder-split` and `vc-term-sheet-negotiation` ones, read
+strictly, each a Partial, as their files say), and the `vc-dilution-scenarios` one passed in part (read strictly, a
+Fail, as its file says): it named neither of its two flags and left one flag's meaning out, and it put the gap between
+the two paths down mainly to the seed's pool, which the calculator does not bear out. The skill was changed and the same
+eval run again that day on plugin 0.5.0: those faults did not come back, and the run passed in part once more, as one
+cell of its table gives a figure where the calculator gives none. Both runs are recorded in its file. On 2026-12-07, on
+plugin 0.6.0, the first eval of `vc-acquisition-loi-review` (Company XD) was run live and recorded: it passed (read
+strictly, a Partial, as its file says), with shortfalls against its expected answer noted: it gave no flags section,
+quoted no assumption's source, asked for three things its one call did not need and said what an escrow usually secures;
+the skill now covers each. An eval file whose first paragraph says a live run is recorded holds an excerpt of it with
+its verdict; every other eval states the expected behaviour only.
+
 ## What you can ask
 
 Once the plugin is installed, ask in plain words.
 
-**Your raise**
+**Own**
+
+> Check our cap table before the lead's lawyers do: here is the export from our cap table tool and our SAFE list.
+
+> Compare our funding paths: a seed now then a Series A next year, or one bigger round now. Here is our cap table,
+> each round's terms, and what we might sell for.
+
+> We're three co-founders and agreed 50/30/20: how many shares does each of us get with a 10% pool, what has each of
+> us vested at month 18, and what happens if one of us leaves?
+
+**Prepare**
 
 > Review my deck before I send it to seed funds: here is each slide's text and our ask.
 
@@ -475,9 +543,28 @@ Once the plugin is installed, ask in plain words.
 
 > Which of our product decisions should I show investors? Here is our core workflow, what we cut and why.
 
+> Build our competition slide: here are the competitors we meet in deals, what each does and where we heard it.
+
+**Raise**
+
+> Plan our raise: here is our investor list with each fund's stage, cheque size and warm path, the lead's cheque, our
+> commitments and our own rates from first meeting to term sheet.
+
+> Write an intro blurb my contact can forward to a seed fund, and a cold email for the funds we have no intro to:
+> here is our deck and our metrics.
+
+> Write this month's update for the VCs we're warming up: here is last month's update, this month's notes and our one
+> ask.
+
 > Rehearse my partner meeting on Tuesday: here is my pitch, our seed round and the partner's background.
 
 > The fund wants to start diligence: here is our deck, our cap table and the documents we have.
+
+> Write the investment memo for my champion: here is our deck, the round, the cap table and the exits we believe in.
+
+> Three VCs passed this week: here are their emails. What do they say, and how do I reply?
+
+**Negotiate**
 
 > Here is our term sheet: what does each term mean, and what do we get at a $20M sale?
 
@@ -487,34 +574,13 @@ Once the plugin is installed, ask in plain words.
 > We'll counter our term sheet's 20% pool with 12% and keep the rest. Here is our cap table and our hiring plan:
 > show us both at a $6M and a $30M sale, then draft the email to the lead.
 
-> Write the investment memo for my champion: here is our deck, the round, the cap table and the exits we believe in.
+> The term sheet asks for a 15% pool. Here is our hiring plan until the Series A: how big a pool do we need?
+
+**Govern**
 
 > Write our October investor update: here is last month's update, this month's numbers and our cash and burn.
 
-> Write this month's update for the VCs we're warming up: here is last month's update, this month's notes and our one
-> ask.
-
-> Build our competition slide: here are the competitors we meet in deals, what each does and where we heard it.
-
-> Plan our raise: here is our investor list with each fund's stage, cheque size and warm path, the lead's cheque, our
-> commitments and our own rates from first meeting to term sheet.
-
-> Write an intro blurb my contact can forward to a seed fund, and a cold email for the funds we have no intro to:
-> here is our deck and our metrics.
-
-> Three VCs passed this week: here are their emails. What do they say, and how do I reply?
-
-> The term sheet asks for a 15% pool. Here is our hiring plan until the Series A: how big a pool do we need?
-
-> Check our cap table before the lead's lawyers do: here is the export from our cap table tool and our SAFE list.
-
-> Compare our funding paths: a seed now then a Series A next year, or one bigger round now. Here is our cap table,
-> each round's terms, and what we might sell for.
-
-> We're three co-founders and agreed 50/30/20: how many shares does each of us get with a 10% pool, what has each of
-> us vested at month 18, and what happens if one of us leaves?
-
-**A sale**
+**Sell**
 
 > We got an LOI: $18M with $1.8M in escrow and an earn-out of up to $4M on top. Here is our cap table: what do we each
 > actually take home?

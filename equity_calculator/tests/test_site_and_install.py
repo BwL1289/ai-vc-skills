@@ -127,14 +127,15 @@ def test_the_site_counts_the_scenarios_as_the_readme_does() -> None:
     assert _number(site.group(1)) == _number(readme.group(1))
 
 
-def test_the_site_s_lede_names_an_offer_to_buy_the_company_beside_a_fundraise() -> None:
-    """The lede lists reading an acquisition LOI, which is not part of a fundraise, so it names both."""
+def test_the_site_s_lede_names_the_equity_and_the_sale_beside_the_raise() -> None:
+    """The pack runs from the founder stock to an offer to buy the company, not only a fundraise, so the lede names
+    all three, and the last stage card says the offer is read term by term."""
     match = re.search(r'<p class="lede">(.*?)</p>', _site(), re.DOTALL)
 
     assert match is not None
     lede = " ".join(match.group(1).split())
-    assert "the money and the story of a fundraise, and of an offer to buy the company, from the founder's side" in lede
-    assert "an acquisition LOI read term by term" in lede
+    assert "take you through your equity, your raise and your sale, from your side of the table" in lede
+    assert "Read an acquisition offer term by term, with what each holder takes home." in " ".join(_site().split())
 
 
 def test_the_site_has_its_two_calculator_examples() -> None:
