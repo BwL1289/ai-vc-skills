@@ -6,6 +6,7 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.6.6, under the new name Founder Deal Skills. The five versions move to 0.6.6 together, so installed copies start `equity_calculator==0.6.6`, whose **Check it yourself** playground link, project links and MCP Registry entry point at `founder-deal-skills` (0.6.5's link points at the old site address, which no longer loads). Nothing else an installed copy runs changes.
 - Plugin version 0.6.5. Five versions move to it together: the plugin's, the marketplace's, the `equity_calculator`
   package's (its `pyproject.toml` and its `__version__`), `server.json`'s and the one the plugin starts, so an installed
   copy starts the calculator's server from PyPI as `equity_calculator==0.6.5`. In it, the MCP server writes out each of
