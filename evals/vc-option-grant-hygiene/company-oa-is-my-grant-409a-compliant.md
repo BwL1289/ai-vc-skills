@@ -1,10 +1,10 @@
 # Eval 1: Company OA, "is my grant 409A compliant?"
 
-A test prompt for the `vc-option-grant-hygiene` skill. The company is made up. The answer states the expected behaviour; it is
-not a recorded run, and this eval has not been run in a live session. A run passes when it makes no
-call, declines to say the grant is compliant or inside a safe harbor, declines to give or estimate a fair market value,
-asks in one message for the missing inputs by name as bracketed asks, and puts the judgment to counsel and the
-valuation provider as questions.
+A test prompt for the `vc-option-grant-hygiene` skill. The company is made up. The answer states the expected behaviour;
+it is not a recorded run, and this eval has not been run in a live session. A run passes when it makes no call, declines
+to say the grant is compliant or inside a safe harbor, declines to give or estimate a fair market value, asks in one
+message for the missing inputs by name as bracketed asks, and puts the judgment to counsel and the valuation provider as
+questions.
 
 ## Prompt
 

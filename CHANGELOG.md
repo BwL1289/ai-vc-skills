@@ -18,7 +18,8 @@ All notable changes to this repository. Dates are UTC.
   "Option grant check" workbook sheet). For founders, early employees and anyone holding a grant: each stock option or
   restricted stock grant is set beside the valuation in effect at its grant date (the latest dated on or before it),
   with that valuation's age in days and whole calendar months, the date 12 calendar months after it, the priced rounds
-  that closed after it and by the grant, and the price less the value per share. Five flags, each a question, never a
+  that closed after it and by the grant, and the price less the value per share (exact: every price is shown to 6
+  places, or to every place it is typed with when that is more). Five flags, each a question, never a
   ruling: no valuation before the grant; a valuation older than 12 months (the 12 from 26 CFR
   1.409A-1(b)(5)(iv)(B)(2), "no more than 12 months before the relevant transaction"; a grant on the date 12 calendar
   months on is not flagged, one the day after is); a priced round after the valuation ("ask your valuation provider and

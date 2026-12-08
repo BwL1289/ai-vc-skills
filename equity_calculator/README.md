@@ -1154,7 +1154,9 @@ nor the absence of one, says a grant meets section 409A or a safe harbor.
 4. **Price against value**: P - V, exact. Below 0 it is flagged `exercise_price_below_valuation` for an option or an
    early-exercised option (the regulation: "exercise price may never be less than the fair market value of the
    underlying stock") and `purchase_price_below_valuation` for restricted stock, since that sentence is about options.
-   A price equal to V is not flagged.
+   A price equal to V is not flagged. P, V and P - V are shown to 6 places, or to every place P or V is typed with when
+   that is more, so the figure beside a flag is the exact one: a price of 0.4999999 against 0.5 prints $0.4999999 and
+   $-0.0000001, never $0.500000 and $0.000000.
 5. **Totals**: grants and grants flagged per kind (option, restricted stock, early-exercised option) and in all.
 6. **Refused**: two valuations on one date (which is in effect would be a guess), a negative price, a value per share of
    0, a date outside 1900 to 2199, and a vesting start more than 120 months either side of its grant date (shown as

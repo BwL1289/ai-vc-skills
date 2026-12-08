@@ -1,5 +1,6 @@
 """The option grant check: Company OG worked grant by grant, the 12-month boundary, the price check, the rounds counted,
-the refusals, the report's flag lines, and seeded properties against a brute force that shares no code with it.
+the refusals, the report's flag lines, prices typed past 6 places shown exactly, and seeded properties against a brute
+force that shares no code with it.
 
 Seeds are fixed (``random.Random``), so a failure names its seed and reruns the same. Pure: no network, nothing written.
 """
@@ -24,7 +25,7 @@ from equity_calculator.schemas.equity_option_grant_check import (
     OptionGrantFlag,
     add_months,
 )
-from equity_calculator.text import render_sheet
+from equity_calculator.text import display, render_sheet
 from pydantic import ValidationError
 from tests.support import OPTION_GRANT_OG, option_grant_check
 
@@ -34,6 +35,11 @@ _FLAG_ORDER = get_args(OptionGrantFlag)
 _FIRST_DAY = date(2019, 1, 1)
 _SPAN_DAYS = 2600
 _VALUES = ("0.0001", "0.05", "0.42", "1", "1.10", "3.75")
+# Prices typed with up to 15 places, drawn by their own seeds so the brute force's seeds above draw the same inputs.
+_TYPED_SEED = 20261209
+_TYPED_INPUTS = 60
+_MOST_PLACES = 15
+_PRICE_FLAGS = {"exercise_price_below_valuation", "purchase_price_below_valuation"}
 
 
 def _grant(grant_date: str, price: str = "0.42", kind: str = "option", **extra: object) -> dict[str, object]:
@@ -153,6 +159,92 @@ def test_a_price_equal_to_the_value_is_not_flagged_and_one_below_is_by_kind(
     assert check.price_minus_value is not None
     assert check.price_minus_value.exact == Fraction(Decimal(price)) - Fraction(42, 100)
     assert check.flags == (() if flag is None else (flag,))
+
+
+@pytest.mark.parametrize(
+    ("value", "price", "kind", "shown", "flag"),
+    [
+        # A price a ten-millionth below the value: flagged, and every figure beside the flag shows why.
+        ("0.5", "0.4999999", "option", ("$0.500000", "$0.4999999", "$-0.0000001"), "exercise_price_below_valuation"),
+        (
+            "0.5",
+            "0.4999999",
+            "restricted_stock",
+            ("$0.500000", "$0.4999999", "$-0.0000001"),
+            "purchase_price_below_valuation",
+        ),
+        ("0.5", "0.5000001", "option", ("$0.500000", "$0.5000001", "$0.0000001"), None),
+        ("0.4999999", "0.5", "option", ("$0.4999999", "$0.500000", "$0.0000001"), None),
+        # Exponent form: 4.999999E-1 is typed to 7 places.
+        (
+            "0.5",
+            "4.999999E-1",
+            "early_exercised_option",
+            ("$0.500000", "$0.4999999", "$-0.0000001"),
+            "exercise_price_below_valuation",
+        ),
+        # Six places or fewer print as they always did.
+        ("0.42", "0.42", "option", ("$0.420000", "$0.420000", "$0.000000"), None),
+        ("0.42", "0.419999", "option", ("$0.420000", "$0.419999", "$-0.000001"), "exercise_price_below_valuation"),
+    ],
+)
+def test_a_price_typed_past_6_places_prints_every_place_so_a_price_flag_sits_beside_a_negative_figure(
+    value: str, price: str, kind: str, shown: tuple[str, str, str], flag: str | None
+) -> None:
+    result = option_grant_check(
+        valuations=[{"effective_date": "2025-03-15", "value_per_share": value}],
+        grants=[_grant("2025-06-02", price, kind)],
+    )
+    (check,) = result.grants
+    sheet = option_grant_check_sheet(result)
+    printed = {line.key: display(line.values[0]) for line in sheet.lines}
+    value_shown, price_shown, difference_shown = shown
+
+    assert (printed["valuation_1_value"], printed["grant_1_value"]) == (value_shown, value_shown)
+    assert (printed["grant_1_price"], printed["grant_1_difference"]) == (price_shown, difference_shown)
+    assert check.value_per_share is not None and check.price_minus_value is not None
+    assert Fraction(check.value_per_share.rounded) == check.value_per_share.exact == Fraction(Decimal(value))
+    assert Fraction(check.price_minus_value.rounded) == check.price_minus_value.exact
+    assert check.flags == (() if flag is None else (flag,))
+    assert f"{difference_shown}  below 0 is flagged" in render_sheet(sheet)
+
+
+def _typed(rng: random.Random, places: int) -> str:
+    """A price as a founder might type it, with ``places`` places (none: a whole number)."""
+    whole = rng.randrange(0, 3)
+    return f"{whole}.{rng.randrange(10**places):0{places}d}" if places else str(whole)
+
+
+@pytest.mark.parametrize("seed", range(_TYPED_SEED, _TYPED_SEED + _TYPED_INPUTS))
+def test_every_price_figure_shown_is_its_exact_value_and_a_price_flag_follows_the_sign_shown(seed: int) -> None:
+    """Values and prices typed with 0 to 15 places, prices often a last-place step either side of the value: each
+    price figure the report and the JSON show is the exact figure, so a price flag is raised exactly when the
+    difference shown is below 0, and a difference shown as 0 is 0."""
+    rng = random.Random(seed)
+    value = _typed(rng, rng.randrange(_MOST_PLACES + 1))
+    if Fraction(Decimal(value)) == 0:
+        value = "1"
+    prices = []
+    for _ in range(rng.randrange(1, 7)):
+        step = Fraction(rng.choice((-1, 0, 1)), 10 ** rng.randrange(_MOST_PLACES + 1))
+        near = Fraction(Decimal(value)) + step
+        exact_near = Decimal(near.numerator) / Decimal(near.denominator)
+        prices.append(_typed(rng, rng.randrange(_MOST_PLACES + 1)) if near < 0 or rng.random() < 0.3 else exact_near)
+    result = option_grant_check(
+        valuations=[{"effective_date": "2025-03-15", "value_per_share": value}],
+        grants=[_grant("2025-06-02", str(price), rng.choice(GRANT_KINDS)) for price in prices],
+    )
+    printed = {line.key: display(line.values[0]) for line in option_grant_check_sheet(result).lines}
+
+    for check, price in zip(result.grants, prices, strict=True):
+        key = f"grant_{check.index}"
+        assert check.value_per_share is not None and check.price_minus_value is not None
+        for figure in (check.value_per_share, check.price_minus_value):
+            assert Fraction(figure.rounded) == figure.exact
+        assert Fraction(Decimal(printed[f"{key}_price"].removeprefix("$"))) == Fraction(Decimal(str(price)))
+        assert Fraction(Decimal(printed[f"{key}_difference"].removeprefix("$"))) == check.price_minus_value.exact
+        assert bool(_PRICE_FLAGS & set(check.flags)) is (check.price_minus_value.rounded < 0)
+        assert printed[f"{key}_difference"].startswith("$-") is (check.price_minus_value.exact < 0)
 
 
 def test_a_round_counts_after_the_valuation_date_and_on_or_before_the_grant_date() -> None:

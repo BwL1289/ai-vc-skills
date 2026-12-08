@@ -3,9 +3,10 @@
 One value column. The valuations and priced rounds come first, as given, then one block per grant: its date, shares,
 price and any vesting start as given, the valuation in effect (or none), that valuation's value per share, its age at
 the grant in days and whole months, the date 12 calendar months after it, the priced rounds that closed after it and on
-or before the grant, the price less the value, and the grant's own flag codes. Then the grants and the grants flagged
-per kind, with live ``=SUM`` totals, and one line per flag raised, in plain words. There is no verdict line: a grant
-with no flag is not said to be in order.
+or before the grant, the price less the value, and the grant's own flag codes. Every price, as given or set against
+another, is shown to 6 places or to every place it is typed with when that is more: each is the exact figure. Then the
+grants and the grants flagged per kind, with live ``=SUM`` totals, and one line per flag raised, in plain words. There
+is no verdict line: a grant with no flag is not said to be in order.
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from __future__ import annotations
 from fractions import Fraction
 
 from equity_calculator.exact import fraction, quantity
+from equity_calculator.option_grant_check import price_at_typed_places
 from equity_calculator.schemas.equity_common import EquityQuantity
 from equity_calculator.schemas.equity_option_grant_check import (
     OPTION_KINDS,
@@ -22,7 +24,7 @@ from equity_calculator.schemas.equity_option_grant_check import (
     OptionGrantCheckResult,
     OptionGrantFlag,
 )
-from equity_calculator.sheet_parts import GIVEN, Line, Sheet, given
+from equity_calculator.sheet_parts import GIVEN, Line, Sheet
 
 __all__ = ["flag_words", "option_grant_check_sheet"]
 
@@ -93,7 +95,7 @@ def _given_lines(inputs: OptionGrantCheckInput) -> list[Line]:
             Line(
                 f"valuation_{number}_value",
                 f"{name}: value per common share",
-                (given("price", valuation.value_per_share),),
+                (price_at_typed_places(fraction(valuation.value_per_share), valuation.value_per_share),),
                 GIVEN,
             ),
         ]
@@ -119,7 +121,12 @@ def _grant_lines(check: GrantCheck, inputs: OptionGrantCheckInput) -> list[Line]
     lines = [
         Line(f"{key}_date", f"{name}: grant date", (grant.grant_date.isoformat(),), GIVEN),
         Line(f"{key}_shares", f"{name}: shares", (quantity("shares", fraction(grant.shares)),), GIVEN),
-        Line(f"{key}_price", f"{name}: {price_label}", (given("price", grant.exercise_price),), GIVEN),
+        Line(
+            f"{key}_price",
+            f"{name}: {price_label}",
+            (price_at_typed_places(fraction(grant.exercise_price), grant.exercise_price),),
+            GIVEN,
+        ),
     ]
     if grant.vesting_start is not None:
         lines.append(

@@ -9,6 +9,10 @@ the valuation's date and on or before the grant date. The price per share less t
 exact; below 0 it is flagged, as an exercise price for an option or an early-exercised option and as a purchase price
 for restricted stock. A grant with no valuation dated on or before it is flagged and has none of those figures.
 
+Every price figure is shown to 6 places, or to every place a price it comes from is typed with when that is more
+(``price_at_typed_places``): a typed price, and the difference of two, has no digit past those places, so what is
+shown is the exact figure. A price $0.0000001 below the value prints as $-0.0000001 beside its flag, never as $0.000000.
+
 Nothing here estimates a fair market value or says a grant meets section 409A: the figures are the founder's dates and
 values set side by side, and every flag is a question.
 """
@@ -16,10 +20,13 @@ values set side by side, and every flag is a question.
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from fractions import Fraction
 
 from equity_calculator.assumptions_option_grant_check import option_grant_check_assumptions
-from equity_calculator.exact import ZERO, fraction, quantity
+from equity_calculator.exact import DISPLAY_PLACES, ZERO, fraction, quantity, round_to_places
+from equity_calculator.rounding import typed_places
+from equity_calculator.schemas.equity_common import EquityQuantity
 from equity_calculator.schemas.equity_option_grant_check import (
     GRANT_KINDS,
     OPTION_KINDS,
@@ -33,7 +40,7 @@ from equity_calculator.schemas.equity_option_grant_check import (
     add_months,
 )
 
-__all__ = ["compute_option_grant_check", "valuation_in_effect", "whole_months"]
+__all__ = ["compute_option_grant_check", "price_at_typed_places", "valuation_in_effect", "whole_months"]
 
 # The months a valuation's age is set against: 26 CFR 1.409A-1(b)(5)(iv)(B)(2), "no more than 12 months before the
 # relevant transaction".
@@ -46,6 +53,15 @@ _FLAG_ORDER: tuple[OptionGrantFlag, ...] = (
     "exercise_price_below_valuation",
     "purchase_price_below_valuation",
 )
+
+
+def price_at_typed_places(value: Fraction, *typed: Decimal) -> EquityQuantity:
+    """A price figure, exact, rounded to the ``price`` unit's 6 places or to the most places any of ``typed`` (the
+    prices it comes from, as given) is written with, whichever is more. A typed price, or the difference of two, has
+    no digit past those places, so the rounded figure is the exact one: $0.4999999 stays $0.4999999, and a difference
+    shown as $0.000000 is 0."""
+    places = max((DISPLAY_PLACES["price"], *(typed_places(item) for item in typed)))
+    return EquityQuantity(unit="price", exact=value, rounded=round_to_places(value, places))
 
 
 def whole_months(start: date, end: date) -> int:
@@ -98,12 +114,12 @@ def _check(index: int, grant: Grant, inputs: OptionGrantCheckInput) -> GrantChec
         kind=grant.kind,
         valuation=number,
         valuation_date=start,
-        value_per_share=quantity("price", fraction(valuation.value_per_share)),
+        value_per_share=price_at_typed_places(fraction(valuation.value_per_share), valuation.value_per_share),
         age_days=quantity("count", Fraction((grant.grant_date - start).days)),
         age_whole_months=quantity("count", Fraction(whole_months(start, grant.grant_date))),
         twelve_months_after=limit,
         rounds_after_valuation=rounds,
-        price_minus_value=quantity("price", difference),
+        price_minus_value=price_at_typed_places(difference, grant.exercise_price, valuation.value_per_share),
         flags=tuple(flag for flag in _FLAG_ORDER if flag in flags),
     )
 

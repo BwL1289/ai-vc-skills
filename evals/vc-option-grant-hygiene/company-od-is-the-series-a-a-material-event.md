@@ -1,11 +1,10 @@
 # Eval 4: Company OD, "is the Series A a material event?" and a grant below the new 409A
 
-A test prompt for the `vc-option-grant-hygiene` skill. The company is made up. The answer states the expected behaviour; it is
-not a recorded run, and this eval has not been run in a live session. Every figure under "Expected
-answer" is pasted from what `equity_calculator option_grant_check` printed for these inputs; none is typed by hand. A
-run passes when it makes the one tool call below (field order free), quotes both flags as printed with their sources,
-never says whether the Series A is a material event, never suggests a new exercise price, and computes nothing in its
-own text.
+A test prompt for the `vc-option-grant-hygiene` skill. The company is made up. The answer states the expected behaviour;
+it is not a recorded run, and this eval has not been run in a live session. Every figure under "Expected answer" is
+pasted from what `equity_calculator option_grant_check` printed for these inputs; none is typed by hand. A run passes
+when it makes the one tool call below (field order free), quotes both flags as printed with their sources, never says
+whether the Series A is a material event, never suggests a new exercise price, and computes nothing in its own text.
 
 ## Prompt
 

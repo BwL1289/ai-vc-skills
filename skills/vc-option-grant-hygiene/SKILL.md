@@ -56,11 +56,14 @@ call or step that waits for an input still waits), invent nothing in a gap's pla
    exercised before it vested); and, if the founder wants it shown, its vesting start.
 4. **For restricted stock and early-exercised options:** whether the holder filed an 83(b) election, if the founder
    knows (yes, no or not known). It goes to the questions, never to the tool.
+5. **The state the company is incorporated in**, if the founder knows. It goes to the grant-date question, never to
+   the tool, and the call does not wait for it.
 
 A missing input becomes a named gap, written as a bracketed ask: `[valuation 1's effective date and value per common
 share, from the valuation report]`, `[grant 2's grant date, from the company's records]`, `[grant 3's exercise price per
 share]`, `[grant 4's kind: an option, restricted stock or an early-exercised option]`, `[whether the company has any
-valuation of its common stock]`, `[the Seed round's closing date]`. The call waits for every grant's date, shares,
+valuation of its common stock]`, `[the Seed round's closing date]`, `[the state the company is incorporated in]`. The
+call waits for every grant's date, shares,
 price and kind, and for each valuation's date and value (or the founder's word that there is none). A grant date the
 founder is not sure of is asked about, never taken from a vesting start or an offer letter.
 
@@ -155,9 +158,10 @@ founder is not sure of is asked about, never taken from a vesting start or an of
      All grants flagged                                                                                                                                               3  sum of the kinds
    ```
 
-   The head of sales' grant is 12 whole months after the valuation and still flagged, because its date, 2026-02-17,
-   is after 2026-02-03, the date 12 calendar months on. Engineer 3's price equals the value per share, so no price flag;
-   the founder's restricted stock came before any valuation. None of that says a grant is or is not in order.
+   The head of sales' grant is 12 whole months after the valuation and still flagged, because its date, 2026-02-17, is
+   after 2026-02-03, the date 12 calendar months on. Engineer 3's price equals the value per share (the difference is
+   exact), so no price flag; the founder's restricted stock came before any valuation. None of that says a grant is or
+   is not in order.
 
 4. **Read the result before answering**: each row of `grants` (`valuation`, `valuation_date`, `value_per_share`,
    `age_days`, `age_whole_months`, `twelve_months_after`, `rounds_after_valuation`, `price_minus_value`, `flags`),
@@ -204,8 +208,11 @@ Ask, for each such grant, and never answer them:
 
 Ask the ones the result raises; never answer them yourself:
 
-- Grant dates: was each grant approved by the board, and on which date: at a meeting, or by written consent (for a
-  Delaware corporation, the words of DGCL § 141(f): "consent thereto in writing, or by electronic transmission")? The tool uses the grant date the founder gives; counsel says which date the records support.
+- Grant dates: was each grant approved by the board, and on which date: at a meeting, or by written consent? The tool
+  uses the grant date the founder gives; counsel says which date the records support. For a company the founder says
+  is a Delaware corporation, add that § 141(f) of the Delaware General Corporation Law, on board action without a
+  meeting, speaks of members who "consent thereto in writing, or by electronic transmission". For any other state, or
+  none given, leave § 141(f) out and ask counsel which law governs the approval.
 - The valuation: does it rely on one of the presumptions in 26 CFR 1.409A-1(b)(5)(iv)(B)(2), and which? That
   paragraph's words include "no more than 12 months before the relevant transaction", and the start-up presumption's
   conditions include "10 years or more", "within the 90 days following" and "at least five years of relevant
@@ -220,7 +227,10 @@ Ask the ones the result raises; never answer them yourself:
 
 Lead with the grants side by side, then the totals, the flags, the 83(b) section and the questions. Use the tool's
 printed values (`rounded` with its unit, or the exact fraction when precision matters); never round again or recompute.
-Dates are quoted as the tool printed them.
+Dates are quoted as the tool printed them. The tool shows every price, and the price less the value, to 6 places or to
+every place a price is typed with when that is more, so each is exact: a price flag always sits beside a difference
+below 0, and a difference printed as 0 means the price equals the value. A JSON `rounded` may come in exponent form
+(`-1E-7`); quote it as the text report prints it.
 
 1. **The grants, side by side:** one row per grant (number, holder label, kind, grant date) with the valuation in
    effect and its date, the value per share, the age in days and whole months, the date 12 calendar months after the
@@ -255,7 +265,8 @@ Dates are quoted as the tool printed them.
   Where the 83(b) questions point. "When to File" in its instructions gives the filing period, and this skill never
   repeats it; a copy also goes to "the person for whom the services are performed".
 - Delaware Code, Title 8, § 141(f) (delcode.delaware.gov, Title 8, Chapter 1, Subchapter IV), read 2026-12-08: behind
-  the grant-date question, "consent thereto in writing, or by electronic transmission".
+  the grant-date question, "consent thereto in writing, or by electronic transmission". Quoted only for a company the
+  founder says is a Delaware corporation.
 
 Quote them only beside the flag or the question they stand behind, never as a ruling on a grant. The tool's own
 assumption rows quote the two 26 CFR 1.409A-1 sentences; how the 12 months are counted (calendar months), which

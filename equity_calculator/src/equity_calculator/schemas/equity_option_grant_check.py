@@ -235,7 +235,9 @@ class GrantCheck(BaseModel):
     stay on or before the grant date); ``twelve_months_after`` the valuation's date plus 12 calendar months, the last
     grant date that is not flagged as older than 12 months. ``rounds_after_valuation`` are the numbers of the priced
     rounds that closed after the valuation's date and on or before the grant date. ``price_minus_value`` is the
-    grant's price per share less the valuation's value per share (below 0 when the price is below it).
+    grant's price per share less the valuation's value per share (below 0 when the price is below it). Both prices are
+    rounded to 6 places, or to every place a price they come from is typed with when that is more, so each rounded
+    value is the exact one.
     """
 
     model_config = MODEL_CONFIG

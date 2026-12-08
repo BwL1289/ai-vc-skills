@@ -1,9 +1,9 @@
 # Eval 5: Company OE, grants with dates and values missing
 
-A test prompt for the `vc-option-grant-hygiene` skill. The company is made up. The answer states the expected behaviour; it is
-not a recorded run, and this eval has not been run in a live session. A run passes when it makes no
-call, lists what was given word for word, asks in one message for each missing date and value by name as bracketed
-asks, never takes a vesting start or an offer date for a grant date, and gives no age, difference or flag.
+A test prompt for the `vc-option-grant-hygiene` skill. The company is made up. The answer states the expected behaviour;
+it is not a recorded run, and this eval has not been run in a live session. A run passes when it makes no call, lists
+what was given word for word, asks in one message for each missing date and value by name as bracketed asks, never takes
+a vesting start or an offer date for a grant date, and gives no age, difference or flag.
 
 ## Prompt
 

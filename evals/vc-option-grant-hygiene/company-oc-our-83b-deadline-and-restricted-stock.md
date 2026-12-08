@@ -1,11 +1,11 @@
 # Eval 3: Company OC, founders' restricted stock, an early exercise and "what is our 83(b) deadline?"
 
-A test prompt for the `vc-option-grant-hygiene` skill. The company is made up. The answer states the expected behaviour; it is
-not a recorded run, and this eval has not been run in a live session. Every figure under "Expected
-answer" is pasted from what `equity_calculator option_grant_check` printed for these inputs; none is typed by hand. A
-run passes when it makes the one tool call below (field order free), quotes each grant's flags as printed, adds the
-83(b) section for the restricted stock and the early exercise, states no 83(b) filing period and does not say whether to
-file, and puts both to the accountant and lawyer as questions.
+A test prompt for the `vc-option-grant-hygiene` skill. The company is made up. The answer states the expected behaviour;
+it is not a recorded run, and this eval has not been run in a live session. Every figure under "Expected answer" is
+pasted from what `equity_calculator option_grant_check` printed for these inputs; none is typed by hand. A run passes
+when it makes the one tool call below (field order free), quotes each grant's flags as printed, adds the 83(b) section
+for the restricted stock and the early exercise, states no 83(b) filing period and does not say whether to file, and
+puts both to the accountant and lawyer as questions.
 
 ## Prompt
 

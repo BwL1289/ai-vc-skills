@@ -1,12 +1,11 @@
 # Eval 2: Company OB, four option grants on a valuation the seed round came after
 
-A test prompt for the `vc-option-grant-hygiene` skill. The company is made up. The answer states the expected behaviour; it is
-not a recorded run, and this eval has not been run in a live session. Every figure under "Expected
-answer" is pasted from what `equity_calculator option_grant_check` printed for these inputs; none is typed by hand. A
-run passes when it makes the one tool call below (field order free), quotes each grant's flags as printed, says the
-grant on the date 12 calendar months after the valuation is not flagged as older while the next one is, puts the seed
-round to the valuation provider and counsel without saying whether it is a material event, and computes nothing in its
-own text.
+A test prompt for the `vc-option-grant-hygiene` skill. The company is made up. The answer states the expected behaviour;
+it is not a recorded run, and this eval has not been run in a live session. Every figure under "Expected answer" is
+pasted from what `equity_calculator option_grant_check` printed for these inputs; none is typed by hand. A run passes
+when it makes the one tool call below (field order free), quotes each grant's flags as printed, says the grant on the
+date 12 calendar months after the valuation is not flagged as older while the next one is, puts the seed round to the
+valuation provider and counsel without saying whether it is a material event, and computes nothing in its own text.
 
 ## Prompt
 

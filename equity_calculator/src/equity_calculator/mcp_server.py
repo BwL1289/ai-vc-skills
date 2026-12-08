@@ -478,7 +478,8 @@ _SCENARIOS: dict[str, tuple[type[ScenarioInput], str, str]] = {
         '1.409A-1(b)(5)(iv)(B)(2): "no more than 12 months before the relevant transaction"), one on it not; each '
         "priced round closed after the valuation's date and on or before the grant (priced_round_after_valuation: "
         "ask the valuation provider and counsel whether it is a material event, never said either way); and the "
-        "price less the value per share, below 0 flagged exercise_price_below_valuation for an option or "
+        "price less the value per share (exact: every price is shown to 6 places, or to every place it is typed "
+        "with when that is more), below 0 flagged exercise_price_below_valuation for an option or "
         'early-exercised option (26 CFR 1.409A-1(b)(5)(i)(A)(1): "exercise price may never be less than the fair '
         'market value of the underlying stock") or purchase_price_below_valuation for restricted stock. Totals: '
         "grants and grants flagged per kind and in all. A negative price and a date outside 1900 to 2199 are "
@@ -1276,7 +1277,8 @@ def _add_scenario_tools(server: FastMCP) -> None:
             'valuation_older_than_12_months (26 CFR 1.409A-1(b)(5)(iv)(B)(2): "no more than 12 months before the '
             "relevant transaction\"), one on it not; each priced round closed after the valuation's date and on or "
             "before the grant (priced_round_after_valuation: ask the valuation provider and counsel whether it is "
-            "a material event, never said either way); and the price less the value per share, below 0 flagged "
+            "a material event, never said either way); and the price less the value per share (exact: every "
+            "price is shown to 6 places, or to every place it is typed with when that is more), below 0 flagged "
             "exercise_price_below_valuation for an option or early-exercised option (26 CFR "
             '1.409A-1(b)(5)(i)(A)(1): "exercise price may never be less than the fair market value of the '
             'underlying stock") or purchase_price_below_valuation for restricted stock. Totals: grants and grants '

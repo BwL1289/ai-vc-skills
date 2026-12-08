@@ -1,4 +1,5 @@
-"""The option grant check's command line: its flags, their readers, its refusals and its workbook.
+"""The option grant check's command line: its flags, their readers, its refusals, its workbook, and the longest price
+an input takes shown exactly through the report, ``--json``, the workbook and the MCP tool.
 
 Each command runs through ``equity_calculator.__main__.run`` itself, so a refusal is worded by ``_input_error``, which
 names each flag and each item's term instead of a model field. Pure: no network, nothing written outside ``tmp_path``.
@@ -10,6 +11,7 @@ import argparse
 import json
 from datetime import date
 from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
@@ -25,6 +27,24 @@ from tests.support import OPTION_GRANT_OG, OPTION_GRANT_OG_ARGV
 _SCENARIO = "option_grant_check"
 _ARGPARSE_EXIT = 2
 _ONE_GRANT = [_SCENARIO, "--grant", "Engineer 1: grant-date=2025-06-02 shares=10000 exercise-price=0.42 kind=option"]
+# The longest decimal an input takes: 28 significant digits, the last at the 42nd place (a nonzero value is at least
+# 1e-15). A price one 42nd-place step below it is below it, and every figure beside the flag says so.
+_FINEST_VALUE = "0.000000000000001234567890123456789012345678"
+_FINEST_PRICE = "0.000000000000001234567890123456789012345677"
+_FINEST_DIFFERENCE = "$-0.000000000000000000000000000000000000000001"
+_FINEST_PLACES = 42
+_FINEST = {
+    "valuations": [{"effective_date": "2025-03-15", "value_per_share": _FINEST_VALUE}],
+    "grants": [
+        {
+            "grant_date": "2025-06-02",
+            "holder_label": "Engineer 1",
+            "shares": 10,
+            "exercise_price": _FINEST_PRICE,
+            "kind": "option",
+        }
+    ],
+}
 
 
 async def _refusal(argv: list[str]) -> str:
@@ -118,3 +138,31 @@ async def test_the_workbook_holds_every_line_and_the_dates_as_text(tmp_path: Pat
     assert report.endswith(f"Workbook: {path}")
     assert all(line.label in labels for line in lines.lines)
     assert "2026-03-15" in [cell.value for row in sheet.iter_rows() for cell in row]
+
+
+async def test_the_longest_price_an_input_takes_is_shown_exactly_in_every_output(tmp_path: Path) -> None:
+    """The report, ``--json``, the workbook and the MCP tool each show the value, the price and their difference to
+    every place given, so the flag sits beside a negative difference wherever the founder reads it."""
+    argv = [_SCENARIO, "--inputs", json.dumps(_FINEST)]
+    printed = await run(argv)
+    result = json.loads(await run([*argv, "--json"]))
+    (grant,) = result["grants"]
+    path = tmp_path / "finest.xlsx"
+    await run([*argv, "--xlsx", str(path)])
+    cells = {row[0].value: row[1] for row in load_workbook(path)["Option grant check"].iter_rows()}
+
+    assert f"${_FINEST_VALUE}  given" in printed and f"${_FINEST_PRICE}  given" in printed
+    assert f"{_FINEST_DIFFERENCE}  below 0 is flagged" in printed
+    assert grant["flags"] == ["exercise_price_below_valuation"]
+    for figure in (grant["value_per_share"], grant["price_minus_value"]):
+        assert Fraction(Decimal(figure["rounded"])) == Fraction(figure["exact"])
+    assert Fraction(grant["price_minus_value"]["exact"]) == Fraction(-1, 10**_FINEST_PLACES)
+    difference = cells["Grant 1 (Engineer 1, option): price - value per share"]
+    assert difference.value < 0 and difference.number_format.count("0") == _FINEST_PLACES + 1
+
+    memory = pytest.importorskip("mcp.shared.memory")
+    mcp_server = pytest.importorskip("equity_calculator.mcp_server")
+    async with memory.create_connected_server_and_client_session(mcp_server.build_server()._mcp_server) as session:
+        answer = await session.call_tool(f"equity_{_SCENARIO}", {"inputs": _FINEST})
+    assert answer.isError is False
+    assert json.loads(answer.content[0].text)["grants"] == result["grants"]

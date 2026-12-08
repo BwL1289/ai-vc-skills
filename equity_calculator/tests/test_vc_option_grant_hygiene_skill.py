@@ -234,6 +234,29 @@ def test_the_shared_sentences_are_in_their_places() -> None:
     )
 
 
+def test_the_delaware_line_is_quoted_only_for_a_company_the_founder_says_is_a_delaware_corporation() -> None:
+    """The skill asks for the state of incorporation (for the question, never the call) and quotes § 141(f) only when
+    the founder says Delaware; for any other state, or none, counsel is asked which law governs."""
+    inputs = _unwrapped(_section("## Inputs"))
+    questions = _unwrapped(_section("## Questions for counsel, the valuation provider and the accountant"))
+
+    assert "**The state the company is incorporated in**" in inputs
+    assert "never to the tool, and the call does not wait for it" in inputs
+    assert "`[the state the company is incorporated in]`" in inputs
+    assert "For a company the founder says is a Delaware corporation, add that § 141(f)" in questions
+    assert "For any other state, or none given, leave § 141(f) out and ask counsel which law governs" in questions
+    assert "Quoted only for a company the founder says is a Delaware corporation." in _unwrapped(_section("## Sources"))
+    # Quoted twice in all: beside the condition in the question, and in Sources.
+    assert _unwrapped(_TEXT).count('"consent thereto in writing, or by electronic transmission"') == 2
+
+
+def test_the_answer_reads_each_price_figure_as_exact() -> None:
+    answering = _unwrapped(_section("## Answering"))
+
+    assert "so each is exact: a price flag always sits beside a difference below 0" in answering
+    assert "a difference printed as 0 means the price equals the value" in answering
+
+
 def test_it_never_rules_on_a_grant_a_round_or_a_value() -> None:
     """Each sentence that names compliance, a safe harbor, a material event or a fair market value denies a ruling,
     asks a question or quotes the regulation's words."""
