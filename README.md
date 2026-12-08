@@ -424,8 +424,12 @@ more, as one cell of its table gives a figure where the calculator gives none. B
 2026-12-07, on plugin 0.6.0, the first eval of `vc-acquisition-loi-review` (Company XD) was run live and recorded: it
 passed (read strictly, a Partial, as its file says), with shortfalls against its expected answer noted: it gave no flags
 section, quoted no assumption's source, asked for three things its one call did not need and said what an escrow usually
-secures; the skill now covers each. An eval file whose first paragraph says a live run is recorded holds an excerpt of
-it with its verdict; every other eval states the expected behaviour only.
+secures; the skill now covers each. On 2026-12-08, on plugin 0.7.0, one eval each of `vc-option-grant-hygiene` (Company
+OB) and `vc-safe-stack-check` (Company SA) was run live and recorded: both passed, each with shortfalls against its
+expected answer noted: the first gave its assumptions in its own words, with no key or source quoted, and the second
+asked the founder for the room SAFE 1's pro rata right takes in the A instead of handing it to `vc-raise-plan`; each
+skill already asks for these, so neither was changed. An eval file whose first paragraph says a live run is recorded
+holds an excerpt of it with its verdict; every other eval states the expected behaviour only.
 
 The `equity-calculator` skill covers twenty-one scenarios:
 

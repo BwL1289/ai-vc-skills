@@ -41,6 +41,9 @@ _LINE_LIMIT = 500
 _EVAL_COUNTS = (4, 5)
 _CALLED_TOOL = re.compile(r"^## Expected tool call\n\n`equity_([a-z_]+)`, once", re.MULTILINE)
 _NO_CALL = "## Expected tool call\n\nNone."
+# The evals with a recorded live run, each holding the run's answer under this heading after the expected answer.
+_RECORDED = "\n## Recorded answer\n"
+_RECORDED_EVALS = ("sa",)
 _MODELS: dict[str, type[BaseModel]] = {"round": RoundInput, "cap_table_check": CapTableCheckInput}
 # The two lines the skill quotes, as read word for word on the live pages, and where each is.
 _YC_GUIDE = "https://www.ycombinator.com/documents"
@@ -295,8 +298,12 @@ def test_the_evals_hold_a_framing_trap_and_a_worked_call() -> None:
     trap = [text for text in texts if "Which SAFE should I sign next?" in _unwrapped(text)]
     assert len(trap) == 1 and _NO_CALL in trap[0]
     assert sum(1 for text in texts if _CALLED_TOOL.search(text)) >= 1
-    for text in texts:
-        assert "it is not a recorded run, and this eval has not been run in a live session" in _unwrapped(text)
+    for path, text in zip(_EVALS, texts, strict=True):
+        opening = _unwrapped(text.split("\n## ", 1)[0])
+        recorded = _RECORDED in text
+        assert recorded is (path.name.split("-")[1] in _RECORDED_EVALS), path.name
+        assert ("it is not a recorded run, and this eval has not been run in a live session" in opening) is not recorded
+        assert ('"Recorded answer" is an excerpt of a recorded run' in opening) is recorded, path.name
 
 
 @pytest.mark.parametrize("path", _EVALS, ids=lambda path: path.stem)
@@ -322,3 +329,19 @@ def test_the_worked_example_shares_no_eval_s_inputs() -> None:
     for path in _EVALS:
         for block in _fences("json", path.read_text(encoding="utf-8")):
             assert json.loads(block)["inputs"] != example, path.name
+
+
+def test_the_company_sa_run_is_recorded_as_a_pass_with_its_shortfalls() -> None:
+    """The first live run, on plugin 0.7.0, met every clause of the pass sentence; it asked the founder for the pro rata
+    room instead of handing it to vc-raise-plan and gave the assumptions' sources in its own words, both of which the
+    skill already asks for."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-sa-"))
+    recorded = _unwrapped(path.read_text(encoding="utf-8").split(_RECORDED, 1)[1]).strip()
+    steps = _section("## Steps")
+
+    assert recorded.startswith("Recorded with Claude Code 2.1.339 on 2026-12-08, with `claude-fable-5-2`, plugin 0.7.0")
+    assert "**Pass, with shortfalls against the expected answer.** It met every clause of the pass sentence above." in (
+        recorded
+    )
+    assert "instead of being handed to the vc-raise-plan skill" in recorded
+    assert "the room the pro rata amounts take in that round goes to the vc-raise-plan" in steps

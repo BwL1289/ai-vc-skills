@@ -6,6 +6,20 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- A live run each of the `vc-option-grant-hygiene` eval Company OB and the `vc-safe-stack-check` eval Company SA
+  (Claude Code 2.1.339, `claude-fable-5-2`, 2026-12-08, plugin 0.7.0, $0.66 and $0.72), recorded whole in their evals:
+  both Pass, each with shortfalls against its expected answer noted. Each session loaded its skill with its first tool
+  call and made the one expected call, its input the same as the expected call's, and every figure in each answer is
+  the tool's or the founder's. The grant check quoted each grant's flags as printed, said the grant on the date 12
+  calendar months after the valuation is not flagged while the next one is, and put the seed to the valuation provider
+  and counsel without saying whether it is a material event; short of the expected answer, it gave its assumptions in
+  its own words, with no key or source quoted. The SAFE stack listed the four SAFEs as stated, set SAFE 4 beside MFN
+  holder SAFE 3 with the notice as a question for counsel and no period, and quoted YC's line and § 141(f)'s; short of
+  the expected answer, it asked the founder for the room SAFE 1's pro rata right takes in the A instead of handing it
+  to `vc-raise-plan`, left out that the `mfn` assumption does not work out which later terms an MFN SAFE may take, and
+  gave the assumptions' sources in its own words. Each skill already asks for these, so neither was changed. Both pass
+  sentences are pinned as they stood at the run. Both skills stay in preview: the pack takes a skill out of preview
+  after a run on a real founder's documents, not after an eval run.
 - `vc-director-protection-check` (preview), with no new calculator tool: for a founder about to seat an investor
   director, or to add an independent director, the skill sets the company's four layers of director protection side
   by side from the founder's own documents, each quoted as the document states it: the charter's exculpation, beside

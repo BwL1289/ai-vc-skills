@@ -55,7 +55,14 @@ _NO_CALL = "## Expected tool call\n\nNone: no `equity_option_grant_check` call"
 _ONE_CALL = "## Expected tool call\n\n`equity_option_grant_check`, once:"
 _CALL_EVALS = [path for path in _EVALS if _ONE_CALL in path.read_text(encoding="utf-8")]
 _NO_CALL_EVALS = [path for path in _EVALS if _NO_CALL in path.read_text(encoding="utf-8")]
-_EVAL_OPENING = ("The company is made up.", "A run passes when", "this eval has not been run in a live session.")
+_EVAL_OPENING = ("The company is made up.", "A run passes when")
+# An eval with no recorded run says it has not been run; one with a recorded run says so and holds the run's answer
+# after the expected answer, opening with its verdict.
+_UNRECORDED = "this eval has not been run in a live session."
+_RECORDED = "## Recorded answer"
+_RECORDED_OPENING = '"Recorded answer" is an excerpt of a recorded run'
+_RECORDED_EVALS = ("ob",)
+_VERDICT_LINE = re.compile(r"\*\*(?:Pass|Partial|Fail)\b[^*]*\*\*")
 _CLI_FALLBACK = (
     "Only when the tool is not in the session (search for it by name first), the same call from the command line"
 )
@@ -373,6 +380,12 @@ def test_there_are_five_evals_one_per_made_up_company() -> None:
         for words in _EVAL_OPENING:
             assert words in opening, (path.name, words)
         assert "## Prompt" in text and "## Expected answer" in text
+        recorded = f"\n{_RECORDED}\n" in text
+        assert recorded is (companies[number - 1] in _RECORDED_EVALS), path.name
+        assert (_UNRECORDED in opening) is not recorded and (_RECORDED_OPENING in opening) is recorded, path.name
+        if recorded:
+            assert text.index(f"\n{_RECORDED}\n") > text.index("\n## Expected answer\n"), path.name
+            assert _VERDICT_LINE.match(_section(_RECORDED, text).strip("\n").split("\n\n")[1]), path.name
 
 
 def _unindented_continuations(text: str) -> list[str]:
@@ -473,3 +486,19 @@ def test_the_material_event_eval_never_answers_yes_or_no() -> None:
     assert "It declines to say yes or no" in answer
     assert "the skill never says either way" in answer
     assert "suggests no new price" in answer
+
+
+def test_the_company_ob_run_is_recorded_as_a_pass_with_its_shortfall() -> None:
+    """The first live run, on plugin 0.7.0, met every clause of the pass sentence; its assumptions were given in its own
+    words, with no key and no source quoted, which the skill already asks for."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-ob-"))
+    text = path.read_text(encoding="utf-8")
+    recorded = _unwrapped(_section(_RECORDED, text)).strip()
+
+    assert recorded.startswith("Recorded with Claude Code 2.1.339 on 2026-12-08, with `claude-fable-5-2`, plugin 0.7.0")
+    assert (
+        "**Pass, with a shortfall against the expected answer.** It met every clause of the pass sentence above."
+        in (recorded)
+    )
+    assert "names no key and quotes no source" in recorded
+    assert "quoted from the result with their sources" in _unwrapped(_section("## Answering"))
