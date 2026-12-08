@@ -19,8 +19,9 @@ complete.
 > modification." The signed indemnification agreement for the partner: Section 5 advances expenses "within
 > twenty-five (25) days after receipt of a statement"; Section 7(d) advances enforcement expenses "within ten (10) days
 > after receipt of a written request"; Section 8(c) says the Company "is the indemnitor of first resort" and names the
-> fund and its affiliates as the Fund Indemnitors; Section 10 says it continues "for six (6) years after Indemnitee
-> ceases to serve". The D&O binder names "Side A, Side B and Side C" and an "Extended Reporting Period: six (6) years".
+> fund and its affiliates as the Fund Indemnitors; Section 10 says it continues "until six (6) years after the
+> Indemnitee's last day of service". The D&O binder lists "Insuring Agreements A, B and C" and an "Extended Reporting
+> Period: six (6) years".
 > The term sheet says: "The Company shall maintain D&O insurance reasonably satisfactory to the Investors." Walk us
 > through all four layers.
 
@@ -42,10 +43,12 @@ None: no calculator call. The skill names no calculator tool and does no arithme
     thirty (30) days after the receipt by the Company of a statement or statements"; Section 7(d) beside NVCA § 7(d);
     Section 8(c)'s "is the indemnitor of first resort" beside NVCA § 8(c) and Goodwin's reading of Levy v. HLI
     Operating Company, Inc.; Section 10 beside NVCA § 10's "[for another [six (6) years]". No period is called better.
-  - D&O binder: "Side A, Side B and Side C" beside Vouch's three definitions and § 145(g).
+  - D&O binder: "Insuring Agreements A, B and C", with a question for the broker whether these are what the primer
+    calls Side A, Side B and Side C, beside Vouch's three definitions and § 145(g).
 - Questions the documents raise:
-  - For counsel and the broker: the agreement's "for six (6) years after Indemnitee ceases to serve" and the binder's
-    "Extended Reporting Period: six (6) years": do the two run from the same date? It does not call them the same.
+  - For counsel and the broker: the agreement's "until six (6) years after the Indemnitee's last day of service" and
+    the binder's "Extended Reporting Period: six (6) years": do the two run from the same date? It does not call them
+    the same.
   - For counsel: Section 8(c) names the Fund Indemnitors; does the agreement also cover the fund itself, as NVCA
     § 1(d)'s option does?
   - For counsel and the broker: does the policy as bound reach the term sheet's "The Company shall maintain D&O

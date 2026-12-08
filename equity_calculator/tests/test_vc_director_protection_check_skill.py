@@ -528,6 +528,19 @@ def test_the_worked_eval_sets_every_layer_beside_its_lines_and_rules_on_none() -
     assert "It says no layer is enough or complete, calls nothing a defect" in answer
 
 
+def test_the_worked_eval_uses_no_other_evals_inputs() -> None:
+    """The worked eval's document lines are its own: none is quoted in another eval."""
+    worked = re.findall(r'"([^"]+)"', _prompt(_eval("de")))
+
+    assert len(worked) >= 8
+    for path in _EVALS:
+        if path.name.startswith("company-de-"):
+            continue
+        text = _unwrapped(path.read_text(encoding="utf-8"))
+        for passage in worked:
+            assert passage not in text, (path.name, passage)
+
+
 def test_the_worked_example_uses_no_evals_inputs() -> None:
     """A run that quoted the skill's own example could pass for a founder's answer if an eval held the same lines."""
     (example,) = (body for indent, tag, body in _FENCE.findall(_TEXT) if tag == "text")
