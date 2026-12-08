@@ -38,6 +38,8 @@ them. The aim is a deck whose numbers hold up, so the meeting is about the compa
   skill (preview).
 - Hand off an acquisition offer (a sale of the whole company, not a raise) to the vc-acquisition-loi-review skill
   (preview).
+- Hand off the SAFE and note paperwork before a priced round (each form as stated, the MFN holders and what was issued
+  after each, side letters, the board's approval of each issuance) to the vc-safe-stack-check skill (preview).
 
 ## Steps
 

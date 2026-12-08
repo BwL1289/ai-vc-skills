@@ -8,8 +8,8 @@ Founder Deal Skills: agent skills that help a founder get a raise ready and read
 math, skeptical reviews of the deck, claims, competition, metrics, round and term sheet, and help planning the raise,
 writing intro emails, reading passes, sizing the option pool, tying out the cap table, comparing funding paths side by
 side to each exit, setting term sheets side by side, working the founder's own counter to one, splitting founder stock,
-checking each option or restricted stock grant against the valuation in effect when it was made, and reading an
-acquisition LOI term by term with what each holder takes home), shipped as one Claude Code plugin.
+checking each option or restricted stock grant against the valuation in effect when it was made, listing the SAFEs and
+notes before a priced round and reading an acquisition LOI term by term with what each holder takes home), shipped as one Claude Code plugin.
 Skills live in `skills/<name>/SKILL.md`; the exact math lives in the `equity_calculator` Python package, which the
 skills call through its MCP server first, with its command as the fallback.
 

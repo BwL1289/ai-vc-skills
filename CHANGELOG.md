@@ -23,7 +23,20 @@ All notable changes to this repository. Dates are UTC.
   early exercise (what the election is, from 26 CFR 1.83-2, and that IRS Form 15620 is its form; never when or whether
   to file), and ends with questions for counsel, the valuation provider and the accountant. It never estimates a fair
   market value and never says a grant is compliant or a round is a material event. Five evals, among them "is my grant
-  409A compliant?". Counts move to 27 skills and 20 calculator tools; no version changes here.
+  409A compliant?". Part of 0.7.0, with `vc-safe-stack-check`: counts move to 28 skills and 20 calculator tools.
+- `vc-safe-stack-check` (preview), with no new calculator tool: a founder holding several SAFEs and notes lists them
+  before a priced round, from their own list. The skill sets out each instrument's form as the founder states it, the
+  uncapped and MFN instruments with every instrument issued after each MFN holder set beside it (whether its terms
+  reach the MFN, and whether a notice is owed, are questions for counsel; no notice period is stated), the side letters
+  to find, and whether the board's approval of each issuance is on file, quoting Y Combinator's Post-Money Safe User
+  Guide on the board's consent and, for a Delaware corporation, DGCL § 141(f) on consent in writing. What the stack
+  converts into comes only from `equity_round`, `equity_cap_table_check` or `equity_dilution_paths`, with the exact
+  call; a pre-money SAFE, a SAFE the founder says was edited and a note with a post-money cap are not computed, and
+  the stack's call waits for the lawyer. It never picks or ranks a SAFE, never reproduces or edits SAFE text (the forms
+  are CC BY-ND) and never reads an edited clause. Five evals, a framing trap among them, and a test file of its own.
+  `vc-cap-table-check`, `vc-deal-math`, `vc-dilution-scenarios` and the calculator skill's routing hand the paperwork
+  to it, and it hands the tie-out, the deck's ask and funding paths back to them. The README, the site, AGENTS.md and
+  both plugin descriptions list it. Part of 0.7.0.
 - Plugin version 0.6.6, under the new name Founder Deal Skills. The five versions move to 0.6.6 together, so installed copies start `equity_calculator==0.6.6`, whose **Check it yourself** playground link, project links and MCP Registry entry point at `founder-deal-skills` (0.6.5's link points at the old site address, which no longer loads). Nothing else an installed copy runs changes.
 - Plugin version 0.6.5. Five versions move to it together: the plugin's, the marketplace's, the `equity_calculator`
   package's (its `pyproject.toml` and its `__version__`), `server.json`'s and the one the plugin starts, so an installed
