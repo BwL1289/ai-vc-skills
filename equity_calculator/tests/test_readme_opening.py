@@ -52,6 +52,7 @@ _COMING = {
     "vc-director-protection-check": "Govern",
 }
 _PITCH_LINE = "Own. Prepare. Raise. Negotiate. Govern. Sell."
+_TAGLINE = "From first split to final sale. Worked from your side."
 _EYEBROW_LINE = "For founders · from first split to final sale"
 _LEDE_TAIL = (
     "skills for Claude and any MCP client that take you through your equity, your raise and your sale, from your side"
@@ -146,15 +147,17 @@ def _site_stages() -> list[tuple[str, str, list[tuple[bool, str, str]], list[str
     return cards
 
 
-def test_the_readme_opens_with_the_six_stages_and_the_site_s_lede() -> None:
+def test_the_readme_opens_with_the_tagline_the_six_stages_and_the_site_s_lede() -> None:
     opening = _opening()
     count = re.search(r"([\w-]+) " + re.escape(_LEDE_TAIL), opening)
 
-    assert f'<h3 align="center">{_PITCH_LINE}</h3>' in opening
+    assert f'<h3 align="center">{_TAGLINE}</h3>' in opening
+    assert f"<b>{_PITCH_LINE}</b>" in opening
     assert count is not None
     # The README's subhead is the site's lede word for word, count included: the site's count is checked elsewhere.
     assert _site_text(_LEDE) == f"{count.group(1)} {_LEDE_TAIL}"
-    assert opening.index(_PITCH_LINE) < opening.index(count.group(0)) < opening.index("**The trap it catches.**")
+    places = [opening.index(words) for words in (_TAGLINE, _PITCH_LINE, count.group(0), "**The trap it catches.**")]
+    assert places == sorted(places)
 
 
 def test_the_opening_says_how_to_check_a_figure_and_what_the_pack_never_does() -> None:

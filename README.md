@@ -11,9 +11,10 @@
   <a href="https://m8ven.ai/mcp/bwl1289/founder-deal-skills?s=readme"><img alt="M8ven Live: continuously verified" src="https://m8ven.ai/badge/mcp/bwl1289/founder-deal-skills?variant=verified"></a>
 </p>
 
-<h3 align="center">Own. Prepare. Raise. Negotiate. Govern. Sell.</h3>
+<h3 align="center">From first split to final sale. Worked from your side.</h3>
 
 <p align="center">
+  <b>Own. Prepare. Raise. Negotiate. Govern. Sell.</b><br>
   Twenty-eight skills for Claude and any MCP client that take you through your equity, your raise and your sale, from your side of the table.
 </p>
 
