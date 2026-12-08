@@ -151,6 +151,9 @@ _WHOLE_SHEET = "`[the rest of the sheet's terms, word for word, and whether this
 # eval's own calls, or an assumption of their results.
 _CODE = re.compile(r"`([a-z]+(?:_[a-z]+)+)`")
 _SAFE_DOCUMENTS = "https://www.ycombinator.com/documents"
+# The hosts of the pages behind the term sheet review's protective-provisions map: one NVCA page, two OpenAgreements
+# pages and their licence.
+_MAP_HOSTS = ("nvca.org", "openagreements.org", "creativecommons.org")
 _FOUR_GROUPS = ("founder_shares", "team_common_shares", "granted_option_shares", "unissued_pool_shares")
 
 
@@ -636,15 +639,19 @@ def test_the_sources_are_the_listed_pages_and_no_survey_figure_appears() -> None
     # cites.
     review_text = (_ROOT / "skills" / "vc-term-sheet-review" / "SKILL.md").read_text(encoding="utf-8")
     review = set(_URL.findall(_section("## Sources", review_text)))
-    (survey,) = review - _SOURCES
+    # The review's protective-provisions map cites the NVCA's page and OpenAgreements' two pages with their licence;
+    # they are not term pages, and this skill quotes none of them.
+    map_pages = {url for url in review if url.split("/")[2] in _MAP_HOSTS}
+    assert len(map_pages) == len(_MAP_HOSTS) + 1
+    (survey,) = review - _SOURCES - map_pages
     assert "venture-financing-report" in survey
     assert review & _SOURCES == _SOURCES - {_SAFE_DOCUMENTS}
     ((tool, inputs, _), _) = _calls(_eval("nj").read_text(encoding="utf-8"))
     cited = [assumption["source"] for assumption in _result(tool, inputs)["assumptions"]]
     assert any(_SAFE_DOCUMENTS.removeprefix("https://www.") in source for source in cited)
     assert (
-        "These are the pages the pack's term sheet review cites, less its market survey, and Y Combinator's SAFE"
-        " documents, which the calculator's assumptions cite" in _unwrapped(sources)
+        "These are the pages the pack's term sheet review cites for its terms, less its market survey, and Y"
+        " Combinator's SAFE documents, which the calculator's assumptions cite" in _unwrapped(sources)
     )
     assert not _PERCENT.search(sources)
     assert "this skill's own, unverified" in _unwrapped(sources)

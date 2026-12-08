@@ -772,3 +772,12 @@ The `vc-director-protection-check` skill adapts explanations from two OpenAgreem
 shortened, reworded in plain words and turned into questions for counsel or the insurance broker; the NVCA text the
 pages quote is not reused. The NVCA's model documents, which carry no open licence, are quoted in short attributed
 lines only, with a link to the NVCA's [model legal documents](https://nvca.org/model-legal-documents/) page.
+
+The protective-provisions map in `vc-term-sheet-review` adapts plain-language points from Steven Obiajulu, J.D.,
+["NVCA Certificate of Incorporation in Delaware"](https://openagreements.org/practice-guides/startup-financing/nvca-certificate-of-incorporation)
+and
+["NVCA Certificate of Incorporation Reviewer Checklist"](https://openagreements.org/checklists/venture-financing/nvca-certificate-of-incorporation),
+OpenAgreements (both last updated November 28, 2026), licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: shortened and reworded as the skill's steps and
+questions; the NVCA excerpts those works quote are not reused. The NVCA's model documents are quoted only in short,
+attributed lines with a link to [nvca.org](https://nvca.org/model-legal-documents/).

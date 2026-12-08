@@ -779,6 +779,22 @@ All notable changes to this repository. Dates are UTC.
   `vc-current-investor-update` into `skills/vc-current-investor-update/references/metric-consistency.md`, which both
   skills read; `vc-current-investor-update` and `vc-positioning` now point to the new skill. Four evals are in
   `evals/vc-prospective-investor-update/`.
+- A protective-provisions map in `vc-term-sheet-review`, a mode of its own with no calculator call
+  (`skills/vc-term-sheet-review/references/protective-provisions-map.md`). From the founder's term sheet or charter it
+  lists each protective provision in the text's own words, the approval each names (the Requisite Holders, the
+  Requisite Directors or both), whether the founder's investors' rights agreement repeats it, and what the founder's
+  definition says when a preferred seat is vacant ("then seated"), with each planned action set beside the provisions
+  whose words name it, so the founder sees which approvals to raise before the board acts. Whether a plan comes within
+  a provision, whether a threshold is met and what a vacancy changes are questions for the lawyer; it never says an
+  action is approved, void or curable or needs no consent, never drafts a waiver, consent, minutes or resolution, and
+  names § 204 of the Delaware General Corporation Law (ratification) only inside a lawyer question, for a Delaware
+  corporation. It quotes two short lines of the NVCA's Fall 2026 model charter (§ 3.3's opening and § 3.2's definition
+  of the Requisite Directors), attributed, with a link, and mentions that the model moved its acquihire item into the
+  general protective provisions. It adapts plain-language points from OpenAgreements' NVCA charter practice guide and
+  reviewer checklist, credited under CC BY 4.0 in the skill's Sources and the README. The skill's description names
+  the map and its question "can we do this without asking the investors", and hands the board after the round to
+  `vc-board-after-round` and the directors' protection to `vc-director-protection-check`. Two evals (Company PM, a
+  worked map, and Company PN, the framing trap) are in `evals/vc-term-sheet-review/`.
 
 ### Changed
 
