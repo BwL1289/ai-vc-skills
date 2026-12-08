@@ -133,7 +133,8 @@ _CARD_SOURCE = "founder-deal-skills"
 # What the card may never say: an address, a link, a call to action or a score.
 _PROMOTION = re.compile(r"https?:|www\.|\.io\b|github|powered by|\bstars?\b|\bfollow\b|\bscore\b", re.IGNORECASE)
 _PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
-_CANONICAL = re.compile(r'<link rel="canonical" href="https://([^"]+?)/?" />')
+# The formatter puts each attribute on its own line once the tag is longer than its line.
+_CANONICAL = re.compile(r'<link\s+rel="canonical"\s+href="https://([^"]+?)/?"\s*/>')
 _NOTHING_LEAVES = "Nothing you type leaves this page"
 # GoatCounter's visit counter: its versioned script, pinned to the hash GoatCounter publishes for count.v5.js (equal to
 # the sha384 of the file it serves), and the one address it sends a visit to.

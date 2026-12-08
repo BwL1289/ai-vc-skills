@@ -190,13 +190,13 @@ repository's workflow, so there is no token to store. The owner sets it up once,
    publisher for GitHub with these values. It creates the project at the first upload; it does not reserve the name
    before then.
 
-   | Field             | Value               |
-   | ----------------- | ------------------- |
-   | PyPI Project Name | `equity_calculator` |
-   | Owner             | `BwL1289`           |
+   | Field             | Value                 |
+   | ----------------- | --------------------- |
+   | PyPI Project Name | `equity_calculator`   |
+   | Owner             | `BwL1289`             |
    | Repository name   | `founder-deal-skills` |
-   | Workflow name     | `publish-pypi.yml`  |
-   | Environment name  | `pypi`              |
+   | Workflow name     | `publish-pypi.yml`    |
+   | Environment name  | `pypi`                |
 
 PyPI matches the repository, the workflow's file name and the environment by name. If any of them is renamed, add a
 publisher with the new name on the project's Publishing page before the next release; GitHub's redirects do not cover

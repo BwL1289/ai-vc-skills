@@ -274,7 +274,9 @@ def test_the_package_readme_names_the_repository_only_in_github_addresses() -> N
     """A published page cannot be changed, and GitHub redirects a renamed repository's addresses, not install lines."""
     text = _PACKAGE_README.read_text(encoding="utf-8")
 
-    assert "founder-deal-skills" not in re.sub(r"(?<=[(\"])https://github\.com/BwL1289/founder-deal-skills(?=[/#)\"])", "", text)
+    assert "founder-deal-skills" not in re.sub(
+        r"(?<=[(\"])https://github\.com/BwL1289/founder-deal-skills(?=[/#)\"])", "", text
+    )
 
 
 def test_the_package_links_survive_a_rename_of_the_repository() -> None:
