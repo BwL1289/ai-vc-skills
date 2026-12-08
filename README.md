@@ -11,10 +11,9 @@
   <a href="https://m8ven.ai/mcp/bwl1289/founder-deal-skills?s=readme"><img alt="M8ven Live: continuously verified" src="https://m8ven.ai/badge/mcp/bwl1289/founder-deal-skills?variant=verified"></a>
 </p>
 
-<h3 align="center">From first split to final sale. Worked from your side.</h3>
+<h3 align="center">Own. Prepare. Raise. Negotiate. Govern. Sell.</h3>
 
 <p align="center">
-  <b>Own. Prepare. Raise. Negotiate. Govern. Sell.</b><br>
   Twenty-eight skills for Claude and any MCP client that take you through your equity, your raise and your sale, from your side of the table.
 </p>
 
@@ -65,18 +64,25 @@ reads [Agent Skills](https://agentskills.io).
 
 ## What it covers
 
-Six stages, in the order a founder lives them. Most of the skills are in preview: the [Skills](#skills) tables mark
-which.
+Six stages, in the order a founder lives them. Each stage links to its skills; most are in preview, and the
+[Skills](#skills) tables mark which.
 
-| Stage            | What it does                                                                                                                                             | Skills                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1. Own**       | Split founder stock, tie out the cap table,<br>put your SAFEs in order, check every grant<br>and see what each funding path leaves you.                  | [`vc-founder-split`](skills/vc-founder-split/SKILL.md)<br>[`vc-cap-table-check`](skills/vc-cap-table-check/SKILL.md)<br>[`vc-safe-stack-check`](skills/vc-safe-stack-check/SKILL.md)<br>[`vc-option-grant-hygiene`](skills/vc-option-grant-hygiene/SKILL.md)<br>[`vc-dilution-scenarios`](skills/vc-dilution-scenarios/SKILL.md)                                                                                                                                                                                                       |
-| **2. Prepare**   | Size the round, then get the story and<br>the numbers right before an investor<br>reads them.                                                            | [`vc-round-sizing`](skills/vc-round-sizing/SKILL.md)<br>[`vc-deal-math`](skills/vc-deal-math/SKILL.md)<br>[`vc-positioning`](skills/vc-positioning/SKILL.md)<br>[`vc-deck-review`](skills/vc-deck-review/SKILL.md)<br>[`vc-claims-check`](skills/vc-claims-check/SKILL.md)<br>[`vc-metrics-readiness`](skills/vc-metrics-readiness/SKILL.md)<br>[`vc-market-sizing`](skills/vc-market-sizing/SKILL.md)<br>[`vc-competitive-landscape`](skills/vc-competitive-landscape/SKILL.md)<br>[`vc-taste-check`](skills/vc-taste-check/SKILL.md) |
-| **3. Raise**     | Plan from your own list, draft the intros,<br>rehearse, and learn from each pass.<br>It drafts; you send.                                                | [`vc-raise-plan`](skills/vc-raise-plan/SKILL.md)<br>[`vc-intro-email`](skills/vc-intro-email/SKILL.md)<br>[`vc-prospective-investor-update`](skills/vc-prospective-investor-update/SKILL.md)<br>[`vc-partner-meeting`](skills/vc-partner-meeting/SKILL.md)<br>[`vc-diligence-questions`](skills/vc-diligence-questions/SKILL.md)<br>[`vc-investor-memo`](skills/vc-investor-memo/SKILL.md)<br>[`vc-pass-debrief`](skills/vc-pass-debrief/SKILL.md)                                                                                     |
-| **4. Negotiate** | Read a term sheet in plain words, set offers<br>side by side, size the pool and work<br>the counter you choose.                                          | [`vc-term-sheet-review`](skills/vc-term-sheet-review/SKILL.md)<br>[`vc-term-sheet-compare`](skills/vc-term-sheet-compare/SKILL.md)<br>[`vc-term-sheet-negotiation`](skills/vc-term-sheet-negotiation/SKILL.md)<br>[`vc-option-pool-plan`](skills/vc-option-pool-plan/SKILL.md)<br>_coming:_ a protective-provisions map<br>in `vc-term-sheet-review`                                                                                                                                                                                   |
-| **5. Govern**    | Keep your current investors informed,<br>each update tied out to the last.                                                                               | [`vc-current-investor-update`](skills/vc-current-investor-update/SKILL.md)<br>_coming:_ `vc-board-after-round`<br>_coming:_ `vc-director-protection-check`                                                                                                                                                                                                                                                                                                                                                                             |
-| **6. Sell**      | Read an acquisition offer term by term,<br>with what each holder takes home.                                                                             | [`vc-acquisition-loi-review`](skills/vc-acquisition-loi-review/SKILL.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| **Every stage**  | The exact math every stage calls. It runs<br>on your machine, makes no network calls,<br>and each result comes with the command<br>that prints it again. | [`equity-calculator`](skills/equity-calculator/SKILL.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+- **[1. Own](#1-own).** Split founder stock, tie out the cap table, put your SAFEs in order, check every grant and see
+  what each funding path leaves you.
+- **[2. Prepare](#2-prepare).** Size the round, then get the story and the numbers right before an investor reads them.
+- **[3. Raise](#3-raise).** Plan from your own list, draft the intros, rehearse, and learn from each pass. It drafts;
+  you send.
+- **[4. Negotiate](#4-negotiate).** Read a term sheet in plain words, set offers side by side, size the pool and work
+  the counter you choose.<br>
+  _Coming:_<br>
+  `vc-term-sheet-review` gets a protective-provisions map.
+- **[5. Govern](#5-govern).** Keep your current investors informed, each update tied out to the last.<br>
+  _Coming:_<br>
+  `vc-board-after-round`<br>
+  `vc-director-protection-check`
+- **[6. Sell](#6-sell).** Read an acquisition offer term by term, with what each holder takes home.
+- **[Every stage](#the-calculator-every-stage-calls).** The exact math every stage calls. It runs on your machine, makes
+  no network calls, and each result comes with the command that prints it again.
 
 ## Install
 

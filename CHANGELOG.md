@@ -743,13 +743,15 @@ All notable changes to this repository. Dates are UTC.
   descriptions present the pack as the founder's whole deal, from first split to final sale, in six stages: own,
   prepare, raise, negotiate, govern and sell. Before, they led with term sheets. The site's long opening sentence
   becomes a short hero (the six stages, the skill count, a strip of what makes each figure checkable and the trap the
-  calculator catches) and a new "What it covers" section of six stage cards, each skill a chip that opens its card,
-  preview marked; the next release's two skills and the term sheet review's protective-provisions map show as coming,
-  never as links. The README gets the same stages as a table, its install section moves up beside it and follows the
-  site's, and its skills tables and example questions are grouped by stage. The share image keeps its picture. The tests
-  that pinned the term-sheet lead now pin the new copy the same way, and two new ones check that the README's table and
-  the site's cards group every skill the same way and that each chip opens its skill's card. Nothing in the skills or
-  the calculator changes.
+  calculator catches) and a new "What it covers" section of six stage cards, linked from the top of the page, each skill
+  a chip that opens its card, preview marked; the next release's two skills and the protective-provisions map coming to
+  `vc-term-sheet-review` show as coming, never as links. The README heads its text with the six stages and leaves the
+  tagline to the banner and its description. Its "What it covers" is a short list, one line per stage, each linking to
+  that stage's skills table, so it reads on a phone; its install section moves up beside it and follows the site's, and
+  its skills tables and example questions are grouped by stage. The share image says the same: the tagline, the six
+  stages and who the skills are for. The tests that pinned the term-sheet lead now pin the new copy the same way, and
+  two new ones check that the README's stages, its skills tables and the site's cards group every skill the same way
+  and that each chip opens its skill's card. Nothing in the skills or the calculator changes.
 - The pack is renamed Founder Deal Skills, and its repository with it: `BwL1289/ai-vc-skills` is now
   [`BwL1289/founder-deal-skills`](https://github.com/BwL1289/founder-deal-skills), and GitHub redirects the old
   repository's address. The plugin and its marketplace are both named `founder-deal-skills`, so the install lines are

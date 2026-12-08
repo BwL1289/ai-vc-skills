@@ -46,7 +46,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="The Founder Deal Skills knight logo beside the pack's name and two lines, in the picture's own words: See your raise the way a VC will. Exact equity math and skeptical reviews of your deck, for founders, in Claude and any MCP client. Below them, the site's address."
+      content="The Founder Deal Skills knight logo beside the pack's name and two lines, in the picture's own words: From first split to final sale. Worked from your side. Own. Prepare. Raise. Negotiate. Govern. Sell. Skills for founders, in Claude and any MCP client. Below them, the site's address."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
@@ -63,7 +63,7 @@
     />
     <meta
       name="twitter:image:alt"
-      content="The Founder Deal Skills knight logo beside the pack's name and two lines, in the picture's own words: See your raise the way a VC will. Exact equity math and skeptical reviews of your deck, for founders, in Claude and any MCP client. Below them, the site's address."
+      content="The Founder Deal Skills knight logo beside the pack's name and two lines, in the picture's own words: From first split to final sale. Worked from your side. Own. Prepare. Raise. Negotiate. Govern. Sell. Skills for founders, in Claude and any MCP client. Below them, the site's address."
     />
     <style>
       :root {
@@ -825,6 +825,15 @@
         border-style: dashed;
         color: var(--muted);
       }
+      /* A coming feature of a shipped skill: the skill's name on one line, the feature on the next */
+      .chip.part {
+        display: inline-block;
+        border-radius: 10px;
+        line-height: 1.5;
+      }
+      .chip.part code {
+        white-space: nowrap;
+      }
       .chips-label {
         flex-basis: 100%;
         margin-top: 4px;
@@ -970,6 +979,7 @@
           Skills</a
         >
         <nav class="site-nav" aria-label="Sections">
+          <a href="#covers">What it covers</a>
           <a href="#demo">Demo</a>
           <a href="playground/">Playground</a>
           <a href="#install">Install</a>
@@ -1013,8 +1023,9 @@
             <p class="trap">
               <span class="trap-label">The trap it catches</span>
               $12M pre-money, with the pool and two SAFEs inside: an effective
-              <b>$10,058,823.53</b>. The founders keep <b>60.0000%</b>, not the
-              68% the deck says. <br /><a href="playground/#trap"
+              pre-money of <b>$10,058,823.53</b>. The founders keep
+              <b>60.0000%</b>, not the 68% the deck says. <br /><a
+                href="playground/#trap"
                 >Run it in your browser →</a
               >
             </p>
@@ -1056,7 +1067,7 @@
       <section id="covers" class="covers" aria-labelledby="covers-title">
         <div class="wrap">
           <p class="kicker">What it covers</p>
-          <h2 id="covers-title">Six stages, one standard</h2>
+          <h2 id="covers-title">Six stages, one calculator</h2>
           <p class="section-intro">
             In the order a founder lives them. Click a skill to see its card;
             <span class="legend-dot" aria-hidden="true"></span
@@ -1249,9 +1260,11 @@
                 </li>
                 <li class="chips-label" aria-hidden="true">Coming</li>
                 <li>
-                  <span class="chip coming"
-                    ><code>protective-provisions map</code
-                    ><span class="sr-only">, coming</span></span
+                  <span class="chip coming part"
+                    ><code>vc-term-sheet-review</code><br />gets a
+                    protective-provisions map<span class="sr-only"
+                      >, coming</span
+                    ></span
                   >
                 </li>
               </ul>
