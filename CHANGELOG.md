@@ -6,6 +6,13 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.7.0. The five versions move to 0.7.0 together (the plugin's, the marketplace's, the
+  `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so an
+  installed copy starts the calculator's server from PyPI as `equity_calculator==0.7.0`. It adds two skills,
+  `vc-option-grant-hygiene` and `vc-safe-stack-check`, both in preview until their first live runs, and one calculator
+  tool, `equity_option_grant_check` (the `option_grant_check` scenario), each described below: 28 skills and 20
+  calculator tools, one per scenario. Because an installed copy starts `equity_calculator==0.7.0` from PyPI, this
+  release needs its PyPI upload before it is merged.
 - `vc-option-grant-hygiene` (preview) and the calculator's twentieth scenario, `option_grant_check` (MCP tool
   `equity_option_grant_check`, command `option_grant_check` with `--valuation`, `--priced-round` and `--grant`, and an
   "Option grant check" workbook sheet). For founders, early employees and anyone holding a grant: each stock option or

@@ -137,4 +137,4 @@ from the environment.
 
 # The package's version, the same as pyproject.toml's (a test checks it): ``equity_calculator --version`` prints it, and
 # each MCP tool's Check it yourself text names it, so a founder can run the command with the version that worked it.
-__version__ = "0.6.6"
+__version__ = "0.7.0"
