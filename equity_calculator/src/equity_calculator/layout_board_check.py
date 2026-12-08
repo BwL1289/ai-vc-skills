@@ -25,6 +25,10 @@ _HEADING = "Each seat against its threshold after the round, and the board's quo
 _COLUMNS = ("This board",)
 _NONE = "none"
 _FLAG_LIST_JOIN = ", "
+_CLASS_JOIN = " + "
+# A vote row with fewer directors present than the floor: the quorum given is below it, so the row is not a meeting the
+# check says can act.
+_BELOW_FLOOR = "; fewer present than the floor, see quorum_below_floor"
 _FLAG_WORDS: dict[BoardFlag, str] = {
     "below_threshold": "The designating group holds less than the seat's threshold as given: ask counsel what the "
     "voting agreement says happens to this seat",
@@ -49,7 +53,7 @@ def _seat_name(index: int, inputs: BoardCheckInput) -> str:
 def _threshold_text(seat: Seat) -> str:
     """A seat's threshold in words, as given."""
     if seat.threshold_shares is not None:
-        return f"at least {seat.threshold_shares:,} shares of {seat.threshold_class}"
+        return f"at least {seat.threshold_shares:,} shares of {_CLASS_JOIN.join(seat.threshold_classes)}"
     if seat.threshold_percent is not None:
         return f"at least {seat.threshold_percent:f}% of the outstanding capital stock, as converted"
     return _NONE
@@ -114,12 +118,15 @@ def _seat_lines(check: SeatCheck, inputs: BoardCheckInput) -> list[Line]:
     name = _seat_name(check.index, inputs)
     key = f"seat_{check.index}"
     if check.threshold_form == "shares":
+        classes = seat.threshold_classes
         lines = [
             Line(
                 f"{key}_holding",
-                f"{name}: designating group's {seat.threshold_class}",
+                f"{name}: designating group's {_CLASS_JOIN.join(classes)}",
                 (check.holding,),
-                "the group's shares of the class named, as given",
+                "the group's shares of the class named, as given"
+                if len(classes) == 1
+                else "the group's shares of each class named, as given, added up",
             ),
             Line(f"{key}_needed", f"{name}: threshold, shares", (check.threshold_shares,), GIVEN),
         ]
@@ -183,15 +190,12 @@ def _board_lines(result: BoardCheckResult) -> list[Line]:
         ),
     ]
     if result.outstanding_as_converted is not None:
-        how = (
-            GIVEN if inputs.outstanding_as_converted_shares is not None else "the groups' as-converted totals added up"
-        )
         lines.append(
             Line(
                 "outstanding",
                 "Outstanding capital stock a percent threshold reads, as converted",
                 (result.outstanding_as_converted,),
-                how,
+                GIVEN,
             )
         )
     quorum_how = "the quorum given" if inputs.quorum_override is not None else "the majority"
@@ -215,7 +219,8 @@ def _board_lines(result: BoardCheckResult) -> list[Line]:
             f"votes_with_{row.present.exact}",
             f"Votes a majority needs with {row.present.exact} present",
             (row.votes,),
-            "§ 141(b): the fewest whole directors more than half of those present",
+            "§ 141(b): the fewest whole directors more than half of those present"
+            + (_BELOW_FLOOR if row.present.exact < result.quorum_floor.exact else ""),
         )
         for row in result.votes_needed
     ]

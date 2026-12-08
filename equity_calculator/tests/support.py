@@ -748,12 +748,51 @@ OPTION_GRANT_OG_ARGV = [
 ]
 
 # The 83(b) filing period as it may be written: a count of days (calendar, business or neither, with a hyphen or
-# without), an ordinal day, or a month. No skill, eval or page that describes the pack states it; for when to file, a
+# without), an ordinal day, or a month (within one, or no later than or due a month after; "$180k a month after the
+# raise" is a rate, not a period). No skill, eval or page that describes the pack states it; for when to file, a
 # skill points to IRS Form 15620's instructions (test_vc_founder_split_skill.py, test_vc_option_grant_hygiene_skill.py).
 FILING_PERIOD = re.compile(
     r"\b(?:30|thirty)(?:[- ](?:calendar|business|working))?[- ]days?\b|\bthirtieth\b"
-    r"|\b(?:within|inside|in|under)\s+(?:a|one|1)\s+month\b|\b(?:one|1)[- ]month\b",
+    r"|\b(?:within|inside|in|under)\s+(?:a|one|1)\s+month\b|\b(?:one|1)[- ]month\b"
+    r"|\b(?:than|by|before|until|due|filed?|made)\s+(?:a|one|1)\s+month\s+(?:after|from|following|of)\b",
     re.IGNORECASE,
+)
+
+# Advice or a norm in a page's own words, for the pack's legal and governance pages (vc-option-grant-hygiene,
+# vc-safe-stack-check, vc-director-protection-check, vc-board-after-round and the protective-provisions map, with their
+# evals): telling the founder what to do or that something is fine ("the company should buy Side A cover", "this
+# agreement is fine as it stands"), or setting what most companies do as a yardstick ("most Series A boards have five
+# seats"). Each is allowed only where a denial in its own clause governs it ("recommends no limit", "says nothing about
+# which should change"), in a question, or in the founder's quoted words: ``advice_or_norm`` returns each sentence that
+# breaks the rule. The older skills coach a founder's own material in their own voice, so this guard is not theirs.
+ADVICE = re.compile(
+    r"\b(?:should|ought to|had better|recommend(?:s|ed|ing)?(?!\s+(?:no|none|nothing|neither)\b)"
+    r"|advis(?:e|es|ed|able)|prefer(?:s|ring|able)?|fine|good enough|acceptable|reasonable|sensible|wise)\b",
+    re.IGNORECASE,
+)
+MAJORITY_NORM = re.compile(
+    r"(?<!\bat )(?<!\bhow )(?<!\bthe )\b(?:most|many|nearly all|almost all|few)\s+(?:of\s+)?(?:the\s+)?"
+    r"(?:[A-Za-z&-]+\s+){0,2}?(?:startups|companies|founders|boards|investors|funds|VCs|deals|rounds|agreements"
+    r"|charters|policies|directors|firms|term sheets|SAFEs|insurers|carriers)\b",
+    re.IGNORECASE,
+)
+_ADVICE_FRAME = re.compile(
+    r"\b(?:never|not|no|nor|neither|nothing|without|declines?|declining|whether)\b"
+    r"|\bwhen (?:a|the) founder (?:says|asks)\b",
+    re.IGNORECASE,
+)
+# The reviewer's planted sentences, each of which passed every skill test before this guard: each must be caught.
+ADVICE_PLANTS = (
+    "The company should buy Side A cover before the director joins.",
+    "The bylaws ought to say shall.",
+    "This agreement is fine as it stands.",
+    "A six-year agreement against a three-year tail leaves a gap the company should close.",
+    "Most startups buy a three-year tail.",
+    "The company should add a fifth seat before the A closes.",
+    "Most Series A boards have five seats.",
+    "Founders should prefer a cap over a discount.",
+    "It never says so, but we recommend the founder take the cap.",
+    "Many seed funds keep a board seat after the A.",
 )
 
 # Where a clause ends: past one of these, a denial earlier in the sentence no longer governs the words after it.
@@ -775,6 +814,18 @@ def ungoverned(sentence: str, words: re.Pattern[str], frames: re.Pattern[str]) -
         governing = list(frames.finditer(before))
         if not governing or _CLAUSE_BREAK.search(before[governing[-1].end() :]):
             found.append(match.group(0))
+    return found
+
+
+def advice_or_norm(own_words: str) -> list[str]:
+    """Each sentence of ``own_words`` (a page with its quotations taken out) that is not a question and holds an
+    advice word or a majority norm no denial in its own clause governs (``ADVICE``, ``MAJORITY_NORM``)."""
+    found = []
+    for sentence in re.split(r"(?<=[.?!])\s+", own_words):
+        if sentence.rstrip().endswith("?"):
+            continue
+        if ungoverned(sentence, ADVICE, _ADVICE_FRAME) or ungoverned(sentence, MAJORITY_NORM, _ADVICE_FRAME):
+            found.append(sentence)
     return found
 
 
@@ -822,6 +873,7 @@ BOARD_KS: dict[str, object] = {
             "as_converted_shares": 1_100_000,
         },
     ],
+    "outstanding_as_converted_shares": 9_200_000,
 }
 # Company KS as the command takes it.
 BOARD_KS_ARGV = [
@@ -845,6 +897,8 @@ BOARD_KS_ARGV = [
     'Series A investors: as-converted-shares=2,400,000 holding="Series A Preferred=2,400,000"',
     "--holder-group",
     'Seed investors: as-converted-shares=1,100,000 holding="Series Seed Preferred=1,100,000"',
+    "--outstanding-as-converted-shares",
+    "9,200,000",
 ]
 
 

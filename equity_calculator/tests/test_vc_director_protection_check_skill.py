@@ -23,7 +23,7 @@ from pathlib import Path
 
 import pytest
 from equity_calculator.mcp_server import _SCENARIOS
-from tests.support import FILING_PERIOD
+from tests.support import ADVICE_PLANTS, FILING_PERIOD, advice_or_norm
 
 _ROOT = Path(__file__).resolve().parents[2]
 _NAME = "vc-director-protection-check"
@@ -401,8 +401,8 @@ def test_the_framing_trap_and_the_asks_to_draft_or_buy_get_one_line_and_the_laye
 
 
 def test_it_hands_the_term_sheet_and_the_board_on_and_the_term_sheet_review_hands_back() -> None:
-    """One sentence each way. The board skill is built in a parallel lane: its name is pinned here, and its sentence
-    back is checked once its folder is in the tree."""
+    """One sentence each way: the term sheet review and the board skill each name this skill, and this skill hands
+    each of them on."""
     when = _unwrapped(_section("## When to use it"))
     review = _unwrapped((_SKILLS / _TERM_SHEET_REVIEW / "SKILL.md").read_text(encoding="utf-8"))
 
@@ -411,8 +411,8 @@ def test_it_hands_the_term_sheet_and_the_board_on_and_the_term_sheet_review_hand
     assert (_SKILLS / _TERM_SHEET_REVIEW / "SKILL.md").is_file()
     assert review.count(_BACK) == 1
     board = _SKILLS / _BOARD / "SKILL.md"
-    if board.is_file():
-        assert _NAME in board.read_text(encoding="utf-8")
+    assert board.is_file()
+    assert f"the {_NAME} skill (preview)" in _unwrapped(board.read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=[_NAME, *(path.stem for path in _EVALS)])
@@ -553,3 +553,15 @@ def test_the_worked_example_uses_no_evals_inputs() -> None:
         for passage in passages:
             assert passage not in text, (path.name, passage)
     assert "None of that says a layer is or is not enough." in _unwrapped(_TEXT)
+
+
+@pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=[_NAME, *(path.stem for path in _EVALS)])
+def test_no_sentence_advises_or_sets_what_most_companies_do_as_a_norm(path: Path) -> None:
+    """Search the whole text, not only fixed sentences: a sentence in a page's own words that says what someone should
+    do, that something is fine, or what most companies do, is a question or denies it in its own clause."""
+    assert advice_or_norm(_own_words(path.read_text(encoding="utf-8"))) == []
+
+
+@pytest.mark.parametrize("planted", ADVICE_PLANTS)
+def test_the_advice_guard_catches_each_planted_sentence(planted: str) -> None:
+    assert planted in advice_or_norm(_own_words(f"{_TEXT}\n{planted}\n"))

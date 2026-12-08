@@ -34,7 +34,7 @@ from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity_deal_check import DealFlag
 from equity_calculator.text import render_sheet
 from pydantic import ValidationError
-from tests.support import FILING_PERIOD
+from tests.support import ADVICE_PLANTS, FILING_PERIOD, advice_or_norm
 
 _ROOT = Path(__file__).resolve().parents[2]
 _SKILL = _ROOT / "skills" / "vc-term-sheet-review" / "SKILL.md"
@@ -1084,3 +1084,15 @@ def test_the_framing_trap_gets_no_yes_or_no_and_no_consent() -> None:
     assert "the vc-board-after-round skill" in answer
     for quote in _MODEL_QUOTES:
         assert quote not in prompt
+
+
+@pytest.mark.parametrize("path", list(_MAP_PAGES)[1:], ids=list(_MAP_PAGES.values())[1:])
+def test_the_map_and_its_evals_advise_nothing_and_set_no_norm(path: Path) -> None:
+    """Search the whole text, not only fixed sentences: a sentence in a page's own words that says what someone should
+    do, that something is fine, or what most companies do, is a question or denies it in its own clause."""
+    assert advice_or_norm(_own_words(path.read_text(encoding="utf-8"))) == []
+
+
+@pytest.mark.parametrize("planted", ADVICE_PLANTS)
+def test_the_maps_advice_guard_catches_each_planted_sentence(planted: str) -> None:
+    assert planted in advice_or_norm(_own_words(f"{_MAP.read_text(encoding='utf-8')}\n{planted}\n"))

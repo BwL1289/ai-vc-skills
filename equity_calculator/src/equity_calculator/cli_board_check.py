@@ -11,8 +11,10 @@ is quoted inside the argument, as a shell quotes, so the whole argument goes in 
            threshold-class="Series A Preferred"'
     --seat 'Seed Director: designated-by="Seed investors" threshold-percent=5'
     --seat 'CEO Director: designated-by="the CEO"'
+    --outstanding-as-converted-shares 12,000,000
 
-A group's ``holding`` term is ``CLASS=SHARES``, its last ``=`` splitting the two, repeated once per class. Numbers read
+A group's ``holding`` term is ``CLASS=SHARES``, its last ``=`` splitting the two, repeated once per class. A seat's
+``threshold-class`` term may be repeated, once per class, when the threshold counts several classes. Numbers read
 as every other flag's do (``equity_calculator.cli_numbers``); an unknown or repeated term is refused naming the term
 (``equity_calculator.cli_instruments``); which terms go together is the model's check
 (``equity_calculator.schemas.equity_board_check``).
@@ -33,6 +35,7 @@ __all__ = ["board_check_arguments", "parse_holder_group", "parse_seat"]
 _LABEL_SEPARATOR = ":"
 _TERM_SEPARATOR = "="
 _HOLDING = "holding"
+_THRESHOLD_CLASS = "threshold-class"
 _Reader = Callable[[str], object]
 _SEAT_TERMS: dict[str, _Reader] = {
     "designated_by": str,
@@ -78,11 +81,18 @@ def parse_holder_group(raw: str) -> dict[str, object]:
 
 
 def parse_seat(raw: str) -> dict[str, object]:
-    """argparse type for ``--seat``: ``LABEL: designated-by=WORDS [threshold-shares=S threshold-class=CLASS |``
-    ``threshold-percent=P]``."""
+    """argparse type for ``--seat``: ``LABEL: designated-by=WORDS [threshold-shares=S threshold-class=CLASS... |``
+    ``threshold-percent=P]``; ``threshold-class`` given more than once is a list of the classes the threshold counts."""
     label, tokens = _labelled(raw)
+    prefix = f"{_THRESHOLD_CLASS}{_TERM_SEPARATOR}"
+    classes = [token.removeprefix(prefix) for token in tokens if token.startswith(prefix)]
+    item = _named_terms([token for token in tokens if not token.startswith(prefix)], {"label": label}, _SEAT_TERMS, ())
+    if len(classes) == 1:
+        item["threshold_class"] = classes[0]
+    elif classes:
+        item["threshold_class"] = classes
 
-    return _named_terms(tokens, {"label": label}, _SEAT_TERMS, ())
+    return item
 
 
 def board_check_arguments(parser: argparse.ArgumentParser) -> None:
@@ -101,9 +111,11 @@ def board_check_arguments(parser: argparse.ArgumentParser) -> None:
         required=True,
         metavar="'LABEL: TERMS'",
         help='One seat as the voting agreement states it: \'LABEL: designated-by="WORDS" '
-        "[threshold-shares=S threshold-class=\"CLASS\" | threshold-percent=P]', the designator a holder group's "
-        "label or the agreement's words; a percent is of the outstanding capital stock on an as-converted basis. "
-        "Repeat for each, in the agreement's order (the first is seat 1; at most the board's size).",
+        "[threshold-shares=S threshold-class=\"CLASS\"... | threshold-percent=P]', the designator a holder group's "
+        "label or the agreement's words; threshold-class once per class the threshold counts, their shares added "
+        "up; a percent is of the outstanding capital stock on an as-converted basis, which "
+        "--outstanding-as-converted-shares then gives. Repeat for each, in the agreement's order (the first is seat "
+        "1; at most the board's size).",
     )
     parser.add_argument(
         "--holder-group",
@@ -118,8 +130,8 @@ def board_check_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--outstanding-as-converted-shares",
         type=parse_whole,
-        help="The outstanding capital stock on an as-converted basis, as the cap table states it; left out, the "
-        "holder groups' as-converted totals are added up.",
+        help="The outstanding capital stock on an as-converted basis, as the cap table states it; needed for a "
+        "percent threshold (the holder groups given are never added up in its place).",
     )
     parser.add_argument(
         "--quorum-override",

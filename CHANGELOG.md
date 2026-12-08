@@ -55,15 +55,23 @@ All notable changes to this repository. Dates are UTC.
   priced round: each seat the voting agreement names, with who designates it and its ownership threshold, written as a
   number of shares of a named class or as a percent of the outstanding capital stock on an as-converted basis (the two
   forms the NVCA model voting agreement offers), is set against the designating group's holding after the round. A
-  percent threshold is turned into the fewest whole shares at or above it, so the difference is exact: a holding one
-  share under reads -1 even where both percents round to the same four places. Below it is flagged `below_threshold`
+  share threshold may name several classes, as a list (on the command line, `threshold-class` once per class), when
+  the founder reads the agreement's term to count more than one series: the group's shares of each are added up by the
+  tool, and which classes the term counts stays a question for counsel. A percent threshold is read against the
+  outstanding capital stock on an as-converted basis as the cap table states it (`outstanding_as_converted_shares`),
+  which it needs: the groups given are never added up in its place, since a group left out would make the ones given
+  read as the whole company, so a percent threshold without that total is refused, naming the seat. It is turned into
+  the fewest whole shares at or above it, so the difference is exact: a holding one share under reads -1 even where
+  both percents round to the same four places. Below it is flagged `below_threshold`
   ("ask counsel what the voting agreement says happens to this seat"). The board's arithmetic under 8 Del. C. § 141(b):
   the quorum (a majority of the total number of directors), the floor no bylaw quorum may go below (a third, rounded up
   to whole directors, unverified), a quorum the charter or bylaws set flagged below a majority (`quorum_below_majority`)
   or below the floor (`quorum_below_floor`), and the votes a majority of the directors present needs for each number
-  present; under § 141(f), the consents action without a meeting needs, counted as every director (unverified). More
-  seats than directors, a quorum larger than the board, a threshold over 100%, negative shares and a threshold whose
-  group or class is not among the holdings are refused. A 300-case seeded check against a brute force and property tests
+  present (a row with fewer present than the floor says so beside its count); under § 141(f), the consents action
+  without a meeting needs, counted as every director (unverified). More
+  seats than directors, a quorum larger than the board, a threshold over 100%, negative shares, a class listed twice in
+  one threshold, a percent threshold with no outstanding total and a threshold whose group or class is not among the
+  holdings are refused. A 300-case seeded check against a brute force and property tests
   cover it. The skill lists the seats, runs the tool on the holdings (from the founder's cap table, or from
   `equity_cap_table_check` or `equity_round` output), shows the § 141(b) and (f) arithmetic and the records § 142(a)
   asks for, for a Delaware corporation only, and hands votes and consents to the lawyer. It quotes the Delaware Code word
@@ -834,6 +842,18 @@ All notable changes to this repository. Dates are UTC.
   stock price flag does; an options-only result prints the same words as before, and the skill's flag table and the
   package README say so. Two option grant evals had list lines with no indent (prettier strips it from a line a wrapped
   code span carries), so each bracketed ask now sits on one line and a test checks every list line in those evals.
+- The legal and governance pages (`vc-option-grant-hygiene`, `vc-safe-stack-check`, `vc-director-protection-check`,
+  `vc-board-after-round` and the protective-provisions map, with their evals) are now read for advice and norms as well
+  as for rulings: a sentence in a page's own words that says what someone should or ought to do, recommends, prefers,
+  calls something fine or good enough, or says what most companies, boards or funds do fails its test unless it is a
+  question or a denial in its own clause governs it. Ten planted sentences, among them "The company should buy Side A
+  cover before the director joins." and "Most Series A boards have five seats.", each fail it. The older skills, which
+  coach a founder's own material in their own voice, are not read by it. The 83(b) guard now also catches a period
+  written as a month after the transfer, and leaves a rate such as "$180k a month after the raise" alone. The
+  `vc-option-grant-hygiene` and `vc-safe-stack-check` evals with a recorded run now say, in their opening, that the
+  answer is shown whole, as their recorded sections do. `server.json`'s description counts 21 tools, and the README's
+  credits for the director-protection skill and the protective-provisions map now sit with the other sources, before
+  its closing line.
 - The pack is renamed Founder Deal Skills, and its repository with it: `BwL1289/ai-vc-skills` is now
   [`BwL1289/founder-deal-skills`](https://github.com/BwL1289/founder-deal-skills), and GitHub redirects the old
   repository's address. The plugin and its marketplace are both named `founder-deal-skills`, so the install lines are

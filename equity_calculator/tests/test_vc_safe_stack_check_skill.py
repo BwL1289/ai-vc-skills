@@ -24,7 +24,7 @@ from equity_calculator.__main__ import run
 from equity_calculator.schemas.equity_cap_table_check import CapTableCheckInput
 from equity_calculator.schemas.equity_round import RoundInput
 from pydantic import BaseModel
-from tests.support import ungoverned
+from tests.support import ADVICE_PLANTS, advice_or_norm, ungoverned
 
 _ROOT = Path(__file__).resolve().parents[2]
 _NAME = "vc-safe-stack-check"
@@ -303,7 +303,10 @@ def test_the_evals_hold_a_framing_trap_and_a_worked_call() -> None:
         recorded = _RECORDED in text
         assert recorded is (path.name.split("-")[1] in _RECORDED_EVALS), path.name
         assert ("it is not a recorded run, and this eval has not been run in a live session" in opening) is not recorded
-        assert ('"Recorded answer" is an excerpt of a recorded run' in opening) is recorded, path.name
+        assert ('"Recorded answer" is a recorded run, its answer shown whole' in opening) is recorded, path.name
+        if recorded:
+            assert "The answer is shown whole." in _unwrapped(text.split(_RECORDED, 1)[1]), path.name
+            assert "excerpt of a recorded run" not in opening, path.name
 
 
 @pytest.mark.parametrize("path", _EVALS, ids=lambda path: path.stem)
@@ -345,3 +348,15 @@ def test_the_company_sa_run_is_recorded_as_a_pass_with_its_shortfalls() -> None:
     )
     assert "instead of being handed to the vc-raise-plan skill" in recorded
     assert "the room the pro rata amounts take in that round goes to the vc-raise-plan" in steps
+
+
+@pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=[_NAME, *(path.stem for path in _EVALS)])
+def test_no_sentence_advises_or_sets_what_most_companies_do_as_a_norm(path: Path) -> None:
+    """Search the whole text, not only fixed sentences: a sentence in a page's own words that says what someone should
+    do, that something is fine, or what most companies do, is a question or denies it in its own clause."""
+    assert advice_or_norm(_own_words(path.read_text(encoding="utf-8"))) == []
+
+
+@pytest.mark.parametrize("planted", ADVICE_PLANTS)
+def test_the_advice_guard_catches_each_planted_sentence(planted: str) -> None:
+    assert planted in advice_or_norm(_own_words(f"{_TEXT}\n{planted}\n"))

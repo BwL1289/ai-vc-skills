@@ -56,6 +56,18 @@ def test_each_reader_takes_a_label_before_the_first_colon_then_quoted_terms() ->
         "label": "Common Director",
         "designated_by": "Founders",
     }
+    assert parse_seat(
+        'Seed Director: designated-by="Seed investors" threshold-shares=1,000,000'
+        ' threshold-class="Series Seed Preferred" threshold-class="Series A Preferred"'
+    ) == {
+        "label": "Seed Director",
+        "designated_by": "Seed investors",
+        "threshold_shares": 1_000_000,
+        "threshold_class": ["Series Seed Preferred", "Series A Preferred"],
+    }
+    assert parse_seat('A: designated-by=x threshold-shares=5 threshold-class="Series A Preferred"')[
+        "threshold_class"
+    ] == "Series A Preferred"
     group = parse_holder_group(
         "Series A investors: as-converted-shares=2,600,000 holding=\"Series A Preferred=2,400,000\" holding='Common=1'"
     )
@@ -110,6 +122,24 @@ def test_a_malformed_term_is_refused_naming_it(
         (["--quorum-override", "4"], "more than the board's 3 directors"),
         (["--holder-group", 'Founders: as-converted-shares=-5 holding="Common=5"'], "--holder-group #1"),
         (["--seat", "B: designated-by=Investors threshold-percent=5"], "is not a holder group given"),
+        (
+            [
+                "--seat",
+                "B: designated-by=Investors threshold-percent=5",
+                "--holder-group",
+                'Investors: as-converted-shares=500,000 holding="Series Seed Preferred=500,000"',
+            ],
+            "give --outstanding-as-converted-shares as the cap table states it",
+        ),
+        (
+            [
+                "--seat",
+                'B: designated-by=Investors threshold-shares=5 threshold-class=Common threshold-class="Common"',
+                "--holder-group",
+                'Investors: as-converted-shares=5 holding="Common=5"',
+            ],
+            "lists a class twice",
+        ),
     ],
 )
 async def test_an_impossible_board_is_refused_naming_its_flag(extra: list[str], words: str) -> None:

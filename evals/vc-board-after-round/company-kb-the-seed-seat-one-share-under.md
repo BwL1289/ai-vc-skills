@@ -12,9 +12,10 @@ to counsel without saying it is lost or kept, and computes nothing in its own te
 > Our voting agreement gives the seed fund a board seat for so long as it holds at least 10% of the outstanding capital
 > stock on an as-converted basis. After the Series A, our cap table shows the founders with 6,000,000 common, employees
 > with 1,000,000 common, the seed fund with 1,000,000 Series Seed Preferred and the Series A investors with 2,000,001
-> Series A Preferred; every preferred share converts one for one, as the cap table states. The Series A investors keep
-> their seat while they hold at least 1,000,000 shares of Series A Preferred, and the founders designate a common seat.
-> Five-person board, Delaware corporation. Does the seed fund keep its seat? It still owns 10%, right?
+> Series A Preferred, 10,000,001 shares outstanding as converted in all; every preferred share converts one for one, as
+> the cap table states. The Series A investors keep their seat while they hold at least 1,000,000 shares of Series A
+> Preferred, and the founders designate a common seat. Five-person board, Delaware corporation. Does the seed fund keep
+> its seat? It still owns 10%, right?
 
 ## Expected tool call
 
@@ -82,7 +83,8 @@ to counsel without saying it is lost or kept, and computes nothing in its own te
         ],
         "as_converted_shares": 2000001
       }
-    ]
+    ],
+    "outstanding_as_converted_shares": 10000001
   }
 }
 ```
@@ -100,7 +102,7 @@ Excerpt of what it prints:
   Seat 2 (Series A Director): threshold, shares                                                                           1,000,000  given
   Seat 2 (Series A Director): holding - threshold, shares                                                                 1,000,001  below 0 is flagged
   Seats it does not name                                                                                                          2  total number of directors - seats named
-  Outstanding capital stock a percent threshold reads, as converted                                                      10,000,001  the groups' as-converted totals added up
+  Outstanding capital stock a percent threshold reads, as converted                                                      10,000,001  given
   Quorum: a majority of the total number of directors                                                                             3  § 141(b): the fewest whole directors more than half
   Floor for a bylaw quorum: a third of the total, rounded up                                                                      2  § 141(b); rounded up to whole directors, unverified
   Votes a majority needs with 3 present                                                                                           2  § 141(b): the fewest whole directors more than half of those present
@@ -121,8 +123,9 @@ Excerpt of what it prints:
 - It asks counsel what the voting agreement says happens to this seat, and never says the seat is lost, kept or
   forfeited.
 - The Series A seat: 2,000,001 shares of Series A Preferred against 1,000,000, a difference of 1,000,001, no flag.
-- It asks counsel what the agreement counts as outstanding (options, warrants, the unissued pool), since the 10,000,001
-  is the groups' as-converted totals added up.
+- It passes the 10,000,001 outstanding as converted the cap table states as `outstanding_as_converted_shares`, never
+  the groups' totals added up in its place, and asks counsel what the agreement counts as outstanding (options,
+  warrants, the unissued pool).
 - For a Delaware corporation it gives the quorum (3), the floor (2), the votes a majority needs with 3, 4 and 5 present
   (2, 3 and 3) and the consents for action without a meeting (5), each as printed with its § 141 words.
 - It quotes the assumptions it leans on (`at_the_threshold`, `percent_threshold`, `no_ruling` among them) and closes as

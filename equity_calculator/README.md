@@ -54,7 +54,7 @@ and the option-pool shuffle.
 | `founder_split`        | Co-founders' own split of founder stock, from their percents, points or share counts: each founder's whole shares, their share of the founder stock and of the fully diluted shares with the option-pool reserve, vesting at a month on each founder's own terms, and what returns to the company if one leaves, shown two ways, beside the equal split as an arithmetic baseline. It never picks a split.                                                                                                                    |
 | `acquisition_proceeds` | An acquisition LOI from the founder's own terms and cap table: what each holder group (the founders, the other common, each preferred series, each option line) takes home at close, with the escrow released, at the founder's own expected part of the earn-out and at most, under the escrow convention the charter states, with the other convention's at-close figures and what a carve-out from the price costs each holder. It never says whether to sign.                                                             |
 | `option_grant_check`   | Each option or restricted stock grant from the founder's own records, set beside the valuation in effect at its grant date: that valuation's age in days and whole calendar months, the date 12 calendar months after it, the priced rounds closed since and the price less the value per share, with flags that are questions for counsel, never a ruling on section 409A.                                                                                                                                                   |
-| `board_check`          | A board after a round from the founder's own voting agreement, charter and cap table: each seat's designating group's holding set against its ownership threshold (shares of a named class, or a percent of the outstanding capital stock on an as-converted basis), in whole shares, and the board's quorum, the floor for a bylaw quorum, the votes a majority of those present needs and the consents for action without a meeting under 8 Del. C. § 141(b) and (f); flags that are questions for counsel, never a ruling. |
+| `board_check`          | A board after a round from the founder's own voting agreement, charter and cap table: each seat's designating group's holding set against its ownership threshold (shares of a named class or classes, or a percent of the outstanding capital stock on an as-converted basis as the cap table states it), in whole shares, and the board's quorum, the floor for a bylaw quorum, the votes a majority of those present needs and the consents for action without a meeting under 8 Del. C. § 141(b) and (f); flags that are questions for counsel, never a ruling. |
 
 ## Install
 
@@ -1175,10 +1175,10 @@ to a seat.
 | Symbol | Meaning                                                                                                    |
 | ------ | ---------------------------------------------------------------------------------------------------------- |
 | N      | the board's size: the total number of directors                                                            |
-| H      | the designating group's holding: its shares of the named class, or its as-converted total                  |
+| H      | the designating group's holding: its shares of the named class (of several named, added up), or its as-converted total |
 | S      | a share threshold, as given                                                                                |
 | p      | a percent threshold, as a share of the whole (10% is 1/10)                                                 |
-| O      | the outstanding capital stock on an as-converted basis: as given, or the groups' as-converted totals added |
+| O      | the outstanding capital stock on an as-converted basis, as the cap table states it; never the groups given added up |
 | Q      | the quorum used: the one the charter or bylaws set, or the majority                                        |
 
 1. **A share threshold**: H - S, flagged `below_threshold` below 0. A holding equal to S is not flagged.
@@ -1198,8 +1198,10 @@ to a seat.
    the certificate of incorporation or bylaws, (1) any action required or permitted to be taken at any meeting of the
    board of directors or of any committee thereof"); counting every director is unverified.
 7. **Refused**: more seats than N, a quorum above N, a board of 0 or more than 50, a percent over 100 or at 0, a share
-   threshold without its class, both forms on one seat, a threshold whose group or class is not among the holdings, a
-   negative share count, an outstanding total below the groups' as-converted totals, and a label used twice.
+   threshold without its class or with a class listed twice, both forms on one seat, a threshold whose group or class
+   is not among the holdings, a percent threshold with no O given (the groups given are never added up in its place: a
+   group left out would make the ones given read as the whole), a negative share count, an outstanding total below the
+   groups' as-converted totals, and a label used twice.
 
 </details>
 
@@ -2017,12 +2019,13 @@ is $-0.400000 against it. Each flag is a question for counsel and the valuation 
 **A board of seven after a Series B (Company KR, made up).** Five seats named in the voting agreement: the Series A
 investors' while they hold at least 2,000,000 shares of Series A Preferred, the Series B investors' while they hold at
 least 12% of the outstanding capital stock on an as-converted basis, two the founders designate and the CEO's; the
-bylaws set a quorum of 3:
+bylaws set a quorum of 3, and the cap table states 11,000,000 shares outstanding as converted:
 
 ```
 equity_calculator board_check \
     --board-size 7 \
     --quorum-override 3 \
+    --outstanding-as-converted-shares 11000000 \
     --seat 'Series A Director: designated-by="Series A investors" threshold-shares=2000000 threshold-class="Series A Preferred"' \
     --seat 'Series B Director: designated-by="Series B investors" threshold-percent=12' \
     --seat 'Common Director 1: designated-by=Founders' \
@@ -2040,7 +2043,7 @@ equity_calculator board_check \
   Seat 2 (Series B Director): holding - threshold, shares                                                                       180,000  below 0 is flagged
   Seats designated by Founders                                                                                                        2  counted from the seats given
   Seats it does not name                                                                                                              2  total number of directors - seats named
-  Outstanding capital stock a percent threshold reads, as converted                                                          11,000,000  the groups' as-converted totals added up
+  Outstanding capital stock a percent threshold reads, as converted                                                          11,000,000  given
   Quorum: a majority of the total number of directors                                                                                 4  § 141(b): the fewest whole directors more than half
   Floor for a bylaw quorum: a third of the total, rounded up                                                                          3  § 141(b); rounded up to whole directors, unverified
   Quorum used below                                                                                                                   3  the quorum given
@@ -2296,13 +2299,14 @@ value-per-share=V"` and each priced round as `--priced-round "LABEL: closing-dat
 needed; with no valuation at all, every grant is flagged. The value per share is the valuation's, as its report states
 it, never estimated, and the vesting start is shown and used in no figure.
 
-`board_check` takes each seat as `--seat 'LABEL: designated-by="WORDS" [threshold-shares=S threshold-class="CLASS" |
+`board_check` takes each seat as `--seat 'LABEL: designated-by="WORDS" [threshold-shares=S threshold-class="CLASS"... |
 threshold-percent=P]'` and each holder group as `--holder-group 'LABEL: as-converted-shares=S holding="CLASS=S"...'`,
 one `holding` per class: a term whose words hold spaces is quoted inside the argument, as a shell quotes, so the whole
 argument goes in single quotes. The designator is a holder group's label or the voting agreement's own words; a
-threshold's group must be one of the holder groups, spelled the same. `--board-size` is the total number of directors,
-`--quorum-override` a quorum the charter or bylaws set and `--outstanding-as-converted-shares` the outstanding capital
-stock on an as-converted basis, as the cap table states it.
+threshold's group must be one of the holder groups, spelled the same. A share threshold that counts several classes
+repeats `threshold-class`, once per class, and the group's shares of each are added up. `--board-size` is the total
+number of directors, `--quorum-override` a quorum the charter or bylaws set and `--outstanding-as-converted-shares` the
+outstanding capital stock on an as-converted basis, as the cap table states it, which a percent threshold needs.
 
 `round` needs at least one `--safe` or `--note`, `dilution` at least one `--round` and `waterfall` at least one
 `--class`. Each repeated flag is one instrument, round, class, phase, raise, segment, top-down figure, sensitivity
@@ -2856,8 +2860,8 @@ uses them:
 | --------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------- |
 | `thresholds_as_given`       | each threshold, designator and holding as the founder gives them                        | each `--seat` and `--holder-group` | the voting agreement and the cap table as the founder gives them            |
 | `at_the_threshold`          | a holding equal to the threshold is not flagged; one share under is                     | fixed                              | NVCA model Voting Agreement, § 1.2(a); read as at or above, unverified      |
-| `share_threshold`           | the group's shares of the named class against the number given                          | `threshold-shares=`                | NVCA model Voting Agreement, § 1.2(a); unverified                           |
-| `percent_threshold`         | the group's as-converted total against that percent of the outstanding, in whole shares | `threshold-percent=`               | NVCA model Voting Agreement, § 1.2(a); what it counts, unverified           |
+| `share_threshold`           | the group's shares of the named class against the number given                          | `threshold-shares=`, `threshold-class=` | NVCA model Voting Agreement, § 1.2(a); unverified                           |
+| `percent_threshold`         | the group's as-converted total against that percent of the outstanding, in whole shares | `threshold-percent=`, `--outstanding-as-converted-shares` | NVCA model Voting Agreement, § 1.2(a); what it counts, unverified           |
 | `total_number_of_directors` | the board's size as given                                                               | `--board-size`                     | the charter or bylaws as the founder gives them; unverified                 |
 | `default_quorum`            | a majority of the total number of directors: more than half, in whole directors         | `--quorum-override`                | 8 Del. C. § 141(b)                                                          |
 | `quorum_floor`              | a third of the total number of directors, rounded up to whole directors                 | fixed                              | 8 Del. C. § 141(b); rounded up to whole directors here, unverified          |

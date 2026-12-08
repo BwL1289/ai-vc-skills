@@ -26,7 +26,7 @@ from equity_calculator.board_check import compute_board_check
 from equity_calculator.layout_board_check import board_check_sheet
 from equity_calculator.schemas.equity_board_check import BoardCheckInput, BoardFlag
 from equity_calculator.text import render_sheet
-from tests.support import FILING_PERIOD
+from tests.support import ADVICE_PLANTS, FILING_PERIOD, advice_or_norm
 
 _ROOT = Path(__file__).resolve().parents[2]
 _NAME = "vc-board-after-round"
@@ -47,10 +47,8 @@ _TRIGGERS = (
     "how many votes does the board need",
     "can the board act by written consent",
 )
-# The skills this one hands off to, each named in its hand-offs as "the <name> skill". The director-protection skill
-# is built in a parallel change, so its folder may not be here yet; the others must exist.
+# The skills this one hands off to, each named in its hand-offs as "the <name> skill", each with its folder here.
 _HANDOFFS = ("vc-cap-table-check", "vc-term-sheet-review", "vc-director-protection-check", "equity-calculator")
-_PARALLEL = frozenset({"vc-director-protection-check"})
 _PREVIEW_HANDOFFS = (
     "the vc-cap-table-check skill (preview)",
     "the vc-term-sheet-review skill (preview)",
@@ -343,6 +341,11 @@ def test_the_statute_is_used_only_for_a_company_the_founder_says_is_a_delaware_c
         in steps
     )
     assert "8. **The board's records,** for a Delaware corporation" in _section("## Steps")
+    assert (
+        "A vote row marked fewer present than the floor is never read as a meeting that can act: it goes to the lawyer"
+        " with `quorum_below_floor`." in steps
+    )
+    assert "who must consent with a seat vacant is the lawyer's question" in steps
     assert "Delaware only" in limits
     assert "and the Delaware ones only for a company the founder says is a Delaware corporation" in _unwrapped(
         _section("## Sources")
@@ -428,6 +431,47 @@ def test_holdings_come_from_a_tool_or_the_cap_table_never_from_the_models_own_su
     assert "Never add lines up by hand" in steps
     assert "Never assume a class converts one for one" in steps
     assert "A share count printed with a fraction is not a holding" in steps
+    assert "the outstanding total is the cap table's figure, or asked for, never the groups' totals added up" in steps
+
+
+def test_a_percent_seat_waits_for_the_outstanding_total_the_cap_table_states() -> None:
+    """A percent threshold read against only the groups given would read a lone group as the whole company: the
+    skill asks for the cap table's outstanding total, names it as a gap, waits for it and relays the tool's refusal."""
+    inputs = _unwrapped(_section("## Inputs"))
+    steps = _unwrapped(_section("## Steps"))
+
+    assert "4. **The outstanding capital stock on an as-converted basis,** as the cap table states it, for any percent" in (
+        inputs
+    )
+    assert "the groups given are never added up in its place" in inputs
+    assert "the tool refuses a percent threshold without it" in inputs
+    assert (
+        "`[the outstanding capital stock on an as-converted basis, as the cap table states it, for the percent"
+        " threshold]`" in inputs
+    )
+    assert "every threshold group's holdings and, for a percent threshold, the outstanding total" in inputs
+    assert (
+        "each threshold group's holdings and, for a percent threshold, the outstanding capital stock on an"
+        " as-converted basis are given" in steps
+    )
+    assert "`outstanding_as_converted_shares` (needed for a percent threshold)" in steps
+    assert "a percent threshold with no outstanding total). Never work around it." in steps
+    (example,) = _fences("json")
+    assert json.loads(example)["inputs"]["outstanding_as_converted_shares"] == 9_000_000
+
+
+def test_a_share_threshold_over_several_classes_goes_to_the_tool_as_a_list_and_to_the_lawyer() -> None:
+    steps = _unwrapped(_section("## Steps"))
+    questions = _unwrapped(_section("## Questions for the lawyer"))
+
+    assert (
+        "A share threshold the founder reads as counting several classes gives `threshold_class` as a list of them,"
+        " each as the holdings name it, and the tool adds the group's shares of each; which classes the term counts"
+        " stays a question for the lawyer." in steps
+    )
+    assert "which of the company's classes the agreement's term covers (one series, or every series of a class" in (
+        questions
+    )
 
 
 # ---- hand-offs ----
@@ -438,8 +482,7 @@ def test_every_skill_it_hands_off_to_exists_and_preview_ones_are_marked() -> Non
 
     for name in _HANDOFFS:
         assert f"the {name} skill" in handoffs, name
-        if name not in _PARALLEL:
-            assert (_SKILLS / name / "SKILL.md").is_file(), name
+        assert (_SKILLS / name / "SKILL.md").is_file(), name
     for handoff in _PREVIEW_HANDOFFS:
         assert handoff in handoffs, handoff
 
@@ -512,7 +555,12 @@ def test_the_evals_cover_a_threshold_just_under_a_percent_threshold_and_a_quorum
 
     assert [seat.difference.exact for seat in results["kb"].seats if seat.difference is not None][0] == -1
     assert any(seat.threshold_form == "percent" and not seat.flags for seat in results["kc"].seats)
-    assert calls["kc"]["outstanding_as_converted_shares"] and results["kd"].flags == ("quorum_below_floor",)
+    assert results["kd"].flags == ("quorum_below_floor",)
+    # Every eval with a percent seat passes the outstanding total its prompt states, as the cap table's figure.
+    for code, inputs in calls.items():
+        if any("threshold_percent" in seat for seat in inputs["seats"]):
+            total = inputs["outstanding_as_converted_shares"]
+            assert f"{total:,}" in _section("## Prompt", _EVALS[_EVAL_COMPANIES.index(code)].read_text()), code
     assert "below_threshold" in results["ke"].flags
 
 
@@ -523,3 +571,15 @@ def test_the_worked_example_uses_no_evals_inputs() -> None:
     for path in _EVALS:
         for call in _fences("json", path.read_text(encoding="utf-8")):
             assert json.loads(call)["inputs"] != worked, path.name
+
+
+@pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=[_NAME, *(path.stem for path in _EVALS)])
+def test_no_sentence_advises_or_sets_what_most_companies_do_as_a_norm(path: Path) -> None:
+    """Search the whole text, not only fixed sentences: a sentence in a page's own words that says what someone should
+    do, that something is fine, or what most companies do, is a question or denies it in its own clause."""
+    assert advice_or_norm(_own_words(path.read_text(encoding="utf-8"))) == []
+
+
+@pytest.mark.parametrize("planted", ADVICE_PLANTS)
+def test_the_advice_guard_catches_each_planted_sentence(planted: str) -> None:
+    assert planted in advice_or_norm(_own_words(f"{_TEXT}\n{planted}\n"))

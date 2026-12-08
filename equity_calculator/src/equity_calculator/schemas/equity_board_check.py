@@ -4,8 +4,9 @@ A founder gives the board's size (the total number of directors), each seat as t
 such as "Preferred Director 1", who designates it, and any ownership threshold for keeping it, written either as a
 number of shares of a named class or as a percent of the outstanding capital stock on an as-converted basis, as the
 agreement words it), each holder group's holdings after the round (its shares of each class and its as-converted
-total, as the cap table states them) and, optionally, a quorum the charter or bylaws set (a number of directors) and
-the outstanding capital stock on an as-converted basis as the cap table states it. The check sets each seat's
+total, as the cap table states them), the outstanding capital stock on an as-converted basis as the cap table states it
+(needed for a percent threshold, never added up from the groups given: a group left out would read as no share of the
+whole) and, optionally, a quorum the charter or bylaws set (a number of directors). The check sets each seat's
 designating group against its threshold, and works the board's own arithmetic under 8 Del. C. § 141(b) and (f): the
 quorum, the floor no bylaw quorum may go below, the votes a majority of the directors present needs and the consents
 board action without a meeting needs. What those figures raise is a flag, a question for counsel: the check never
@@ -93,6 +94,8 @@ def _plain_label(value: str) -> str:
 
 Label = Annotated[str, Field(strict=True, min_length=1, max_length=LABEL_MAX_LENGTH), AfterValidator(_plain_label)]
 Directors = Annotated[int, Field(strict=True, ge=1, le=MAX_BOARD_SIZE)]
+# The classes a share threshold counts when it names more than one, each as the holdings name it.
+ThresholdClasses = Annotated[tuple[Label, ...], Field(min_length=1, max_length=MAX_CLASSES)]
 
 
 class ClassHolding(BaseModel):
@@ -131,25 +134,29 @@ class Seat(BaseModel):
     """One board seat as the voting agreement states it: a label, who designates it (a holder group's label, or a
     designator in the agreement's words such as "the CEO" or "mutual agreement of the board") and, optionally, the
     ownership threshold the designating group must keep: ``threshold_shares`` of ``threshold_class``, or
-    ``threshold_percent`` of the outstanding capital stock on an as-converted basis (``10`` for 10%), never both."""
+    ``threshold_percent`` of the outstanding capital stock on an as-converted basis (``10`` for 10%), never both.
+    ``threshold_class`` is one class, or a list of the classes the founder reads the agreement's term to count, each
+    as the holdings name it, whose shares are added up; which classes the term counts is a question for counsel."""
 
     model_config = MODEL_CONFIG
 
     label: Label
     designated_by: Label
     threshold_shares: ShareCount | None = Field(default=None, gt=0)
-    threshold_class: Label | None = None
+    threshold_class: Label | ThresholdClasses | None = None
     threshold_percent: BoundedDecimal | None = Field(default=None, gt=0)
 
     @model_validator(mode="after")
     def _one_threshold_form(self) -> Seat:
-        """Refuse a share threshold without its class (or a class without a count), both forms at once, and a percent
-        over 100."""
+        """Refuse a share threshold without its class (or a class without a count), a class listed twice, both forms
+        at once, and a percent over 100."""
         if (self.threshold_shares is None) != (self.threshold_class is None):
             raise ValueError(
                 f"seat {self.label!r}: a share threshold gives both threshold_shares and threshold_class, the class "
                 "as the voting agreement names it"
             )
+        if len(set(self.threshold_classes)) < len(self.threshold_classes):
+            raise ValueError(f"seat {self.label!r}: threshold_class lists a class twice: give each class once")
         if self.threshold_shares is not None and self.threshold_percent is not None:
             raise ValueError(
                 f"seat {self.label!r}: give the threshold as the voting agreement words it, in shares of a class or "
@@ -162,6 +169,15 @@ class Seat(BaseModel):
             )
 
         return self
+
+    @property
+    def threshold_classes(self) -> tuple[str, ...]:
+        """The classes a share threshold counts, as given (one, or several whose shares are added up); none without."""
+        if self.threshold_class is None:
+            return ()
+        if isinstance(self.threshold_class, str):
+            return (self.threshold_class,)
+        return self.threshold_class
 
     @property
     def threshold_form(self) -> ThresholdForm | None:
@@ -177,12 +193,13 @@ class BoardCheckInput(BaseModel):
     """The board, its seats and the holdings after the round, as the founder gives them; see the module docstring.
 
     ``board_size`` is the total number of directors. ``seats`` (at least one, at most the board's size) are the seats
-    the voting agreement names, in its order; seats it does not name are counted, not guessed at. ``holdings`` are
-    every holder group after the round, needed for a seat with a threshold: a share threshold is set against its
-    group's shares of the named class, a percent threshold against its group's as-converted total as a share of the
-    outstanding capital stock on an as-converted basis, which is ``outstanding_as_converted_shares`` when given and
-    otherwise the groups' as-converted totals added up. ``quorum_override`` is a quorum the charter or bylaws set, as
-    a number of directors.
+    the voting agreement names, in its order; seats it does not name are counted, not guessed at. ``holdings`` are the
+    holder groups after the round, at least each one a threshold names: a share threshold is set against its group's
+    shares of the class or classes it names, a percent threshold against its group's as-converted total as a share of
+    ``outstanding_as_converted_shares``, the outstanding capital stock on an as-converted basis as the cap table states
+    it, which a percent threshold needs: the groups given are never added up in its place, since a group left out would
+    make the ones given read as the whole. ``quorum_override`` is a quorum the charter or bylaws set, as a number of
+    directors.
     """
 
     model_config = MODEL_CONFIG
@@ -197,7 +214,8 @@ class BoardCheckInput(BaseModel):
     @model_validator(mode="after")
     def _a_board_that_can_be(self) -> BoardCheckInput:
         """Refuse more seats than directors, a quorum larger than the board, a label used twice, a threshold whose
-        group or class is not among the holdings, and an outstanding total below what the groups hold."""
+        group or class is not among the holdings, a percent threshold with no outstanding total, and an outstanding
+        total below what the groups hold."""
         if len(self.seats) > self.board_size:
             raise ValueError(
                 f"there are {len(self.seats)} seat lines for a board of {self.board_size} directors: give the board's "
@@ -219,11 +237,13 @@ class BoardCheckInput(BaseModel):
                     f"seat {number} ({seat.label}) has a threshold, and its designator, {seat.designated_by!r}, is not "
                     "a holder group given: give what that group holds after the round, under the same label"
                 )
-            if seat.threshold_class is not None and seat.threshold_class not in classes:
-                raise ValueError(
-                    f"seat {number} ({seat.label}) counts shares of {seat.threshold_class!r}, a class no holder group "
-                    "holds: give the class as the holdings name it"
-                )
+            for share_class in seat.threshold_classes:
+                if share_class not in classes:
+                    raise ValueError(
+                        f"seat {number} ({seat.label}) counts shares of {share_class!r}, a class no holder group "
+                        "holds: give the class as the holdings name it, and for a threshold that counts several "
+                        "classes, each of them"
+                    )
         held = sum(group.as_converted_shares for group in self.holdings)
         outstanding = self.outstanding_as_converted_shares
         if outstanding is not None and outstanding < held:
@@ -231,11 +251,13 @@ class BoardCheckInput(BaseModel):
                 f"outstanding_as_converted_shares is {outstanding:,}, less than the {held:,} the holder groups hold "
                 "as converted: check both against the cap table"
             )
-        percents = any(seat.threshold_form == "percent" for seat in self.seats)
-        if percents and outstanding is None and held == 0:
+        percents = [number for number, seat in enumerate(self.seats, start=1) if seat.threshold_form == "percent"]
+        if percents and outstanding is None:
             raise ValueError(
-                "a percent threshold needs the outstanding capital stock on an as-converted basis, and the holder "
-                "groups hold none: give what they hold, or outstanding_as_converted_shares"
+                f"seat {percents[0]} ({self.seats[percents[0] - 1].label}) has a percent threshold, which reads the "
+                "group's as-converted total against the outstanding capital stock on an as-converted basis: give "
+                "outstanding_as_converted_shares as the cap table states it (the holder groups given are never added "
+                "up in its place)"
             )
 
         return self

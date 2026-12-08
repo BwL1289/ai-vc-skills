@@ -50,6 +50,7 @@ def _one_seat(board_size: int = 5, **threshold: object) -> BoardCheckResult:
             _group("Investors", 1_000_000, "Series A Preferred"),
             _group("Founders", 9_000_000),
         ],
+        outstanding_as_converted_shares=10_000_000,
     )
 
 
@@ -146,6 +147,7 @@ def test_a_percent_that_rounds_to_the_threshold_still_shows_the_shortfall_in_who
         board_size=3,
         seats=[_seat("Seed Director", "Seed investors", threshold_percent="10")],
         holdings=[_group("Seed investors", 9_999_999, "Series Seed Preferred"), _group("Founders", 90_000_001)],
+        outstanding_as_converted_shares=100_000_000,
     )
     lines = _lines(result)
 
@@ -173,6 +175,7 @@ def test_a_share_threshold_reads_only_the_named_class_and_a_percent_the_as_conve
             _seat("B Director", "Investors", threshold_percent="13"),
         ],
         holdings=holdings,
+        outstanding_as_converted_shares=10_000_000,
     )
     shares, percent = result.seats
 
@@ -181,7 +184,9 @@ def test_a_share_threshold_reads_only_the_named_class_and_a_percent_the_as_conve
     assert [(item.designated_by, item.seats.exact) for item in result.seats_by_designator] == [("Investors", 2)]
 
 
-def test_the_outstanding_given_replaces_the_groups_total() -> None:
+def test_a_percent_threshold_reads_the_outstanding_given_not_the_groups_given() -> None:
+    """The seed investors are the only group given: their 1,000,000 is read against the 12,000,000 outstanding, never
+    as the whole of what the groups given add up to."""
     result = board_check(
         board_size=3,
         seats=[_seat("Seed Director", "Seed investors", threshold_percent="10")],
@@ -193,6 +198,60 @@ def test_the_outstanding_given_replaces_the_groups_total() -> None:
     assert result.outstanding_as_converted.exact == 12_000_000
     assert seat.threshold_shares.exact == 1_200_000 and seat.flags == ("below_threshold",)
     assert _lines(result)["outstanding"] == "12,000,000"
+    assert {line.key: line.how for line in sheet_for(result).lines}["outstanding"] == "given"
+
+
+def test_a_percent_threshold_with_no_outstanding_total_is_refused_whatever_groups_are_given() -> None:
+    """With only the designating group given, adding the groups up would read its 500,000 as 100% of the company;
+    with every group given, the total is still the cap table's to state. Both are refused, naming the seat."""
+    seat = _seat("Seed Director", "Seed investors", threshold_percent="10")
+    alone = [_group("Seed investors", 500_000, "Series Seed Preferred")]
+    every = [*alone, _group("Rest", 9_500_000)]
+    for holdings in (alone, every):
+        with pytest.raises(ValidationError) as caught:
+            BoardCheckInput.model_validate({"board_size": 3, "seats": [seat], "holdings": holdings})
+        assert "seat 1 (Seed Director) has a percent threshold" in str(caught.value)
+        assert "give outstanding_as_converted_shares as the cap table states it" in str(caught.value)
+    result = board_check(board_size=3, seats=[seat], holdings=alone, outstanding_as_converted_shares=10_000_000)
+    assert result.seats[0].difference.exact == -500_000 and result.flags == ("below_threshold",)
+
+
+def test_a_share_threshold_over_several_classes_adds_the_groups_shares_of_each() -> None:
+    """A seed group that also bought Series A: a threshold the founder reads as counting both series sets their
+    1,100,000 against it, where the seed series alone, 900,000, is under."""
+    holdings = [
+        {
+            "label": "Seed investors",
+            "shares_by_class": [
+                {"share_class": "Series Seed Preferred", "shares": 900_000},
+                {"share_class": "Series A Preferred", "shares": 200_000},
+            ],
+            "as_converted_shares": 1_100_000,
+        },
+        _group("Others", 8_000_000),
+    ]
+    both = ["Series Seed Preferred", "Series A Preferred"]
+    several = board_check(
+        board_size=3,
+        seats=[_seat("Seed Director", "Seed investors", threshold_shares=1_000_000, threshold_class=both)],
+        holdings=holdings,
+    )
+    one = board_check(
+        board_size=3,
+        seats=[_seat("Seed Director", "Seed investors", threshold_shares=1_000_000, threshold_class=both[0])],
+        holdings=holdings,
+    )
+    lines = _lines(several)
+
+    assert several.seats[0].holding.exact == 1_100_000 and several.seats[0].difference.exact == 100_000
+    assert several.flags == () and one.flags == ("below_threshold",) and one.seats[0].difference.exact == -100_000
+    assert lines["seat_1_threshold"] == "at least 1,000,000 shares of Series Seed Preferred + Series A Preferred"
+    assert lines["seat_1_holding"] == "1,100,000"
+    (row,) = [row for row in several.assumptions if row.key == "share_threshold"]
+    assert "one that names several classes is set against the group's shares of each, added up" in row.statement
+    assert "which of the company's classes the agreement's term covers" in row.statement
+    (single,) = [row for row in one.assumptions if row.key == "share_threshold"]
+    assert single.setting == "the group's shares of the named class against the number given"
 
 
 def test_a_group_holding_none_of_the_named_class_holds_zero() -> None:
@@ -203,6 +262,17 @@ def test_a_group_holding_none_of_the_named_class_holds_zero() -> None:
     )
 
     assert result.seats[0].holding.exact == 0 and result.seats[0].difference.exact == -1
+
+
+def test_a_vote_row_below_the_floor_says_so_beside_its_count() -> None:
+    """A board of 4 with a quorum of 1 given: the floor is 2, so the row with 1 present points to the flag, and the rows
+    from the floor up do not."""
+    result = board_check(board_size=4, seats=[_seat("A", "the CEO")], quorum_override=1)
+    how = {line.key: line.how for line in sheet_for(result).lines}
+
+    assert result.flags == ("quorum_below_floor",)
+    assert how["votes_with_1"].endswith("; fewer present than the floor, see quorum_below_floor")
+    assert all("floor" not in how[f"votes_with_{present}"] for present in (2, 3, 4))
 
 
 def test_a_board_with_no_thresholds_needs_no_holdings_and_shows_no_outstanding() -> None:
@@ -362,7 +432,31 @@ _REFUSED: list[tuple[dict[str, Any], str]] = [
             "seats": [_seat("A", "Investors", threshold_percent="5")],
             "holdings": [_group("Investors", 0)],
         },
-        "the holder groups hold none",
+        "give outstanding_as_converted_shares as the cap table states it",
+    ),
+    (
+        {
+            "board_size": 3,
+            "seats": [_seat("A", "Investors", threshold_shares=5, threshold_class=["Common", "Common"])],
+            "holdings": [_group("Investors", 5)],
+        },
+        "threshold_class lists a class twice",
+    ),
+    (
+        {
+            "board_size": 3,
+            "seats": [_seat("A", "Investors", threshold_shares=5, threshold_class=["Common", "Preferred Stock"])],
+            "holdings": [_group("Investors", 5)],
+        },
+        "counts shares of 'Preferred Stock', a class no holder group holds",
+    ),
+    (
+        {
+            "board_size": 3,
+            "seats": [_seat("A", "Investors", threshold_shares=5, threshold_class=[])],
+            "holdings": [_group("Investors", 5)],
+        },
+        "at least 1 item",
     ),
     ({"board_size": 3, "seats": [_seat("=A", "x")]}, "starts with a letter or a digit"),
     ({"board_size": 3, "seats": [_seat("A: B", "x")]}, "a label holds only"),
@@ -485,7 +579,9 @@ def _random_inputs(rng: random.Random) -> dict[str, Any]:
                     f"Seat {number}",
                     group,
                     threshold_shares=rng.randint(1, 10**7),
-                    threshold_class=rng.choice(held_classes),
+                    threshold_class=rng.choice(
+                        (rng.choice(held_classes), rng.sample(held_classes, rng.randint(1, len(held_classes))))
+                    ),
                 )
             )
         else:
@@ -494,8 +590,8 @@ def _random_inputs(rng: random.Random) -> dict[str, Any]:
             seats.append(_seat(f"Seat {number}", group, threshold_percent=str(points)))
     fields: dict[str, Any] = {"board_size": directors, "seats": seats, "holdings": groups}
     percents = any("threshold_percent" in seat for seat in seats)
-    if rng.random() < 0.3 or (percents and held == 0):
-        fields["outstanding_as_converted_shares"] = held + rng.randint(1, 10**6)
+    if rng.random() < 0.3 or percents:
+        fields["outstanding_as_converted_shares"] = held + rng.randint(0 if held else 1, 10**6)
     if rng.random() < 0.5:
         fields["quorum_override"] = rng.randint(1, directors)
     return fields
@@ -505,16 +601,14 @@ def _brute(fields: dict[str, Any]) -> dict[str, Any]:
     """Every figure the check gives, worked here by counting and comparing fractions directly."""
     directors = fields["board_size"]
     groups = {group["label"]: group for group in fields["holdings"]}
-    outstanding = fields.get("outstanding_as_converted_shares") or sum(
-        group["as_converted_shares"] for group in fields["holdings"]
-    )
+    outstanding = fields.get("outstanding_as_converted_shares")
     seats = []
     for seat in fields["seats"]:
         if "threshold_shares" in seat:
             group = groups[seat["designated_by"]]
-            held = sum(
-                line["shares"] for line in group["shares_by_class"] if line["share_class"] == seat["threshold_class"]
-            )
+            named = seat["threshold_class"]
+            named = [named] if isinstance(named, str) else named
+            held = sum(line["shares"] for line in group["shares_by_class"] if line["share_class"] in named)
             seats.append((held, seat["threshold_shares"], held < seat["threshold_shares"]))
         elif "threshold_percent" in seat:
             held = groups[seat["designated_by"]]["as_converted_shares"]

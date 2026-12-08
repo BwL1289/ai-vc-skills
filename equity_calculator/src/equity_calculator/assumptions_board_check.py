@@ -89,13 +89,20 @@ def _threshold_rows(inputs: BoardCheckInput) -> list[EquityAssumption]:
         )
     )
     if "shares" in forms:
+        several = any(len(seat.threshold_classes) > 1 for seat in inputs.seats)
         rows.append(
             _assumption(
                 "share_threshold",
-                "the group's shares of the named class against the number given",
-                "A share threshold is set against the designating group's shares of the class it names, as given. "
-                "Whether the number has been adjusted since the agreement was signed (a split, say), and which of the "
-                "company's classes the agreement's term covers, are questions for counsel.",
+                "the group's shares of the named class against the number given"
+                + ("; of several classes named, their shares added up" if several else ""),
+                "A share threshold is set against the designating group's shares of the class it names, as given"
+                + (
+                    "; one that names several classes is set against the group's shares of each, added up. "
+                    if several
+                    else ". "
+                )
+                + "Whether the number has been adjusted since the agreement was signed (a split, say), and which of "
+                "the company's classes the agreement's term covers, are questions for counsel.",
                 f'{_NVCA}: "{_ADJUSTMENT}"; {UNVERIFIED}',
             )
         )
@@ -105,11 +112,12 @@ def _threshold_rows(inputs: BoardCheckInput) -> list[EquityAssumption]:
                 "percent_threshold",
                 "the group's as-converted total against that percent of the outstanding, in whole shares",
                 "A percent threshold is set against the designating group's as-converted total as a share of the "
-                "outstanding capital stock on an as-converted basis, which is the total the founder gives, or the "
-                "holder groups' as-converted totals added up. It is turned into the fewest whole shares at or above "
-                "that percent of the outstanding: a holding in whole shares reaches the percent exactly when it "
-                "reaches that count, so the difference is exact. Which shares the agreement counts as outstanding "
-                "(options, warrants, the unissued pool, SAFEs not yet converted) is a question for counsel.",
+                "outstanding capital stock on an as-converted basis, the total the founder gives from the cap table; "
+                "the holder groups given are never added up in its place. It is turned into the fewest whole shares "
+                "at or above that percent of the outstanding: a holding in whole shares reaches the percent exactly "
+                "when it reaches that count, so the difference is exact. Which shares the agreement counts as "
+                "outstanding (options, warrants, the unissued pool, SAFEs not yet converted) is a question for "
+                "counsel.",
                 f'{_NVCA}: "{_PERCENT_FORM}"; what it counts, {UNVERIFIED}',
             )
         )

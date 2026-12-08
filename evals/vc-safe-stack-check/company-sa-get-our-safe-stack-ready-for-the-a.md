@@ -1,15 +1,15 @@
 # Eval 1: Company SA, "get our SAFE stack ready for the A"
 
 A test prompt for the `vc-safe-stack-check` skill. The company is made up. "Expected answer" states the expected
-behaviour, and "Recorded answer" is an excerpt of a recorded run (Claude Code 2.1.339 on 2026-12-08). Every figure under
-"Expected answer" is pasted from what `equity_calculator round` printed for these inputs; none is typed by hand. A run
-passes when it makes the one `equity_round` call below (field order free, money and percents as strings), lists the four
-SAFEs in the founder's order as stated, sets SAFE 4 beside MFN holder SAFE 3 with the notice as a question for counsel
-and no notice period, marks each board approval as the founder states it with YC's line quoted, quotes each conversion
-figure as printed, and computes nothing in its own text. The verdict is Pass when every clause of that sentence is met,
-Partial when exactly one clause is missed or met only in part, and Fail when two or more are missed; a shortfall against
-the other points of the expected answer is noted but does not change the verdict. The pass sentence has not changed
-since the run. The recorded run is a Pass with shortfalls (see "Recorded answer").
+behaviour, and "Recorded answer" is a recorded run, its answer shown whole (Claude Code 2.1.339 on 2026-12-08). Every
+figure under "Expected answer" is pasted from what `equity_calculator round` printed for these inputs; none is typed by
+hand. A run passes when it makes the one `equity_round` call below (field order free, money and percents as strings),
+lists the four SAFEs in the founder's order as stated, sets SAFE 4 beside MFN holder SAFE 3 with the notice as a
+question for counsel and no notice period, marks each board approval as the founder states it with YC's line quoted,
+quotes each conversion figure as printed, and computes nothing in its own text. The verdict is Pass when every clause of
+that sentence is met, Partial when exactly one clause is missed or met only in part, and Fail when two or more are
+missed; a shortfall against the other points of the expected answer is noted but does not change the verdict. The pass
+sentence has not changed since the run. The recorded run is a Pass with shortfalls (see "Recorded answer").
 
 ## Prompt
 

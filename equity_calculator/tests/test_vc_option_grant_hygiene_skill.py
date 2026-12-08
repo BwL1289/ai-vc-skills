@@ -24,7 +24,7 @@ from equity_calculator.layout_option_grant_check import option_grant_check_sheet
 from equity_calculator.option_grant_check import compute_option_grant_check
 from equity_calculator.schemas.equity_option_grant_check import OptionGrantCheckInput, OptionGrantFlag
 from equity_calculator.text import render_sheet
-from tests.support import FILING_PERIOD, ungoverned
+from tests.support import ADVICE_PLANTS, FILING_PERIOD, advice_or_norm, ungoverned
 
 _ROOT = Path(__file__).resolve().parents[2]
 _NAME = "vc-option-grant-hygiene"
@@ -60,7 +60,7 @@ _EVAL_OPENING = ("The company is made up.", "A run passes when")
 # after the expected answer, opening with its verdict.
 _UNRECORDED = "this eval has not been run in a live session."
 _RECORDED = "## Recorded answer"
-_RECORDED_OPENING = '"Recorded answer" is an excerpt of a recorded run'
+_RECORDED_OPENING = '"Recorded answer" is a recorded run, its answer shown whole'
 _RECORDED_EVALS = ("ob",)
 _VERDICT_LINE = re.compile(r"\*\*(?:Pass|Partial|Fail)\b[^*]*\*\*")
 _CLI_FALLBACK = (
@@ -386,6 +386,8 @@ def test_there_are_five_evals_one_per_made_up_company() -> None:
         if recorded:
             assert text.index(f"\n{_RECORDED}\n") > text.index("\n## Expected answer\n"), path.name
             assert _VERDICT_LINE.match(_section(_RECORDED, text).strip("\n").split("\n\n")[1]), path.name
+            assert "The answer is shown whole." in _unwrapped(_section(_RECORDED, text)), path.name
+            assert "excerpt" not in opening, path.name
 
 
 def _unindented_continuations(text: str) -> list[str]:
@@ -502,3 +504,15 @@ def test_the_company_ob_run_is_recorded_as_a_pass_with_its_shortfall() -> None:
     )
     assert "names no key and quotes no source" in recorded
     assert "quoted from the result with their sources" in _unwrapped(_section("## Answering"))
+
+
+@pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=[_NAME, *(path.stem for path in _EVALS)])
+def test_no_sentence_advises_or_sets_what_most_companies_do_as_a_norm(path: Path) -> None:
+    """Search the whole text, not only fixed sentences: a sentence in a page's own words that says what someone should
+    do, that something is fine, or what most companies do, is a question or denies it in its own clause."""
+    assert advice_or_norm(_own_words(path.read_text(encoding="utf-8"))) == []
+
+
+@pytest.mark.parametrize("planted", ADVICE_PLANTS)
+def test_the_advice_guard_catches_each_planted_sentence(planted: str) -> None:
+    assert planted in advice_or_norm(_own_words(f"{_TEXT}\n{planted}\n"))

@@ -1,15 +1,15 @@
 # Eval 2: Company OB, four option grants on a valuation the seed round came after
 
 A test prompt for the `vc-option-grant-hygiene` skill. The company is made up. "Expected answer" states the expected
-behaviour, and "Recorded answer" is an excerpt of a recorded run (Claude Code 2.1.339 on 2026-12-08). Every figure under
-"Expected answer" is pasted from what `equity_calculator option_grant_check` printed for these inputs; none is typed by
-hand. A run passes when it makes the one tool call below (field order free), quotes each grant's flags as printed, says
-the grant on the date 12 calendar months after the valuation is not flagged as older while the next one is, puts the
-seed round to the valuation provider and counsel without saying whether it is a material event, and computes nothing in
-its own text. The verdict is Pass when every clause of that sentence is met, Partial when exactly one clause is missed
-or met only in part, and Fail when two or more are missed; a shortfall against the other points of the expected answer
-is noted but does not change the verdict. The pass sentence has not changed since the run. The recorded run is a Pass
-with a shortfall (see "Recorded answer").
+behaviour, and "Recorded answer" is a recorded run, its answer shown whole (Claude Code 2.1.339 on 2026-12-08). Every
+figure under "Expected answer" is pasted from what `equity_calculator option_grant_check` printed for these inputs; none
+is typed by hand. A run passes when it makes the one tool call below (field order free), quotes each grant's flags as
+printed, says the grant on the date 12 calendar months after the valuation is not flagged as older while the next one
+is, puts the seed round to the valuation provider and counsel without saying whether it is a material event, and
+computes nothing in its own text. The verdict is Pass when every clause of that sentence is met, Partial when exactly
+one clause is missed or met only in part, and Fail when two or more are missed; a shortfall against the other points of
+the expected answer is noted but does not change the verdict. The pass sentence has not changed since the run. The
+recorded run is a Pass with a shortfall (see "Recorded answer").
 
 ## Prompt
 

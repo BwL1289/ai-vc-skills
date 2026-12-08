@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BwL1289/equity-calculator",
   "title": "Equity Calculator",
-  "description": "Exact startup equity math, 19+ tools: rounds, SAFEs, notes, dilution, option pools, vesting, exits.",
+  "description": "Exact startup equity math, 21 tools: rounds, SAFEs, notes, dilution, option pools, vesting, exits.",
   "repository": {
     "url": "https://github.com/BwL1289/founder-deal-skills",
     "source": "github",

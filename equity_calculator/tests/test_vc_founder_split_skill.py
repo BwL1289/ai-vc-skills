@@ -511,13 +511,18 @@ def test_no_public_page_states_the_83b_filing_period(path: Path) -> None:
         "1 month",
         "within a month",
         "in one month",
+        "no later than a month after the transfer",
+        "due a month after the grant",
     ),
 )
 def test_the_filing_period_guard_catches_each_way_of_writing_it(phrase: str) -> None:
     assert _FILING_PERIOD.search(f"The meeting moved {phrase} later.")
 
 
-@pytest.mark.parametrize("phrase", ("vesting at a month", "at month 30", "48 months", "a 12-month cliff", "month 18"))
+@pytest.mark.parametrize(
+    "phrase",
+    ("vesting at a month", "at month 30", "48 months", "a 12-month cliff", "month 18", "$180k a month after the raise"),
+)
 def test_the_filing_period_guard_leaves_a_vesting_month_alone(phrase: str) -> None:
     assert _FILING_PERIOD.search(phrase) is None
 

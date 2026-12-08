@@ -765,9 +765,6 @@ OpenAgreements (last updated 2026-09-16), licensed
 the NVCA excerpts those pages quote are not reused. Its NVCA phrases are short quotes from NVCA's model voting agreement,
 attributed, with a link to [NVCA's model legal documents](https://nvca.org/model-legal-documents/).
 
-Everything else (option pools, notes, preferred stock, the finer vesting terms) is standard arithmetic, marked
-`unverified` in each result's assumptions. This is a calculator, not investment, legal or tax advice.
-
 The `vc-director-protection-check` skill adapts explanations from two OpenAgreements pages by Steven Obiajulu, J.D.:
 ["Reviewing the NVCA Indemnification Agreement"](https://openagreements.org/practice-guides/startup-financing/nvca-indemnification-agreement)
 (last updated November 28, 2026) and
@@ -785,3 +782,6 @@ OpenAgreements (both last updated November 28, 2026), licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: shortened and reworded as the skill's steps and
 questions; the NVCA excerpts those works quote are not reused. The NVCA's model documents are quoted only in short,
 attributed lines with a link to [nvca.org](https://nvca.org/model-legal-documents/).
+
+Everything else (option pools, notes, preferred stock, the finer vesting terms) is standard arithmetic, marked
+`unverified` in each result's assumptions. This is a calculator, not investment, legal or tax advice.

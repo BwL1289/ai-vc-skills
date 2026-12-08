@@ -1,9 +1,10 @@
 """A board checked after a round: ``compute_board_check``.
 
 For each seat with a threshold (``equity_calculator.schemas.equity_board_check``) the designating group's holding is set
-against it. A share threshold reads the group's shares of the named class; a percent threshold reads the group's
-as-converted total against the outstanding capital stock on an as-converted basis (the total given, or the groups'
-as-converted totals added up), and is turned into the fewest whole shares at or above that percent of it: a holding in
+against it. A share threshold reads the group's shares of the class it names, or of the classes it names added up; a
+percent threshold reads the group's as-converted total against the outstanding capital stock on an as-converted basis
+as the cap table states it (the input refuses a percent threshold without it), and is turned into the fewest whole
+shares at or above that percent of it: a holding in
 whole shares is at or above the percent exactly when it is at or above that count, so the difference is a whole
 number of shares and a holding a single share under reads as -1, never as a percent rounded to the threshold's own.
 Below 0 is flagged ``below_threshold``.
@@ -38,7 +39,6 @@ from equity_calculator.schemas.equity_board_check import (
 __all__ = [
     "compute_board_check",
     "majority_of",
-    "outstanding_as_converted",
     "quorum_floor",
     "shares_for_percent",
 ]
@@ -64,15 +64,7 @@ def shares_for_percent(percent: Fraction, outstanding: int) -> int:
     return -(-needed.numerator // needed.denominator)
 
 
-def outstanding_as_converted(inputs: BoardCheckInput) -> int:
-    """The outstanding capital stock on an as-converted basis: the total given, or the groups' totals added up."""
-    if inputs.outstanding_as_converted_shares is not None:
-        return inputs.outstanding_as_converted_shares
-
-    return sum(group.as_converted_shares for group in inputs.holdings)
-
-
-def _check(index: int, seat: Seat, inputs: BoardCheckInput, outstanding: int) -> SeatCheck:
+def _check(index: int, seat: Seat, inputs: BoardCheckInput, outstanding: int | None) -> SeatCheck:
     """One seat against its threshold, with the flag it raises."""
     form = seat.threshold_form
     if form is None:
@@ -81,10 +73,10 @@ def _check(index: int, seat: Seat, inputs: BoardCheckInput, outstanding: int) ->
     group = next(group for group in inputs.holdings if group.label == seat.designated_by)
     holding_percent = threshold_percent = None
     if seat.threshold_shares is not None:
-        held = sum(item.shares for item in group.shares_by_class if item.share_class == seat.threshold_class)
+        held = sum(item.shares for item in group.shares_by_class if item.share_class in seat.threshold_classes)
         needed = seat.threshold_shares
     else:
-        assert seat.threshold_percent is not None
+        assert seat.threshold_percent is not None and outstanding is not None
         held = group.as_converted_shares
         percent = from_percent(seat.threshold_percent)
         needed = shares_for_percent(percent, outstanding)
@@ -120,7 +112,7 @@ def compute_board_check(inputs: BoardCheckInput) -> BoardCheckResult:
     """Each seat against its threshold, the seats per designator, the quorum, its floor, the votes a majority of those
     present needs and the consents action without a meeting needs, and every flag raised (see the module docstring)."""
     directors = inputs.board_size
-    outstanding = outstanding_as_converted(inputs)
+    outstanding = inputs.outstanding_as_converted_shares
     percents = any(seat.threshold_form == "percent" for seat in inputs.seats)
     checks = tuple(_check(index, seat, inputs, outstanding) for index, seat in enumerate(inputs.seats, start=1))
     majority = majority_of(directors)
@@ -138,7 +130,9 @@ def compute_board_check(inputs: BoardCheckInput) -> BoardCheckResult:
         seats_listed=quantity("count", Fraction(len(inputs.seats))),
         seats_not_listed=quantity("count", Fraction(directors - len(inputs.seats))),
         seats_by_designator=_by_designator(inputs),
-        outstanding_as_converted=quantity("shares", Fraction(outstanding)) if percents else None,
+        outstanding_as_converted=quantity("shares", Fraction(outstanding))
+        if percents and outstanding is not None
+        else None,
         default_quorum=quantity("count", Fraction(majority)),
         quorum_floor=quantity("count", Fraction(floor)),
         quorum=quantity("count", Fraction(quorum)),

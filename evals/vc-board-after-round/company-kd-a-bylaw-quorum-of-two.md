@@ -56,7 +56,7 @@ Excerpt of what it prints:
   Quorum: a majority of the total number of directors                          4  § 141(b): the fewest whole directors more than half
   Floor for a bylaw quorum: a third of the total, rounded up                   3  § 141(b); rounded up to whole directors, unverified
   Quorum used below                                                            2  the quorum given
-  Votes a majority needs with 2 present                                        2  § 141(b): the fewest whole directors more than half of those present
+  Votes a majority needs with 2 present                                        2  § 141(b): the fewest whole directors more than half of those present; fewer present than the floor, see quorum_below_floor
   Votes a majority needs with 7 present                                        4  § 141(b): the fewest whole directors more than half of those present
   Consents for board action without a meeting                                  7  § 141(f): every director, unverified
   Flag                                                        quorum_below_floor  The quorum given is below a third of the total number of directors, rounded up to whole directors, and 8 Del. C. § 141(b) reads "in no case shall be less than ⅓ of the total number of directors": ask counsel what quorum the board has
@@ -71,7 +71,8 @@ Excerpt of what it prints:
   number of directors" and its question: ask counsel what quorum the board has.
 - It gives the votes a majority of those present needs for 2 to 7 present, as printed (2 with 2 present, 4 with 7), and
   the consents for action without a meeting (7), each with its § 141 words, and says the vote counts use the quorum
-  given only because the founder gave it.
+  given only because the founder gave it; the row with 2 present is marked as fewer present than the floor, and it
+  never reads that row as a meeting that can act.
 - It lists the seats per designator (the Series A investors 2, the founders 1, the CEO 1) and the three seats the
   agreement does not name, and never says who controls the board.
 - It quotes the `quorum_given` and `quorum_floor` assumptions, marked `unverified` where the result says so, and closes
