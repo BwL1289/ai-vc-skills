@@ -27,7 +27,7 @@
   browser too old to check. The page also counts visits with GoatCounter, which sets no cookies. It loads GoatCounter's
   versioned script, `count.v5.js`, pinned to the hash GoatCounter publishes for it, so your browser runs it only if its
   bytes match, and that script sends one request a visit to the pack's counter, `eugoinc.goatcounter.com`: a fixed path,
-  `/ai-vc-skills/playground/`, in place of the page's address, any query string the address has (the playground writes
+  `/founder-deal-skills/playground/`, in place of the page's address, any query string the address has (the playground writes
   none), the page you came from, the page's title and your screen's size; like any web request, it also reaches GoatCounter with your IP address and browser details. It never sends what follows the #, where a
   link carries a calculator answer's inputs, and it counts nothing from localhost. The site's main page has no counter.
   The page's Content-Security-Policy lets it load and fetch only its own files, that one CDN folder, that one script and
@@ -39,5 +39,5 @@ its model provider is governed by that client.
 ## Reporting a vulnerability
 
 Please report security problems privately through GitHub's
-[private vulnerability reporting](https://github.com/BwL1289/ai-vc-skills/security/advisories/new) rather than in a
+[private vulnerability reporting](https://github.com/BwL1289/founder-deal-skills/security/advisories/new) rather than in a
 public issue. Include what you ran, what happened, and what you expected.

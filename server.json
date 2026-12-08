@@ -4,7 +4,7 @@
   "title": "Equity Calculator",
   "description": "Exact startup equity math, 19+ tools: rounds, SAFEs, notes, dilution, option pools, vesting, exits.",
   "repository": {
-    "url": "https://github.com/BwL1289/ai-vc-skills",
+    "url": "https://github.com/BwL1289/founder-deal-skills",
     "source": "github",
     "id": "854250702",
     "subfolder": "equity_calculator"

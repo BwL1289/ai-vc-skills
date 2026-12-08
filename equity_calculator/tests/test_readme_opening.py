@@ -39,7 +39,7 @@ _EYEBROW = re.compile(r'<p class="eyebrow">(.*?)</p>', re.DOTALL)
 _PITCH = re.compile(r'<p class="pitch">(.*?)</p>', re.DOTALL)
 _SUBTITLE = "Term sheets worked exactly, from the raise to the sale"
 # What a screen reader says for either banner, and how the README's description of it starts.
-_LABEL = "AI VC skills: term sheets worked exactly, from the raise to the sale"
+_LABEL = "Founder Deal Skills: term sheets worked exactly, from the raise to the sale"
 
 
 def _flat(text: str) -> str:
@@ -173,7 +173,7 @@ def test_the_site_s_share_titles_lead_with_term_sheets_and_the_image_alt_says_wh
 
     assert share["og:title"] == share["twitter:title"] == _LABEL
     assert share["og:image:alt"] == share["twitter:image:alt"]
-    assert share["og:image:alt"].startswith("The AI VC skills knight logo")
+    assert share["og:image:alt"].startswith("The Founder Deal Skills knight logo")
     assert all(words in share["og:image:alt"] for words in _SHARE_IMAGE_WORDS)
 
 

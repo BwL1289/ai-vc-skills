@@ -4,12 +4,12 @@ Thanks for helping. Ideas for new skills, fixes to the math, clearer docs: all w
 
 ## Requesting a skill
 
-Open an issue with the [skill request](https://github.com/BwL1289/ai-vc-skills/issues/new?template=skill_request.yml)
+Open an issue with the [skill request](https://github.com/BwL1289/founder-deal-skills/issues/new?template=skill_request.yml)
 form: the question a founder asks, an example, and the source you would trust for the answer.
 
 ## Reporting a wrong number
 
-Open a [bug report](https://github.com/BwL1289/ai-vc-skills/issues/new?template=bug_report.yml) with the exact command
+Open a [bug report](https://github.com/BwL1289/founder-deal-skills/issues/new?template=bug_report.yml) with the exact command
 or prompt, what it printed, and the number you expected with its source. A wrong number is the most important kind of
 bug here.
 
@@ -86,7 +86,7 @@ skills/<skill-name>/
 
 #### Testing a skill by hand
 
-Install the plugin from your clone (`/plugin marketplace add ./`, then `/plugin install ai-vc-skills@ai-vc-skills`),
+Install the plugin from your clone (`/plugin marketplace add ./`, then `/plugin install founder-deal-skills@founder-deal-skills`),
 start a new session, and ask the questions from your description. The skill should load on its own and every number
 should come from a tool call you can see.
 
@@ -194,7 +194,7 @@ repository's workflow, so there is no token to store. The owner sets it up once,
    | ----------------- | ------------------- |
    | PyPI Project Name | `equity_calculator` |
    | Owner             | `BwL1289`           |
-   | Repository name   | `ai-vc-skills`      |
+   | Repository name   | `founder-deal-skills` |
    | Workflow name     | `publish-pypi.yml`  |
    | Environment name  | `pypi`              |
 

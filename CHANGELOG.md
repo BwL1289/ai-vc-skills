@@ -699,6 +699,28 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The pack is renamed Founder Deal Skills, and its repository with it: `BwL1289/ai-vc-skills` is now
+  [`BwL1289/founder-deal-skills`](https://github.com/BwL1289/founder-deal-skills), and GitHub redirects the old
+  repository's address. The plugin and its marketplace are both named `founder-deal-skills`, so the install lines are
+  now `/plugin marketplace add BwL1289/founder-deal-skills`, then `/plugin install founder-deal-skills@founder-deal-skills`
+  (`npx -y skills add BwL1289/founder-deal-skills` for the skills alone). A copy installed under the old name is
+  installed again once under the new one: `/plugin uninstall ai-vc-skills@ai-vc-skills`, then
+  `/plugin marketplace remove ai-vc-skills`, then the two lines above. The website moves to
+  [bwl1289.github.io/founder-deal-skills](https://bwl1289.github.io/founder-deal-skills/), and GitHub Pages does not
+  redirect the old address, `bwl1289.github.io/ai-vc-skills`: a link to it, or to its playground, no longer opens the
+  page. The playground's visit counter counts the new path, `/founder-deal-skills/playground/`, and the share card the
+  playground draws ends with the new plugin name. The README, the install guide, the website (its title, share tags,
+  share image, banners and logo title), `AGENTS.md`, `CONTRIBUTING.md`, `SECURITY.md`, the plugin's and the
+  marketplace's descriptions, `server.json`'s repository address, the package's project links and its README use the
+  new name. The package's links and README reach PyPI at the next release, and `server.json`'s address reaches the MCP
+  Registry at its next publish. The "Check it yourself" text each tool's result ends with links the playground at its
+  new address from the next release too: the plugin starts 0.6.5 from PyPI, whose copy still links the old address.
+  The website's M8ven badge uses the new name; the README's keeps M8ven's own id for the listing, which still answers.
+  PyPI's trusted publisher names the repository, so it is changed to the new name before the next release
+  (CONTRIBUTING.md, "Setting up PyPI, once"). Nothing else changes: the plugin's version stays 0.6.5, and the 26 skills, the
+  `equity_calculator` package, its command and its MCP server, and its MCP Registry name,
+  `io.github.BwL1289/equity-calculator`, keep their names. The model-vs-calculator eval's recorded runs keep the plugin
+  name they ran under, and its grader still looks for that name.
 - The skills say what an MCP result now gives for a flag. `equity-calculator` names each flag by its code with the
   words the tool's What each flag means text gives, and with the command line points to the report without `--json`;
   it no longer says a meaning was not read for a code its copy of `vc-deal-math` step 7 lacks, and reads that copy only

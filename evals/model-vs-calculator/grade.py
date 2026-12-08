@@ -65,6 +65,9 @@ RIGHT, WRONG, MISSING, NOT_RUN, RUN_FAILED = "right", "wrong", "missing", "not r
 NOT_AS_DESIGNED = "run not as designed"
 BLOCK_START = "<!-- results:start -->"
 BLOCK_END = "<!-- results:end -->"
+# The plugin's name, its calculator tools' prefix and its server's name as the recorded runs (both rounds) loaded them:
+# the pack was called ai-vc-skills when they ran, before it was renamed Founder Deal Skills (founder-deal-skills), and
+# the grader judges those runs by these names. A new run made under the new name needs all three changed with it.
 PLUGIN_NAME = "ai-vc-skills"
 MCP_TOOL_PREFIX = "mcp__plugin_ai-vc-skills_equity_calculator__"
 CALCULATOR_SERVER = "plugin:ai-vc-skills:equity_calculator"

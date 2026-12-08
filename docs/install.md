@@ -1,20 +1,20 @@
-# Installing AI VC skills
+# Installing Founder Deal Skills
 
 The skills are Markdown instructions; the numbers come from the `equity_calculator` MCP server. Pick your client.
 
 ## Claude Code
 
 ```
-/plugin marketplace add BwL1289/ai-vc-skills
-/plugin install ai-vc-skills@ai-vc-skills
+/plugin marketplace add BwL1289/founder-deal-skills
+/plugin install founder-deal-skills@founder-deal-skills
 ```
 
-On Claude Code 2.1.275 or later, one line does both: `/plugin install ai-vc-skills --marketplace BwL1289/ai-vc-skills`.
+On Claude Code 2.1.275 or later, one line does both: `/plugin install founder-deal-skills --marketplace BwL1289/founder-deal-skills`.
 From a terminal, the same two steps are:
 
 ```
-claude plugin marketplace add BwL1289/ai-vc-skills
-claude plugin install ai-vc-skills@ai-vc-skills
+claude plugin marketplace add BwL1289/founder-deal-skills
+claude plugin install founder-deal-skills@founder-deal-skills
 ```
 
 The plugin adds every skill in `skills/` and the MCP server, which it starts with
@@ -22,7 +22,7 @@ The plugin adds every skill in `skills/` and the MCP server, which it starts wit
 [the skills installer's section](#any-agent-with-the-skills-installer)); install uv first. `uvx` downloads the server
 from [PyPI](https://pypi.org/project/equity_calculator/) the first time, at the plugin's own version and no other: the
 server those skills were released with. Check it with `/mcp`: the server `equity_calculator` should be connected. Update
-later with `/plugin marketplace update ai-vc-skills`.
+later with `/plugin marketplace update founder-deal-skills`.
 
 ## Skills that load in pairs
 
@@ -40,7 +40,7 @@ The [skills](https://www.npmjs.com/package/skills) installer (Node.js 22.20 or l
 Codex, Cursor and many other agents:
 
 ```
-npx -y skills add BwL1289/ai-vc-skills
+npx -y skills add BwL1289/founder-deal-skills
 ```
 
 It asks which skills to install and for which agents: take every skill, so both pairs above work. It installs into the
@@ -84,7 +84,7 @@ below.
    The package brings the MCP SDK with it. A line that names the `mcp` extra, `equity_calculator[mcp]`, as earlier
    versions of this guide did, still works: the extra is kept, empty.
 
-3. For the skills themselves, download the repository (`git clone https://github.com/BwL1289/ai-vc-skills`), zip
+3. For the skills themselves, download the repository (`git clone https://github.com/BwL1289/founder-deal-skills`), zip
    every folder under `skills/` (one zip per folder) and upload each in Claude's skills settings, both folders of each
    pair above included.
 
@@ -101,8 +101,8 @@ The skills installer and `claude mcp add` above do this with uv. With pip instea
 ```
 pip install equity_calculator
 claude mcp add equity_calculator -- equity_calculator_mcp
-git clone https://github.com/BwL1289/ai-vc-skills
-cp -r ai-vc-skills/skills/* ~/.claude/skills/
+git clone https://github.com/BwL1289/founder-deal-skills
+cp -r founder-deal-skills/skills/* ~/.claude/skills/
 ```
 
 ## The command line only
@@ -119,13 +119,13 @@ workbook.
 ## From a clone
 
 ```
-git clone https://github.com/BwL1289/ai-vc-skills
-cd ai-vc-skills
+git clone https://github.com/BwL1289/founder-deal-skills
+cd founder-deal-skills
 python3.12 -m venv .venv
 . .venv/bin/activate
 pip install -e "./equity_calculator[dev]"
 ```
 
 To try the plugin from the clone in Claude Code: `/plugin marketplace add ./`, then
-`/plugin install ai-vc-skills@ai-vc-skills`. Its skills are the clone's, but its server is the published one, from PyPI;
+`/plugin install founder-deal-skills@founder-deal-skills`. Its skills are the clone's, but its server is the published one, from PyPI;
 to run the clone's own server, see [Changing the calculator](../CONTRIBUTING.md#changing-the-calculator).

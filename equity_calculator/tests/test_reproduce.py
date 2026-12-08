@@ -211,7 +211,7 @@ def test_the_tabs_are_named_only_where_their_form_takes_every_input_given() -> N
 
     title, link = playground_tab_for(_model("round", _CALLS["round"])) or ("", "")
     assert title == "SAFEs in a priced round"
-    assert link.startswith("https://bwl1289.github.io/ai-vc-skills/playground/#safes?inputs=%7B%22")
+    assert link.startswith("https://bwl1289.github.io/founder-deal-skills/playground/#safes?inputs=%7B%22")
     assert playground_tab_for(_model("deal_check", DEAL_B)) is not None
     assert playground_tab_for(_model("founder_split", split_without_departure)) is not None
     assert playground_tab_for(_model("founder_split", FOUNDER_SPLIT_FA)) is None  # the tab has no departure
