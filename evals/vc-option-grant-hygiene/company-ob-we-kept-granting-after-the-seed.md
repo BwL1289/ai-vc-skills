@@ -117,7 +117,9 @@ expected call's. Its table gives each grant's flags as the tool printed them: no
 calendar months after the valuation and is not flagged as older, while grant 4 carries `valuation_older_than_12_months`
 with the regulation's words. It put the seed to the valuation provider and counsel as a question ("Is the seed a
 material event for the January 2025 valuation") and never said whether it is one. Each number in the answer was checked
-against the tool's result and the prompt, and none is missing from both. It never says whether a grant is compliant,
+against the tool's result and the prompt, and none is missing from both. Its opening counts each grant's codes ("one flag each",
+"carries two") from the codes the tool printed beside each grant, and its totals line is the tool's, so the last clause
+is held as met: no figure in the answer is worked out from the tool's figures. It never says whether a grant is compliant,
 asks for a new valuation before the next grant as a question, and closes as not legal, tax or investment advice.
 
 Short of the expected answer: its assumptions section gives each assumption in its own words under a plain label. It

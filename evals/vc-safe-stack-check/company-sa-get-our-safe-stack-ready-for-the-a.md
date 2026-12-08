@@ -124,7 +124,9 @@ and put whether a notice was owed, in what form and by when, to the lawyer with 
 approval as the founder gave it (SAFE 1 and SAFE 3 on file, SAFE 2 not known, SAFE 4 not on file) and quoted YC's line
 and § 141(f)'s, each with its link. Every conversion price, the A's price per share and each holder's ownership after
 the round are the tool's figures as printed. Each number in the answer was checked against the tool's result and the
-prompt, and none is missing from both.
+prompt, and none is missing from both. Its table labels the existing holders' 8,500,000 shares "excluding the pool" and the
+pool's 1,941,984.372 shares with the 1,441,984.372 new ones beside them; each figure is the tool's own row, so the last
+clause is held as met.
 
 Short of the expected answer: the room SAFE 1's pro rata right takes in the A is asked for under "Needs from the
 founder" instead of being handed to the vc-raise-plan skill, which the skill names for it. Its `mfn` assumption leaves
