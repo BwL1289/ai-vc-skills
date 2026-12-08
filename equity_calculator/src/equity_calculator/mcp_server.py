@@ -11,21 +11,22 @@ Each scenario is one tool, ``equity_<scenario>`` (``equity_investor``, ``equity_
 ``equity_round``, ``equity_dilution``, ``equity_vesting``, ``equity_waterfall``, ``equity_deal_check``,
 ``equity_runway_plan``, ``equity_metrics_check``, ``equity_market_sizing``, ``equity_instrument_compare``,
 ``equity_pool_plan``, ``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``,
-``equity_term_sheet_compare``, ``equity_founder_split``, ``equity_acquisition_proceeds``), each written out in full in
-``_add_scenario_tools``: its name, title, description and four safety hints (read-only, not destructive, idempotent,
-closed world) as literals, so a reader of the code sees every tool as a client lists it. A tool takes one argument,
-``inputs``: that scenario's input model (``equity_calculator.schemas``). It returns two texts, or three when the result
-raises a flag. The first is exactly the text ``equity_calculator <scenario> --json`` prints: the result model as JSON,
-exact fractions and labelled assumptions included. When the result's ``flags`` holds a code, the next text, ``What each
-flag means``, gives each code with the words the printed report shows beside it (``equity_calculator.layout``'s
-``flag_meanings``, read from the report's own flag lines, so the tool and the report never word a flag differently).
-The last, ``Check it yourself``, names the calculator's version and gives the command line that prints the same
-result (``equity_calculator <scenario> --inputs '<the inputs as JSON>'``), what that command
-needs and, when the browser playground has a tab for the scenario whose form takes every input given, a link that
-opens that tab with exactly those inputs (``equity_calculator.reproduce``). The server's instructions ask, before
-anything else, for an answer to end with that part, so a client that shows only their first 2,048 characters still
-asks for it. An input the model refuses, or one it accepts that has no answer (``equity_calculator.errors``), comes
-back as a tool error that says why. The arithmetic runs on a worker thread, so a large round never stalls the server.
+``equity_term_sheet_compare``, ``equity_founder_split``, ``equity_acquisition_proceeds``,
+``equity_option_grant_check``), each written out in full in ``_add_scenario_tools``: its name, title, description and
+four safety hints (read-only, not destructive, idempotent, closed world) as literals, so a reader of the code sees every
+tool as a client lists it. A tool takes one argument, ``inputs``: that scenario's input model
+(``equity_calculator.schemas``). It returns two texts, or three when the result raises a flag. The first is exactly the
+text ``equity_calculator <scenario> --json`` prints: the result model as JSON, exact fractions and labelled assumptions
+included. When the result's ``flags`` holds a code, the next text, ``What each flag means``, gives each code with the
+words the printed report shows beside it (``equity_calculator.layout``'s ``flag_meanings``, read from the report's own
+flag lines, so the tool and the report never word a flag differently). The last, ``Check it yourself``, names the
+calculator's version and gives the command line that prints the same result (``equity_calculator <scenario> --inputs
+'<the inputs as JSON>'``), what that command needs and, when the browser playground has a tab for the scenario whose
+form takes every input given, a link that opens that tab with exactly those inputs (``equity_calculator.reproduce``).
+The server's instructions ask, before anything else, for an answer to end with that part, so a client that shows only
+their first 2,048 characters still asks for it. An input the model refuses, or one it accepts that has no answer
+(``equity_calculator.errors``), comes back as a tool error that says why. The arithmetic runs on a worker thread, so a
+large round never stalls the server.
 
 With ``--output-dir DIR`` the server adds one more tool, ``equity_workbook``: it works a scenario and writes its
 formatted workbook as a NEW ``.xlsx`` file inside DIR. The file name must be a bare name (no folder, no ``..``, no
@@ -83,6 +84,7 @@ from equity_calculator.schemas.equity import (
     InvestorInput,
     MarketSizingInput,
     MetricsCheckInput,
+    OptionGrantCheckInput,
     PoolInput,
     PoolPlanInput,
     RaisePipelineInput,
@@ -461,6 +463,29 @@ _SCENARIOS: dict[str, tuple[type[ScenarioInput], str, str]] = {
         "above the price. The result opens with summary. Flags never say whether to sign, and nothing estimates "
         "whether an earn-out will be earned. Every term is the founder's: never assume one.",
     ),
+    "option_grant_check": (
+        OptionGrantCheckInput,
+        "Option grant check (each grant beside the valuation in effect; never a ruling)",
+        "Each option or restricted stock grant set beside the valuation in effect at its grant date, from the "
+        "founder's own dates and figures; dates as YYYY-MM-DD, money as strings. valuations ({effective_date, "
+        "value_per_share, label}: the value per common share as the valuation states it, never estimated; two on "
+        "one date are refused), priced_rounds ({closing_date, label}) and grants ({grant_date, holder_label (a "
+        "label, never a name), shares, exercise_price (for restricted stock, the price paid per share), kind "
+        "(option, restricted_stock or early_exercised_option), vesting_start (shown, in no figure; refused more "
+        "than 120 months from the grant date)}). For each grant: the valuation in effect, the latest dated on or "
+        "before the grant date (none: no_valuation_before_grant); its age in days and whole calendar months; the "
+        "date 12 calendar months after it, a grant after that date flagged valuation_older_than_12_months (26 CFR "
+        '1.409A-1(b)(5)(iv)(B)(2): "no more than 12 months before the relevant transaction"), one on it not; each '
+        "priced round closed after the valuation's date and on or before the grant (priced_round_after_valuation: "
+        "ask the valuation provider and counsel whether it is a material event, never said either way); and the "
+        "price less the value per share (exact: every price is shown to 6 places, or to every place it is typed "
+        "with when that is more), below 0 flagged exercise_price_below_valuation for an option or "
+        'early-exercised option (26 CFR 1.409A-1(b)(5)(i)(A)(1): "exercise price may never be less than the fair '
+        'market value of the underlying stock") or purchase_price_below_valuation for restricted stock. Totals: '
+        "grants and grants flagged per kind and in all. A negative price and a date outside 1900 to 2199 are "
+        "refused. No flag, and no absence of one, says a grant meets section 409A or a safe harbor, and nothing "
+        "estimates a fair market value. Every date and figure is the founder's: never assume one.",
+    ),
 }
 
 _INSTRUCTIONS = (
@@ -495,7 +520,9 @@ _INSTRUCTIONS = (
     "whole shares, the fully diluted share with a reserve, vesting at a month, a departed founder's shares returned; "
     "the equal split as a baseline, never a pick), equity_acquisition_proceeds (what each holder group takes home "
     "from an acquisition LOI: at close, with the escrow released, and with the earn-out earned, never a "
-    "recommendation). Pass the "
+    "recommendation), equity_option_grant_check (each option or restricted stock grant beside the valuation in "
+    "effect at its grant date: the valuation's age, priced rounds since and the price against the value, flagged; "
+    "never a ruling on section 409A). Pass the "
     "scenario's fields in `inputs`; give money and percents as JSON strings to keep every digit. Quote the result's "
     "numbers and its labelled assumptions; never round them further without saying so. A value whose unit is "
     "fraction is a share of the whole: show it as a percent by moving the decimal point of its rounded value two "
@@ -1233,6 +1260,43 @@ def _add_scenario_tools(server: FastMCP) -> None:
         annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False),
         structured_output=False,
     )
+    server.add_tool(
+        _scenario_tool(OptionGrantCheckInput),
+        name="equity_option_grant_check",
+        title="Option grant check (each grant beside the valuation in effect; never a ruling)",
+        description=(
+            "Each option or restricted stock grant set beside the valuation in effect at its grant date, from the "
+            "founder's own dates and figures; dates as YYYY-MM-DD, money as strings. valuations ({effective_date, "
+            "value_per_share, label}: the value per common share as the valuation states it, never estimated; two "
+            "on one date are refused), priced_rounds ({closing_date, label}) and grants ({grant_date, holder_label"
+            " (a label, never a name), shares, exercise_price (for restricted stock, the price paid per share), "
+            "kind (option, restricted_stock or early_exercised_option), vesting_start (shown, in no figure; "
+            "refused more than 120 months from the grant date)}). For each grant: the valuation in effect, the "
+            "latest dated on or before the grant date (none: no_valuation_before_grant); its age in days and whole"
+            " calendar months; the date 12 calendar months after it, a grant after that date flagged "
+            'valuation_older_than_12_months (26 CFR 1.409A-1(b)(5)(iv)(B)(2): "no more than 12 months before the '
+            "relevant transaction\"), one on it not; each priced round closed after the valuation's date and on or "
+            "before the grant (priced_round_after_valuation: ask the valuation provider and counsel whether it is "
+            "a material event, never said either way); and the price less the value per share (exact: every "
+            "price is shown to 6 places, or to every place it is typed with when that is more), below 0 flagged "
+            "exercise_price_below_valuation for an option or early-exercised option (26 CFR "
+            '1.409A-1(b)(5)(i)(A)(1): "exercise price may never be less than the fair market value of the '
+            'underlying stock") or purchase_price_below_valuation for restricted stock. Totals: grants and grants '
+            "flagged per kind and in all. A negative price and a date outside 1900 to 2199 are refused. No flag, "
+            "and no absence of one, says a grant meets section 409A or a safe harbor, and nothing estimates a fair"
+            " market value. Every date and figure is the founder's: never assume one.\n\nReturns the exact result as"
+            " JSON text, the same text `equity_calculator option_grant_check --json` prints: every value, the "
+            "exact fractions, and the labelled assumptions with their sources. When the result raises a flag, a "
+            "text, What each flag means, follows it: each code in `flags` with the words the command line's report"
+            " prints beside it. The last text, Check it yourself, gives the calculator's version, the command line"
+            " that prints the same result and, when the browser playground's form takes these inputs, a link that "
+            "opens its tab with them. An input with no answer comes back as a tool error that says why.\n\nSend a "
+            'number with more than 15 significant digits as a JSON string ("1234567.891234567"): a JSON number '
+            "with a decimal point reaches the calculator as a binary float, which keeps about 15 digits."
+        ),
+        annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False),
+        structured_output=False,
+    )
 
 
 def build_server(output_dir: Path | None = None) -> FastMCP:
@@ -1259,7 +1323,7 @@ def build_server(output_dir: Path | None = None) -> FastMCP:
                 f'scenario\'s input with its `scenario` tag set ("investor", "employee", "pool", "round", "dilution", '
                 f'"vesting", "waterfall", "deal_check", "runway_plan", "metrics_check", "market_sizing", '
                 f'"instrument_compare", "pool_plan", "raise_pipeline", "cap_table_check", "dilution_paths", '
-                f'"term_sheet_compare", "founder_split" or "acquisition_proceeds"). Returns '
+                f'"term_sheet_compare", "founder_split", "acquisition_proceeds" or "option_grant_check"). Returns '
                 f"the path written. {_DIGITS_ADVICE}"
             ),
             annotations=ToolAnnotations(

@@ -37,6 +37,8 @@ founder answer is which kind of company they are building; it never says which p
   - Two to four priced term sheets for the same round, set side by side on today's cap table: the
     vc-term-sheet-compare skill (preview).
   - The option pool a hiring plan needs until the next round: the vc-option-pool-plan skill (preview).
+  - The SAFEs and notes listed one by one before a priced round (each form as stated, the MFN holders, side letters, the
+    board's approval of each issuance): the vc-safe-stack-check skill (preview).
   - One scenario on its own (one round with SAFEs converting, one exit waterfall, one holder through rounds): the
     equity-calculator skill (`equity_round`, `equity_waterfall`, `equity_dilution`).
 

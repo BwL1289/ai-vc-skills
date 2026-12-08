@@ -11,19 +11,19 @@
 
 The first of the [Founder Deal Skills](https://github.com/BwL1289/founder-deal-skills#readme).
 
-Should we trade stock for this, and what does a round do to the cap table? Nineteen scenarios, worked with exact
+Should we trade stock for this, and what does a round do to the cap table? Twenty scenarios, worked with exact
 arithmetic, printed as a report, as JSON, or as a formatted Excel workbook with live formulas. It comes three ways: a
 command, `equity_calculator`; an MCP server, `equity_calculator mcp` (also its own command, `equity_calculator_mcp`),
 that gives an AI assistant one tool per scenario; and a Python package, `equity_calculator`. An agent skill in
 [`skills/equity-calculator/`](https://github.com/BwL1289/founder-deal-skills/blob/main/skills/equity-calculator/SKILL.md),
-at the repository root, tells an assistant when and how to use it. The twenty-five founder skills in the root README's
-[skills table](https://github.com/BwL1289/founder-deal-skills#skills), sixteen of them in preview, take every figure they work
-out from these scenarios; eleven were built around one:
+at the repository root, tells an assistant when and how to use it. The twenty-seven founder skills in the root README's
+[skills table](https://github.com/BwL1289/founder-deal-skills#skills), eighteen of them in preview, take every figure they work
+out from these scenarios; twelve were built around one:
 `deal_check` for `vc-deal-math`, `runway_plan` for `vc-round-sizing`, `metrics_check` for `vc-metrics-readiness`,
 `market_sizing` for `vc-market-sizing`, `pool_plan` for `vc-option-pool-plan`, `raise_pipeline` for `vc-raise-plan`,
 `cap_table_check` for `vc-cap-table-check`, `dilution_paths` for `vc-dilution-scenarios`, `term_sheet_compare` for
-`vc-term-sheet-compare`, `founder_split` for `vc-founder-split` and `acquisition_proceeds` for
-`vc-acquisition-loi-review`.
+`vc-term-sheet-compare`, `founder_split` for `vc-founder-split`, `acquisition_proceeds` for
+`vc-acquisition-loi-review` and `option_grant_check` for `vc-option-grant-hygiene`.
 
 Built from the original `equity_equation` script this repository started with (it is in the git history, at
 [`src/equity_equation/` in commit 8748071](https://github.com/BwL1289/founder-deal-skills/tree/87480719db0871c6b467a16437919d1df84055ed/src/equity_equation))
@@ -52,6 +52,7 @@ and the option-pool shuffle.
 | `term_sheet_compare`   | One to four priced term sheets on one cap table: what does each do to the price per share, the effective pre-money, who owns what after the round and who gets what at each exit, side by side, in the founder's order and never ranked?                                                                                                                                                                                                                          |
 | `founder_split`        | Co-founders' own split of founder stock, from their percents, points or share counts: each founder's whole shares, their share of the founder stock and of the fully diluted shares with the option-pool reserve, vesting at a month on each founder's own terms, and what returns to the company if one leaves, shown two ways, beside the equal split as an arithmetic baseline. It never picks a split.                                                        |
 | `acquisition_proceeds` | An acquisition LOI from the founder's own terms and cap table: what each holder group (the founders, the other common, each preferred series, each option line) takes home at close, with the escrow released, at the founder's own expected part of the earn-out and at most, under the escrow convention the charter states, with the other convention's at-close figures and what a carve-out from the price costs each holder. It never says whether to sign. |
+| `option_grant_check`   | Each option or restricted stock grant from the founder's own records, set beside the valuation in effect at its grant date: that valuation's age in days and whole calendar months, the date 12 calendar months after it, the priced rounds closed since and the price less the value per share, with flags that are questions for counsel, never a ruling on section 409A.                                                                                       |
 
 ## Install
 
@@ -111,10 +112,10 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000
 instead of doing the arithmetic itself. `equity_calculator_mcp` is the same server as a command of its own, with the
 same flag.
 
-| Tool                                                                                                                                                                                                                                                                                                                                                                                                                                     | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `equity_investor`, `equity_employee`, `equity_pool`, `equity_round`, `equity_dilution`, `equity_vesting`, `equity_waterfall`, `equity_deal_check`, `equity_runway_plan`, `equity_metrics_check`, `equity_market_sizing`, `equity_instrument_compare`, `equity_pool_plan`, `equity_raise_pipeline`, `equity_cap_table_check`, `equity_dilution_paths`, `equity_term_sheet_compare`, `equity_founder_split`, `equity_acquisition_proceeds` | One per scenario, read-only. It takes one argument, `inputs`, holding that scenario's fields (the names `--json` shows under `inputs`), and returns two texts, or three when the result raises a flag: exactly the text `equity_calculator <scenario> --json` prints, then, with a flag raised, What each flag means (each code in `flags` with the words the report prints beside it), then Check it yourself: the calculator's version, the command line that prints the same result (`equity_calculator <scenario> --inputs '<the inputs as JSON>'`), what that command needs and, where the browser playground's form takes those inputs, a link that opens its tab with exactly them. |
-| `equity_workbook`                                                                                                                                                                                                                                                                                                                                                                                                                        | Only when the server runs with `--output-dir DIR`. It works any scenario (`inputs` with its `scenario` tag) and writes the workbook as a new `.xlsx` file in DIR. `file_name` must be a bare name with no control, format or surrogate character; a name that would land outside DIR, an existing file and a link are refused, and so is an answer too large for a workbook cell (no file is made). While saving, the Excel library also writes and deletes a short-lived file in the system's temporary folder (`TMPDIR` if set), so that folder must be writable.                                                                                                                        |
+| Tool                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `equity_investor`, `equity_employee`, `equity_pool`, `equity_round`, `equity_dilution`, `equity_vesting`, `equity_waterfall`, `equity_deal_check`, `equity_runway_plan`, `equity_metrics_check`, `equity_market_sizing`, `equity_instrument_compare`, `equity_pool_plan`, `equity_raise_pipeline`, `equity_cap_table_check`, `equity_dilution_paths`, `equity_term_sheet_compare`, `equity_founder_split`, `equity_acquisition_proceeds`, `equity_option_grant_check` | One per scenario, read-only. It takes one argument, `inputs`, holding that scenario's fields (the names `--json` shows under `inputs`), and returns two texts, or three when the result raises a flag: exactly the text `equity_calculator <scenario> --json` prints, then, with a flag raised, What each flag means (each code in `flags` with the words the report prints beside it), then Check it yourself: the calculator's version, the command line that prints the same result (`equity_calculator <scenario> --inputs '<the inputs as JSON>'`), what that command needs and, where the browser playground's form takes those inputs, a link that opens its tab with exactly them. |
+| `equity_workbook`                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Only when the server runs with `--output-dir DIR`. It works any scenario (`inputs` with its `scenario` tag) and writes the workbook as a new `.xlsx` file in DIR. `file_name` must be a bare name with no control, format or surrogate character; a name that would land outside DIR, an existing file and a link are refused, and so is an answer too large for a workbook cell (no file is made). While saving, the Excel library also writes and deletes a short-lived file in the system's temporary folder (`TMPDIR` if set), so that folder must be writable.                                                                                                                        |
 
 An input the model refuses, or a valid one with no answer (a round with no positive price, say), comes back as a tool
 error that says why. The SDK checks the arguments itself and passes the validation library's text through
@@ -241,6 +242,14 @@ and meetings; the table marks the nine that have been Available.
   charter's waterfall governing the sale. With a preferred series, the waterfall's own rows are marked as they are in
   that scenario. The remaining rows are definitions, methods or display conventions, as the assumptions table marks
   them.
+- **Option grants**: the option grant check quotes 26 CFR 1.409A-1 (the Code of Federal Regulations, 2025 edition, on
+  govinfo.gov, read 8 December 2026) word for word in its assumptions and flag words: paragraph (b)(5)(i)(A)(1),
+  "exercise price may never be less than the fair market value of the underlying stock", for the exercise price set
+  against the value per share, and paragraph (b)(5)(iv)(B)(2), "no more than 12 months before the relevant
+  transaction", for the 12 months a valuation's age is set against. Unverified, and marked so: counting those 12
+  months in calendar months, the valuation in effect being the latest dated on or before the grant, and a round
+  counting when it closed after the valuation's date and by the grant. The value per share is always the founder's,
+  from the valuation report: nothing here estimates a fair market value, and no flag says a grant meets section 409A.
 - **Pre-money SAFEs are not supported.** YC's page has no current pre-money SAFE form; the user guide works one
   pre-money Safe Price only as an example, not as a form's definitions, so they are left out.
 - **Unverified**: neither essay covers option pools, convertible notes, preferred stock or the finer vesting terms,
@@ -1119,6 +1128,40 @@ whether to sign.
     it, and the MCP tool returns the same words with its result; the vc-acquisition-loi-review skill's flag table adds
     what to do.
 
+### Option grant check (26 CFR 1.409A-1 for the 12 months and the exercise price; the rest unverified)
+
+Each option or restricted stock grant set beside the valuation in effect at its grant date. Every date and value is the
+founder's own, from the company's records and its valuation reports; nothing estimates a fair market value, and no flag,
+nor the absence of one, says a grant meets section 409A or a safe harbor.
+
+| Symbol  | Meaning                                                                                                 |
+| ------- | ------------------------------------------------------------------------------------------------------- |
+| g       | a grant's date                                                                                          |
+| v       | the valuation in effect: the latest effective date on or before g (none: `no_valuation_before_grant`)   |
+| V       | that valuation's value per common share, as the valuation states it                                     |
+| P       | the grant's exercise price per share (for restricted stock, the price paid per share)                   |
+| A(d, m) | the date m calendar months after d: the same day of the month, or the month's last day when it has none |
+
+1. **Age at the grant**: g - v in days, and the whole calendar months from v to g, the most m with A(v, m) on or before
+   g. A definition.
+2. **The 12 months**: flagged `valuation_older_than_12_months` when g is after A(v, 12). A grant on A(v, 12) is not
+   flagged and one the day after is, though both are 12 whole months on; a valuation of 29 February reaches 28
+   February. The 12 are the regulation's ("no more than 12 months before the relevant transaction"); counting them in
+   calendar months is unverified.
+3. **Rounds since**: each priced round whose closing date c has v < c ≤ g, flagged `priced_round_after_valuation`; a
+   round on v's own date is not counted. Whether a round is a material event is never said: the flag asks the valuation
+   provider and counsel.
+4. **Price against value**: P - V, exact. Below 0 it is flagged `exercise_price_below_valuation` for an option or an
+   early-exercised option (the regulation: "exercise price may never be less than the fair market value of the
+   underlying stock") and `purchase_price_below_valuation` for restricted stock, since that sentence is about options.
+   A price equal to V is not flagged. P, V and P - V are shown to 6 places, or to every place P or V is typed with when
+   that is more, so the figure beside a flag is the exact one: a price of 0.4999999 against 0.5 prints $0.4999999 and
+   $-0.0000001, never $0.500000 and $0.000000.
+5. **Totals**: grants and grants flagged per kind (option, restricted stock, early-exercised option) and in all.
+6. **Refused**: two valuations on one date (which is in effect would be a guess), a negative price, a value per share of
+   0, a date outside 1900 to 2199, and a vesting start more than 120 months either side of its grant date (shown as
+   given, in no figure).
+
 </details>
 
 ## Worked examples
@@ -1903,6 +1946,35 @@ the earn-out and $31,200,000.00 at most: 43.1250% of the headline at close. The 
 preference at close, with the escrow released and at the founder's 50%, and converts at most. The carve-out costs the founders $750,000.00 at
 close. The report never says whether to sign or whether the earn-out will be earned.
 
+**Three grants on one valuation, a seed after it and a new valuation (Company GR, made up).** A $0.50 valuation dated 1
+April 2025, a seed closed 1 December 2025, a $0.90 valuation dated 15 April 2026, and three options at $0.50: on 1
+April 2026, 2 April 2026 and 4 May 2026:
+
+```
+equity_calculator option_grant_check \
+    --valuation "409A by provider: effective-date=2025-04-01 value-per-share=0.50" \
+    --valuation "409A after the seed: effective-date=2026-04-15 value-per-share=0.90" \
+    --priced-round "Seed: closing-date=2025-12-01" \
+    --grant "Engineer 5: grant-date=2026-04-01 shares=10000 exercise-price=0.50 kind=option" \
+    --grant "Engineer 6: grant-date=2026-04-02 shares=10000 exercise-price=0.50 kind=option" \
+    --grant "Designer 2: grant-date=2026-05-04 shares=8000 exercise-price=0.50 kind=option"
+  Grant 1 (Engineer 5, option): valuation's age at the grant, days                                                                               365  grant - valuation
+  Grant 1 (Engineer 5, option): valuation's age at the grant, whole months                                                                        12  whole calendar months from the valuation's date
+  Grant 1 (Engineer 5, option): 12 calendar months after the valuation                                                                    2026-04-01  a grant after this date is flagged; one on it is not
+  Grant 1 (Engineer 5, option): flags                                                                                   priced_round_after_valuation  this grant's codes; each Flag line below says why
+  Grant 2 (Engineer 6, option): valuation's age at the grant, days                                                                               366  grant - valuation
+  Grant 2 (Engineer 6, option): valuation's age at the grant, whole months                                                                        12  whole calendar months from the valuation's date
+  Grant 2 (Engineer 6, option): flags                                                   valuation_older_than_12_months, priced_round_after_valuation  this grant's codes; each Flag line below says why
+  Grant 3 (Designer 2, option): valuation in effect                                                    Valuation 2 (409A after the seed), 2026-04-15  the latest dated on or before the grant
+  Grant 3 (Designer 2, option): price - value per share                                                                                   $-0.400000  below 0 is flagged
+  Grant 3 (Designer 2, option): flags                                                                                 exercise_price_below_valuation  this grant's codes; each Flag line below says why
+  All grants flagged                                                                                                                               3  sum of the kinds
+```
+
+The first two grants are both 12 whole months after the first valuation, but only the second, a day past 2026-04-01,
+is flagged as older; both came after the seed. The third is set beside the new valuation, and its $0.50 exercise price
+is $-0.400000 against it. Each flag is a question for counsel and the valuation provider, never a ruling.
+
 ## Using it
 
 ```
@@ -1990,6 +2062,8 @@ equity_calculator acquisition_proceeds --headline-price H --debt-repaid-at-close
     [--carve-out-amount C --carve-out-source from_price|on_top] [--consideration-form cash|stock|mixed]
     --founder-shares S --other-common-shares O [--series "TERMS"]... [--option "TERMS"]...
     [--option-treatment cash_out|net_exercise] --outstanding-safes-and-notes N
+equity_calculator option_grant_check [--valuation "[LABEL:] TERMS"]... [--priced-round "LABEL: TERMS"]...
+    (--grant "HOLDER: TERMS")...
 ```
 
 `deal_check` needs `--investment` and at least one of `--pre-money`, `--post-money` and `--stated-investor-percent`.
@@ -2133,6 +2207,13 @@ run (an earn-out in milestones is one run per milestone but the last, with `--ea
 part the total paid by then), no options or preferred held by the founders, and leaves the founders' own part of a
 carve-out out of their row.
 
+`option_grant_check` takes each grant as `--grant "HOLDER: grant-date=YYYY-MM-DD shares=S exercise-price=P
+kind=option|restricted_stock|early_exercised_option [vesting-start=YYYY-MM-DD]"` (the holder a label, never a name; for
+restricted stock the price paid per share), each valuation as `--valuation "[LABEL:] effective-date=YYYY-MM-DD
+value-per-share=V"` and each priced round as `--priced-round "LABEL: closing-date=YYYY-MM-DD"`. At least one grant is
+needed; with no valuation at all, every grant is flagged. The value per share is the valuation's, as its report states
+it, never estimated, and the vesting start is shown and used in no figure.
+
 `round` needs at least one `--safe` or `--note`, `dilution` at least one `--round` and `waterfall` at least one
 `--class`. Each repeated flag is one instrument, round, class, phase, raise, segment, top-down figure, sensitivity
 row, hire, commitment, stage or founder, given as one quoted string of `key=value` terms and bare flags in any order,
@@ -2228,7 +2309,8 @@ its runway takes the runway plan's limits. Dilution paths take at most 6 existin
 preferred classes at a path's exits; a path's name is at most 40 characters. A term sheet comparison takes at most 4
 sheets, 6 existing series, 4 existing SAFEs and notes and 6 exits. A founder split takes at most 10 founders, a start
 offset within 120 months either side and one departure; it holds no holder but the founders and the reserve. An
-acquisition takes at most 12 series and 10 option lines, and an escrow released within 120 months.
+acquisition takes at most 12 series and 10 option lines, and an escrow released within 120 months. An option grant
+check takes at most 50 valuations, 50 priced rounds and 200 grants, every date from 1900 to 2199.
 A note runs at most 600 months, or at most 18,262 days (about 50 years) between its dates; a vesting schedule, its
 cliff and every month asked about are at most 600 months. These limits keep every exact step small: the largest
 inputs compute in well under a second, and a value like `1e999999999` is refused at once instead of tying up the
@@ -2246,13 +2328,14 @@ tools do not check it.
 
 There is one sheet per scenario (`Investor`, `Employee`, `Pool`, `Convertibles` for the round, `Dilution`, `Vesting`,
 `Waterfall`, `Deal check`, `Runway plan`, `Metrics check`, `Market sizing`, `Priced vs note`, `Pool plan`,
-`Raise pipeline`, `Cap table check`, `Dilution paths`, `Term sheets`, `Founder split` or `Acquisition proceeds`):
+`Raise pipeline`, `Cap table check`, `Dilution paths`, `Term sheets`, `Founder split`, `Acquisition proceeds` or
+`Option grant check`):
 
 - Row 1 is a bold header, frozen in place: `Line`, one value column (two for the pool, one per timing) and
   `How it is computed`.
 - Every value cell holds the model's display rounding as a number, under its unit's format (a live investor
   sheet's inputs excepted, below). Fractions use `0.00%`,
-  money `"$"#,##0`, a price per share `"$"#,##0.000000`, shares `#,##0`, customer counts `#,##0.00`, multipliers `0.0000"x"` and months
+  money `"$"#,##0`, a price per share `"$"#,##0.000000` (a price rounded to more places shows every one), shares `#,##0`, customer counts `#,##0.00`, multipliers `0.0000"x"` and months
   `0.00" months"`.
 - The investor sheet is live: its inputs (the stake, or the pre-money and the investment; the outcome multiplier; a
   holder's stake) are numbers held at full precision, with the display format doing the rounding, and every line
@@ -2270,7 +2353,7 @@ There is one sheet per scenario (`Investor`, `Employee`, `Pool`, `Convertibles` 
   does not calculate, such as a file preview or openpyxl's `data_only` read, shows them empty.
 - Totals are live `=SUM` formulas, so editing a part re-totals: the investor's post-money, total shares, total
   ownership and post-money (pool and round), the stake lost in all (dilution), vested in all and the grant (vesting), the total paid out
-  (waterfall), the pre-money split and use-of-funds totals (deal check), each raise's use-of-funds total (runway plan), a market size's totals across its segments (customers, gross spend, TAM, SAM and SOM), the firm, soft and pro rata totals (raise pipeline), and a cap table's fully diluted shares and its SAFE and note amounts, and a founder split's founder stock (each founder's whole shares) and fully diluted shares (the founder stock and the reserve), and an acquisition's total paid to the holders at each point. A line worked from a total is still a value: a raise pipeline's room after the lead and the firm commitments and its allocation left keep the figures of the run when a commitment is edited, and their how-column says so. A live total adds the rounded cells, so it can differ from the model's exact total in the last place
+  (waterfall), the pre-money split and use-of-funds totals (deal check), each raise's use-of-funds total (runway plan), a market size's totals across its segments (customers, gross spend, TAM, SAM and SOM), the firm, soft and pro rata totals (raise pipeline), and a cap table's fully diluted shares and its SAFE and note amounts, and a founder split's founder stock (each founder's whole shares) and fully diluted shares (the founder stock and the reserve), an acquisition's total paid to the holders at each point, and a grant check's grants and grants flagged in all. A line worked from a total is still a value: a raise pipeline's room after the lead and the firm commitments and its allocation left keep the figures of the run when a commitment is edited, and their how-column says so. A live total adds the rounded cells, so it can differ from the model's exact total in the last place
   kept: a cent on the investor's post-money, a thousandth of a share on the pool's total shares, 0.000001 on its total
   ownership. The number formats hide that difference.
 - The pool's and the round's value rows, the waterfall's payouts, a deal check's pre-money split and percent
@@ -2660,6 +2743,20 @@ takes the place of the waterfall's `exit_is_shared_amount`:
 | `before_tax`                 | before tax and withholding                                                                            | fixed                                                       | definition                                                                   |
 | `money_split`                | largest remainder per point; differences rounded once                                                 | fixed                                                       | display convention                                                           |
 | `no_safes_or_notes`          | 0 outstanding, as the founder says; any other count is refused                                        | `--outstanding-safes-and-notes`                             | method                                                                       |
+
+The `option_grant_check` scenario lists these, `valuation_in_effect`, `value_as_given`, `twelve_month_window` and
+`no_ruling` in every run, the others only when the input uses them:
+
+| Key                            | Default                                                                           | How to change it      | Source                                                                       |
+| ------------------------------ | --------------------------------------------------------------------------------- | --------------------- | ---------------------------------------------------------------------------- |
+| `valuation_in_effect`          | the latest valuation dated on or before the grant date                            | each `--valuation`    | unverified (the company's valuation provider and counsel decide)             |
+| `value_as_given`               | the value per common share as the valuation states it                             | `value-per-share=`    | the valuation as the founder gives it                                        |
+| `twelve_month_window`          | flagged when the grant date is after the valuation's date plus 12 calendar months | fixed                 | 26 CFR 1.409A-1(b)(5)(iv)(B)(2); counted in calendar months here, unverified |
+| `round_after_valuation`        | closed after the valuation's date and on or before the grant date                 | each `--priced-round` | unverified (the company's valuation provider and counsel decide)             |
+| `exercise_price_against_value` | exercise price - value per share, flagged below 0                                 | fixed                 | 26 CFR 1.409A-1(b)(5)(i)(A)(1)                                               |
+| `purchase_price_against_value` | price paid - value per share, flagged below 0                                     | fixed                 | unverified                                                                   |
+| `vesting_start`                | shown as given                                                                    | `vesting-start=`      | the grant as the founder gives it                                            |
+| `no_ruling`                    | flags only, no verdict                                                            | fixed                 | method                                                                       |
 
 </details>
 

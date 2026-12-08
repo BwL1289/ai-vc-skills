@@ -5,5 +5,5 @@ re-exports the other modules' names (``equity_pool``, ``equity_round``, ``equity
 ``equity_waterfall``, ``equity_deal_check``, ``equity_runway_plan``, ``equity_metrics_check``,
 ``equity_market_sizing``, ``equity_instrument_compare``, ``equity_pool_plan``, ``equity_raise_pipeline``,
 ``equity_cap_table_check``, ``equity_dilution_paths``, ``equity_term_sheet_compare``, ``equity_founder_split``,
-``equity_acquisition_proceeds``); the shared parts live in ``equity_common``.
+``equity_acquisition_proceeds``, ``equity_option_grant_check``); the shared parts live in ``equity_common``.
 """

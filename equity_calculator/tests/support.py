@@ -6,6 +6,7 @@ Values are strings so every number reaches the models as an exact ``Decimal`` (n
 from __future__ import annotations
 
 import math
+import re
 from decimal import Decimal
 
 from equity_calculator.scenarios import compute
@@ -29,6 +30,7 @@ from equity_calculator.schemas.equity_dilution import DilutionInput, DilutionRes
 from equity_calculator.schemas.equity_instrument_compare import InstrumentCompareInput, InstrumentCompareResult
 from equity_calculator.schemas.equity_market_sizing import MarketSizingInput, MarketSizingResult
 from equity_calculator.schemas.equity_metrics_check import MetricsCheckInput, MetricsCheckResult
+from equity_calculator.schemas.equity_option_grant_check import OptionGrantCheckInput, OptionGrantCheckResult
 from equity_calculator.schemas.equity_pool_plan import PoolPlanInput, PoolPlanResult
 from equity_calculator.schemas.equity_raise_pipeline import RaisePipelineInput, RaisePipelineResult
 from equity_calculator.schemas.equity_round import RoundInput, RoundResult
@@ -671,3 +673,89 @@ CAP_TABLE_CR_ARGV = [
 def cap_table_check(**fields: object) -> CapTableCheckResult:
     """The cap table check for ``fields`` (a ``CapTableCheckInput``'s fields)."""
     return compute(CapTableCheckInput.model_validate(fields))
+
+
+# Company OG, made up: a $0.42 valuation dated 15 March 2025 and a $1.10 one dated 1 April 2026, a seed round closed 3
+# November 2025, and five grants: an option at $0.42 on 2 June 2025 (nothing raised), an option at $0.42 on 9 February
+# 2026 (after the seed), an option at $0.42 on 20 March 2026 (after the seed and past 15 March 2026, 12 calendar months
+# after the first valuation), an early-exercised option at $0.95 on 15 April 2026 (below the second valuation's $1.10)
+# and restricted stock at $0.0001 on 10 January 2025 (before any valuation).
+OPTION_GRANT_OG: dict[str, object] = {
+    "valuations": [
+        {"effective_date": "2025-03-15", "value_per_share": "0.42", "label": "409A by provider"},
+        {"effective_date": "2026-04-01", "value_per_share": "1.10", "label": "409A by provider"},
+    ],
+    "priced_rounds": [{"closing_date": "2025-11-03", "label": "Seed"}],
+    "grants": [
+        {
+            "grant_date": "2025-06-02",
+            "holder_label": "Engineer 1",
+            "shares": 40_000,
+            "exercise_price": "0.42",
+            "kind": "option",
+            "vesting_start": "2025-05-12",
+        },
+        {
+            "grant_date": "2026-02-09",
+            "holder_label": "Engineer 2",
+            "shares": 30_000,
+            "exercise_price": "0.42",
+            "kind": "option",
+        },
+        {
+            "grant_date": "2026-03-20",
+            "holder_label": "Designer 1",
+            "shares": 20_000,
+            "exercise_price": "0.42",
+            "kind": "option",
+        },
+        {
+            "grant_date": "2026-04-15",
+            "holder_label": "Engineer 3",
+            "shares": 25_000,
+            "exercise_price": "0.95",
+            "kind": "early_exercised_option",
+        },
+        {
+            "grant_date": "2025-01-10",
+            "holder_label": "Founder 3",
+            "shares": 500_000,
+            "exercise_price": "0.0001",
+            "kind": "restricted_stock",
+        },
+    ],
+}
+# Company OG as the command takes it.
+OPTION_GRANT_OG_ARGV = [
+    "option_grant_check",
+    "--valuation",
+    "409A by provider: effective-date=2025-03-15 value-per-share=0.42",
+    "--valuation",
+    "409A by provider: effective-date=2026-04-01 value-per-share=1.10",
+    "--priced-round",
+    "Seed: closing-date=2025-11-03",
+    "--grant",
+    "Engineer 1: grant-date=2025-06-02 shares=40,000 exercise-price=0.42 kind=option vesting-start=2025-05-12",
+    "--grant",
+    "Engineer 2: grant-date=2026-02-09 shares=30,000 exercise-price=0.42 kind=option",
+    "--grant",
+    "Designer 1: grant-date=2026-03-20 shares=20,000 exercise-price=0.42 kind=option",
+    "--grant",
+    "Engineer 3: grant-date=2026-04-15 shares=25,000 exercise-price=0.95 kind=early_exercised_option",
+    "--grant",
+    "Founder 3: grant-date=2025-01-10 shares=500,000 exercise-price=0.0001 kind=restricted_stock",
+]
+
+# The 83(b) filing period as it may be written: a count of days (calendar, business or neither, with a hyphen or
+# without), an ordinal day, or a month. No skill, eval or page that describes the pack states it; for when to file, a
+# skill points to IRS Form 15620's instructions (test_vc_founder_split_skill.py, test_vc_option_grant_hygiene_skill.py).
+FILING_PERIOD = re.compile(
+    r"\b(?:30|thirty)(?:[- ](?:calendar|business|working))?[- ]days?\b|\bthirtieth\b"
+    r"|\b(?:within|inside|in|under)\s+(?:a|one|1)\s+month\b|\b(?:one|1)[- ]month\b",
+    re.IGNORECASE,
+)
+
+
+def option_grant_check(**fields: object) -> OptionGrantCheckResult:
+    """The option grant check for ``fields`` (an ``OptionGrantCheckInput``'s fields)."""
+    return compute(OptionGrantCheckInput.model_validate(fields))

@@ -36,6 +36,7 @@ from equity_calculator.schemas.equity_founder_split import FounderSplitInput, Fo
 from equity_calculator.schemas.equity_instrument_compare import InstrumentCompareInput, InstrumentCompareResult
 from equity_calculator.schemas.equity_market_sizing import MarketSizingInput, MarketSizingResult
 from equity_calculator.schemas.equity_metrics_check import MetricsCheckInput, MetricsCheckResult
+from equity_calculator.schemas.equity_option_grant_check import OptionGrantCheckInput, OptionGrantCheckResult
 from equity_calculator.schemas.equity_pool import (
     CapTableGroup,
     CapTableRow,
@@ -88,6 +89,8 @@ __all__ = [
     "MarketSizingResult",
     "MetricsCheckInput",
     "MetricsCheckResult",
+    "OptionGrantCheckInput",
+    "OptionGrantCheckResult",
     "PoolCapTable",
     "PoolInput",
     "PoolPlanInput",
@@ -273,6 +276,7 @@ ScenarioInput = (
     | TermSheetCompareInput
     | FounderSplitInput
     | AcquisitionProceedsInput
+    | OptionGrantCheckInput
 )
 ScenarioResult = (
     InvestorResult
@@ -294,6 +298,7 @@ ScenarioResult = (
     | TermSheetCompareResult
     | FounderSplitResult
     | AcquisitionProceedsResult
+    | OptionGrantCheckResult
 )
 
 EquityInput = Annotated[ScenarioInput, Field(discriminator="scenario")]

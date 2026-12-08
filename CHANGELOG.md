@@ -6,6 +6,45 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.7.0. The five versions move to 0.7.0 together (the plugin's, the marketplace's, the
+  `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so an
+  installed copy starts the calculator's server from PyPI as `equity_calculator==0.7.0`. It adds two skills,
+  `vc-option-grant-hygiene` and `vc-safe-stack-check`, both in preview until their first live runs, and one calculator
+  tool, `equity_option_grant_check` (the `option_grant_check` scenario), each described below: 28 skills and 20
+  calculator tools, one per scenario. Because an installed copy starts `equity_calculator==0.7.0` from PyPI, this
+  release needs its PyPI upload before it is merged.
+- `vc-option-grant-hygiene` (preview) and the calculator's twentieth scenario, `option_grant_check` (MCP tool
+  `equity_option_grant_check`, command `option_grant_check` with `--valuation`, `--priced-round` and `--grant`, and an
+  "Option grant check" workbook sheet). For founders, early employees and anyone holding a grant: each stock option or
+  restricted stock grant is set beside the valuation in effect at its grant date (the latest dated on or before it),
+  with that valuation's age in days and whole calendar months, the date 12 calendar months after it, the priced rounds
+  that closed after it and by the grant, and the price less the value per share (exact: every price is shown to 6
+  places, or to every place it is typed with when that is more). Five flags, each a question, never a
+  ruling: no valuation before the grant; a valuation older than 12 months (the 12 from 26 CFR
+  1.409A-1(b)(5)(iv)(B)(2), "no more than 12 months before the relevant transaction"; a grant on the date 12 calendar
+  months on is not flagged, one the day after is); a priced round after the valuation ("ask your valuation provider and
+  counsel whether the round is a material event"); an option's exercise price below the value per share (26 CFR
+  1.409A-1(b)(5)(i)(A)(1), "exercise price may never be less than the fair market value of the underlying stock");
+  and restricted stock's price below it, kept apart because that sentence is about options. Totals per kind. Two
+  valuations on one date, a negative price, a date outside 1900 to 2199 and a vesting start more than 120 months from
+  its grant are refused. The skill explains each flag with its source, adds an 83(b) section for restricted stock and
+  early exercise (what the election is, from 26 CFR 1.83-2, and that IRS Form 15620 is its form; never when or whether
+  to file), and ends with questions for counsel, the valuation provider and the accountant. It never estimates a fair
+  market value and never says a grant is compliant or a round is a material event. Five evals, among them "is my grant
+  409A compliant?". Part of 0.7.0, with `vc-safe-stack-check`: counts move to 28 skills and 20 calculator tools.
+- `vc-safe-stack-check` (preview), with no new calculator tool: a founder holding several SAFEs and notes lists them
+  before a priced round, from their own list. The skill sets out each instrument's form as the founder states it, the
+  uncapped and MFN instruments with every instrument issued after each MFN holder set beside it (whether its terms
+  reach the MFN, and whether a notice is owed, are questions for counsel; no notice period is stated), the side letters
+  to find, and whether the board's approval of each issuance is on file, quoting Y Combinator's Post-Money Safe User
+  Guide on the board's consent and, for a Delaware corporation, DGCL § 141(f) on consent in writing. What the stack
+  converts into comes only from `equity_round`, `equity_cap_table_check` or `equity_dilution_paths`, with the exact
+  call; a pre-money SAFE, a SAFE the founder says was edited and a note with a post-money cap are not computed, and
+  the stack's call waits for the lawyer. It never picks or ranks a SAFE, never reproduces or edits SAFE text (the forms
+  are CC BY-ND) and never reads an edited clause. Five evals, a framing trap among them, and a test file of its own.
+  `vc-cap-table-check`, `vc-deal-math`, `vc-dilution-scenarios` and the calculator skill's routing hand the paperwork
+  to it, and it hands the tie-out, the deck's ask and funding paths back to them. The README, the site, AGENTS.md and
+  both plugin descriptions list it. Part of 0.7.0.
 - Plugin version 0.6.6, under the new name Founder Deal Skills. The five versions move to 0.6.6 together, so installed copies start `equity_calculator==0.6.6`, whose **Check it yourself** playground link, project links and MCP Registry entry point at `founder-deal-skills` (0.6.5's link points at the old site address, which no longer loads). Nothing else an installed copy runs changes.
 - Plugin version 0.6.5. Five versions move to it together: the plugin's, the marketplace's, the `equity_calculator`
   package's (its `pyproject.toml` and its `__version__`), `server.json`'s and the one the plugin starts, so an installed

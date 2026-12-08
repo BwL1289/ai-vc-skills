@@ -32,6 +32,9 @@ rules on whether a share, a grant or a transfer is legally valid.
   departure) to the vc-founder-split skill (preview), which works it with `equity_founder_split`.
 - Hand off an acquisition LOI, and what each holder takes home from it, to the vc-acquisition-loi-review skill
   (preview).
+- Hand off the SAFEs and notes listed one by one before a priced round (each form as stated, the MFN holders and what
+  was issued after each, side letters, the board's approval of each issuance) to the vc-safe-stack-check skill
+  (preview).
 
 ## Steps
 

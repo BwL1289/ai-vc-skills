@@ -36,6 +36,7 @@ from equity_calculator.schemas.equity_founder_split import Founder, FounderSplit
 from equity_calculator.schemas.equity_vesting import VestingInput
 from equity_calculator.text import render_sheet
 from equity_calculator.vesting import compute_vesting
+from tests.support import FILING_PERIOD
 from tests.support_founder_split import FOUNDER_SPLIT_FC, founder_split_inputs
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -152,11 +153,7 @@ _TERM_SOURCES = {
 # Spans of time the skill, its evals and the pages that describe the pack never state, however they are spelled: a
 # count of days (calendar, business or neither, with a hyphen or without), an ordinal day, or a month. For when to file,
 # the skill points to the form.
-_FILING_PERIOD = re.compile(
-    r"\b(?:30|thirty)(?:[- ](?:calendar|business|working))?[- ]days?\b|\bthirtieth\b"
-    r"|\b(?:within|inside|in|under)\s+(?:a|one|1)\s+month\b|\b(?:one|1)[- ]month\b",
-    re.IGNORECASE,
-)
+_FILING_PERIOD = FILING_PERIOD
 # What those pages also hold and the skill never repeats: the filing period, the terms they call typical or customary
 # with a worked example of them, and any split benchmark or formula that scores founders.
 _NEVER_FROM_A_SOURCE = re.compile(

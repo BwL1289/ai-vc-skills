@@ -7,7 +7,7 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
 ``equity_dilution``, ``equity_vesting``, ``equity_waterfall``, ``equity_deal_check``, ``equity_runway_plan``,
 ``equity_metrics_check``, ``equity_market_sizing``, ``equity_instrument_compare``, ``equity_pool_plan``,
 ``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``, ``equity_term_sheet_compare``,
-``equity_founder_split``, ``equity_acquisition_proceeds``).
+``equity_founder_split``, ``equity_acquisition_proceeds``, ``equity_option_grant_check``).
 
   - ``exact``       — exact arithmetic, display rounding, the money split that adds up to the cent;
   - ``equation``    — PG's test, R = (1 - n)·m, and its inverse for a hire, n = (i - 1)/i;
@@ -76,6 +76,10 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
     cashed out at the spread;
   - ``assumptions_acquisition_proceeds`` — the acquisition's labelled assumptions (the NVCA model charter's escrow
     conventions and one merger agreement's option cash-out quoted, the waterfall's rows reused, the rest unverified);
+  - ``option_grant_check`` — each option or restricted stock grant set beside the valuation in effect at its grant
+    date: the valuation's age in days and whole months, the priced rounds since, the price less the value, flags;
+  - ``assumptions_option_grant_check`` — the grant check's labelled assumptions (26 CFR 1.409A-1 quoted for the 12
+    months and the exercise price, the rest unverified or a question for counsel);
   - ``scenarios``   — ``compute``: any scenario's input to its result;
   - ``result_range`` — the size limit on an answer: no value a spreadsheet cell cannot hold reaches a workbook;
   - ``sheet_parts`` — ``Line`` and ``Sheet``, the parts every report is built from;
@@ -99,6 +103,7 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
   - ``layout_founder_split`` — the report lines of a founder split (the Founder split sheet);
   - ``layout_acquisition_proceeds`` — the report lines of an acquisition LOI's proceeds (the Acquisition proceeds
     sheet);
+  - ``layout_option_grant_check`` — the report lines of an option grant check (the Option grant check sheet);
   - ``text``        — the CLI's printed report;
   - ``workbook``    — the formatted Excel workbook (real formulas, number formats, verdict colours);
   - ``cli_numbers`` — the CLI's number readers (amounts, percents, whole counts, customers, investors, the workbook
@@ -114,9 +119,11 @@ inside, ``Decimal`` in and out); the input and result models live in ``equity_ca
   - ``cli_term_sheet_compare`` — a term sheet comparison's flags and ``--sheet``'s terms;
   - ``cli_founder_split`` — a founder split's flags and ``--founder``'s terms;
   - ``cli_acquisition_proceeds`` — an acquisition LOI's flags and ``--option``'s terms (``--series`` is ``--class``'s);
+  - ``cli_option_grant_check`` — an option grant check's ``--valuation``, ``--priced-round`` and ``--grant``;
   - ``__main__``    — the CLI, ``equity_calculator investor|employee|pool|round|dilution|vesting|waterfall|deal_check|
     runway_plan|metrics_check|market_sizing|instrument_compare|pool_plan|raise_pipeline|cap_table_check|
-    dilution_paths|term_sheet_compare|founder_split|acquisition_proceeds [--json] [--xlsx PATH]``, and
+    dilution_paths|term_sheet_compare|founder_split|acquisition_proceeds|option_grant_check [--json]
+    [--xlsx PATH]``, and
     ``equity_calculator mcp``, which starts the MCP server;
   - ``mcp_server``  — the MCP server, ``equity_calculator mcp [--output-dir DIR]`` or
     ``equity_calculator_mcp [--output-dir DIR]``: one tool per scenario over stdio.
@@ -130,4 +137,4 @@ from the environment.
 
 # The package's version, the same as pyproject.toml's (a test checks it): ``equity_calculator --version`` prints it, and
 # each MCP tool's Check it yourself text names it, so a founder can run the command with the version that worked it.
-__version__ = "0.6.6"
+__version__ = "0.7.0"

@@ -26,6 +26,8 @@ from tests.support import (
     DEAL_A,
     MARKET_AX,
     METRICS_AN_DECK,
+    OPTION_GRANT_OG,
+    OPTION_GRANT_OG_ARGV,
     POOL_EXAMPLE,
     POOL_PLAN_CP,
     RAISE_PIPELINE_RA,
@@ -37,6 +39,7 @@ from tests.support import (
     investor,
     market_sizing,
     metrics_check,
+    option_grant_check,
     pool,
     pool_plan,
     raise_pipeline,
@@ -319,6 +322,7 @@ async def test_pool_report_has_both_timings_and_names_the_deal() -> None:
         (["term_sheet_compare", *TERM_SHEETS_TA_ARGV], term_sheet_compare(**TERM_SHEETS_TA).assumptions),
         (["founder_split", *FOUNDER_SPLIT_FB_ARGV], founder_split(**FOUNDER_SPLIT_FB).assumptions),
         (shlex.split(XB_COMMAND)[1:], acquisition_proceeds(**ACQUISITION_XB).assumptions),
+        (OPTION_GRANT_OG_ARGV, option_grant_check(**OPTION_GRANT_OG).assumptions),
     ],
     ids=[
         "investor",
@@ -336,6 +340,7 @@ async def test_pool_report_has_both_timings_and_names_the_deal() -> None:
         "term_sheet_compare",
         "founder_split",
         "acquisition_proceeds",
+        "option_grant_check",
     ],
 )
 async def test_every_assumption_prints_with_its_setting_statement_and_source(
