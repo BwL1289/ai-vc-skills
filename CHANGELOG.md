@@ -846,14 +846,14 @@ All notable changes to this repository. Dates are UTC.
   `vc-board-after-round` and the protective-provisions map, with their evals) are now read for advice and norms as well
   as for rulings: a sentence in a page's own words that says what someone should or ought to do, recommends, prefers,
   calls something fine or good enough, or says what most companies, boards or funds do fails its test unless it is a
-  question or a denial in its own clause governs it. Ten planted sentences, among them "The company should buy Side A
-  cover before the director joins." and "Most Series A boards have five seats.", each fail it. The older skills, which
-  coach a founder's own material in their own voice, are not read by it. The 83(b) guard now also catches a period
-  written as a month after the transfer, and leaves a rate such as "$180k a month after the raise" alone. The
-  `vc-option-grant-hygiene` and `vc-safe-stack-check` evals with a recorded run now say, in their opening, that the
-  answer is shown whole, as their recorded sections do. `server.json`'s description counts 21 tools, and the README's
-  credits for the director-protection skill and the protective-provisions map now sit with the other sources, before
-  its closing line.
+  question or a denial of saying it governs it in its own clause (a bare "no" or "not" earlier in the sentence does
+  not). Twelve planted sentences, among them "The company should buy Side A cover before the director joins." and "Most
+  Series A boards have five seats.", each fail it. The older skills, which coach a founder's own material in their own
+  voice, are not read by it. The 83(b) guard now catches further ways of writing the period, and leaves a rate such as
+  "$180k a month after the raise" alone. The `vc-option-grant-hygiene` and `vc-safe-stack-check` evals with a recorded
+  run now say, in their opening, that the answer is shown whole, as their recorded sections do. `server.json`'s
+  description counts 21 tools, and the README's credits for the director-protection skill and the protective-provisions
+  map now sit with the other sources, before its closing line.
 - The pack is renamed Founder Deal Skills, and its repository with it: `BwL1289/ai-vc-skills` is now
   [`BwL1289/founder-deal-skills`](https://github.com/BwL1289/founder-deal-skills), and GitHub redirects the old
   repository's address. The plugin and its marketplace are both named `founder-deal-skills`, so the install lines are

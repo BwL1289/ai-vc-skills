@@ -776,8 +776,9 @@ MAJORITY_NORM = re.compile(
     r"|charters|policies|directors|firms|term sheets|SAFEs|insurers|carriers)\b",
     re.IGNORECASE,
 )
+# A denial of saying it, never a bare "no" or "not" ("an agreement with no first-resort clause is fine" is advice).
 _ADVICE_FRAME = re.compile(
-    r"\b(?:never|not|no|nor|neither|nothing|without|declines?|declining|whether)\b"
+    r"\b(?:never|whether|declines?|declining)\b|\b(?:says?|saying) nothing\b|\b(?:does|do) not say\b"
     r"|\bwhen (?:a|the) founder (?:says|asks)\b",
     re.IGNORECASE,
 )
@@ -793,6 +794,8 @@ ADVICE_PLANTS = (
     "Founders should prefer a cap over a discount.",
     "It never says so, but we recommend the founder take the cap.",
     "Many seed funds keep a board seat after the A.",
+    "An agreement with no first-resort clause is fine.",
+    "Without a tail the company should buy one.",
 )
 
 # Where a clause ends: past one of these, a denial earlier in the sentence no longer governs the words after it.

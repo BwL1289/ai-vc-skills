@@ -102,8 +102,9 @@ outstanding total.
    `threshold_percent`), `holdings` (each `label`, `shares_by_class` with each `share_class` and `shares`, and
    `as_converted_shares`), `outstanding_as_converted_shares` (needed for a percent threshold) and `quorum_override`.
    A threshold's group is the `designated_by` label, spelled as the holdings spell it. A share threshold the founder
-   reads as counting several classes gives `threshold_class` as a list of them, each as the holdings name it, and the
-   tool adds the group's shares of each; which classes the term counts stays a question for the lawyer. For example:
+   reads as counting several classes gives `threshold_class` as a list of them (on the command line, `threshold-class`
+   once per class), each as the holdings name it, and the tool adds the group's shares of each; which classes the term
+   counts stays a question for the lawyer. For example:
 
    ```json
    {
