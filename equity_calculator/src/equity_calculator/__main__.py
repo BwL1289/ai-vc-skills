@@ -6,8 +6,8 @@ convertible note now, the option pool a hiring plan needs set beside the pool a 
 pipeline: the allocation left, the term sheets a founder's funnel is expected to give and when to start raising, a
 founder's cap table checked against itself, up to four funding paths side by side: the founders' ownership after
 each round and take-home at each exit, up to four priced term sheets side by side on one cap table, the founders'
-own split of founder stock, or what each holder takes home from an acquisition LOI. Or, with ``mcp``, it starts the
-calculator's MCP server.
+own split of founder stock, what each holder takes home from an acquisition LOI, or each option or restricted stock
+grant set beside the valuation in effect at its grant date. Or, with ``mcp``, it starts the calculator's MCP server.
 
     equity_calculator investor (--equity-percent N | --pre-money V --investment I)
         (--outcome-multiplier M | --growth-percent G) [--holder-percent H]
@@ -94,6 +94,8 @@ calculator's MCP server.
         [--carve-out-amount C --carve-out-source from_price|on_top] [--consideration-form cash|stock|mixed]
         --founder-shares S --other-common-shares O [--series "TERMS"]... [--option "TERMS"]...
         [--option-treatment cash_out|net_exercise] --outstanding-safes-and-notes N
+    equity_calculator option_grant_check [--valuation "[LABEL:] TERMS"]... [--priced-round "LABEL: TERMS"]...
+        (--grant "HOLDER: TERMS")...
     equity_calculator mcp [--output-dir DIR]
 
 ``mcp`` is not a scenario: it starts the MCP server over stdio, the same server ``equity_calculator_mcp`` starts, with
@@ -118,11 +120,12 @@ file in the system's temporary folder (``TMPDIR`` if set), so that folder must b
 ``--note``, ``--round``, ``--class``, ``--use-of-funds``, ``--phase``, ``--raise``, ``--raise-use-of-funds``,
 ``--segment``, ``--top-down``, ``--sensitivity``, ``--priced-preference``, ``--next-round``, ``--hire``,
 ``--commitment``, ``--stage``, ``--share-class``, ``--holder``, ``--preview``, ``--planned-round``, ``--path``,
-``--path-round``, ``--path-safe``, ``--path-note``, ``--sheet``, ``--founder``, ``--series`` or ``--option`` is one
-argument of terms (``equity_calculator.cli_instruments``; a path's in ``equity_calculator.cli_dilution_paths``, a term
-sheet's in ``equity_calculator.cli_term_sheet_compare``, a founder's, with a founder split's other flags, in
-``equity_calculator.cli_founder_split``, and an acquisition's ``--option``, with its other flags, in
-``equity_calculator.cli_acquisition_proceeds``); a runway plan's flags become its cases and raises in
+``--path-round``, ``--path-safe``, ``--path-note``, ``--sheet``, ``--founder``, ``--series``, ``--option``,
+``--valuation``, ``--priced-round`` or ``--grant`` is one argument of terms (``equity_calculator.cli_instruments``;
+a path's in ``equity_calculator.cli_dilution_paths``, a term sheet's in ``equity_calculator.cli_term_sheet_compare``,
+a founder's, with a founder split's other flags, in ``equity_calculator.cli_founder_split``, an acquisition's
+``--option``, with its other flags, in ``equity_calculator.cli_acquisition_proceeds``, and a grant check's in
+``equity_calculator.cli_option_grant_check``); a runway plan's flags become its cases and raises in
 ``equity_calculator.cli_runway_plan``, a raise pipeline's cash and burn flags its runway in
 ``equity_calculator.cli_raise_pipeline``, and a dilution path's flags its nested paths in
 ``equity_calculator.cli_dilution_paths``. A refusal names the flag, or a repeated flag's item as ``--note #2`` (the
@@ -163,6 +166,7 @@ from equity_calculator.cli_arguments import (
 from equity_calculator.cli_dilution_paths import dilution_paths_arguments, dilution_paths_fields
 from equity_calculator.cli_founder_split import founder_split_arguments
 from equity_calculator.cli_numbers import parse_workbook_path
+from equity_calculator.cli_option_grant_check import option_grant_check_arguments
 from equity_calculator.cli_raise_pipeline import raise_pipeline_fields
 from equity_calculator.cli_runway_plan import Places, runway_plan_fields
 from equity_calculator.cli_term_sheet_compare import term_sheet_compare_arguments
@@ -182,6 +186,7 @@ from equity_calculator.schemas.equity import (
     InvestorInput,
     MarketSizingInput,
     MetricsCheckInput,
+    OptionGrantCheckInput,
     PoolInput,
     PoolPlanInput,
     RaisePipelineInput,
@@ -224,6 +229,7 @@ _INPUT_MODELS: dict[str, type[ScenarioInput]] = {
     "term_sheet_compare": TermSheetCompareInput,
     "founder_split": FounderSplitInput,
     "acquisition_proceeds": AcquisitionProceedsInput,
+    "option_grant_check": OptionGrantCheckInput,
 }
 # A scenario whose flags do not map one to one onto its model's fields: the fields they make, and where each came from.
 _SHAPES: dict[str, Callable[[dict[str, Any]], tuple[dict[str, object], Places]]] = {
@@ -379,6 +385,12 @@ def _build_parser() -> argparse.ArgumentParser:
             "What each holder takes home from an acquisition LOI: at close, with the escrow released and with the "
             "earn-out earned, under the charter's escrow convention; never a recommendation",
             acquisition_proceeds_arguments,
+        ),
+        (
+            "option_grant_check",
+            "Each option or restricted stock grant beside the valuation in effect at its grant date: the valuation's "
+            "age, priced rounds since and the price against the value, flagged; never a ruling on section 409A",
+            option_grant_check_arguments,
         ),
     )
     for name, summary, add_arguments in scenarios_help:

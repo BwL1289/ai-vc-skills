@@ -39,6 +39,7 @@ from tests.support import (
     DILUTION_ROUNDS,
     MARKET_AW,
     METRICS_AM,
+    OPTION_GRANT_OG,
     POOL_EXAMPLE,
     POOL_PLAN_CP,
     RAISE_PIPELINE_RA,
@@ -157,6 +158,7 @@ _SAMPLES: dict[str, dict[str, object]] = {
     "term_sheet_compare": TERM_SHEETS_TA,
     "founder_split": FOUNDER_SPLIT_FA,
     "acquisition_proceeds": ACQUISITION_XB,
+    "option_grant_check": OPTION_GRANT_OG,
 }
 # $1M in at a $1M pre-money with a 25% pre-money pool target and a $250k SAFE at a 50% discount: the pooled price is
 # exactly zero, so the round has no price (the same case as test_round_pool.py).
@@ -242,7 +244,7 @@ async def test_one_read_only_tool_per_scenario_and_no_workbook_tool_without_a_fo
     tools = await _tools(mcp_server.build_server())
 
     assert sorted(tool.name for tool in tools) == sorted(f"equity_{scenario}" for scenario in _INPUT_MODELS)
-    assert len(tools) == len(_SAMPLES) == 19
+    assert len(tools) == len(_SAMPLES) == 20
     for tool in tools:
         assert tool.annotations.readOnlyHint is True
         assert tool.annotations.openWorldHint is False
@@ -439,7 +441,7 @@ def _report_line(printed: str, code: str, words: str) -> list[str]:
     return [line for line in printed.splitlines() if code in line and line.endswith(f"  {words}")]
 
 
-def test_the_twelve_scenarios_that_return_flags_are_the_ones_whose_results_carry_them() -> None:
+def test_the_thirteen_scenarios_that_return_flags_are_the_ones_whose_results_carry_them() -> None:
     """A new scenario with flags joins the checks below by itself; this list says which ones they reach."""
     assert set(_FLAGGED) == {
         "acquisition_proceeds",
@@ -450,6 +452,7 @@ def test_the_twelve_scenarios_that_return_flags_are_the_ones_whose_results_carry
         "instrument_compare",
         "market_sizing",
         "metrics_check",
+        "option_grant_check",
         "pool_plan",
         "raise_pipeline",
         "runway_plan",
@@ -492,7 +495,7 @@ async def test_each_tools_flag_words_are_what_its_check_it_yourself_command_prin
 
 
 def test_the_samples_raise_a_flag_in_every_scenario_that_has_flags_but_the_founder_split() -> None:
-    """So the check above reaches the tool's flag text for eleven scenarios; Company FA's split raises none."""
+    """So the check above reaches the tool's flag text for twelve scenarios; Company FA's split raises none."""
     quiet = [
         scenario
         for scenario in _FLAGGED

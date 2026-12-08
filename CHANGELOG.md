@@ -6,6 +6,24 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- `vc-option-grant-hygiene` (preview) and the calculator's twentieth scenario, `option_grant_check` (MCP tool
+  `equity_option_grant_check`, command `option_grant_check` with `--valuation`, `--priced-round` and `--grant`, and an
+  "Option grant check" workbook sheet). For founders, early employees and anyone holding a grant: each stock option or
+  restricted stock grant is set beside the valuation in effect at its grant date (the latest dated on or before it),
+  with that valuation's age in days and whole calendar months, the date 12 calendar months after it, the priced rounds
+  that closed after it and by the grant, and the price less the value per share. Five flags, each a question, never a
+  ruling: no valuation before the grant; a valuation older than 12 months (the 12 from 26 CFR
+  1.409A-1(b)(5)(iv)(B)(2), "no more than 12 months before the relevant transaction"; a grant on the date 12 calendar
+  months on is not flagged, one the day after is); a priced round after the valuation ("ask your valuation provider and
+  counsel whether the round is a material event"); an option's exercise price below the value per share (26 CFR
+  1.409A-1(b)(5)(i)(A)(1), "exercise price may never be less than the fair market value of the underlying stock");
+  and restricted stock's price below it, kept apart because that sentence is about options. Totals per kind. Two
+  valuations on one date, a negative price, a date outside 1900 to 2199 and a vesting start more than 120 months from
+  its grant are refused. The skill explains each flag with its source, adds an 83(b) section for restricted stock and
+  early exercise (what the election is, from 26 CFR 1.83-2, and that IRS Form 15620 is its form; never when or whether
+  to file), and ends with questions for counsel, the valuation provider and the accountant. It never estimates a fair
+  market value and never says a grant is compliant or a round is a material event. Five evals, among them "is my grant
+  409A compliant?". Counts move to 27 skills and 20 calculator tools; no version changes here.
 - Plugin version 0.6.6, under the new name Founder Deal Skills. The five versions move to 0.6.6 together, so installed copies start `equity_calculator==0.6.6`, whose **Check it yourself** playground link, project links and MCP Registry entry point at `founder-deal-skills` (0.6.5's link points at the old site address, which no longer loads). Nothing else an installed copy runs changes.
 - Plugin version 0.6.5. Five versions move to it together: the plugin's, the marketplace's, the `equity_calculator`
   package's (its `pyproject.toml` and its `__version__`), `server.json`'s and the one the plugin starts, so an installed

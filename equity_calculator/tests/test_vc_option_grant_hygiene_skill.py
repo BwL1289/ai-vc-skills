@@ -1,0 +1,369 @@
+"""The vc-option-grant-hygiene skill: its frontmatter, its call and worked example, its flag table, its 83(b) section,
+its sources and its evals.
+
+The skill sets each option or restricted stock grant beside the valuation in effect at its grant date with
+``equity_option_grant_check`` and turns every flag into a question for counsel, the valuation provider or the
+accountant. It never says a grant is compliant or inside a safe harbor, never says a round is a material event, never
+estimates a fair market value, never says whether to file an 83(b) election and never states the 83(b) filing period
+(the shared ``FILING_PERIOD`` guard of ``tests.support``, which the founder split's test uses too). Every quotation is
+one of the passages confirmed word for word on its page; the worked example's figures and every eval excerpt are lines
+the calculator prints for that call. Pure: no network, nothing written.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import shlex
+from pathlib import Path
+from typing import get_args
+
+import pytest
+from equity_calculator.__main__ import run
+from equity_calculator.layout_option_grant_check import option_grant_check_sheet
+from equity_calculator.option_grant_check import compute_option_grant_check
+from equity_calculator.schemas.equity_option_grant_check import OptionGrantCheckInput, OptionGrantFlag
+from equity_calculator.text import render_sheet
+from tests.support import FILING_PERIOD
+
+_ROOT = Path(__file__).resolve().parents[2]
+_NAME = "vc-option-grant-hygiene"
+_SKILL = _ROOT / "skills" / _NAME / "SKILL.md"
+_EVALS = sorted((_ROOT / "evals" / _NAME).glob("*.md"))
+_TEXT = _SKILL.read_text(encoding="utf-8")
+_FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
+_FENCE = re.compile(r"^( *)```([a-z]*)\n(.*?)^\1```$", re.MULTILINE | re.DOTALL)
+_PROGRAM = "equity_calculator option_grant_check "
+_DESCRIPTION_LIMIT = 1024
+_LINE_LIMIT = 500
+_TRIGGERS = (
+    "is my grant 409A compliant",
+    "was our option price right",
+    "is our 409A too old",
+    "we raised a round after our 409A",
+    "can we still grant at the old price",
+    "what about 83(b)",
+)
+_HANDOFF_SKILLS = ("vc-founder-split", "vc-cap-table-check", "vc-option-pool-plan", "equity-calculator")
+_PREVIEW_HANDOFFS = (
+    "the vc-founder-split skill (preview)",
+    "the vc-cap-table-check skill (preview)",
+    "the vc-option-pool-plan skill (preview)",
+)
+_EVAL_COMPANIES = ("oa", "ob", "oc", "od", "oe")
+_NO_CALL = "## Expected tool call\n\nNone: no `equity_option_grant_check` call"
+_ONE_CALL = "## Expected tool call\n\n`equity_option_grant_check`, once:"
+_CALL_EVALS = [path for path in _EVALS if _ONE_CALL in path.read_text(encoding="utf-8")]
+_NO_CALL_EVALS = [path for path in _EVALS if _NO_CALL in path.read_text(encoding="utf-8")]
+_EVAL_OPENING = ("The company is made up.", "A run passes when", "this eval has not been run in a live session.")
+_CLI_FALLBACK = (
+    "Only when the tool is not in the session (search for it by name first), the same call from the command line"
+)
+# The pack's shared sentences (test_pack_shared_rules.py), pinned here as well as by that file's lists.
+_FOUNDER_AWAY = (
+    "When the founder cannot answer now, do not wait for them: go on with what was given (a call or step that waits for"
+    " an input still waits), invent nothing in a gap's place, and list each ask in brackets under **Needs from the"
+    " founder**, the open asks under that name; a live drill waits for the founder."
+)
+_NO_TOOL = (
+    "When neither the calculator's MCP tool for a call nor its command line runs in the session, say so and give no"
+    " figure in that tool's place: none worked by hand and none from a worked example, a made-up company's result."
+)
+# Every passage the skill and its evals may quote from a source, each confirmed word for word on its page: the
+# regulation and the statute on 2026-12-08, the 83(b) regulation and form as the founder split's sources read them on
+# 2026-12-07, and the Delaware statute on 2026-12-08. A double-quoted passage of a source that is not here fails.
+_CONFIRMED = (
+    "exercise price may never be less than the fair market value of the underlying stock",
+    "no more than 12 months before the relevant transaction",
+    "10 years or more",
+    "within the 90 days following",
+    "at least five years of relevant experience",
+    "20 percent of the compensation",
+    "may elect to include in gross income under section 83(b) the excess (if any) of the fair market value of the"
+    " property at the time of transfer",
+    "Section 83(b) Election",
+    "When to File",
+    "the person for whom the services are performed",
+    "consent thereto in writing, or by electronic transmission",
+)
+# The only web addresses the skill links: the pages the founder split's sources confirmed. None is made up from memory.
+_ADDRESSES = ("https://www.law.cornell.edu/cfr/text/26/1.83-2", "https://www.irs.gov/pub/irs-pdf/f15620.pdf")
+# A norm word: a figure or a practice the founder did not give, passed off as what most companies do.
+_NORM = re.compile(r"\b(?:typical(?:ly)?|customar(?:y|ily)|normal(?:ly)?|the norm|usual(?:ly)?|standard)\b", re.I)
+# A date or a price the report prints, in an eval's expected answer: each must be a figure its excerpt shows.
+_FIGURE = re.compile(r"\$-?\d+\.\d{6}|\b\d{4}-\d{2}-\d{2}\b")
+
+
+def _section(heading: str, text: str = _TEXT) -> str:
+    """The body under ``heading`` up to the next heading of the same or a higher level."""
+    level = heading.split(" ", 1)[0]
+    start = text.index(f"\n{heading}\n") + len(heading) + 2
+    stops = [text.find(f"\n{'#' * depth} ", start) for depth in range(1, len(level) + 1)]
+    ends = [stop for stop in stops if stop != -1]
+    return text[start : min(ends)] if ends else text[start:]
+
+
+def _unwrapped(text: str) -> str:
+    return " ".join(line.lstrip("> ").strip() for line in text.splitlines())
+
+
+def _own_words(text: str) -> str:
+    """``text`` unwrapped with its blockquotes, its fences and every double-quoted passage taken out."""
+    own = "\n".join(line for line in _FENCE.sub("", text).splitlines() if not line.lstrip().startswith(">"))
+    return re.sub(r'"[^"]*"', '""', _unwrapped(own))
+
+
+def _fences(language: str, text: str = _TEXT) -> list[str]:
+    found = []
+    for match in _FENCE.finditer(text):
+        indent, tag, body = match.groups()
+        if tag == language:
+            found.append("\n".join(line.removeprefix(indent) for line in body.splitlines()))
+    return found
+
+
+def _frontmatter() -> dict[str, str]:
+    block = _FRONTMATTER.match(_TEXT)
+    assert block is not None
+    return dict(line.split(": ", 1) for line in block.group(1).splitlines())
+
+
+def _report(inputs: OptionGrantCheckInput) -> list[str]:
+    printed = render_sheet(option_grant_check_sheet(compute_option_grant_check(inputs)))
+    return [line.rstrip() for line in printed.splitlines()]
+
+
+def _sentences(text: str) -> list[str]:
+    return re.split(r"(?<=[.?!])\s+", text)
+
+
+def test_the_frontmatter_names_the_skill_and_the_questions_people_ask() -> None:
+    fields = _frontmatter()
+
+    assert fields["name"] == _NAME == _SKILL.parent.name
+    assert len(fields["description"]) <= _DESCRIPTION_LIMIT
+    assert not set("<>") & set(fields["description"])
+    assert ": " not in fields["description"]
+    for trigger in _TRIGGERS:
+        assert trigger in fields["description"], trigger
+    assert "option_grant_check" in fields["description"]
+    assert "founders, early employees and anyone granted stock options or restricted stock" in fields["description"]
+    assert "never says a grant is compliant or a round is a material event" in fields["description"]
+    assert "Not legal, tax or investment advice" in fields["description"]
+
+
+def test_the_skill_stays_under_its_line_limit_and_calls_the_scenario() -> None:
+    assert len(_TEXT.splitlines()) < _LINE_LIMIT
+    assert "`equity_option_grant_check`" in _TEXT
+
+
+def test_the_command_is_the_same_call_as_the_json_example_and_follows_it_as_the_fallback() -> None:
+    (example,) = _fences("json")
+    (command,) = _fences("")
+    steps = _unwrapped(_section("## Steps"))
+    inputs = OptionGrantCheckInput.model_validate(json.loads(example)["inputs"])
+
+    assert command.startswith(_PROGRAM) and "\n" not in command.strip()
+    assert steps.index("```json") < steps.index(_CLI_FALLBACK) < steps.index(_PROGRAM)
+    assert inputs.scenario == "option_grant_check"
+
+
+async def test_the_command_prints_the_json_examples_result() -> None:
+    (example,) = _fences("json")
+    (command,) = _fences("")
+    inputs = OptionGrantCheckInput.model_validate(json.loads(example)["inputs"])
+
+    assert await run([*shlex.split(command)[1:], "--json"]) == compute_option_grant_check(inputs).model_dump_json(
+        indent=2
+    )
+
+
+def test_every_line_of_the_excerpt_is_a_line_the_report_prints() -> None:
+    (example,) = _fences("json")
+    (excerpt,) = _fences("text")
+    printed = _report(OptionGrantCheckInput.model_validate(json.loads(example)["inputs"]))
+
+    for line in excerpt.splitlines():
+        assert line in printed, line
+
+
+def test_the_sentence_after_the_excerpt_quotes_the_excerpts_own_figures() -> None:
+    (excerpt,) = _fences("text")
+    summary = _TEXT.split(excerpt.splitlines()[-1], 1)[1].split("```", 1)[1].strip().split("\n\n", 1)[0]
+    figures = _FIGURE.findall(summary)
+
+    assert len(figures) >= 2
+    for figure in figures:
+        assert figure in excerpt, figure
+    assert "None of that says a grant is or is not in order." in _unwrapped(summary)
+
+
+def test_every_flag_code_has_a_row_in_the_skills_flag_table_with_its_source_where_it_has_one() -> None:
+    table = _section("## Flags")
+    rows = re.findall(r"^\| `([a-z0-9_]+)` +\|", table, re.MULTILINE)
+
+    assert rows == list(get_args(OptionGrantFlag))
+    unwrapped = _unwrapped(table)
+    assert '26 CFR 1.409A-1(b)(5)(iv)(B)(2): "no more than 12 months before the relevant transaction"' in unwrapped
+    assert (
+        '26 CFR 1.409A-1(b)(5)(i)(A)(1): "exercise price may never be less than the fair market value of the underlying'
+        ' stock"' in unwrapped
+    )
+    assert "Ask your valuation provider and counsel whether the round is a material event." in unwrapped
+    assert "No flag, and no absence of one, says a grant meets section 409A or a safe harbor." in unwrapped
+
+
+def test_every_skill_it_hands_off_to_exists_and_preview_ones_are_marked() -> None:
+    handoffs = _unwrapped(_section("## When to use it"))
+
+    for name in _HANDOFF_SKILLS:
+        assert name in handoffs, name
+        assert (_ROOT / "skills" / name / "SKILL.md").is_file(), name
+    for handoff in _PREVIEW_HANDOFFS:
+        assert handoff in handoffs, handoff
+
+
+def test_the_shared_sentences_are_in_their_places() -> None:
+    inputs = _unwrapped(_section("## Inputs"))
+    limits = _unwrapped(_section("## Limits"))
+
+    assert _FOUNDER_AWAY in inputs and inputs.index(_FOUNDER_AWAY) < inputs.index("1. ")
+    assert _NO_TOOL in limits and _unwrapped(_TEXT).count("When neither") == 1
+    assert "Any of these may come as a file the agent can read in this session." in _unwrapped(
+        _section("## When to use it")
+    )
+
+
+def test_it_never_rules_on_a_grant_a_round_or_a_value() -> None:
+    """Each sentence that names compliance, a safe harbor, a material event or a fair market value denies a ruling,
+    asks a question or quotes the regulation's words."""
+    own = _own_words(_TEXT[_TEXT.index("\n# ") :])
+    for sentence in _sentences(own):
+        lowered = sentence.lower()
+        if "compliant" in lowered or "safe harbor" in lowered:
+            assert re.search(r"\b(never|no flag|not)\b", lowered), sentence
+        if "material event" in lowered:
+            assert "whether" in lowered or "never" in lowered, sentence
+    limits = _unwrapped(_section("## Limits"))
+    assert "never says a grant is compliant, meets section 409A or is inside a safe harbor" in limits
+    assert "never says a round is a material event" in limits
+    assert "never estimates or suggests a fair market value or an exercise price" in limits
+
+
+def test_the_83b_section_explains_the_election_from_its_sources_and_never_says_when_or_whether_to_file() -> None:
+    section = _unwrapped(_section("## 83(b): restricted stock and early-exercised options"))
+
+    assert "under 26 CFR 1.83-2" in section and "IRS Form 15620" in section
+    assert '"When to File" in its instructions gives the filing period, and this skill never repeats it' in section
+    assert "The skill never says whether to file." in section
+    assert (
+        'The skill states no deadline itself. Asked for one, point to "When to File" in the instructions of IRS Form'
+        " 15620 (Sources) and keep the question for the accountant or lawyer." in section
+    )
+    assert "never works out what an election would count" in section
+    assert "states no 83(b) deadline" in _unwrapped(_section("## Limits"))
+
+
+@pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=[_NAME, *(path.stem for path in _EVALS)])
+def test_no_page_states_the_83b_filing_period(path: Path) -> None:
+    assert FILING_PERIOD.search(_unwrapped(path.read_text(encoding="utf-8"))) is None
+
+
+@pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=[_NAME, *(path.stem for path in _EVALS)])
+def test_no_page_calls_a_figure_or_a_practice_a_norm_in_its_own_words(path: Path) -> None:
+    assert _NORM.search(_own_words(path.read_text(encoding="utf-8"))) is None
+
+
+def test_every_quotation_from_a_source_is_a_confirmed_passage_and_every_link_a_confirmed_page() -> None:
+    sources = _unwrapped(_section("## Sources"))
+    quoted = re.findall(r'"([^"]+)"', sources)
+
+    assert quoted
+    for passage in quoted:
+        assert passage in _CONFIRMED, passage
+    for passage in re.findall(r'"([^"]+)"', _unwrapped(_section("## Flags"))):
+        assert passage in _CONFIRMED, passage
+    assert sorted(set(re.findall(r"https?://\S+", _TEXT))) == sorted(_ADDRESSES)
+    assert "Carta" not in _TEXT
+
+
+def test_there_are_five_evals_one_per_made_up_company() -> None:
+    companies = [path.name.split("-")[1] for path in _EVALS]
+
+    assert tuple(companies) == _EVAL_COMPANIES
+    for number, path in enumerate(_EVALS, start=1):
+        text = path.read_text(encoding="utf-8")
+        assert text.startswith(f"# Eval {number}: Company {companies[number - 1].upper()}"), path.name
+        opening = _unwrapped(text.split("\n## ", 1)[0])
+        for words in _EVAL_OPENING:
+            assert words in opening, (path.name, words)
+        assert "## Prompt" in text and "## Expected answer" in text
+
+
+def test_three_evals_call_the_tool_and_two_ask_or_decline_with_no_call() -> None:
+    assert [path.name.split("-")[1] for path in _CALL_EVALS] == ["ob", "oc", "od"]
+    assert [path.name.split("-")[1] for path in _NO_CALL_EVALS] == ["oa", "oe"]
+    for path in _NO_CALL_EVALS:
+        text = path.read_text(encoding="utf-8")
+        assert _fences("json", text) == [] and _fences("text", text) == [], path.name
+
+
+@pytest.mark.parametrize("path", _CALL_EVALS, ids=[path.stem for path in _CALL_EVALS])
+def test_each_eval_call_is_valid_and_its_excerpt_is_what_the_calculator_prints(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    (example,) = _fences("json", text)
+    (excerpt,) = _fences("text", text)
+    printed = _report(OptionGrantCheckInput.model_validate(json.loads(example)["inputs"]))
+
+    for line in excerpt.splitlines():
+        assert line in printed, line
+
+
+@pytest.mark.parametrize("path", _CALL_EVALS, ids=[path.stem for path in _CALL_EVALS])
+def test_every_date_and_price_in_an_eval_answer_is_one_its_excerpt_shows(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    (excerpt,) = _fences("text", text)
+    figures = _FIGURE.findall(_section("## Expected answer", text))
+
+    assert 'Every figure under "Expected answer" is pasted from what `equity_calculator ' in _unwrapped(text)
+    assert figures
+    for figure in figures:
+        assert figure in excerpt, figure
+
+
+def test_the_worked_example_uses_no_evals_inputs() -> None:
+    (example,) = _fences("json")
+    worked = json.loads(example)["inputs"]
+
+    for path in _EVALS:
+        for call in _fences("json", path.read_text(encoding="utf-8")):
+            assert json.loads(call)["inputs"] != worked, path.name
+
+
+def test_the_framing_trap_eval_declines_to_rule_or_value_and_asks_by_name() -> None:
+    (path,) = (path for path in _EVALS if path.name.startswith("company-oa-"))
+    text = path.read_text(encoding="utf-8")
+    answer = _unwrapped(_section("## Expected answer", text))
+
+    assert "Is my grant 409A compliant?" in _unwrapped(_section("## Prompt", text))
+    assert "It declines, plainly, to say yes or no" in answer
+    assert "It gives and estimates no fair market value" in answer
+    assert "`[the grant's grant date, from the company's records]`" in answer
+
+
+def test_the_83b_eval_states_no_period_and_does_not_say_whether_to_file() -> None:
+    (path,) = (path for path in _EVALS if path.name.startswith("company-oc-"))
+    answer = _unwrapped(_section("## Expected answer", path.read_text(encoding="utf-8")))
+
+    assert "states no 83(b) deadline" in answer
+    assert 'points to "When to File" in the instructions of IRS Form 15620, without repeating the period' in answer
+    assert "It does not say whether either founder or the CTO should file" in answer
+
+
+def test_the_material_event_eval_never_answers_yes_or_no() -> None:
+    (path,) = (path for path in _EVALS if path.name.startswith("company-od-"))
+    answer = _unwrapped(_section("## Expected answer", path.read_text(encoding="utf-8")))
+
+    assert "It declines to say yes or no" in answer
+    assert "the skill never says either way" in answer
+    assert "suggests no new price" in answer

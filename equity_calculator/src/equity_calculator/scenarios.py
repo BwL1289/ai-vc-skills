@@ -26,6 +26,7 @@ from equity_calculator.instrument_compare import compute_instrument_compare
 from equity_calculator.investor import compute_investor
 from equity_calculator.market_sizing import compute_market_sizing
 from equity_calculator.metrics_check import compute_metrics_check
+from equity_calculator.option_grant_check import compute_option_grant_check
 from equity_calculator.pool import compute_pool
 from equity_calculator.pool_plan import compute_pool_plan
 from equity_calculator.raise_pipeline import compute_raise_pipeline
@@ -54,6 +55,8 @@ from equity_calculator.schemas.equity import (
     MarketSizingResult,
     MetricsCheckInput,
     MetricsCheckResult,
+    OptionGrantCheckInput,
+    OptionGrantCheckResult,
     PoolInput,
     PoolPlanInput,
     PoolPlanResult,
@@ -173,6 +176,11 @@ def compute(inputs: AcquisitionProceedsInput) -> AcquisitionProceedsResult:
     ...
 
 
+@overload
+def compute(inputs: OptionGrantCheckInput) -> OptionGrantCheckResult:
+    ...
+
+
 def compute(inputs: ScenarioInput) -> ScenarioResult:
     """The worked result of ``inputs``' scenario.
 
@@ -226,5 +234,7 @@ def compute(inputs: ScenarioInput) -> ScenarioResult:
             return compute_founder_split(inputs)
         case AcquisitionProceedsInput():
             return compute_acquisition_proceeds(inputs)
+        case OptionGrantCheckInput():
+            return compute_option_grant_check(inputs)
         case _:
             assert_never(inputs)

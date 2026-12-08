@@ -29,6 +29,7 @@ from equity_calculator.schemas.equity_founder_split import FounderSplitFlag
 from equity_calculator.schemas.equity_instrument_compare import InstrumentFlag
 from equity_calculator.schemas.equity_market_sizing import MarketSizingFlag
 from equity_calculator.schemas.equity_metrics_check import MetricsFlag
+from equity_calculator.schemas.equity_option_grant_check import OptionGrantFlag
 from equity_calculator.schemas.equity_pool_plan import PoolPlanFlag
 from equity_calculator.schemas.equity_raise_pipeline import RaisePipelineFlag
 from equity_calculator.schemas.equity_runway_plan import RunwayPlanFlag
@@ -46,6 +47,7 @@ _FLAGS: dict[str, frozenset[str]] = {
     "instrument_compare": frozenset(get_args(InstrumentFlag)),
     "market_sizing": frozenset(get_args(MarketSizingFlag)),
     "metrics_check": frozenset(get_args(MetricsFlag)),
+    "option_grant_check": frozenset(get_args(OptionGrantFlag)),
     "pool_plan": frozenset(get_args(PoolPlanFlag)),
     "raise_pipeline": frozenset(get_args(RaisePipelineFlag)),
     "runway_plan": frozenset(get_args(RunwayPlanFlag)),
@@ -105,6 +107,7 @@ _TABLES = (
     _Table("vc-investor-memo/references/flags.md", "## Flags", "Flag", ("deal_check", "runway_plan")),
     _Table("vc-market-sizing/SKILL.md", "## Flags", "Flag", ("market_sizing",)),
     _Table("vc-metrics-readiness/SKILL.md", "## Flags", "Flag", ("metrics_check",)),
+    _Table("vc-option-grant-hygiene/SKILL.md", "## Flags", "Flag", ("option_grant_check",)),
     _Table("vc-option-pool-plan/SKILL.md", "## Flags", "Flag", ("pool_plan",)),
     _Table(
         "vc-partner-meeting/references/calculator-flags.md",

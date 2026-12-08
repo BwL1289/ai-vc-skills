@@ -45,6 +45,7 @@ from tests.support import (
     DILUTION_ROUNDS,
     MARKET_AW,
     METRICS_AM,
+    OPTION_GRANT_OG,
     POOL_EXAMPLE,
     POOL_PLAN_CP,
     RAISE_PIPELINE_RA,
@@ -84,6 +85,7 @@ _CALLS: dict[str, dict[str, object]] = {
     "term_sheet_compare": TERM_SHEETS_TA,
     "founder_split": FOUNDER_SPLIT_FA,
     "acquisition_proceeds": ACQUISITION_XB,
+    "option_grant_check": OPTION_GRANT_OG,
 }
 # A made-up split whose roles hold a quote mark, a letter beyond ASCII, an ampersand and a hash, each of which a shell
 # or a terminal could read as something else; no departure, so the founders tab takes it.
