@@ -185,10 +185,9 @@ one, says a grant meets section 409A or a safe harbor.
 ## 83(b): restricted stock and early-exercised options
 
 Restricted stock, and an option exercised before it vests, leave the holder owning shares that are still subject to
-vesting. An 83(b) election is the holder's choice, made in writing to the IRS, to count the shares' value at the time
-they are transferred: under 26 CFR 1.83-2 the person "may elect to include in gross income under section 83(b) the
-excess (if any) of the fair market value of the property at the time of transfer" over what was paid for it. IRS Form
-15620, "Section 83(b) Election", is the IRS's form for it; "When to File" in its instructions gives the filing period,
+vesting. An 83(b) election is a choice the holder may make: under 26 CFR 1.83-2 the person performing the services
+"may elect to include in gross income under section 83(b) the excess (if any) of the fair market value of the property
+at the time of transfer" over what was paid for it. IRS Form 15620, "Section 83(b) Election", is the form for it; "When to File" in its instructions gives the filing period,
 and this skill never repeats it. The tool's price line for such a grant is the price paid less the valuation's value per
 share as given: it is no fair market value, and the skill never works out what an election would count.
 
@@ -206,13 +205,11 @@ Ask, for each such grant, and never answer them:
 Ask the ones the result raises; never answer them yourself:
 
 - Grant dates: was each grant approved by the board, and on which date: at a meeting, or by written consent (for a
-  Delaware corporation, DGCL § 141(f) speaks of directors who "consent thereto in writing, or by electronic
-  transmission")? The tool uses the grant date the founder gives; counsel says which date the records support.
-- The valuation: which presumption, if any, does it rely on? 26 CFR 1.409A-1(b)(5)(iv)(B)(2) names an independent
-  appraisal "no more than 12 months before the relevant transaction", and a start-up's own valuation whose conditions
-  turn on how long the company has done business ("10 years or more"), on a change of control expected "within the 90
-  days following", and on a valuer with "at least five years of relevant experience". Whether any applies is for
-  counsel and the valuation provider.
+  Delaware corporation, the words of DGCL § 141(f): "consent thereto in writing, or by electronic transmission")? The tool uses the grant date the founder gives; counsel says which date the records support.
+- The valuation: does it rely on one of the presumptions in 26 CFR 1.409A-1(b)(5)(iv)(B)(2), and which? That
+  paragraph's words include "no more than 12 months before the relevant transaction", and the start-up presumption's
+  conditions include "10 years or more", "within the 90 days following" and "at least five years of relevant
+  experience". Whether any is met is for counsel and the valuation provider.
 - A round after the valuation: did the valuation provider take it into account, and should the company have a new
   valuation before its next grant?
 - A price below the value: what does it mean for the holder and the company, and what can be done about it now?
@@ -249,8 +246,8 @@ Dates are quoted as the tool printed them.
   12 months: paragraph (b)(5)(iv)(B)(2), "no more than 12 months before the relevant transaction". The start-up
   conditions the valuation question quotes, from the same paragraph: "10 years or more", "within the 90 days
   following", "at least five years of relevant experience".
-- 26 U.S.C. 409A(a)(1)(B)(i), read 2026-12-08: why these questions matter, in the statute's words, an amount of "20
-  percent of the compensation". The skill never says whether, or how, it applies to any grant.
+- 26 U.S.C. 409A(a)(1)(B)(i), read 2026-12-08: the statute's words behind why these questions matter, "20 percent of
+  the compensation". The skill never says whether, or how, they apply to any grant.
 - 26 CFR 1.83-2, read 2026-12-07: https://www.law.cornell.edu/cfr/text/26/1.83-2
   Behind the 83(b) section. The person performing the services "may elect to include in gross income under section
   83(b) the excess (if any) of the fair market value of the property at the time of transfer" over what was paid for it.
@@ -258,7 +255,7 @@ Dates are quoted as the tool printed them.
   Where the 83(b) questions point. "When to File" in its instructions gives the filing period, and this skill never
   repeats it; a copy also goes to "the person for whom the services are performed".
 - Delaware Code, Title 8, § 141(f) (delcode.delaware.gov, Title 8, Chapter 1, Subchapter IV), read 2026-12-08: behind
-  the grant-date question, directors who "consent thereto in writing, or by electronic transmission".
+  the grant-date question, "consent thereto in writing, or by electronic transmission".
 
 Quote them only beside the flag or the question they stand behind, never as a ruling on a grant. The tool's own
 assumption rows quote the two 26 CFR 1.409A-1 sentences; how the 12 months are counted (calendar months), which

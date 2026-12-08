@@ -133,7 +133,8 @@ GrantDate = Annotated[date, AfterValidator(_in_range)]
 
 def add_months(start: date, months: int) -> date:
     """``start`` moved ``months`` calendar months on: the same day of the month, or the month's last day when it has no
-    such day (31 January plus one month is the last day of February, 29 February plus 12 months is 28 February)."""
+    such day (31 January moved on by a calendar month is the last day of February, 29 February plus 12 months is 28
+    February)."""
     total = start.year * _MONTHS_PER_YEAR + start.month - 1 + months
     year, month = divmod(total, _MONTHS_PER_YEAR)
     month += 1

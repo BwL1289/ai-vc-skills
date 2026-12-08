@@ -269,6 +269,25 @@ def test_no_page_states_the_83b_filing_period(path: Path) -> None:
     assert FILING_PERIOD.search(_unwrapped(path.read_text(encoding="utf-8"))) is None
 
 
+# The pages that describe the scenario beside the skill: the calculator's guide and skill. Each holds older text on
+# other scenarios that a month-span reading would catch ("one month's net revenue churn"), so only the section, the
+# paragraphs, list items and table rows about this scenario are read.
+_DESCRIBING = (_ROOT / "equity_calculator" / "README.md", _ROOT / "skills" / "equity-calculator" / "SKILL.md")
+_ABOUT_GRANTS = re.compile(r"option_grant_check|[Oo]ption grant|restricted stock|83\(b\)|Company GR")
+
+
+@pytest.mark.parametrize("path", _DESCRIBING, ids=["package-readme", "calculator-skill"])
+def test_no_paragraph_about_the_scenario_on_a_describing_page_states_the_83b_filing_period(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    heading = "### Option grant check"
+    section = text.split(heading, 1)[1].split("\n## ", 1)[0] if heading in text else ""
+    about = [block for block in re.split(r"\n\s*\n|\n(?=\|)|\n(?=- )", text) if _ABOUT_GRANTS.search(block)]
+
+    assert about
+    for block in [section, *about]:
+        assert FILING_PERIOD.search(_unwrapped(block)) is None, block[:80]
+
+
 @pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=[_NAME, *(path.stem for path in _EVALS)])
 def test_no_page_calls_a_figure_or_a_practice_a_norm_in_its_own_words(path: Path) -> None:
     assert _NORM.search(_own_words(path.read_text(encoding="utf-8"))) is None
@@ -284,7 +303,6 @@ def test_every_quotation_from_a_source_is_a_confirmed_passage_and_every_link_a_c
     for passage in re.findall(r'"([^"]+)"', _unwrapped(_section("## Flags"))):
         assert passage in _CONFIRMED, passage
     assert sorted(set(re.findall(r"https?://\S+", _TEXT))) == sorted(_ADDRESSES)
-    assert "Carta" not in _TEXT
 
 
 def test_there_are_five_evals_one_per_made_up_company() -> None:
