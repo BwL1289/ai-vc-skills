@@ -6,6 +6,16 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.8.0. The five versions move to 0.8.0 together (the plugin's, the marketplace's, the
+  `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so an
+  installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.0`. It adds two skills,
+  `vc-director-protection-check` and `vc-board-after-round`, both in preview and neither yet run live, and one calculator
+  tool, `equity_board_check` (the `board_check` scenario), and gives `vc-term-sheet-review` a protective-provisions map
+  mode; each is described below: 30 skills and 21 calculator tools, one per scenario. It closes four gaps left in 0.7.0
+  (under Changed): the option grant check's ruling guard and the SAFE stack's ranking guard read every sentence, the
+  12-month flag on restricted stock says its sentence is about options, and two eval lines are indented. It records the
+  first live runs of `vc-option-grant-hygiene` and `vc-safe-stack-check`, both Pass with shortfalls noted (below). Because
+  an installed copy starts `equity_calculator==0.8.0` from PyPI, this release needs its PyPI upload before it is merged.
 - A live run each of the `vc-option-grant-hygiene` eval Company OB and the `vc-safe-stack-check` eval Company SA
   (Claude Code 2.1.339, `claude-fable-5-2`, 2026-12-08, plugin 0.7.0, $0.66 and $0.72), recorded whole in their evals:
   both Pass, each with shortfalls against its expected answer noted. Each session loaded its skill with its first tool
@@ -62,7 +72,7 @@ All notable changes to this repository. Dates are UTC.
   never says a seat, vote or consent is valid, never advises how to vote and never drafts minutes or consents. Five
   evals, among them "can the investors take over our board?". `vc-cap-table-check`, `vc-term-sheet-review` and the
   calculator skill hand the board to it; it hands a director's indemnification and D&O insurance to
-  `vc-director-protection-check`. Counts move to 29 skills and 21 calculator tools; no version number changes.
+  `vc-director-protection-check`. Part of 0.8.0, with that skill: counts move to 30 skills and 21 calculator tools.
 - Plugin version 0.7.0. The five versions move to 0.7.0 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so an
   installed copy starts the calculator's server from PyPI as `equity_calculator==0.7.0`. It adds two skills,
@@ -812,6 +822,18 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The four gaps the 0.7.0 review left open. `vc-option-grant-hygiene`'s guard against a ruling passed any sentence
+  that named compliance and held "never", "no flag" or "not" anywhere ("a grant with no flag is compliant" got
+  through); a ruling word must now sit inside a frame that denies saying it or asks it, in its own clause, across the
+  skill, its description and its evals, with planted rulings that fail, and one eval line that read as a ruling now
+  says the skill never says whether a grant is compliant. `vc-safe-stack-check`'s guard against ranking read three fixed
+  sentences; it now reads the whole skill and every eval for "best", "better", "worse", "should sign", "recommend" and
+  the like, allowed only in the founder's quoted words or inside "never calls" or "never says". The calculator's
+  `valuation_older_than_12_months` flag, when restricted stock carries it, now adds that the regulation's sentence is
+  about options and asks the accountant and counsel what the valuation's age means for the holder, as the restricted
+  stock price flag does; an options-only result prints the same words as before, and the skill's flag table and the
+  package README say so. Two option grant evals had list lines with no indent (prettier strips it from a line a wrapped
+  code span carries), so each bracketed ask now sits on one line and a test checks every list line in those evals.
 - The pack is renamed Founder Deal Skills, and its repository with it: `BwL1289/ai-vc-skills` is now
   [`BwL1289/founder-deal-skills`](https://github.com/BwL1289/founder-deal-skills), and GitHub redirects the old
   repository's address. The plugin and its marketplace are both named `founder-deal-skills`, so the install lines are

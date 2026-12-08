@@ -11,13 +11,13 @@
 
 The first of the [Founder Deal Skills](https://github.com/BwL1289/founder-deal-skills#readme).
 
-Should we trade stock for this, and what does a round do to the cap table? Twenty scenarios, worked with exact
+Should we trade stock for this, and what does a round do to the cap table? Twenty-one scenarios, worked with exact
 arithmetic, printed as a report, as JSON, or as a formatted Excel workbook with live formulas. It comes three ways: a
 command, `equity_calculator`; an MCP server, `equity_calculator mcp` (also its own command, `equity_calculator_mcp`),
 that gives an AI assistant one tool per scenario; and a Python package, `equity_calculator`. An agent skill in
 [`skills/equity-calculator/`](https://github.com/BwL1289/founder-deal-skills/blob/main/skills/equity-calculator/SKILL.md),
-at the repository root, tells an assistant when and how to use it. The twenty-eight founder skills in the root README's
-[skills table](https://github.com/BwL1289/founder-deal-skills#skills), nineteen of them in preview, take every figure they work
+at the repository root, tells an assistant when and how to use it. The twenty-nine founder skills in the root README's
+[skills table](https://github.com/BwL1289/founder-deal-skills#skills), twenty of them in preview, take every figure they work
 out from these scenarios; thirteen were built around one:
 `deal_check` for `vc-deal-math`, `runway_plan` for `vc-round-sizing`, `metrics_check` for `vc-metrics-readiness`,
 `market_sizing` for `vc-market-sizing`, `pool_plan` for `vc-option-pool-plan`, `raise_pipeline` for `vc-raise-plan`,
