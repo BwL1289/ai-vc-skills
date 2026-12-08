@@ -247,10 +247,10 @@ def test_a_share_threshold_over_several_classes_adds_the_groups_shares_of_each()
     assert several.flags == () and one.flags == ("below_threshold",) and one.seats[0].difference.exact == -100_000
     assert lines["seat_1_threshold"] == "at least 1,000,000 shares of Series Seed Preferred + Series A Preferred"
     assert lines["seat_1_holding"] == "1,100,000"
-    (row,) = [row for row in several.assumptions if row.key == "share_threshold"]
+    (row,) = (row for row in several.assumptions if row.key == "share_threshold")
     assert "one that names several classes is set against the group's shares of each, added up" in row.statement
     assert "which of the company's classes the agreement's term covers" in row.statement
-    (single,) = [row for row in one.assumptions if row.key == "share_threshold"]
+    (single,) = (row for row in one.assumptions if row.key == "share_threshold")
     assert single.setting == "the group's shares of the named class against the number given"
 
 

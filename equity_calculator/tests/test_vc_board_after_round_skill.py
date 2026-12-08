@@ -440,8 +440,9 @@ def test_a_percent_seat_waits_for_the_outstanding_total_the_cap_table_states() -
     inputs = _unwrapped(_section("## Inputs"))
     steps = _unwrapped(_section("## Steps"))
 
-    assert "4. **The outstanding capital stock on an as-converted basis,** as the cap table states it, for any percent" in (
-        inputs
+    assert (
+        "4. **The outstanding capital stock on an as-converted basis,** as the cap table states it, for any percent"
+        in inputs
     )
     assert "the groups given are never added up in its place" in inputs
     assert "the tool refuses a percent threshold without it" in inputs
@@ -469,9 +470,7 @@ def test_a_share_threshold_over_several_classes_goes_to_the_tool_as_a_list_and_t
         " each as the holdings name it, and the tool adds the group's shares of each; which classes the term counts"
         " stays a question for the lawyer." in steps
     )
-    assert "which of the company's classes the agreement's term covers (one series, or every series of a class" in (
-        questions
-    )
+    assert "which of the company's classes the agreement's term covers (one series, or every series of a class" in questions
 
 
 # ---- hand-offs ----

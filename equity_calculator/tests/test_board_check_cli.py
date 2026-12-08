@@ -65,9 +65,10 @@ def test_each_reader_takes_a_label_before_the_first_colon_then_quoted_terms() ->
         "threshold_shares": 1_000_000,
         "threshold_class": ["Series Seed Preferred", "Series A Preferred"],
     }
-    assert parse_seat('A: designated-by=x threshold-shares=5 threshold-class="Series A Preferred"')[
-        "threshold_class"
-    ] == "Series A Preferred"
+    assert (
+        parse_seat('A: designated-by=x threshold-shares=5 threshold-class="Series A Preferred"')["threshold_class"]
+        == "Series A Preferred"
+    )
     group = parse_holder_group(
         "Series A investors: as-converted-shares=2,600,000 holding=\"Series A Preferred=2,400,000\" holding='Common=1'"
     )
