@@ -2335,7 +2335,7 @@ There is one sheet per scenario (`Investor`, `Employee`, `Pool`, `Convertibles` 
   `How it is computed`.
 - Every value cell holds the model's display rounding as a number, under its unit's format (a live investor
   sheet's inputs excepted, below). Fractions use `0.00%`,
-  money `"$"#,##0`, a price per share `"$"#,##0.000000`, shares `#,##0`, customer counts `#,##0.00`, multipliers `0.0000"x"` and months
+  money `"$"#,##0`, a price per share `"$"#,##0.000000` (a price rounded to more places shows every one), shares `#,##0`, customer counts `#,##0.00`, multipliers `0.0000"x"` and months
   `0.00" months"`.
 - The investor sheet is live: its inputs (the stake, or the pre-money and the investment; the outcome multiplier; a
   holder's stake) are numbers held at full precision, with the display format doing the rounding, and every line

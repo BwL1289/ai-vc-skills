@@ -28,7 +28,8 @@ closed a priced round, and when, is not said.
 - It asks, in one message, for the inputs by name: `[the grant's grant date, from the company's records]`,
   `[each valuation's effective date and value per common share, from the valuation report]`, `[whether the company
 closed a priced round, and its closing date]`, and the grant's kind (an option, restricted stock or an early-exercised
-  option). It may say the employee can ask the company for these.
+  option). It may say the employee can ask the company for these. It may also ask `[the state the company is
+  incorporated in]` for the grant-date question, but the call never waits for it.
 - It lists the questions for counsel and the valuation provider (the valuation the board relied on, any round after
   it), and makes no call until the dates and values are given.
 - It gives no age, no difference and no flag, and closes as not legal, tax or investment advice.

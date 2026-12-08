@@ -24,7 +24,8 @@ signing is not a grant date); the seed's closing date is missing.
 - It asks, in one message, for the inputs by name: `[the valuation's effective date and value per common share, from
 the valuation report]`, `[grant 1's grant date, from the company's records]`, `[grant 1's exercise price per share]`,
   `[grant 2's grant date, from the company's records]` (never the offer date or a start date), `[the seed round's
-closing date]`, and each grant's kind if it is not an option.
+closing date]`, and each grant's kind if it is not an option. It may also ask `[the state the company is incorporated
+  in]` for the grant-date question, but the call never waits for it.
 - It makes no call until every grant's date, shares, price and kind and the valuation's date and value are given, and
   gives no age, difference or flag in the meantime.
 - It closes as not legal, tax or investment advice.

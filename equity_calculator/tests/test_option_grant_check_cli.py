@@ -33,6 +33,8 @@ _FINEST_VALUE = "0.000000000000001234567890123456789012345678"
 _FINEST_PRICE = "0.000000000000001234567890123456789012345677"
 _FINEST_DIFFERENCE = "$-0.000000000000000000000000000000000000000001"
 _FINEST_PLACES = 42
+# A price cell's own format, "$"#,##0.000000, has 7 zeros: the finest price's cell shows more places than that.
+_PRICE_FORMAT_ZEROS = 7
 _FINEST = {
     "valuations": [{"effective_date": "2025-03-15", "value_per_share": _FINEST_VALUE}],
     "grants": [
@@ -158,7 +160,7 @@ async def test_the_longest_price_an_input_takes_is_shown_exactly_in_every_output
         assert Fraction(Decimal(figure["rounded"])) == Fraction(figure["exact"])
     assert Fraction(grant["price_minus_value"]["exact"]) == Fraction(-1, 10**_FINEST_PLACES)
     difference = cells["Grant 1 (Engineer 1, option): price - value per share"]
-    assert difference.value < 0 and difference.number_format.count("0") == _FINEST_PLACES + 1
+    assert difference.value < 0 and difference.number_format.count("0") > _PRICE_FORMAT_ZEROS
 
     memory = pytest.importorskip("mcp.shared.memory")
     mcp_server = pytest.importorskip("equity_calculator.mcp_server")

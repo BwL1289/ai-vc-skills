@@ -229,8 +229,8 @@ Lead with the grants side by side, then the totals, the flags, the 83(b) section
 printed values (`rounded` with its unit, or the exact fraction when precision matters); never round again or recompute.
 Dates are quoted as the tool printed them. The tool shows every price, and the price less the value, to 6 places or to
 every place a price is typed with when that is more, so each is exact: a price flag always sits beside a difference
-below 0, and a difference printed as 0 means the price equals the value. A JSON `rounded` may come in exponent form
-(`-1E-7`); quote it as the text report prints it.
+below 0, and a difference printed as 0 means the price equals the value. A JSON `rounded` may come in exponent form:
+`-1E-7` is the same number as -0.0000001, written out in full when quoted.
 
 1. **The grants, side by side:** one row per grant (number, holder label, kind, grant date) with the valuation in
    effect and its date, the value per share, the age in days and whole months, the date 12 calendar months after the
