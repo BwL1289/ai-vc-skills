@@ -72,8 +72,9 @@ rights agreement's list of approvals, or your word that it has none]`, `[which b
    other document, reaches it. A threshold in the text (an amount, a share count, a term of years) is set beside the
    founder's own figure for the plan, both as stated; whether the plan crosses it is a question for the lawyer, never
    worked out here.
-6. **An action already taken.** For an action the founder says was taken without an approval the text names, say only
-   that what follows is a question for the lawyer. For a company the founder says is a Delaware corporation, name
+6. **An action already taken.** For an action the founder says was already taken without asking the holders or the
+   directors, set it beside the items whose words name it, as in step 5, and say only that whether it needed an
+   approval, and what follows if it did, are questions for the lawyer. For a company the founder says is a Delaware corporation, name
    § 204 of the Delaware General Corporation Law, on ratification of defective corporate acts, inside that question
    ("does § 204 bear on it?"), with no quote of it and no reading of it. For any other state, or none given, leave
    § 204 out and ask the lawyer which law governs. If the founder's text has words on what becomes of an act taken

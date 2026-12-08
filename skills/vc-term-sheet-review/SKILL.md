@@ -142,17 +142,17 @@ words, with the report and its date, when a founder asks whether a 1x non-partic
 ## Protective-provisions map
 
 A mode of its own, for a founder who asks which planned actions need whose approval, or whether they can act without
-asking the investors. It is not the review: none of the steps below run, no tool is called, no term is marked and no
-lens or refute pass runs. From the founder's term sheet or charter it lists each protective provision in the text's own
-order and words, the approval each names (the Requisite Holders, the Requisite Directors or both, in the text's own
-words), whether the founder's investors' rights agreement repeats it, and what the founder's definition says when a
-preferred seat is vacant ("then seated"), with each planned action set beside the provisions whose words name it, so
-the founder sees which approvals to raise before the board acts. Follow
-[references/protective-provisions-map.md](references/protective-provisions-map.md) step by step. It never says an
-action is approved, void or curable, or that it needs no consent, and never drafts or redlines a waiver, consent,
-minutes or resolution. Whether a plan comes within a provision, whether a threshold is met and what a vacancy changes
-are questions for the founder's lawyer; § 204 of the Delaware General Corporation Law, on ratification, is named only,
-inside such a question, for a Delaware corporation.
+asking the investors. It is not the review: the review's Inputs and Steps do not apply, no tool is called, no term is
+marked and no lens or refute pass runs. From the founder's term sheet or charter it lists each protective provision in
+the text's own order and words, the approval each names (the Requisite Holders, the Requisite Directors or both, in the
+text's own words), whether the founder's investors' rights agreement repeats it, and what the founder's definition says
+when a preferred seat is vacant ("then seated"), with each planned action set beside the provisions whose words name it,
+so the founder sees which approvals to raise before the board acts. Follow
+[references/protective-provisions-map.md](references/protective-provisions-map.md) step by step. It never says an action
+is approved, void or curable, or that it needs no consent, and never drafts or redlines a waiver, consent, minutes or
+resolution. Whether a plan comes within a provision, whether a threshold is met and what a vacancy changes are questions
+for the founder's lawyer; § 204 of the Delaware General Corporation Law, on ratification, is named only, inside such a
+question, for a Delaware corporation.
 
 ## Steps
 

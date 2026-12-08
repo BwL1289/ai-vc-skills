@@ -867,8 +867,8 @@ def test_the_map_is_a_mode_of_its_own_with_its_page_its_trigger_and_its_columns(
     page = _unwrapped(_MAP_TEXT)
 
     assert (
-        "It is not the review: none of the steps below run, no tool is called, no term is marked and no lens or refute"
-        " pass runs." in section
+        "It is not the review: the review's Inputs and Steps do not apply, no tool is called, no term is marked and no"
+        " lens or refute pass runs." in section
     )
     assert "[references/protective-provisions-map.md](references/protective-provisions-map.md)" in section
     assert _MAP.is_file()
@@ -966,6 +966,12 @@ def test_the_map_forbids_each_ruling_and_leaves_each_judgment_to_the_lawyer() ->
     assert "whether the plan crosses it is a question for the lawyer, never worked out here" in steps
     assert "Never say which document controls." in steps
     assert "never apply them yourself" in steps
+    # An act already taken is keyed on the founder's word, never on a reading of whether an item reaches it.
+    assert (
+        "For an action the founder says was already taken without asking the holders or the directors, set it beside"
+        " the items whose words name it, as in step 5, and say only that whether it needed an approval, and what"
+        " follows if it did, are questions for the lawyer." in steps
+    )
 
 
 @pytest.mark.parametrize("path", list(_MAP_PAGES), ids=list(_MAP_PAGES.values()))
