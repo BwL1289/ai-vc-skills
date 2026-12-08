@@ -704,8 +704,8 @@ All notable changes to this repository. Dates are UTC.
   repository's address. The plugin and its marketplace are both named `founder-deal-skills`, so the install lines are
   now `/plugin marketplace add BwL1289/founder-deal-skills`, then `/plugin install founder-deal-skills@founder-deal-skills`
   (`npx -y skills add BwL1289/founder-deal-skills` for the skills alone). A copy installed under the old name is
-  installed again once under the new one: `/plugin uninstall ai-vc-skills@ai-vc-skills`, then
-  `/plugin marketplace remove ai-vc-skills`, then the two lines above. The website moves to
+  installed again once under the new one: from a terminal, `claude plugin uninstall ai-vc-skills@ai-vc-skills`, then
+  `claude plugin marketplace remove ai-vc-skills`, then the two lines above. The website moves to
   [bwl1289.github.io/founder-deal-skills](https://bwl1289.github.io/founder-deal-skills/), and GitHub Pages does not
   redirect the old address, `bwl1289.github.io/ai-vc-skills`: a link to it, or to its playground, no longer opens the
   page. The playground's visit counter counts the new path, `/founder-deal-skills/playground/`, and the share card the
