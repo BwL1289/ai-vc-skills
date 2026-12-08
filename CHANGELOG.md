@@ -6,6 +6,25 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- `vc-director-protection-check` (preview), with no new calculator tool: for a founder about to seat an investor
+  director, or to add an independent director, the skill sets the company's four layers of director protection side
+  by side from the founder's own documents, each quoted as the document states it: the charter's exculpation, beside
+  DGCL § 102(b)(7); the bylaws' indemnification, with the advancement verb ("shall" or "may") as written, beside
+  § 145(e) and § 145(f); the indemnification agreement (its parties, scope, advancement period, enforcement costs, the
+  first-resort clause where a fund partner sits, cover for the fund itself and the period after the director leaves),
+  beside short lines of the NVCA's Fall 2026 model (§§ 1, 1(d), 5, 7(d), 8(c) and 10); and the D&O binder (whether
+  Side A, Side B and Side C are named, the tail), beside Vouch's Side definitions and § 145(g). The statute, and
+  Goodwin's 2008 alert on Levy v. HLI Operating Company, Inc., are quoted only for a Delaware corporation; for any
+  other state, counsel is asked which law governs. Where the layers do not line up (an agreement's period after
+  service beside the binder's tail, no first-resort clause where a fund partner sits, "may" advancement and no
+  agreement), the skill asks counsel or the insurance broker and never calls the difference a defect. It never says a
+  provision is valid, enforceable or adequate, drafts or redlines nothing, recommends no coverage limit, retention,
+  premium or insurer, and works out no difference between two periods. Every quote was confirmed word for word on its
+  page on 2026-12-08, Cooley's 2022 alert among them. It adapts explanations from two OpenAgreements pages by Steven
+  Obiajulu, J.D., under CC BY 4.0, credited in the skill and in the README. Five evals (a framing trap, "is our
+  indemnification agreement good enough?", among them) and a test file of its own. `vc-term-sheet-review` hands
+  director protection to it, and it hands the term sheet back and the board after the round to `vc-board-after-round`.
+  The README, the site, AGENTS.md and both plugin descriptions list it.
 - Plugin version 0.7.0. The five versions move to 0.7.0 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so an
   installed copy starts the calculator's server from PyPI as `equity_calculator==0.7.0`. It adds two skills,

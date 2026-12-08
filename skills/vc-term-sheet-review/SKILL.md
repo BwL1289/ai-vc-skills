@@ -50,6 +50,9 @@ the founder did not give. It always tells the founder to have a lawyer review th
     (preview).
   - An acquisition LOI (a buyer for the whole company, not an investor buying new shares): the
     vc-acquisition-loi-review skill (preview).
+  - The protection the company gives the director the sheet seats (the charter's exculpation, the bylaws'
+    indemnification, an indemnification agreement and D&O insurance), from the company's own documents: the
+    vc-director-protection-check skill (preview).
 
 ## Inputs
 
