@@ -1,6 +1,7 @@
 // The playground: each tab's form comes from scenarios.json; the first Run loads Pyodide and the calculator
 // (equity_calculator.zip, run_scenario.py) and every Run after that calls run_scenario.run in the browser.
-// Nothing typed is sent anywhere: the page fetches only its own files and the pinned Pyodide folder.
+// Nothing typed is sent anywhere: the page fetches only its own files and the pinned Pyodide folder. The visit counter
+// (GoatCounter's pinned count.v5.js, in index.html) counts the visit by a fixed path, never what follows the #.
 //
 // A new tab is one object in scenarios.json's "tabs": its scenario, its fields (each a model field with a kind:
 // money, decimal, percent, shares, months, count, text, choice, flag, list, object or values), its made-up example,
@@ -10,13 +11,22 @@
 // A card entry takes every report row with its label, every row that starts with its "starts", or every row that
 // matches its "pattern": a row whose label holds something typed (a founder's number and role) needs the pattern.
 // A tab whose card shows only part of the report gives the card a "card_heading" of its own, naming that part.
+// A tab may name its folded inputs ("more_label", else "More inputs (optional)") and show its card's rows on the page
+// too, above the report, under a "summary_heading" of its own (the exit tab: what each holder takes home), with its
+// "card_note" above them; a card entry marked "total" closes that table as its total row.
+// A choice field marked "card_alone" shows its chosen words alone on the card, since they name the term themselves
+// ("non-participating", not "participation non-participating").
+//
+// Every answer ends with its Check it yourself parts, as an MCP tool writes them: the command that prints the same
+// report, and a link that opens the tab with exactly the inputs run.
 //
 // A link "#<tab id>?inputs=<JSON>" (the calculator's Check it yourself text writes one) opens that tab with exactly
 // those inputs, every other field empty or at its default; inputs it cannot place leave the made-up example.
 
-const CARD_LINE = "Exact arithmetic on your inputs. Not advice.";
-// The last line of the card, so a shared image leads back to the pack.
-const CARD_SOURCE = "ai-vc-skills · bwl1289.github.io/ai-vc-skills";
+const CARD_LINE = "Exact arithmetic on your inputs, not advice.";
+// The card's last line: the pack's name as plain text, with no address, link or call to action.
+const CARD_SOURCE = "ai-vc-skills";
+const MORE_INPUTS = "More inputs (optional)";
 // The import map pins this file to a hash it does not have, so a browser that checks import-map hashes refuses it.
 const INTEGRITY_PROBE = "./integrity-probe.mjs";
 // The import map pins this file to its own hash, so every browser loads it: the positive control for the probe.
@@ -81,6 +91,20 @@ function linkTarget(hash) {
   } catch (error) {
     return { id: match[1], inputs: null, error: error.message };
   }
+}
+
+/** The link that opens tab `id` of the page at `page` with exactly `inputs` (the command's --inputs JSON), as the
+ * calculator's Check it yourself text writes one: the JSON percent-encoded after "#<id>?inputs=", commas and colons
+ * kept as written, every other character but letters, digits and - _ . ~ encoded. */
+function inputsLink(page, id, inputs) {
+  const encoded = encodeURIComponent(inputs)
+    .replace(
+      /[!'()*]/g,
+      (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`,
+    )
+    .replace(/%2C/g, ",")
+    .replace(/%3A/g, ":");
+  return `${page}#${id}?inputs=${encoded}`;
 }
 
 /** A call's inputs as a form of these fields takes them, and every input given (not null) that the form has no place
@@ -356,7 +380,7 @@ function control(spec, onChange) {
   };
 }
 
-function fieldsGrid(fieldSpecs, onChange) {
+function fieldsGrid(fieldSpecs, onChange, moreLabel = MORE_INPUTS) {
   const controls = fieldSpecs.map((spec) => control(spec, onChange));
   const grid = element("div", { class: "fields" });
   const more = controls.filter((item) => item.spec.more);
@@ -374,7 +398,7 @@ function fieldsGrid(fieldSpecs, onChange) {
       element(
         "details",
         { class: "more" },
-        element("summary", { text: "More inputs (optional)" }),
+        element("summary", { text: moreLabel }),
         inner,
       ),
     );
@@ -417,8 +441,9 @@ function objectControl(spec, onChange) {
   };
 }
 
-/** The card's words for one item's fields: "label value" for each one given, a ticked box by its label alone, an
- * object's own parts in brackets. A nested list is left out here: listControl puts its items on rows of their own. */
+/** The card's words for one item's fields: "label value" for each one given, a ticked box by its label alone, a choice
+ * marked "card_alone" by its chosen words alone ("non-participating"), an object's own parts in brackets. A nested
+ * list is left out here: listControl puts its items on rows of their own. */
 function cardParts(controls) {
   const parts = [];
   for (const each of controls) {
@@ -427,6 +452,7 @@ function cardParts(controls) {
     if (value === "") continue;
     const name = each.spec.label.toLowerCase();
     if (each.spec.kind === "flag") parts.push(name);
+    else if (each.spec.card_alone) parts.push(value);
     else if (each.spec.kind === "object") parts.push(`${name} (${value})`);
     else parts.push(`${name} ${value}`);
   }
@@ -711,7 +737,7 @@ function buildTab(tab, tabButton, panel) {
     element("summary", { text: "The same example from the command line" }),
     element("pre", { tabindex: "0", text: tab.command }),
   );
-  const { grid, controls } = fieldsGrid(tab.fields, onChange);
+  const { grid, controls } = fieldsGrid(tab.fields, onChange, tab.more_label);
   const run = element("button", {
     type: "submit",
     class: "button primary",
@@ -763,6 +789,40 @@ function buildTab(tab, tabButton, panel) {
     "aria-live": "polite",
   });
   const json = element("pre", { class: "json", tabindex: "0" });
+  const summaryRows = element("tbody");
+  const summaryTotal = element("tfoot");
+  const summary = tab.summary_heading
+    ? element(
+        "div",
+        { class: "summary" },
+        element("h3", { text: tab.summary_heading }),
+        tab.card_note
+          ? element("p", { class: "summary-note", text: tab.card_note })
+          : null,
+        element("table", {}, summaryRows, summaryTotal),
+      )
+    : null;
+  const checkNote = element("p", { class: "result-note" });
+  const checkCommand = element("pre", {
+    class: "command",
+    tabindex: "0",
+    "aria-label": "The command that prints the same report",
+  });
+  const copyCommand = element("button", {
+    type: "button",
+    class: "button secondary",
+    text: "Copy the command",
+  });
+  const copyLink = element("button", {
+    type: "button",
+    class: "button secondary",
+    text: "Copy a link to these inputs",
+  });
+  const checkStatus = element("p", {
+    class: "status",
+    role: "status",
+    "aria-live": "polite",
+  });
   const staleNote = element("p", {
     class: "stale-note",
     hidden: true,
@@ -778,10 +838,20 @@ function buildTab(tab, tabButton, panel) {
     element("h2", { text: "The calculator's answer" }),
     staleNote,
     verdict,
+    summary,
     report,
     element("p", { class: "result-note", text: CARD_LINE }),
     element("div", { class: "actions" }, copyImage, copyText),
     copyStatus,
+    element(
+      "div",
+      { class: "check" },
+      element("h3", { text: "Check it yourself" }),
+      checkNote,
+      checkCommand,
+      element("div", { class: "actions" }, copyCommand, copyLink),
+      checkStatus,
+    ),
     element(
       "details",
       { class: "json" },
@@ -837,6 +907,13 @@ function buildTab(tab, tabButton, panel) {
         ? `${place.error.textContent} ${text}`
         : text;
       place.input?.setAttribute("aria-invalid", "true");
+      // A refusal inside a folded part (the cap table, more inputs) opens it, so the field it names shows.
+      for (
+        let folded = place.error.closest("details");
+        folded;
+        folded = folded.parentElement?.closest("details")
+      )
+        folded.open = true;
     }
     errors.hidden = false;
     errors.append(
@@ -857,9 +934,12 @@ function buildTab(tab, tabButton, panel) {
   function markStale(stale) {
     staleNote.hidden = !stale;
     result.classList.toggle("stale", stale);
-    copyImage.disabled = stale;
-    copyText.disabled = stale;
-    if (stale) copyStatus.textContent = "";
+    for (const button of [copyImage, copyText, copyCommand, copyLink])
+      button.disabled = stale;
+    if (stale) {
+      copyStatus.textContent = "";
+      checkStatus.textContent = "";
+    }
   }
 
   function hideResult() {
@@ -885,7 +965,25 @@ function buildTab(tab, tabButton, panel) {
         element("code", { text: row.values.join(", ") }),
         ` (${row.how})`,
       );
+    if (summary) {
+      const [holders, totals] = summaryParts(tab, answer);
+      const tableRow = ([label, value]) =>
+        element(
+          "tr",
+          {},
+          element("th", { scope: "row", text: label }),
+          element("td", { text: value }),
+        );
+      summaryRows.replaceChildren(...holders.map(tableRow));
+      summaryTotal.replaceChildren(...totals.map(tableRow));
+    }
+    checkNote.textContent =
+      `This command prints the same report, with equity_calculator ${answer.version} or later on PATH ` +
+      "(pip install equity_calculator). The link opens this tab with exactly these inputs; they ride after the #, so " +
+      "your browser never sends them anywhere.";
+    checkCommand.textContent = answer.command;
     copyStatus.textContent = "";
+    checkStatus.textContent = "";
     result.hidden = false;
   }
 
@@ -944,6 +1042,31 @@ function buildTab(tab, tabButton, panel) {
         "Your browser would not copy text here: select the report and copy it.";
     }
   });
+
+  /** Copy what `text` gives for the answer shown, and say so in the Check it yourself part's status line. */
+  async function copyCheck(button, textFor, copied) {
+    if (state.result === null || button.disabled) return;
+    const text = textFor(state.result);
+    try {
+      await navigator.clipboard.writeText(text);
+      checkStatus.textContent = copied;
+    } catch {
+      checkStatus.textContent = `Your browser would not copy text here: ${text}`;
+    }
+  }
+
+  copyCommand.addEventListener("click", () =>
+    copyCheck(copyCommand, (answer) => answer.command, "Copied the command."),
+  );
+
+  copyLink.addEventListener("click", () =>
+    copyCheck(
+      copyLink,
+      (answer) =>
+        inputsLink(location.href.split("#")[0], tab.id, answer.inputs),
+      "Copied a link that opens this tab with exactly these inputs.",
+    ),
+  );
 
   copyImage.addEventListener("click", async () => {
     if (state.result === null || copyImage.disabled) return;
@@ -1011,6 +1134,15 @@ function cardRows(tab, answer) {
   return rows;
 }
 
+/** The card's rows as the page's own table above the report shows them: each holder's rows, then the total rows (the
+ * card entries marked "total"), which close the table on a row of their own. */
+function summaryParts(tab, answer) {
+  return [
+    cardRows({ card: tab.card.filter((wanted) => !wanted.total) }, answer),
+    cardRows({ card: tab.card.filter((wanted) => wanted.total) }, answer),
+  ];
+}
+
 function wrapText(context, text, width) {
   const words = text.split(" ");
   const lines = [];
@@ -1028,8 +1160,35 @@ function wrapText(context, text, width) {
   return lines;
 }
 
-/** The result card: the inputs of the run, the calculator's figures, the not-advice line and the pack's name and
- * address, in the page's colours. */
+/** What the result card says, top to bottom, and nothing else: the scenario, the heading, the inputs of the run (each a
+ * [label, value] row), a tab's note on how its inputs and figures meet, the calculator's figures, the not-advice line
+ * and the pack's name. Each step is a text block, a table of rows or a gap; drawCard gives each style its font and
+ * colour. No score, no call to action, no address. */
+function cardPlan(tab, answer, inputs, madeUp) {
+  const text = (style, words) => ({ type: "text", style, text: words });
+  const plan = [
+    text("eyebrow", `EQUITY CALCULATOR · ${tab.scenario}`),
+    // A tab whose card shows only part of the report names that part (the founder split leaves out vesting).
+    text("heading", tab.card_heading ?? answer.heading),
+    text("label", madeUp ? "MADE-UP INPUTS" : "INPUTS"),
+    { type: "rows", style: "inputs", rows: inputs },
+  ];
+  // A tab whose inputs and figures name one group two ways says how they meet (founders = the holder group).
+  if (tab.card_note)
+    plan.push({ type: "gap", height: 4 }, text("note", tab.card_note));
+  plan.push(
+    { type: "gap", height: 18 },
+    text("label", "THE CALCULATOR'S FIGURES"),
+    { type: "rows", style: "figures", rows: cardRows(tab, answer) },
+    { type: "gap", height: 22 },
+    text("line", CARD_LINE),
+    { type: "gap", height: 14 },
+    text("source", CARD_SOURCE),
+  );
+  return plan;
+}
+
+/** The result card drawn from its plan, in the page's colours. */
 function drawCard(tab, answer, inputs, madeUp) {
   const style = getComputedStyle(document.documentElement);
   const color = (name) => style.getPropertyValue(name).trim();
@@ -1040,91 +1199,48 @@ function drawCard(tab, answer, inputs, madeUp) {
   const pad = 56;
   const valueWidth = 330;
   const labelWidth = width - 2 * pad - valueWidth - 24;
-  const figures = cardRows(tab, answer);
+  // Each text style's font, line height, colour and the space after it.
+  const textStyles = {
+    eyebrow: [`700 18px ${sans}`, 26, color("--accent"), 10],
+    heading: [`750 32px ${sans}`, 40, color("--text"), 26],
+    label: [`700 17px ${sans}`, 26, color("--muted"), 6],
+    note: [`500 19px ${sans}`, 28, color("--muted"), 0],
+    line: [`700 22px ${sans}`, 30, color("--text"), 0],
+    source: [`600 18px ${sans}`, 26, color("--muted"), 0],
+  };
+  const valueFonts = {
+    inputs: `600 20px ${sans}`,
+    figures: `700 21px ${mono}`,
+  };
 
   const plan = [];
   const measure = document.createElement("canvas").getContext("2d");
-  const block = (font, text, maxWidth, lineHeight, colour, gapAfter) => {
-    measure.font = font;
-    const lines = wrapText(measure, text, maxWidth);
-    plan.push({ type: "text", font, lines, lineHeight, colour, gapAfter });
-  };
-  const table = (rows, valueFont) => {
-    for (const [label, value] of rows) {
-      measure.font = `500 21px ${sans}`;
-      const labelLines = wrapText(measure, label, labelWidth);
-      measure.font = valueFont;
-      const valueLines = wrapText(measure, value, valueWidth);
-      plan.push({
-        type: "row",
-        labelLines,
-        valueLines,
-        valueFont,
-        lineHeight: 30,
-        gapAfter: 8,
-      });
+  for (const step of cardPlan(tab, answer, inputs, madeUp)) {
+    if (step.type === "gap") {
+      plan.push(step);
+    } else if (step.type === "text") {
+      const [font, lineHeight, colour, gapAfter] = textStyles[step.style];
+      measure.font = font;
+      const lines = wrapText(measure, step.text, width - 2 * pad);
+      plan.push({ type: "text", font, lines, lineHeight, colour, gapAfter });
+    } else {
+      const valueFont = valueFonts[step.style];
+      for (const [label, value] of step.rows) {
+        measure.font = `500 21px ${sans}`;
+        const labelLines = wrapText(measure, label, labelWidth);
+        measure.font = valueFont;
+        const valueLines = wrapText(measure, value, valueWidth);
+        plan.push({
+          type: "row",
+          labelLines,
+          valueLines,
+          valueFont,
+          lineHeight: 30,
+          gapAfter: 8,
+        });
+      }
     }
-  };
-
-  block(
-    `700 18px ${sans}`,
-    `EQUITY CALCULATOR · ${tab.scenario}`,
-    width - 2 * pad,
-    26,
-    color("--accent"),
-    10,
-  );
-  // A tab whose card shows only part of the report names that part (the founder split leaves out vesting).
-  block(
-    `750 32px ${sans}`,
-    tab.card_heading ?? answer.heading,
-    width - 2 * pad,
-    40,
-    color("--text"),
-    26,
-  );
-  block(
-    `700 17px ${sans}`,
-    madeUp ? "MADE-UP INPUTS" : "INPUTS",
-    width - 2 * pad,
-    26,
-    color("--muted"),
-    6,
-  );
-  table(inputs, `600 20px ${sans}`);
-  // A tab whose inputs and figures name one group two ways says how they meet (founders = the holder group).
-  if (tab.card_note) {
-    plan.push({ type: "gap", height: 4 });
-    block(
-      `500 19px ${sans}`,
-      tab.card_note,
-      width - 2 * pad,
-      28,
-      color("--muted"),
-      0,
-    );
   }
-  plan.push({ type: "gap", height: 18 });
-  block(
-    `700 17px ${sans}`,
-    "THE CALCULATOR'S FIGURES",
-    width - 2 * pad,
-    26,
-    color("--muted"),
-    6,
-  );
-  table(figures, `700 21px ${mono}`);
-  plan.push({ type: "gap", height: 22 });
-  block(`700 22px ${sans}`, CARD_LINE, width - 2 * pad, 30, color("--text"), 0);
-  plan.push({ type: "gap", height: 14 });
-  block(
-    `600 18px ${sans}`,
-    CARD_SOURCE,
-    width - 2 * pad,
-    26,
-    color("--muted"),
-    0,
-  );
 
   let height = pad * 2;
   for (const step of plan) {

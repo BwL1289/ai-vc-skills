@@ -17,15 +17,21 @@
   [publishing workflow](.github/workflows/publish-pypi.yml) from a tagged release, with PyPI's Trusted Publishing: no
   upload token is stored in the repository.
 - The website's playground (`docs/playground/`) runs the calculator in your browser with Pyodide. The first run
-  downloads Pyodide 314.0.8 and Pydantic from cdn.jsdelivr.net; your browser checks each file against a hash pinned
-  in the page (the packages against the hashes in Pyodide's pinned lock file). Pyodide's two JavaScript modules are
-  checked through the page's import map, which only Chrome and Edge 127+, Firefox 138+ and Safari 18+ enforce, so the
-  page first imports a probe pinned to a hash it does not have: a browser that loads it is told it is too old and
-  downloads nothing, and when the page cannot fetch the probe as JavaScript first (a failed download, a blocker, the
-  wrong type), or cannot import a second module pinned to its own hash beside the probe, the refused import proves
-  nothing, so it downloads nothing either. One case still reads as a check: a failure that refuses the probe's import
-  alone, in a browser too old to check. The page's Content-Security-Policy lets it load and fetch only its own files
-  and that one CDN folder. What you type is worked in the page and sent nowhere.
+  downloads Pyodide 314.0.8 and Pydantic from cdn.jsdelivr.net; your browser checks each file against a hash pinned in
+  the page (the packages against the hashes in Pyodide's pinned lock file). Pyodide's two JavaScript modules are checked
+  through the page's import map, which only Chrome and Edge 127+, Firefox 138+ and Safari 18+ enforce, so the page first
+  imports a probe pinned to a hash it does not have: a browser that loads it is told it is too old and downloads
+  nothing, and when the page cannot fetch the probe as JavaScript first (a failed download, a blocker, the wrong type),
+  or cannot import a second module pinned to its own hash beside the probe, the refused import proves nothing, so it
+  downloads nothing either. One case still reads as a check: a failure that refuses the probe's import alone, in a
+  browser too old to check. The page also counts visits with GoatCounter, which sets no cookies. It loads GoatCounter's
+  versioned script, `count.v5.js`, pinned to the hash GoatCounter publishes for it, so your browser runs it only if its
+  bytes match, and that script sends one request a visit to the pack's counter, `eugoinc.goatcounter.com`: a fixed path,
+  `/ai-vc-skills/playground/`, in place of the page's address, any query string the address has (the playground writes
+  none), the page you came from, the page's title and your screen's size; like any web request, it also reaches GoatCounter with your IP address and browser details. It never sends what follows the #, where a
+  link carries a calculator answer's inputs, and it counts nothing from localhost. The site's main page has no counter.
+  The page's Content-Security-Policy lets it load and fetch only its own files, that one CDN folder, that one script and
+  that one count address. What you type is worked in the page and sent nowhere.
 
 No document, deal term or result leaves your machine through this repository's code. What your AI client sends to
 its model provider is governed by that client.

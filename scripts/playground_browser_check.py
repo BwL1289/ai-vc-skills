@@ -9,18 +9,26 @@ It serves ``docs/`` from a local static server, opens ``/playground/`` and check
   (the deck's founders' percent changed to 60) prints what the edited command prints;
 - the trap's verdict is shown as the calculator prints it, and a value the command line's reader refuses is named at
   its field, with the last answer hidden; a refusal names each field by its label and keeps its plain words;
-- the result card is a PNG of the inputs of the run and its figures, ending with the not-advice line and the pack's
-  name and address (what the canvas draws is recorded), and a founder split with a role changed, a role cleared and a
-  founder added still shows every founder's figures; after an edit without a new run both Copy buttons are off until
+- every tab's result card is a PNG of the inputs of the run and its figures, ending with the not-advice line and the
+  pack's name (what the canvas draws is recorded), and a founder split with a role changed, a role cleared and a
+  founder added still shows every founder's figures; after an edit without a new run the Copy buttons are off until
   the form matches the run again or the calculator runs again;
-- every request the page makes goes to the page's own server or to the pinned Pyodide folder, none sends a body, a
-  CDN file whose bytes do not match its pinned hash is refused (``pyodide.asm.wasm`` through fetch, ``pyodide.mjs``
-  through the import map), a browser that ignores import-map hashes is refused before anything is downloaded
-  (simulated by serving ``integrity-probe.mjs`` empty, which matches its pin), and so is any browser when the probe
-  does not arrive as JavaScript (a 404, the wrong type, a failed download) or when its plain fetch arrives but the
-  module imports fail (a blocker scoped to script requests, which refuses ``integrity-ok.mjs`` too), either of which
-  would otherwise read as a check;
-- the page fits a 375px-wide screen, follows dark mode, and copies the result card as a PNG image.
+- the exit tab shows what each holder takes home, under the card's note that the common stock is the founders', the
+  common stock first, with $0.00 at the made-up $465,000,000 sale, and the total paid out last; its cap table and
+  preferences start folded and open on a refusal inside them; an edited sale price prints what the edited command
+  prints; its Check it yourself command prints the report it shows, and its link opens the tab again with the same
+  inputs and the same report;
+- the visit counter's pinned script loads, and the address it would count for a link carrying inputs is the fixed
+  path, with nothing after the #;
+- every request the page makes goes to the page's own server, the pinned Pyodide folder or GoatCounter's pinned counter
+  script (it counts nothing from 127.0.0.1), none sends a body, a CDN file whose bytes do not match its pinned hash is
+  refused (``pyodide.asm.wasm`` through fetch, ``pyodide.mjs`` through the import map), a browser that ignores
+  import-map hashes is refused before anything is downloaded (simulated by serving ``integrity-probe.mjs`` empty, which
+  matches its pin), and so is any browser when the probe does not arrive as JavaScript (a 404, the wrong type, a failed
+  download) or when its plain fetch arrives but the module imports fail (a blocker scoped to script requests, which
+  refuses ``integrity-ok.mjs`` too), either of which would otherwise read as a check;
+- the page fits a 375px-wide screen (the trap and the exit tab), follows dark mode, and copies the result card as a
+  PNG image.
 
     python scripts/playground_browser_check.py [--cli-python PYTHON] [--shots DIR] [--chromium BINARY]
 
@@ -45,11 +53,17 @@ import time
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs, quote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 SPECS = json.loads((DOCS / "playground" / "scenarios.json").read_text(encoding="utf-8"))
 CDN = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/"
+# GoatCounter's visit counter: its pinned script, the one address it sends a visit to, and the fixed path it counts.
+# It counts nothing from 127.0.0.1, so this check sees the script load but never a count.
+COUNTER_SCRIPT = "https://gc.zgo.at/count.v5.js"
+COUNTER_ENDPOINT = "https://eugoinc.goatcounter.com/count"
+COUNTER_PATH = "/ai-vc-skills/playground/"
 FIRST_RUN_TIMEOUT_MS = 180_000
 RUN_TIMEOUT_MS = 30_000
 MOBILE_WIDTH = 375
@@ -113,8 +127,15 @@ PERCENTS_OFF_REFUSAL = (
     "points, with the reserve as “Option-pool reserve, percent of FD”"
 )
 # The card's last two lines, as playground.js draws them.
-CARD_LINE = "Exact arithmetic on your inputs. Not advice."
-CARD_SOURCE = "ai-vc-skills · bwl1289.github.io/ai-vc-skills"
+CARD_LINE = "Exact arithmetic on your inputs, not advice."
+CARD_SOURCE = "ai-vc-skills"
+# The exit tab: its made-up sale, the founders' (the common stock's) take-home there, and an edited price.
+EXIT_PRICE = "$465,000,000"
+EXIT_COMMON = ("Common stock's payout", "$0.00")
+EXIT_TOTAL = ("Total paid out", "$465,000,000.00")
+EDITED_EXIT_PRICE = "1000000000"
+# Inputs a link can carry that the calculator refuses inside the exit tab's folded cap table (no common shares).
+REFUSED_EXIT_INPUTS = {"exit_amount": "465000000", "common_shares": "0", "classes": []}
 
 
 class _QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -166,7 +187,8 @@ def _run_tab(page: Any, tab_id: str, timeout: int) -> str:
 
 def _copy_card(page: Any, panel: Any) -> list[str]:
     """Press Copy result as image, wait for its status line, and return every string the card's canvas drew."""
-    status = panel.locator("section.result p.status")
+    # The card's own status line, a child of the result (the Check it yourself part has one of its own).
+    status = panel.locator("section.result > p.status")
     status.evaluate("(node) => { node.textContent = ''; }")
     page.evaluate("() => { window.__drawn = []; }")
     panel.get_by_role("button", name="Copy result as image").click()
@@ -214,6 +236,105 @@ def _founders_checks(page: Any, checks: _Checks, shots: Path | None) -> None:
     )
 
 
+def _exit_checks(page: Any, cli: Callable[[Sequence[str]], str], checks: _Checks, shots: Path | None) -> None:
+    """What each holder takes home, founders first; the folded cap table; the Check it yourself command and link."""
+    tab = next(each for each in SPECS["tabs"] if each["id"] == "exit")
+    page.click("#tab-exit")
+    panel = page.locator("#panel-exit")
+    folded = panel.locator("details.more").first
+    checks.check(
+        "exit: the cap table and the preferences start folded, under a summary of their own",
+        not folded.evaluate("(node) => node.open")
+        and (folded.locator("summary").text_content() or "") == tab["more_label"],
+    )
+    first = panel.locator(".summary tbody tr").first
+    shown = ((first.locator("th").text_content() or ""), (first.locator("td").text_content() or ""))
+    checks.check(
+        "exit: the take-home table leads with the common stock, the founders'", shown == EXIT_COMMON, str(shown)
+    )
+    note = panel.locator(".summary .summary-note").text_content() or ""
+    total = panel.locator(".summary tfoot tr")
+    totals = [
+        (total.nth(index).locator("th").text_content(), total.nth(index).locator("td").text_content())
+        for index in range(total.count())
+    ]
+    checks.check(
+        "exit: the card's note (common stock = the founders) sits above the table, which ends on its total",
+        note == tab["card_note"] and totals == [EXIT_TOTAL],
+        f"{note[:60]} | {totals}",
+    )
+
+    drawn = _copy_card(page, panel)
+    joined = " ".join(drawn)
+    wanted = [EXIT_PRICE, *EXIT_COMMON, "1. Preferred class", "non-participating", *EXIT_TOTAL]
+    checks.check(
+        "exit: the card draws the made-up sale and what each holder takes home",
+        all(text in joined for text in wanted),
+        ", ".join(text for text in wanted if text not in joined),
+    )
+    if shots is not None:
+        (shots / "card-exit-light.png").write_bytes(base64.b64decode(page.evaluate(CLIPBOARD_PNG)))
+
+    report = panel.locator("pre.report").text_content() or ""
+    command = panel.locator("pre.command").text_content() or ""
+    checks.check(
+        "exit: the Check it yourself command prints the report the page shows",
+        cli(shlex.split(command)[1:]) == report,
+        command[:120],
+    )
+    panel.get_by_role("button", name="Copy a link to these inputs").click()
+    link = page.evaluate("() => navigator.clipboard.readText()")
+    opened = page.context.new_page()
+    opened.goto(link)
+    again = _run_tab(opened, "exit", RUN_TIMEOUT_MS)
+    checks.check("exit: the copied link opens the tab with the same inputs and the same report", again == report, link)
+    opened.close()
+
+    panel.get_by_label("Sale price", exact=True).fill(EDITED_EXIT_PRICE)
+    shown_report = _run_tab(page, "exit", RUN_TIMEOUT_MS)
+    edited = [*_command(tab)]
+    edited[edited.index("--exit-amount") + 1] = EDITED_EXIT_PRICE
+    checks.check("exit: an edited sale price prints what the edited command prints", shown_report == cli(edited))
+
+    panel.get_by_role("button", name="Reset to the example").click()
+
+    # A link fills the folded fields too: one whose common shares the calculator refuses opens the fold on Run.
+    refused = page.context.new_page()
+    refused.goto(link.split("#")[0] + "#exit?inputs=" + quote(json.dumps(REFUSED_EXIT_INPUTS), safe=",:"))
+    fold = refused.locator("#panel-exit details.more").first
+    closed_before = not fold.evaluate("(node) => node.open")
+    refused.locator("#panel-exit").get_by_role("button", name="Run the calculator").click()
+    refusal = refused.locator("#panel-exit .field-error:not([hidden])").first
+    refusal.wait_for(timeout=RUN_TIMEOUT_MS)
+    checks.check(
+        "exit: a refusal inside the folded cap table opens it, so the field it names shows",
+        closed_before and fold.evaluate("(node) => node.open") and refusal.is_visible(),
+        refusal.text_content() or "",
+    )
+    refused.close()
+
+
+def _counter_checks(context: Any, base: str, checks: _Checks) -> None:
+    """The counter's script runs (its bytes matched the pinned hash, the policy let it in), and the address it would
+    count for a link carrying inputs is the fixed path, with nothing of what follows the #."""
+    page = context.new_page()
+    inputs = json.dumps({"investment": "3000000", "pre_money": "12000000"})
+    # An async script runs before the load event goto waits for; one refused by its hash or the policy never runs.
+    page.goto(f"{base}/playground/#trap?inputs=" + quote(inputs, safe=",:"))
+    loaded = page.evaluate("() => typeof window.goatcounter?.url === 'function'")
+    checks.check("the visit counter's pinned script loaded and ran", loaded)
+    counted = page.evaluate("() => window.goatcounter?.url?.() ?? ''") if loaded else ""
+    query = parse_qs(urlsplit(counted).query)
+    checks.check(
+        "the visit counter would count the fixed path alone, never the inputs after the #",
+        counted.startswith(f"{COUNTER_ENDPOINT}?")
+        and query.get("p") == [COUNTER_PATH]
+        and not [part for part in ("inputs", "%23", "3000000", "trap") if part in counted],
+        counted,
+    )
+    page.close()
+
+
 def _main_page_checks(
     browser: Any, base: str, cli: Callable[[Sequence[str]], str], checks: _Checks, shots: Path | None
 ) -> None:
@@ -239,6 +360,13 @@ def _main_page_checks(
         )
         if shots is not None:
             page.locator(f"#panel-{tab['id']}").screenshot(path=str(shots / f"desktop-light-{tab['id']}.png"))
+        drawn = _copy_card(page, page.locator(f"#panel-{tab['id']}"))
+        checks.check(
+            f"{tab['id']}: Copy result as image draws a card of the made-up inputs and the figures, ending with the "
+            "not-advice line and the pack's name",
+            "MADE-UP INPUTS" in drawn and FIGURES_HEADING in drawn and drawn[-2:] == [CARD_LINE, CARD_SOURCE],
+            " | ".join(drawn[-2:]),
+        )
 
     # A list inside a list item (a path's rounds) is drawn on numbered rows of its own, an object's fields in brackets.
     for tab_id, wanted in NESTED_CARD_ROWS.items():
@@ -258,6 +386,7 @@ def _main_page_checks(
             (shots / f"card-{tab_id}-light.png").write_bytes(card)
 
     _founders_checks(page, checks, shots)
+    _exit_checks(page, cli, checks, shots)
 
     page.click("#tab-trap")
     trap = page.locator("#panel-trap")
@@ -281,7 +410,7 @@ def _main_page_checks(
         ", ".join(sorted(wanted - set(drawn))),
     )
     checks.check(
-        "trap: the card ends with the not-advice line, then the pack's name and the site's address",
+        "trap: the card ends with the not-advice line, then the pack's name",
         drawn[-2:] == [CARD_LINE, CARD_SOURCE],
         " | ".join(drawn[-2:]),
     )
@@ -332,11 +461,18 @@ def _main_page_checks(
         trap.locator("section.result").is_hidden(),
     )
 
-    foreign = [request.url for request in requests if not (request.url.startswith(base) or request.url.startswith(CDN))]
+    foreign = [
+        request.url
+        for request in requests
+        if not (request.url.startswith((base, CDN, f"{COUNTER_ENDPOINT}?")) or request.url == COUNTER_SCRIPT)
+    ]
     with_body = [request.url for request in requests if request.post_data]
     checks.check(
-        "every request goes to the page's own server or the pinned Pyodide folder", not foreign, ", ".join(foreign)
+        "every request goes to the page's own server, the pinned Pyodide folder or GoatCounter's pinned counter",
+        not foreign,
+        ", ".join(foreign),
     )
+    _counter_checks(context, base, checks)
     checks.check("no request sends a body", not with_body, ", ".join(with_body))
     cdn_files = sorted({request.url.removeprefix(CDN) for request in requests if request.url.startswith(CDN)})
     print(f"      CDN files loaded: {', '.join(cdn_files)}")
@@ -472,13 +608,14 @@ def _mobile_and_dark_checks(browser: Any, base: str, checks: _Checks, shots: Pat
         )
         page = context.new_page()
         page.goto(f"{base}/playground/")
-        _run_tab(page, "trap", FIRST_RUN_TIMEOUT_MS)
-        overflow = page.evaluate("() => document.documentElement.scrollWidth")
-        checks.check(
-            f"{MOBILE_WIDTH}px wide, {scheme}: the page does not scroll sideways",
-            overflow <= MOBILE_WIDTH,
-            f"{overflow}px",
-        )
+        for index, tab_id in enumerate(("trap", "exit")):
+            _run_tab(page, tab_id, RUN_TIMEOUT_MS if index else FIRST_RUN_TIMEOUT_MS)
+            overflow = page.evaluate("() => document.documentElement.scrollWidth")
+            checks.check(
+                f"{MOBILE_WIDTH}px wide, {scheme}, {tab_id}: the page does not scroll sideways",
+                overflow <= MOBILE_WIDTH,
+                f"{overflow}px",
+            )
         if scheme == "dark":
             background = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
             checks.check("dark mode uses the site's dark background", background == DARK_BACKGROUND, background)

@@ -12,7 +12,15 @@ the card's rows and word a refusal are run too, and so is its reading of a Check
 skill or an eval writes out whose text names a tab, the link opens that tab with exactly the call's inputs (none of
 the made-up example's), and the form then prints the tool's report. The page loads Pyodide from one pinned CDN folder only, with a Subresource Integrity hash for each file, refuses a browser that would not
 check the import map's hashes (``integrity-probe.mjs``, beside ``integrity-ok.mjs``, pinned to its own hash), allows
-exactly the sources its policy lists, and uses the site's colours.
+exactly the sources its policy lists, and uses the site's colours. Its one other script is GoatCounter's visit counter,
+pinned to one version and its hash, which counts a fixed path, never anything after the # where a link's inputs ride;
+the counter's two addresses are the only others the page names, and the site's main page has no counter.
+
+Every answer carries its Check it yourself parts from the package's own ``reproduce``: the command, run, prints the
+page's report, and the link the page makes from the answer's inputs opens the tab with exactly them and prints it again.
+Every tab's result card, planned by the page's own ``cardPlan``, holds the run's inputs, the calculator's figures, the
+not-advice line and the pack's name, and nothing else. The exit tab's made-up company is pinned figure by figure: at
+its $465,000,000 sale the preferences take everything, and the founders' common stock takes home $0.00.
 
 The browser itself is checked by ``scripts/playground_browser_check.py`` (opt-in: it needs Playwright and a browser).
 """
@@ -34,15 +42,25 @@ import sys
 import zipfile
 from collections.abc import Sequence
 from decimal import Decimal
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Literal, get_args, get_origin
+from urllib.parse import quote, urlsplit
 
 import playground_browser_check
 import pytest
 from build_playground_bundle import BUNDLE, EXCLUDED, PACKAGE, ROOT, build, bundled_files, differences, main
+from equity_calculator import __version__
 from equity_calculator.__main__ import _INPUT_MODELS, _build_parser, run
 from equity_calculator.layout import sheet_for
-from equity_calculator.reproduce import NOT_IN_PLAYGROUND, PLAYGROUND, PLAYGROUND_TABS, inputs_json, playground_tab_for
+from equity_calculator.reproduce import (
+    LINK_INPUTS,
+    NOT_IN_PLAYGROUND,
+    PLAYGROUND,
+    PLAYGROUND_TABS,
+    inputs_json,
+    playground_tab_for,
+)
 from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity import ScenarioInput
 from equity_calculator.schemas.equity_deal_check import FundsLine
@@ -82,6 +100,8 @@ _ITEM_MODELS: dict[str, type[BaseModel]] = {
     "unconverted_note": UnconvertedInstrument,
     "sheet": TermSheet,
     "founder": Founder,
+    # The exit tab's class: the waterfall's own defaults (1x, rank 1, non-participating) stand when left empty.
+    "preferred_class": PreferredClass,
 }
 # A choice may start with this value, shown as "not given": it sends nothing, so the model's default (or its refusal of
 # a missing answer) stands, as when the flag is left out.
@@ -107,11 +127,23 @@ _URL = re.compile(r"https?://[^\s\"'`<>)]+")
 _REPOSITORY = "https://github.com/BwL1289/ai-vc-skills"
 _VARIABLE = re.compile(r"(--[\w-]+):\s*([^;]+);")
 _DARK = "@media (prefers-color-scheme: dark)"
-_CARD_LINE = "Exact arithmetic on your inputs. Not advice."
-_CARD_SOURCE = "ai-vc-skills · bwl1289.github.io/ai-vc-skills"
+_CARD_LINE = "Exact arithmetic on your inputs, not advice."
+# The pack's name alone, as plain text: no address, link or call to action.
+_CARD_SOURCE = "ai-vc-skills"
+# What the card may never say: an address, a link, a call to action or a score.
+_PROMOTION = re.compile(r"https?:|www\.|\.io\b|github|powered by|\bstars?\b|\bfollow\b|\bscore\b", re.IGNORECASE)
 _PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
 _CANONICAL = re.compile(r'<link rel="canonical" href="https://([^"]+?)/?" />')
 _NOTHING_LEAVES = "Nothing you type leaves this page"
+# GoatCounter's visit counter: its versioned script, pinned to the hash GoatCounter publishes for count.v5.js (equal to
+# the sha384 of the file it serves), and the one address it sends a visit to.
+_COUNTER_SCRIPT = "https://gc.zgo.at/count.v5.js"
+_COUNTER_INTEGRITY = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+_COUNTER_ENDPOINT = "https://eugoinc.goatcounter.com/count"
+_COUNTER_DISCLOSED = (
+    "It counts visits with GoatCounter, with no cookies: the page's address without the inputs after the #, the page"
+    " you came from and your screen's size."
+)
 
 # Run in a fresh interpreter: unpack the zip, block both libraries, run the entry on each form, report the modules.
 _DRIVER = r"""
@@ -713,13 +745,13 @@ def test_the_page_allows_exactly_the_sources_it_needs() -> None:
         assert name not in directives, name
         directives[name] = sources
     base = json.loads(pins.group(1))["base"]
-    script_sources = ["'self'", base, "'wasm-unsafe-eval'", f"'sha256-{digest}'"]
+    script_sources = ["'self'", base, _COUNTER_SCRIPT, "'wasm-unsafe-eval'", f"'sha256-{digest}'"]
 
     assert sorted(directives["script-src"]) == sorted(script_sources), "script-src: the import map's hash may be stale"
     assert directives == {
         "default-src": ["'none'"],
         "script-src": directives["script-src"],
-        "connect-src": ["'self'", base],
+        "connect-src": ["'self'", base, _COUNTER_ENDPOINT],
         "style-src": ["'self'"],
         "img-src": ["'self'", "blob:", "data:"],
         "base-uri": ["'none'"],
@@ -727,13 +759,73 @@ def test_the_page_allows_exactly_the_sources_it_needs() -> None:
     }
 
 
-def test_every_url_the_page_loads_is_its_own_or_the_pinned_cdn() -> None:
+def test_every_url_the_page_loads_is_its_own_the_pinned_cdn_or_the_visit_counter() -> None:
+    counter = {_COUNTER_SCRIPT, _COUNTER_ENDPOINT}
     for path in (_PAGE, _SCRIPT, _STYLES):
         for url in _URL.findall(path.read_text(encoding="utf-8")):
-            assert url.startswith(_CDN) or url.rstrip("/") == _CDN.rstrip("/") or url.startswith(_REPOSITORY), (
-                path.name,
-                url,
-            )
+            assert (
+                url.startswith(_CDN)
+                or url.rstrip("/") == _CDN.rstrip("/")
+                or url.startswith(_REPOSITORY)
+                or url.removesuffix(";") in counter  # a policy source ends at its directive's semicolon
+            ), (path.name, url)
+    # The counter's two addresses appear in the page alone: once in the policy, once on its script tag.
+    page = _page()
+    assert [page.count(url) for url in sorted(counter)] == [2, 2]
+    assert not [
+        url for url in counter if url in _SCRIPT.read_text(encoding="utf-8") + _STYLES.read_text(encoding="utf-8")
+    ]
+
+
+class _ScriptTags(HTMLParser):
+    """Every script tag's attributes, as the browser reads them."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.scripts: list[dict[str, str | None]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "script":
+            self.scripts.append(dict(attrs))
+
+
+def _scripts(page: str) -> list[dict[str, str | None]]:
+    parser = _ScriptTags()
+    parser.feed(page)
+    return parser.scripts
+
+
+def test_the_visit_counter_is_pinned_and_counts_a_fixed_path_never_the_inputs_after_the_hash() -> None:
+    """The counter is GoatCounter's versioned script, run only when its bytes match the pinned hash. Its settings fix
+    the path it counts to the playground's own (the site's canonical path), so the address after the #, where a link
+    carries its inputs, is never read for the count, and turn off its click counting; it still counts once on load."""
+    counters = [script for script in _scripts(_page()) if "data-goatcounter" in script]
+    assert len(counters) == 1
+    counter = counters[0]
+    site = _CANONICAL.search(_SITE.read_text(encoding="utf-8"))
+    assert site is not None
+    settings = json.loads(counter["data-goatcounter-settings"] or "")
+
+    assert counter["src"] == _COUNTER_SCRIPT
+    assert counter["integrity"] == _COUNTER_INTEGRITY and _SHA384.match(_COUNTER_INTEGRITY)
+    assert counter["crossorigin"] == "anonymous"
+    assert "async" in counter
+    assert counter["data-goatcounter"] == _COUNTER_ENDPOINT
+    assert settings == {"path": urlsplit(f"https://{site.group(1)}/").path + "playground/", "no_events": True}
+    assert not [part for part in ("#", "?", "inputs") if part in settings["path"]]
+
+
+def test_the_page_writes_its_inputs_only_after_the_hash_and_no_other_page_counts_visits() -> None:
+    """The counter sends any query string the address has, so the page never writes one: its own links and its tab
+    changes write only the part after the #. The site's main page loads no counter and no script from elsewhere."""
+    script = _SCRIPT.read_text(encoding="utf-8")
+    replaced = re.findall(r"history\.replaceState\(([^;]*?)\);", script, re.DOTALL)
+
+    assert "location.search" not in script and "pushState" not in script
+    assert replaced and all(re.fullmatch(r'null,\s*"",\s*`#\$\{[\w.]+\}`', call.strip()) for call in replaced), replaced
+    site = _SITE.read_text(encoding="utf-8")
+    assert "goatcounter" not in site.lower()
+    assert not [script for script in _scripts(site) if script.get("src")]
 
 
 def _variables(css: str) -> tuple[dict[str, str], dict[str, str]]:
@@ -757,27 +849,70 @@ def test_the_page_uses_the_sites_colours_and_fonts() -> None:
 
 
 def test_the_page_says_nothing_leaves_it_and_the_card_says_it_is_not_advice() -> None:
-    assert _NOTHING_LEAVES in _page()
+    private = re.search(r'<p class="private">(.*?)</p>', _page(), re.DOTALL)
+    assert private is not None
+    said = " ".join(re.sub(r"<[^>]+>", " ", private.group(1)).split())
+
+    assert _NOTHING_LEAVES in said
+    assert _COUNTER_DISCLOSED in said
     assert _CARD_LINE in _SCRIPT.read_text(encoding="utf-8")
 
 
-def test_the_card_ends_with_the_not_advice_line_then_the_packs_name_and_the_sites_address() -> None:
+def test_the_card_ends_with_the_not_advice_line_then_the_packs_name_alone() -> None:
     script = _SCRIPT.read_text(encoding="utf-8")
     assert f'const CARD_LINE = "{_CARD_LINE}";' in script
     assert f'const CARD_SOURCE = "{_CARD_SOURCE}";' in script
-    card = script[script.index("function drawCard(") :]
-    planned = card[: card.index("let height")]
-    # The not-advice line, then the source line, and nothing planned after it: the source is the card's last line.
-    assert planned.index("CARD_LINE") < planned.index("CARD_SOURCE")
-    after = planned[planned.index("CARD_SOURCE") :]
-    assert not any(step in after for step in ("block(", "table(", "plan.push("))
-    site = _CANONICAL.search(_SITE.read_text(encoding="utf-8"))
-    assert site is not None
-    name, address = _CARD_SOURCE.split(" · ")
-    assert address == site.group(1)
-    assert name == json.loads(_PLUGIN.read_text(encoding="utf-8"))["name"]
+    assert _CARD_SOURCE == json.loads(_PLUGIN.read_text(encoding="utf-8"))["name"]
+    # The canvas draws the page's own plan and nothing else: every line it writes is a wrapped line of a plan step.
+    draw = script[script.index("function drawCard(") :]
+    draw = draw[: draw.index("\n}\n")]
+    assert draw.count("cardPlan(") == 1 and "CARD_" not in draw
+    assert re.findall(r"fillText\(([\w.]+)", draw) == ["line", "line", "line"]
     # The opt-in browser check looks for the same two lines as the last the canvas draws.
     assert (playground_browser_check.CARD_LINE, playground_browser_check.CARD_SOURCE) == (_CARD_LINE, _CARD_SOURCE)
+
+
+def _card_plans(
+    cases: list[tuple[dict[str, Any], dict[str, Any], list[list[str]], bool]],
+) -> list[list[dict[str, Any]]]:
+    """What the page's own ``cardPlan`` puts on the card for each (tab, answer, input rows, made up) case."""
+    code = _page_code("CARD_LINE", "CARD_SOURCE", "cardRowMatches", "cardRows", "cardPlan")
+    code += "\nconst answer = given.map((each) => cardPlan(...each));"
+    return _in_node(code, cases)
+
+
+# Rows standing in for the inputs of a run, as cardInputs lists them from the form.
+_INPUT_ROWS = [["Sale price", "$465,000,000"], ["1. Preferred class", "shares 4,000,000; invested $3,000,000"]]
+
+
+@pytest.mark.parametrize("name", sorted(_TABS))
+def test_each_tab_s_card_holds_only_the_inputs_the_figures_and_the_fixed_lines(
+    name: str, browser_entry: dict[str, Any]
+) -> None:
+    """Every tab makes a share card, and it holds the run's inputs, the calculator's figures, the not-advice line and
+    the pack's name: no address, no call to action, no score."""
+    tab = _TABS[name]
+    answer = browser_entry["outputs"][name]
+    made_up, typed = _card_plans([(tab, answer, _INPUT_ROWS, True), (tab, answer, _INPUT_ROWS, False)])
+    note = [tab["card_note"]] if "card_note" in tab else []
+
+    for plan, label in ((made_up, "MADE-UP INPUTS"), (typed, "INPUTS")):
+        texts = [step["text"] for step in plan if step["type"] == "text"]
+        tables = [(step["style"], step["rows"]) for step in plan if step["type"] == "rows"]
+        assert {step["type"] for step in plan} == {"text", "rows", "gap"}
+        assert texts == [
+            f"EQUITY CALCULATOR · {tab['scenario']}",
+            tab.get("card_heading", answer["heading"]),
+            label,
+            *note,
+            "THE CALCULATOR'S FIGURES",
+            _CARD_LINE,
+            _CARD_SOURCE,
+        ]
+        assert tables == [("inputs", _INPUT_ROWS), ("figures", _card(tab, answer["rows"]))]
+        assert plan[-1] == {"type": "text", "style": "source", "text": _CARD_SOURCE}
+        shown = texts + [text for _, rows in tables for row in rows for text in row]
+        assert not [text for text in shown if _PROMOTION.search(text)], name
 
 
 def _trap_with(**changes: Any) -> dict[str, Any]:
@@ -966,7 +1101,7 @@ def test_the_founders_card_has_a_heading_of_its_own_naming_only_what_it_shows(en
     )
     assert not any(word in tab["card_heading"] for word in ("vesting", "departure", "equal split"))
     assert [name for name, each in _TABS.items() if "card_heading" in each] == ["founders"]
-    assert "tab.card_heading ?? answer.heading," in script
+    assert 'text("heading", tab.card_heading ?? answer.heading),' in script
 
 
 def _models_in(annotation: Any) -> list[type[BaseModel]]:
@@ -1009,6 +1144,14 @@ def _no_place(fields: list[dict[str, Any]], model: type[BaseModel], path: str) -
     return missing
 
 
+# Tabs the page has that the released package's tables (``reproduce.PLAYGROUND_TABS`` and ``NOT_IN_PLAYGROUND``) do
+# not name yet, each with the inputs its form has no place for: the package's own source changes only in a release, so
+# until the next one its Check it yourself text links no tab for these scenarios. The release that adds one to the
+# package removes it here; the test below fails until it does.
+_TABS_NOT_YET_IN_THE_PACKAGE: dict[str, tuple[str, str]] = {"waterfall": ("exit", "What do I take home at this exit?")}
+_NO_PLACE_NOT_YET_IN_THE_PACKAGE: dict[str, frozenset[str]] = {"waterfall": frozenset()}
+
+
 def test_the_packages_table_of_what_each_tab_has_no_place_for_is_what_its_form_leaves_out(
     entry: dict[str, Any],
 ) -> None:
@@ -1016,11 +1159,172 @@ def test_the_packages_table_of_what_each_tab_has_no_place_for_is_what_its_form_l
     worked_out = {
         tab["scenario"]: _no_place(tab["fields"], entry["MODELS"][tab["scenario"]], "") for tab in _SPECS["tabs"]
     }
+    tabs = {tab["scenario"]: (tab["id"], tab["title"]) for tab in _SPECS["tabs"]}
+    pending = set(_TABS_NOT_YET_IN_THE_PACKAGE)
 
-    assert worked_out == NOT_IN_PLAYGROUND
-    assert {tab["scenario"]: (tab["id"], tab["title"]) for tab in _SPECS["tabs"]} == PLAYGROUND_TABS
+    assert set(_NO_PLACE_NOT_YET_IN_THE_PACKAGE) == pending
+    assert not pending & (set(PLAYGROUND_TABS) | set(NOT_IN_PLAYGROUND)), "the package names it now: drop it here"
+    assert worked_out == NOT_IN_PLAYGROUND | _NO_PLACE_NOT_YET_IN_THE_PACKAGE
+    assert tabs == PLAYGROUND_TABS | _TABS_NOT_YET_IN_THE_PACKAGE
     site = _CANONICAL.search(_SITE.read_text(encoding="utf-8"))
     assert site is not None and PLAYGROUND == f"https://{site.group(1)}/{_PLAYGROUND.name}/"
+
+
+def _report_values(rows: list[dict[str, Any]]) -> set[Decimal]:
+    """Every figure the report prints, as a number ("$465,000,000.00" and "465000000" are the same)."""
+    values: set[Decimal] = set()
+    for row in rows:
+        for value in row["values"]:
+            text = value.replace("$", "").replace(",", "")
+            if re.fullmatch(r"-?\d+(\.\d+)?", text):
+                values.add(Decimal(text))
+    return values
+
+
+# A figure the exit tab's intro writes out: a dollar amount, or a number with a thousands separator.
+_INTRO_FIGURE = re.compile(r"\$[\d,]+(?:\.\d+)?|\b\d{1,3}(?:,\d{3})+\b")
+
+
+def test_the_exit_tab_s_made_up_company_pays_its_founders_nothing_at_465_million(browser_entry: dict[str, Any]) -> None:
+    """Company EX, made up: five rounds of 1x non-participating preferred, each senior to the one before, take all of a
+    $465,000,000 sale, and the common stock, all of it the founders', takes home $0.00."""
+    tab = _TABS["exit"]
+    answer = browser_entry["outputs"]["exit"]
+    rows = {row["label"]: row["values"] for row in answer["rows"]}
+    classes = range(1, 6)
+
+    assert rows["Exit amount (E)"] == ["$465,000,000.00"]
+    assert rows["Common shares"] == ["13,500,000"]
+    assert [rows[f"Class {number}: preference multiple"] for number in classes] == [["1.000000x"]] * 5
+    assert [rows[f"Class {number}: seniority, participation"] for number in classes] == [
+        [f"rank {6 - number}, no participation"] for number in classes
+    ]
+    assert [rows[f"Class {number}: payout"] for number in classes] == [
+        ["$0.00"],
+        ["$5,000,000.00"],
+        ["$60,000,000.00"],
+        ["$150,000,000.00"],
+        ["$250,000,000.00"],
+    ]
+    assert rows["Preferences paid in all"] == ["$465,000,000.00"]
+    assert rows["Rest after preferences (R)"] == ["$0.00"]
+    assert rows["Common stock's payout"] == ["$0.00"]
+    # The page says the company is made up, and every figure its intro writes out is one the report prints.
+    assert "Company EX is made up" in tab["intro"]
+    assert "the founders take home $0.00" in tab["intro"]
+    figures = _INTRO_FIGURE.findall(tab["intro"])
+    assert len(figures) >= 12
+    printed = _report_values(answer["rows"])
+    assert [figure for figure in figures if Decimal(figure.replace("$", "").replace(",", "")) not in printed] == []
+    # Founders first: the common stock's payout leads the card and the take-home table above the report.
+    assert _card(tab, answer["rows"])[0] == ["Common stock's payout", "$0.00"]
+    assert [name for name, each in _TABS.items() if "summary_heading" in each] == ["exit"]
+    assert "founders" in tab["card_note"]
+
+
+def _money(value: str) -> Decimal:
+    return Decimal(value.replace("$", "").replace(",", ""))
+
+
+@pytest.mark.parametrize("sale", ["465000000", "2000000000"])
+def test_the_exit_tab_s_take_home_table_ends_on_a_total_of_its_own_rows(sale: str, entry: dict[str, Any]) -> None:
+    """The table above the report lists what each holder takes home, then one total row, the card's entry marked
+    total: the whole sale, the sum of the rows above it, at the made-up price and at one where four classes convert
+    (there "Preferences paid in all" would not be the sum, so it is not the table's last row)."""
+    tab = _TABS["exit"]
+    answer = _answer(entry, _form({**tab, "example": {**tab["example"], "exit_amount": sale}}))
+    assert answer["ok"], answer
+    code = _page_code("cardRowMatches", "cardRows", "summaryParts") + "\nconst answer = summaryParts(...given);"
+    holders, totals = _in_node(code, [tab, answer])
+
+    assert [wanted for wanted in tab["card"] if wanted.get("total")] == [tab["card"][-1]]
+    assert totals == [["Total paid out", f"${int(sale):,}.00"]]
+    assert holders[0][0] == "Common stock's payout"
+    assert [label for label, _ in holders[1:]] == [f"Class {number}: payout" for number in range(1, 6)]
+    assert sum(_money(value) for _, value in holders) == _money(totals[0][1])
+    assert holders + totals == _card(tab, answer["rows"])
+
+
+def test_a_choice_that_names_its_term_shows_alone_on_the_card() -> None:
+    """A participation choice reads "non-participating" on the card, never "participation non-participating"; a choice
+    that does not name its term keeps its label ("interest compounds yearly")."""
+    controls = [
+        {"spec": {"kind": "shares", "label": "Shares"}, "shown": "4,000,000"},
+        {"spec": {"kind": "choice", "label": "Participation", "card_alone": True}, "shown": "non-participating"},
+        {"spec": {"kind": "choice", "label": "Interest compounds"}, "shown": "yearly"},
+        {"spec": {"kind": "choice", "label": "Participation", "card_alone": True}, "shown": ""},
+    ]
+    code = _page_code("cardParts") + (
+        "\nconst answer = cardParts(given.map((each) => ({ spec: each.spec, shown: () => each.shown })));"
+    )
+
+    assert _in_node(code, controls) == ["shares 4,000,000", "non-participating", "interest compounds yearly"]
+
+
+def test_every_participation_choice_shows_alone_and_each_of_its_words_names_the_term() -> None:
+    def fields(specs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        found = []
+        for field in specs:
+            found.append(field)
+            if field["kind"] == "object":
+                found += fields(field["fields"])
+        return found
+
+    every = [field for tab in _SPECS["tabs"] for field in fields(tab["fields"])]
+    every += [field for item in _SPECS["items"].values() for field in fields(item["fields"])]
+    alone = [field for field in every if field.get("card_alone")]
+
+    assert alone and alone == [field for field in every if field["name"] == "participation"]
+    for field in alone:
+        assert field["kind"] == "choice"
+        assert all("participating" in words for value, words in field["choices"] if value != _NOT_GIVEN), field
+
+
+@pytest.mark.parametrize("name", sorted(_TABS))
+async def test_each_answer_s_check_it_yourself_command_prints_the_report_the_page_shows(
+    name: str, browser_entry: dict[str, Any]
+) -> None:
+    output = browser_entry["outputs"][name]
+    scenario = _TABS[name]["scenario"]
+
+    assert output["version"] == __version__
+    assert output["command"] == f"equity_calculator {scenario} --inputs {shlex.quote(output['inputs'])}"
+    assert await run(shlex.split(output["command"])[1:]) == output["report"]
+    assert await run([scenario, "--inputs", output["inputs"], "--json"]) == output["result"]
+
+
+def _links_to(page: str, cases: list[tuple[str, str]]) -> list[str]:
+    """The links the page's own ``inputsLink`` makes for each (tab id, inputs JSON)."""
+    code = (
+        _page_code("inputsLink")
+        + "\nconst answer = given.cases.map(([id, inputs]) => inputsLink(given.page, id, inputs));"
+    )
+    return _in_node(code, {"page": page, "cases": cases})
+
+
+def test_the_pages_link_encodes_inputs_as_the_packages_check_it_yourself_link_does() -> None:
+    every_character = "".join(chr(code) for code in range(32, 127))
+    cases = [("exit", every_character), ("exit", '{"exit_amount":"465000000","note":"Head (interim) of R&D!*"}')]
+
+    assert _links_to(PLAYGROUND, cases) == [
+        f"{PLAYGROUND}#{tab_id}{LINK_INPUTS}{quote(inputs, safe=',:')}" for tab_id, inputs in cases
+    ]
+
+
+def test_each_tab_s_link_to_its_inputs_opens_it_with_exactly_them_and_prints_the_same_report(
+    entry: dict[str, Any], browser_entry: dict[str, Any]
+) -> None:
+    """The link "Copy a link to these inputs" gives: the page reads it back to the same form, and the form prints the
+    same report, for every tab's made-up example."""
+    names = sorted(_TABS)
+    outputs = browser_entry["outputs"]
+    links = _links_to(PLAYGROUND, [(name, outputs[name]["inputs"]) for name in names])
+
+    for name, got in zip(names, _read_links(links), strict=True):
+        assert (got["id"], got["error"], got["form"]["unplaced"]) == (name, None, []), name
+        assert got["inputs"] == json.loads(outputs[name]["inputs"]), name
+        answer = _answer(entry, _form({**_TABS[name], "example": got["form"]["values"]}))
+        assert answer["ok"] and answer["report"] == outputs[name]["report"], name
 
 
 def _choice_fields(fields: list[dict[str, Any]], model: type[BaseModel]) -> list[tuple[dict[str, Any], Any]]:

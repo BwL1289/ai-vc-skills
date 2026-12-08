@@ -9,6 +9,7 @@ of the package; the whole module is skipped only in an environment where it was 
 
 from __future__ import annotations
 
+import ast
 import asyncio
 import json
 import os
@@ -27,7 +28,7 @@ from equity_calculator.__main__ import _INPUT_MODELS, _build_parser, main, run
 from equity_calculator.layout import flag_meanings, sheet_for
 from equity_calculator.result_range import OUT_OF_RANGE_REASON
 from equity_calculator.scenarios import compute
-from equity_calculator.schemas.equity import RaisePipelineResult
+from equity_calculator.schemas.equity import RaisePipelineResult, ScenarioInput
 from equity_calculator.text import render_sheet
 from openpyxl import load_workbook
 from tests.support import (
@@ -61,6 +62,7 @@ mcp = pytest.importorskip("mcp")
 memory = pytest.importorskip("mcp.shared.memory")
 stdio = pytest.importorskip("mcp.client.stdio")
 mcp_server = pytest.importorskip("equity_calculator.mcp_server")
+tools_base = pytest.importorskip("mcp.server.fastmcp.tools.base")
 
 _WORKBOOK_TOOL = "equity_workbook"
 _STDIO_TIMEOUT_S = 60
@@ -245,6 +247,110 @@ async def test_one_read_only_tool_per_scenario_and_no_workbook_tool_without_a_fo
         assert tool.annotations.readOnlyHint is True
         assert tool.annotations.openWorldHint is False
         assert tool.inputSchema["required"] == ["inputs"]
+
+
+# The four safety hints each scenario tool is declared with: it reads nothing outside its inputs and writes nothing.
+_SCENARIO_HINTS = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
+_HINT_NAMES = tuple(_SCENARIO_HINTS)
+
+
+def _registered_description(scenario: str) -> str:
+    """A scenario tool's description as the registry composes it: its ``_SCENARIOS`` text, the result note for its
+    scenario, then the advice on digits, each after a blank line."""
+    _, _, what = mcp_server._SCENARIOS[scenario]
+    return f"{what}\n\n{mcp_server._RESULT_NOTE.format(scenario=scenario)}\n\n{mcp_server._DIGITS_ADVICE}"
+
+
+def _literal(node: ast.expr | None) -> object:
+    """The value of a literal in the source (adjacent strings are one literal); a ``TypeError`` for anything worked
+    out when the code runs, such as a name, an f-string or a call."""
+    assert node is not None
+    if not isinstance(node, ast.Constant):
+        raise TypeError(f"not a literal: {ast.unparse(node)}")
+    return node.value
+
+
+def _declarations() -> list[ast.Call]:
+    """The ``server.add_tool`` calls in ``mcp_server._add_scenario_tools``, in the order they are written: everything
+    the function does after its docstring, so a loop or a computed call there fails the checks below."""
+    tree = ast.parse(Path(mcp_server.__file__).read_text(encoding="utf-8"))
+    functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)]
+    (function,) = (node for node in functions if node.name == "_add_scenario_tools")
+    docstring, *statements = function.body
+    assert isinstance(docstring, ast.Expr) and isinstance(_literal(docstring.value), str)
+    calls: list[ast.Call] = []
+    for statement in statements:
+        assert isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call), ast.unparse(statement)
+        call = statement.value
+        assert isinstance(call.func, ast.Attribute) and call.func.attr == "add_tool", ast.unparse(call.func)
+        assert isinstance(call.func.value, ast.Name) and call.func.value.id == "server"
+        calls.append(call)
+    return calls
+
+
+def _keywords(call: ast.Call) -> dict[str, ast.expr]:
+    return {keyword.arg: keyword.value for keyword in call.keywords if keyword.arg is not None}
+
+
+def test_every_scenario_has_one_literal_tool_declaration_that_matches_the_registry() -> None:
+    """Each tool is written out in the source, so a reader that never starts the server (a code scanner) sees it as a
+    client lists it: name, title and description string literals, the scenario's own input model, the four safety
+    hints as literals. One declaration per scenario, in the registry's order (``_SCENARIOS``, and the command's
+    ``_INPUT_MODELS``, which hold the same scenarios and models), each with exactly its registry entry's name, title,
+    model and description: a scenario without its declaration, or a declaration that drifts from it, fails here."""
+    calls = _declarations()
+    registry = list(mcp_server._SCENARIOS)
+
+    assert registry == list(_INPUT_MODELS)
+    assert {model for model, _, _ in mcp_server._SCENARIOS.values()} == set(get_args(ScenarioInput))
+    assert len(calls) == len(registry)
+    for scenario, call in zip(registry, calls, strict=True):
+        model, title, _ = mcp_server._SCENARIOS[scenario]
+        keywords = _keywords(call)
+        assert sorted(keywords) == ["annotations", "description", "name", "structured_output", "title"], scenario
+        ((tool_function,),) = [call.args]
+        assert isinstance(tool_function, ast.Call) and ast.unparse(tool_function.func) == "_scenario_tool"
+        ((given_model,),) = [tool_function.args]
+        assert isinstance(given_model, ast.Name) and given_model.id == model.__name__, scenario
+        assert _INPUT_MODELS[scenario] is model
+        assert _literal(keywords["name"]) == f"equity_{scenario}"
+        assert _literal(keywords["title"]) == title
+        assert _literal(keywords["description"]) == _registered_description(scenario)
+        assert _literal(keywords["structured_output"]) is False
+        hints = keywords["annotations"]
+        assert isinstance(hints, ast.Call) and ast.unparse(hints.func) == "ToolAnnotations" and not hints.args
+        assert {keyword.arg: _literal(keyword.value) for keyword in hints.keywords} == _SCENARIO_HINTS, scenario
+
+
+async def test_each_listed_tool_is_its_registry_entry_with_all_four_safety_hints() -> None:
+    """What a client lists, in order: each scenario tool's name, title, description and input schema are the ones its
+    ``_SCENARIOS`` entry gives, and its four safety hints say read-only, not destructive, idempotent, closed world."""
+    tools = await _tools(mcp_server.build_server())
+
+    assert [tool.name for tool in tools] == [f"equity_{scenario}" for scenario in mcp_server._SCENARIOS]
+    for tool, (scenario, (model, title, _)) in zip(tools, mcp_server._SCENARIOS.items(), strict=True):
+        reference = tools_base.Tool.from_function(mcp_server._scenario_tool(model), structured_output=False)
+        assert tool.title == title
+        assert tool.description == _registered_description(scenario)
+        assert tool.inputSchema == reference.parameters, scenario
+        assert {name: getattr(tool.annotations, name) for name in _HINT_NAMES} == _SCENARIO_HINTS, scenario
+
+
+async def test_every_tool_the_workbook_one_included_gives_all_four_safety_hints(tmp_path: Path) -> None:
+    """No hint is left for a client to guess: the workbook tool writes a new file (not read-only, not idempotent) but
+    never changes or deletes one (not destructive) and reaches nothing outside its folder (closed world)."""
+    tools = {tool.name: tool for tool in await _tools(mcp_server.build_server(tmp_path / "out"))}
+
+    assert len(tools) == len(_SAMPLES) + 1
+    for tool in tools.values():
+        assert all(getattr(tool.annotations, name) is not None for name in _HINT_NAMES), tool.name
+    workbook = tools[_WORKBOOK_TOOL].annotations
+    assert {name: getattr(workbook, name) for name in _HINT_NAMES} == {
+        "readOnlyHint": False,
+        "destructiveHint": False,
+        "idempotentHint": False,
+        "openWorldHint": False,
+    }
 
 
 @pytest.mark.parametrize("scenario", sorted(_SAMPLES))

@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img alt="AI VC skills: exact equity math and skeptical reviews of your raise" src="assets/banner-light.svg" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img alt="AI VC skills: term sheets worked exactly, from the raise to the sale. A $12M pre-money with the pool and two SAFEs inside it is an effective pre-money of $10,058,823.53" src="assets/banner-light.svg" width="100%"></picture></p>
 
 <p align="center">
   <a href="https://github.com/BwL1289/ai-vc-skills/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/BwL1289/ai-vc-skills/actions/workflows/ci.yml/badge.svg"></a>
@@ -7,11 +7,11 @@
   <a href="#install"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757"></a>
   <a href="docs/install.md"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-6e7681"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
-  <a href="https://m8ven.ai/mcp/bwl1289-ai-vc-skills-tvkqyj?s=readme"><img alt="M8ven Score" src="https://m8ven.ai/badge/mcp/bwl1289-ai-vc-skills-tvkqyj"></a>
+  <a href="https://m8ven.ai/mcp/bwl1289-ai-vc-skills-tvkqyj?s=readme"><img alt="M8ven Live: continuously verified" src="https://m8ven.ai/badge/mcp/bwl1289-ai-vc-skills-tvkqyj?variant=verified"></a>
 </p>
 
 <p align="center">
-  <b>Get your raise ready before a VC sees it: skeptical reviews of your deck, claims, metrics, round and term sheet, and exact equity math you can check by hand.</b>
+  <b>Read your term sheet with math you can check: the option-pool shuffle, stacked SAFEs and notes, and a priced round against a note, worked exactly, each result with the command that prints it again. Then your ownership, your cap table, the rest of your raise and an offer to buy the company.</b>
 </p>
 
 <p align="center">
@@ -32,21 +32,43 @@
   <sub>A real run. The prompt asks for five short lines, so the answer shortens the calculator's figures.</sub>
 </p>
 
-**AI VC skills** are agent skills that help a founder get a raise ready before a VC sees it. They check your deck's ask
-and its claims, review your deck, messaging, metrics, market size, round size, term sheet and investor updates, show the
-judgment behind what you built, build your competition map, plan your raise from your own investor list, draft the
-emails that open investor conversations, learn from the passes you get, size the option pool your hiring plan needs,
-rehearse your partner meeting, prepare you for diligence and draft the memo your champion partner is likely to write.
-They also help you read an offer to buy the company: an acquisition LOI term by term, with what each holder takes home.
-In every review, skeptical passes raise the strongest objections to your material, then a refute pass drops each one
-that your own material answers or that rests on a fact you did not give. What is left is what you still need to fix,
-answer or take to your lawyer.
+**AI VC skills** are agent skills for founders, and they start at the term sheet. The exact equity calculator works the
+option-pool shuffle (a pool topped up inside the pre-money lowers the price per share), SAFEs and notes stacked into a
+priced round, and a priced round set beside a convertible note, to each exit you name. Its report says how each line was
+computed, each result lists its assumptions and their sources, and each calculator call comes with the command line that
+prints the same result. The skills ask every calculator answer to end with it, in a short **Check it yourself** part,
+with the calculator version that worked the figures. The [trap below](#see-it-catch-a-trap) is a made-up seed round's
+term-sheet math: a $12M pre-money that also pays for the option pool and the shares two SAFEs convert into is an
+effective pre-money of $10,058,823.53, and the founders keep 60.0000%, not the 68% the deck says.
 
-The skills tell the model to take every figure about your company from an exact calculator or from your own material and
-never to do the arithmetic itself. The calculator's report says how each line was computed, and each result lists its
-assumptions and their sources. The same calculator answers the equity questions founders get wrong (an investor's stake,
-a hire's grant, SAFEs converting in a round) in figures you can check by hand. An investor's view is only a lens the
-reviews apply: the skills never screen deals and never speak as a named investor or firm.
+Three skills, all in preview, read the term sheets themselves.
+[`vc-term-sheet-review`](skills/vc-term-sheet-review/SKILL.md) explains each term of a sheet you were offered in plain
+words, marks it against a published standard and clean Series A term sheet and runs an exit waterfall at low and high
+exits. [`vc-term-sheet-compare`](skills/vc-term-sheet-compare/SKILL.md) sets two to four priced term sheets side by
+side on your own cap table, never ranked. [`vc-term-sheet-negotiation`](skills/vc-term-sheet-negotiation/SKILL.md)
+works the counter you choose beside the sheet as offered and proposes no term, figure or trade of its own. None says
+whether to sign.
+
+From there the pack covers the rest of a raise, then the sale. For your ownership, it sets up to four funding paths
+side by side to each exit, splits your founder stock from your own split and sizes the option pool your hiring plan
+needs, and it ties out your cap table before an investor's lawyers do. For the raise, it checks your deck's ask and its
+claims, reviews your deck, messaging, metrics, market size, round size and investor updates, shows the judgment behind
+what you built, builds your competition map, plans your raise from your own investor list, drafts the emails that open
+investor conversations, learns from the passes you get, rehearses your partner meeting, prepares you for diligence and
+drafts the memo your champion partner is likely to write. For an offer to buy the company,
+[`vc-acquisition-loi-review`](skills/vc-acquisition-loi-review/SKILL.md) (preview) reads an acquisition LOI term by
+term, with what each holder takes home. In every review, skeptical passes raise the strongest objections to your
+material, then a refute pass drops each one that your own material answers or that rests on a fact you did not give.
+What is left is what you still need to fix, answer or take to your lawyer.
+
+The skills tell the model to take every figure about your company from the calculator or from your own material and
+never to do the arithmetic itself. That is about work you can check, not a claim that a model gets the math wrong: in
+the pack's own [dated eval](evals/model-vs-calculator/README.md), with every convention stated, a model with no tools
+got all 28 figures right, as the same model did with the pack, and a
+[second round](evals/model-vs-calculator/round-2/README.md), with the conventions left unsaid, tied again: in both
+arms each of its 22 figures fit a reading the answer named. [How it works](#how-it-works) says what each round does and
+does not show. An investor's view is only a lens the reviews apply: the skills never screen deals and never speak as a
+named investor or firm.
 
 Works with Claude Code (as a plugin), Claude Desktop, Cursor and any client that speaks
 [MCP](https://modelcontextprotocol.io) or reads [Agent Skills](https://agentskills.io).
@@ -560,7 +582,7 @@ The calculator's part, for the investor test:
   traction metrics a16z's two startup-metrics posts, Bessemer's "Scaling to $100 Million", David Sacks's "The Burn
   Multiple" and David Skok's "SaaS Metrics 2.0", and for market size Y Combinator's "How to Pitch Your Company"), and
   marks the rest `unverified`. Each calculator call comes with the command line that prints the same result, and the
-  skills ask every answer to end with it, as a short Check it yourself part.
+  skills ask every calculator answer to end with it, as a short Check it yourself part.
 - **Five ways to run it.** The MCP server for agents, a command, an `.xlsx` workbook whose investor verdict re-works
   when you change a cell (`--xlsx deal.xlsx`), a Python package, and the website's
   [playground](https://bwl1289.github.io/ai-vc-skills/playground/), in your browser.
@@ -568,9 +590,10 @@ The calculator's part, for the investor test:
   firm.
 - **Local.** The server runs on your machine and makes no network calls ([SECURITY.md](SECURITY.md)). The website's
   [playground](https://bwl1289.github.io/ai-vc-skills/playground/) runs the same calculator in your browser: it
-  downloads Python (Pyodide) from a CDN, and your browser checks each file against a pinned hash (one too old to
-  check them all is told so and downloads nothing, but for one rare case in SECURITY.md); nothing you type leaves the
-  page.
+  downloads Python (Pyodide) from a CDN, and your browser checks each file against a pinned hash (one too old to check
+  them all is told so and downloads nothing, but for one rare case in SECURITY.md); nothing you type leaves your
+  browser. The playground counts visits with GoatCounter, with no cookies: the page's address without the inputs after
+  the #.
 
 <p align="center">
   <img src="assets/demo-cli.gif" alt="The investor test in a terminal: selling 7% for a 10% gain says accept, for a 5% gain says reject" width="720">

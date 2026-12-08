@@ -167,6 +167,7 @@
           "name": "participation",
           "kind": "choice",
           "label": "Participation",
+          "card_alone": true,
           "choices": [
             ["", "not given"],
             ["none", "non-participating"],
@@ -278,6 +279,7 @@
               "name": "participation",
               "kind": "choice",
               "label": "Participation",
+              "card_alone": true,
               "choices": [
                 ["", "not given"],
                 ["none", "non-participating"],
@@ -421,6 +423,7 @@
               "name": "participation",
               "kind": "choice",
               "label": "Participation",
+              "card_alone": true,
               "choices": [
                 ["", "not given"],
                 ["none", "non-participating"],
@@ -523,6 +526,50 @@
           "name": "fully_vested",
           "kind": "flag",
           "label": "Fully vested at issue, no schedule"
+        }
+      ]
+    },
+    "preferred_class": {
+      "tag": null,
+      "label": "Preferred class",
+      "fields": [
+        {
+          "name": "shares",
+          "kind": "shares",
+          "label": "Shares"
+        },
+        {
+          "name": "invested",
+          "kind": "money",
+          "label": "Invested"
+        },
+        {
+          "name": "preference_multiple",
+          "kind": "decimal",
+          "label": "Preference multiple",
+          "help": "Empty: 1 (a 1x preference)."
+        },
+        {
+          "name": "rank",
+          "kind": "count",
+          "label": "Rank",
+          "help": "1 is paid first. Empty: 1, side by side."
+        },
+        {
+          "name": "participation",
+          "kind": "choice",
+          "label": "Participation",
+          "card_alone": true,
+          "choices": [
+            ["none", "non-participating"],
+            ["full", "participating"],
+            ["capped", "participating, capped"]
+          ]
+        },
+        {
+          "name": "cap_multiple",
+          "kind": "decimal",
+          "label": "Cap multiple (capped only)"
         }
       ]
     }
@@ -1158,6 +1205,88 @@
         "fully_diluted_shares": "10000000",
         "reserve_percent_of_fully_diluted": "10",
         "as_of_month": "18"
+      }
+    },
+    {
+      "id": "exit",
+      "title": "What do I take home at this exit?",
+      "scenario": "waterfall",
+      "intro": "Type the sale price and see what each holder takes home, the founders first. Company EX is made up: it sells for $465,000,000. Its founders hold all 13,500,000 common shares; the employees' options are unexercised, so they take nothing. It raised five rounds of preferred stock, each with a 1x non-participating preference and each senior to the one before: a seed of $3,000,000 for 4,000,000 shares (class 1), a Series A of $20,000,000 for 4,000,000 shares (class 2), a Series B of $60,000,000 for 3,000,000 shares (class 3), a Series C of $150,000,000 for 3,000,000 shares (class 4) and a Series D of $250,000,000 for 2,500,000 shares (class 5, rank 1, paid first). At this price the preferences take it all, and the founders take home $0.00. Change the price, or open the cap table and the preferences, and run it again.",
+      "source": "made up for this page",
+      "command": "equity_calculator waterfall --exit-amount 465000000 --common-shares 13500000 --class \"shares=4000000 invested=3000000 rank=5\" --class \"shares=4000000 invested=20000000 rank=4\" --class \"shares=3000000 invested=60000000 rank=3\" --class \"shares=3000000 invested=150000000 rank=2\" --class \"shares=2500000 invested=250000000 rank=1\"",
+      "verdict": null,
+      "more_label": "The cap table and the preferences",
+      "summary_heading": "What each holder takes home",
+      "card_note": "The founders' shares are common stock: the common stock's payout is what the founders and every other common holder take home, shared per share.",
+      "card": [
+        {
+          "label": "Common stock's payout"
+        },
+        {
+          "pattern": "^Class \\d+: payout$"
+        },
+        {
+          "label": "Total paid out",
+          "total": true
+        }
+      ],
+      "fields": [
+        {
+          "name": "exit_amount",
+          "kind": "money",
+          "label": "Sale price",
+          "help": "What the shareholders share: no debt, fees or escrow taken out first."
+        },
+        {
+          "name": "common_shares",
+          "kind": "shares",
+          "label": "Common shares",
+          "help": "The founders' and every other common holder's, exercised options included; unexercised options take nothing.",
+          "more": true
+        },
+        {
+          "name": "classes",
+          "kind": "list",
+          "label": "Preferred classes",
+          "items": ["preferred_class"],
+          "more": true
+        }
+      ],
+      "example": {
+        "exit_amount": "465000000",
+        "common_shares": "13500000",
+        "classes": [
+          {
+            "kind": "preferred_class",
+            "shares": "4000000",
+            "invested": "3000000",
+            "rank": "5"
+          },
+          {
+            "kind": "preferred_class",
+            "shares": "4000000",
+            "invested": "20000000",
+            "rank": "4"
+          },
+          {
+            "kind": "preferred_class",
+            "shares": "3000000",
+            "invested": "60000000",
+            "rank": "3"
+          },
+          {
+            "kind": "preferred_class",
+            "shares": "3000000",
+            "invested": "150000000",
+            "rank": "2"
+          },
+          {
+            "kind": "preferred_class",
+            "shares": "2500000",
+            "invested": "250000000",
+            "rank": "1"
+          }
+        ]
       }
     }
   ]
