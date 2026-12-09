@@ -214,6 +214,7 @@ def test_the_five_versions_a_release_moves_are_the_same() -> None:
     versions = {
         "the plugin": plugin["version"],
         "the marketplace": _json(".claude-plugin", "marketplace.json")["metadata"]["version"],
+        "the marketplace's plugin entry": _json(".claude-plugin", "marketplace.json")["plugins"][0]["version"],
         "the package": _project()["version"],
         # What --version prints and each Check it yourself text names: the package's version, as its own code holds it.
         "the package's __version__": __version__,

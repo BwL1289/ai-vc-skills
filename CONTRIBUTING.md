@@ -145,7 +145,8 @@ upload (below), and on any other it should pass.
 Every release moves five versions together, to the same number; a test fails when they differ:
 
 1. The plugin's: `version` in [`skills/.claude-plugin/plugin.json`](skills/.claude-plugin/plugin.json).
-2. The marketplace's: `metadata.version` in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
+2. The marketplace's: `metadata.version` and the plugin entry's `version` in
+   [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
 3. The package's: `version` in [`equity_calculator/pyproject.toml`](equity_calculator/pyproject.toml) and `__version__`
    in [`equity_calculator/src/equity_calculator/__init__.py`](equity_calculator/src/equity_calculator/__init__.py),
    which `equity_calculator --version` prints and each tool's Check it yourself text names. After the `__init__.py`

@@ -866,6 +866,10 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The marketplace's plugin entry now carries the plugin's version, author, homepage, repository, license and keywords,
+  copied from its manifest, so directories that read only the marketplace file (since the plugin moved into `skills/`)
+  see the license and the version; the version test checks the entry's version with the other five.
+
 - Lines a static skill scanner misread, reworded with the same meaning. "Never divide cash by burn yourself" read as
   self-harm: it is now "by hand". "The vc-current-investor-update skill" and "the vc-prospective-investor-update skill"
   read as a skill editing itself ("update skill"): the two skills are now named on their own wherever another skill
