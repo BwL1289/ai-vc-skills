@@ -87,7 +87,9 @@ it was priced against. You bring your own cap table, deck, term sheet or offer; 
 
 ## Quick start
 
-With Python 3.12 or later, install the calculator and run the trap from the top of this page:
+With Python 3.12 or later, install the calculator and run the trap from the top of this page. Where pip refuses with
+`externally-managed-environment`, as the Python that comes with some Linux distributions does, make a virtual
+environment first (`python3 -m venv .venv`, then activate it) and run the lines there:
 
 ```sh
 pip install equity_calculator
@@ -98,7 +100,8 @@ equity_calculator deal_check --pre-money 12000000 --investment 3000000 \
 ```
 
 It prints the whole report, each line with how it was computed, then the assumptions it rests on and their sources.
-Among its lines:
+Among its lines are these, where the deck's 68.0000% for the holder group meets the calculator's 60.0000%, a mismatch,
+at an effective pre-money of $10,058,823.53:
 
 ```text
   Effective pre-money                                                       $10,058,823.53  (FD - U)·p: the pre-round holders' shares at the round price
@@ -137,7 +140,9 @@ which runs on your own machine and makes no network calls.
 
 ### Requirements
 
-- **Python 3.12 or later** for the command line, the Python package and a server installed with pip.
+- **Python 3.12 or later** for the command line, the Python package and a server installed with pip. Where pip
+  refuses with `externally-managed-environment`, install in a virtual environment (`python3 -m venv .venv`, then
+  activate it).
 - **[uv](https://docs.astral.sh/uv/)** for the Claude Code plugin, which starts the calculator's server with `uvx` on
   Python 3.12; uv downloads Python 3.12 when none is installed.
 - **Any MCP client** for the server, and Claude Code or any agent that reads Agent Skills for the skills. The `npx`
@@ -441,7 +446,7 @@ Four common tasks, each with something to try now and a worked example to read:
 
 Each eval is a prompt with the calculator call it expects and the expected answer, its figures pasted from what the
 calculator printed; Company TC, FD and XD also hold an excerpt of a recorded live run with its verdict. [`evals/`](evals/)
-has more for every skill, and the playground's other two tabs set [SAFEs in a priced
+has more for every `vc-` skill, and the playground's other two tabs set [SAFEs in a priced
 round](https://bwl1289.github.io/founder-deal-skills/playground/#safes) and [funding paths side by
 side](https://bwl1289.github.io/founder-deal-skills/playground/#paths).
 
@@ -889,8 +894,8 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/founder-d
 - **A bug or a wrong number:** open a
   [bug report](https://github.com/BwL1289/founder-deal-skills/issues/new?template=bug_report.yml) with the exact command
   or prompt, what it printed, and the number you expected with its source.
-- **A security problem:** report it privately, as [SECURITY.md](SECURITY.md#reporting-a-vulnerability) says, not in a
-  public issue.
+- **A security problem:** follow [SECURITY.md](SECURITY.md#reporting-a-vulnerability), and keep the details out of
+  public issues.
 - **Conduct:** everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 **Listed on** Glama, Serverdex and M8ven (the badges at the top) and MCPRush:
@@ -899,8 +904,9 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/founder-d
 
 What each claims: Glama's badge shows the rating its directory gives the calculator's server; M8ven's "continuously
 verified" says the publisher has proved control of the repository and M8ven re-reads its code on every push (its
-listing's grade is left off the badge); Serverdex's badge and MCPRush's card say that each directory lists the server,
-the card with MCPRush's own summary of it.
+listing's grade is left off the badge); Serverdex's badge says that directory lists the server; MCPRush's card says
+the same and carries MCPRush's own security rating of the server, with the access it needs, its tool count and the
+version MCPRush last read.
 
 ## Contributing
 

@@ -40,4 +40,6 @@ its model provider is governed by that client.
 
 Please report security problems privately through GitHub's
 [private vulnerability reporting](https://github.com/BwL1289/founder-deal-skills/security/advisories/new) rather than in a
-public issue. Include what you ran, what happened, and what you expected.
+public issue. Include what you ran, what happened, and what you expected. Where GitHub does not offer that form, open an
+[issue](https://github.com/BwL1289/founder-deal-skills/issues) that only asks for a private contact, with no details of
+the problem, and send your report to the contact a maintainer gives in reply.
