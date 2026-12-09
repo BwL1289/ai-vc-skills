@@ -402,7 +402,7 @@ def test_figures_go_to_the_calculator_and_runway_with_no_raise_or_on_a_safe_goes
     # The example's "..." stand for the founder's figures; with figures in, it is a valid call with no raise.
     assert RunwayPlanInput.model_validate(json.loads(example.replace('"..."', '"1"'))["inputs"]).raises == ()
     assert "the founder's figure as the top-level `stated_runway_months`" in steps
-    assert "With no cash or burn given, ask for them; never divide cash by burn yourself" in steps
+    assert "With no cash or burn given, ask for them; never divide cash by burn by hand" in steps
     assert "the runway claim and the use-of-funds lines go to `equity_runway_plan` too, the raise as cash only" in steps
     assert "from `equity_runway_plan`" in answering and "runway with no raise comes from `equity_runway_plan`" in limits
     assert "0.166667 is 16.6667%" in steps and "a change of notation, not a calculation" in steps

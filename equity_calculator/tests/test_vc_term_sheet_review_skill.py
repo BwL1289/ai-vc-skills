@@ -530,7 +530,7 @@ def test_the_attack_stage_runs_independent_lenses_named_by_what_they_test() -> N
         assert rule in attack, rule
     # A lens that sees the answering line must still raise the objection, or the refute pass has nothing to drop.
     assert (
-        "Do not judge whether another line of the sheet answers an objection: raise it anyway, however short the "
+        "Do not rule on whether another line of the sheet answers an objection: raise it anyway, however short the "
         "material; the refute pass decides." in attack
     )
     assert "rather than a weak objection" not in attack
@@ -954,11 +954,12 @@ def test_the_map_forbids_each_ruling_and_leaves_each_judgment_to_the_lawyer() ->
     section = _unwrapped(_section("## Protective-provisions map"))
 
     assert (
-        "It never says an action is approved, void, voidable or curable, never says an action needs no consent" in never
+        "It never says an action is approved, void, voidable or curable, never says an action does not need consent"
+        in never
     )
     assert "never says a provision, vote, consent or seat is valid or enforceable" in never
     assert "It never says the approval a provision names is the only one an action needs." in never
-    assert "It never says an action is approved, void or curable, or that it needs no consent" in section
+    assert "It never says an action is approved, void or curable, or that it does not need consent" in section
     assert "The protective-provisions map never says an action is approved, void or curable" in limits
     # The vacant seat, the threshold and the two documents are the lawyer's.
     assert "ask the lawyer who makes up that approval while a preferred seat is vacant" in steps
@@ -968,8 +969,8 @@ def test_the_map_forbids_each_ruling_and_leaves_each_judgment_to_the_lawyer() ->
     assert "never apply them yourself" in steps
     # An act already taken is keyed on the founder's word, never on a reading of whether an item reaches it.
     assert (
-        "For an action the founder says was already taken without asking the holders or the directors, set it beside"
-        " the items whose words name it, as in step 5, and say only that whether it needed an approval, and what"
+        "For an action the founder says was already taken without the holders or the directors being asked, set it"
+        " beside the items whose words name it, as in step 5, and say only that whether it needed an approval, and what"
         " follows if it did, are questions for the lawyer." in steps
     )
 

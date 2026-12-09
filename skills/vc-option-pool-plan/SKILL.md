@@ -182,14 +182,14 @@ The result's `flags` holds codes only; this table is what each one means for the
 tool's words beside each flag, and the MCP result gives the same words in its What each flag means text. None says which
 pool to accept.
 
-| Flag                             | What it means for the founder                                                                                  | What to prepare                                                                        |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `no_hires_before_next_round`     | No hire in the plan starts on or before the next round's month, so the plan needs no pool before it.           | Check the start months and the next round's month with the founder.                    |
-| `hires_after_next_round_ignored` | At least one hire starts after the next round's month and is left out of the plan's pool.                      | Be ready to say that the next round's own pool would cover those hires.                |
-| `plan_fits_current_pool`         | The plan's grants fit in today's unissued pool, so the plan needs no top-up; today's pool is kept whole.       | Show the plan's grants against today's unissued pool.                                  |
-| `requested_met_by_current_pool`  | Today's unissued pool already meets the requested percent, so the term sheet's pool needs no top-up either.    | Quote both columns as printed; the requested column then makes no new pool shares.     |
-| `requested_above_plan`           | The requested pool's target is above the plan's.                                                               | Show the difference column: the price, the effective pre-money and who owns what.      |
-| `requested_below_plan`           | The requested pool's target is below the plan's; the pool left line shows whether the plan's grants still fit. | When the pool left is below zero, say the ask runs short of the plan before the round. |
+| Flag | What it means for the founder | What to prepare |
+| --- | --- | --- |
+| `no_hires_before_next_round` | No hire in the plan starts on or before the next round's month, so the plan needs no pool before it. | Check the start months and the next round's month with the founder. |
+| `hires_after_next_round_ignored` | At least one hire starts after the next round's month and is left out of the plan's pool. | Be ready to say that the next round's own pool would cover those hires. |
+| `plan_fits_current_pool` | The plan's grants fit in today's unissued pool, so the plan needs no top-up; today's pool is kept whole. | Show the plan's grants against today's unissued pool. |
+| `requested_met_by_current_pool` | Today's unissued pool already meets the requested percent, so the term sheet's pool needs no top-up either. | Quote both columns as printed; the requested column then makes no new pool shares. |
+| `requested_above_plan` | The requested pool's target is above the plan's. | Show the difference column: the price, the effective pre-money and who owns what. |
+| `requested_below_plan` | The requested pool's target is below the plan's; the pool left line shows whether the plan's grants still fit. | When the pool left is below zero, say the ask runs short of the plan before the round. |
 
 ## Answering
 

@@ -222,16 +222,16 @@ The result's `flags` holds codes only; this table is what each `cap_table_check`
 report prints the tool's words beside each flag, and the MCP result gives the same words in its What each flag means
 text.
 
-| Flag                                    | What it means for the founder                                                                       | What to change or ask                                                                       |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `holder_lines_exceed_class`             | Holder lines add up to more than their class's shares; founders' figures and the path are left out. | Ask which is right, the lines or the class's shares, and re-run with the corrected figure.  |
-| `percents_do_not_sum`                   | A column of stated percents cannot be roundings of shares that add up to 100%.                      | Find the line that is missing, counted twice or on another basis before the table goes out. |
-| `consistent_beyond_rounding`            | A stated percent holds by the tolerance alone, not as the tool's figure rounded to its places.      | Quote the tool's figure; an investor recomputing gets it.                                   |
-| `over_authorised`                       | A class has issued more than the authorised shares given, or the plan more than its reserve.        | Ask the company's lawyer whether the charter or the plan was amended to cover them.         |
-| `common_authorised_below_fully_diluted` | Authorised common is below the fully diluted shares, all of which would be common once converted.   | Ask the company's lawyer whether the charter reserves enough common.                        |
-| `unconverted_instruments_present`       | SAFEs or notes are outstanding and hold no shares yet, so every percent falls when they convert.    | List them for investors; a preview at the founder's next round shows one conversion.        |
-| `departed_holders_share`                | People who have left hold shares (dead equity).                                                     | Ask the company's lawyer whether any repurchase right or unvested shares were handled.      |
-| `path_leaves_out_instruments`           | The path starts today and converts no SAFE or note, so it shows more than the founders would keep.  | Ask for the next round and re-run with it as the preview; the path then starts after it.    |
+| Flag | What it means for the founder | What to change or ask |
+| --- | --- | --- |
+| `holder_lines_exceed_class` | Holder lines add up to more than their class's shares; founders' figures and the path are left out. | Ask which is right, the lines or the class's shares, and re-run with the corrected figure. |
+| `percents_do_not_sum` | A column of stated percents cannot be roundings of shares that add up to 100%. | Find the line that is missing, counted twice or on another basis before the table goes out. |
+| `consistent_beyond_rounding` | A stated percent holds by the tolerance alone, not as the tool's figure rounded to its places. | Quote the tool's figure; an investor recomputing gets it. |
+| `over_authorised` | A class has issued more than the authorised shares given, or the plan more than its reserve. | Ask the company's lawyer whether the charter or the plan was amended to cover them. |
+| `common_authorised_below_fully_diluted` | Authorised common is below the fully diluted shares, all of which would be common once converted. | Ask the company's lawyer whether the charter reserves enough common. |
+| `unconverted_instruments_present` | SAFEs or notes are outstanding and hold no shares yet, so every percent falls when they convert. | List them for investors; a preview at the founder's next round shows one conversion. |
+| `departed_holders_share` | People who have left hold shares (dead equity). | Ask the company's lawyer whether any repurchase right or unvested shares were handled. |
+| `path_leaves_out_instruments` | The path starts today and converts no SAFE or note, so it shows more than the founders would keep. | Ask for the next round and re-run with it as the preview; the path then starts after it. |
 
 ## Questions for the lawyer
 

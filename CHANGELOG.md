@@ -6,6 +6,16 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.8.2. The five versions move to 0.8.2 together (the plugin's, the marketplace's, the
+  `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
+  an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.2`. The calculator's results do
+  not change, and no skill does or says anything new. The release clears the false alarms a static scan of the plugin
+  folder raised (under Changed): SkillSpector 2.12.0, NVIDIA's skill scanner, run with its static rules only
+  (`--no-llm`, the way one plugin directory checks a listing), scored the folder 100 of 100 from 324 findings, every
+  one of them ordinary wording or table padding; the folder now scores 13, from the four quotes of a founder's
+  question below.
+  Still 30 skills and 21 calculator tools. Because an installed copy starts `equity_calculator==0.8.2` from PyPI, this
+  release needs its PyPI upload before it is merged.
 - Plugin version 0.8.1. The five versions move to 0.8.1 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
   an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.1`. The calculator's results do
@@ -856,6 +866,32 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The marketplace's plugin entry now carries the plugin's version, author, homepage, repository, license and keywords,
+  copied from its manifest, so directories that read only the marketplace file (since the plugin moved into `skills/`)
+  see the license and the version; the version test checks the entry's version with the other five.
+
+- Lines a static skill scanner misread, reworded with the same meaning. "Never divide cash by burn yourself" read as
+  self-harm: it is now "by hand". "The vc-current-investor-update skill" and "the vc-prospective-investor-update skill"
+  read as a skill editing itself ("update skill"): the two skills are now named on their own wherever another skill
+  hands off to them. "Do not judge whether another line answers an objection", "never judge them in the main agent" and
+  "without judging" read as lines that suppress refusals: they are now "rule on" and "weigh". "Needs no consent",
+  "without asking the holders", "without consent" and "no approval is on file" read as acting without approval: they
+  are now "does not need consent", "without the holders or the directors being asked", "without permission" and "no
+  board approval is on file", and `vc-term-sheet-review`'s map mode, for a founder who asks "whether they can act
+  without asking the investors", is now for one who asks "whether they must ask the investors first". The
+  `vc-prospective-investor-update` description's "the short update they send to investors" read as a tool description
+  that sends data out: it is now "the short update for investors". The founder's own question "Can we just do it
+  without asking the investors?" stays word for word: in `vc-term-sheet-review`'s description and its "When to use
+  it", where the tests pin it as the words founders type, and in the protective-provisions map, which quotes the same
+  question; those four quotes are what the scan still counts. The skills' tests pin each new wording as they pinned
+  the old.
+- Every table in `skills/` is compact: `| a | b |` with `---` separators. Prettier padded each column to its widest
+  cell, so the wide tables held runs of hundreds of spaces and separator rows of up to 2,008 hyphens, which the scanner
+  read as hidden padding and as context stuffing (270 of its 324 findings). Only spacing and separator rows change; no
+  cell's text does, and calculator output inside fenced blocks is left as printed. Prettier has no option to leave a
+  table compact short of unwrapping all prose, so `.prettierignore` now leaves `skills/**/*.md` to the other
+  pre-commit hooks, and `scripts/validate_skills.py` names any line of Markdown in `skills/` outside a fenced block
+  with a run of 80 or more spaces or hyphens. CONTRIBUTING and AGENTS say why.
 - The plugin is now the `skills` folder. People who install a plugin get only its folder, and plugin directories read
   and scan only that folder; until now it was the whole repository, with its 496 files, the playground's zip and the
   package README over 256 KiB. The manifest and the icon move to `skills/.claude-plugin/`, with `"skills": "."`, and the

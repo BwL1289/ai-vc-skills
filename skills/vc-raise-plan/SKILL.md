@@ -203,20 +203,20 @@ The result's `flags` holds codes only; this table is what each one means for the
 tool's words beside each flag, and the MCP result gives the same words in its What each flag means text. None says which
 investor to pick.
 
-| Flag                           | What it means for the founder                                                                                 | What to prepare                                                                                |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `no_lead_cheque_given`         | No lead cheque was given, so the allocation left still holds the lead's part of the round.                    | Say the allocation left includes the lead's part until a lead says yes.                        |
-| `no_pro_rata_given`            | No pro rata amount was given, so none is counted: with pro rata rights, the allocation left is smaller.       | Ask for each existing investor's pro rata amount; if the founder said there is none, say so.   |
-| `soft_commitments_not_counted` | At least one commitment is soft, so it is shown on its own line and never counted against the round.          | Ask whether any soft commitment has firmed up; re-run when one does.                           |
-| `oversubscribed`               | The lead's cheque and the firm commitments alone come to more than the round.                                 | Quote the allocation left as printed; the round size is the founder's call.                    |
-| `pro_rata_exceeds_left`        | The lead's cheque and the firm commitments fit, but the pro rata is larger than the room they leave.          | Quote the room and the allocation left as printed; how much pro rata to take is the founder's. |
-| `fully_allocated`              | The lead's cheque, the firm commitments and the pro rata take the whole round exactly.                        | Say nothing is left to allocate on the founder's figures.                                      |
-| `no_funnel_given`              | No funnel was given, so there are no expected term sheets and no targets needed.                              | Ask for the stages, their counts and the founder's rates.                                      |
-| `benchmark_rates_given`        | At least one rate is a benchmark the founder gave with its source, not the founder's own.                     | Name the stage and its source; the expected term sheets lean on it.                            |
-| `funnel_short_of_wanted`       | On the founder's rates, today's funnel is expected to give fewer term sheets than the founder wants.          | Quote the more targets needed line as printed; the founder decides whom to add.                |
-| `no_runway_given`              | No cash and burn were given, so there is no start-raising month.                                              | Ask for cash, burn and the months to raise, or a start month of the founder's own.             |
-| `cash_never_runs_out`          | On the plan with no raise, revenue covers the burn before the cash runs out: there is no start-raising month. | Ask the founder for a start month and label it as the founder's.                               |
-| `start_raising_date_passed`    | On the plan, the runway less the months to raise is already at or past today.                                 | Say the plan is late on the founder's own figures; start the first week now.                   |
+| Flag | What it means for the founder | What to prepare |
+| --- | --- | --- |
+| `no_lead_cheque_given` | No lead cheque was given, so the allocation left still holds the lead's part of the round. | Say the allocation left includes the lead's part until a lead says yes. |
+| `no_pro_rata_given` | No pro rata amount was given, so none is counted: with pro rata rights, the allocation left is smaller. | Ask for each existing investor's pro rata amount; if the founder said there is none, say so. |
+| `soft_commitments_not_counted` | At least one commitment is soft, so it is shown on its own line and never counted against the round. | Ask whether any soft commitment has firmed up; re-run when one does. |
+| `oversubscribed` | The lead's cheque and the firm commitments alone come to more than the round. | Quote the allocation left as printed; the round size is the founder's call. |
+| `pro_rata_exceeds_left` | The lead's cheque and the firm commitments fit, but the pro rata is larger than the room they leave. | Quote the room and the allocation left as printed; how much pro rata to take is the founder's. |
+| `fully_allocated` | The lead's cheque, the firm commitments and the pro rata take the whole round exactly. | Say nothing is left to allocate on the founder's figures. |
+| `no_funnel_given` | No funnel was given, so there are no expected term sheets and no targets needed. | Ask for the stages, their counts and the founder's rates. |
+| `benchmark_rates_given` | At least one rate is a benchmark the founder gave with its source, not the founder's own. | Name the stage and its source; the expected term sheets lean on it. |
+| `funnel_short_of_wanted` | On the founder's rates, today's funnel is expected to give fewer term sheets than the founder wants. | Quote the more targets needed line as printed; the founder decides whom to add. |
+| `no_runway_given` | No cash and burn were given, so there is no start-raising month. | Ask for cash, burn and the months to raise, or a start month of the founder's own. |
+| `cash_never_runs_out` | On the plan with no raise, revenue covers the burn before the cash runs out: there is no start-raising month. | Ask the founder for a start month and label it as the founder's. |
+| `start_raising_date_passed` | On the plan, the runway less the months to raise is already at or past today. | Say the plan is late on the founder's own figures; start the first week now. |
 
 ## Answering
 

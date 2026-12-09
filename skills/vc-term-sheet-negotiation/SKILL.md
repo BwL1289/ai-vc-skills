@@ -247,25 +247,25 @@ explains what a term does, never today's practice. This skill quotes none of the
 trade-off. A trade-off is quoted only from the founder's own material (a passage they give from a page in the Sources,
 with its title and URL), word for word; otherwise each is listed as a trade-off to ask your lawyer about.
 
-| Term                                                 | Where it is explained (title; the URLs are in Sources)                                   |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Valuation, price per share                           | Feld "Term Sheet: Price"; YC "Series A Term Sheet Template"                              |
-| Option pool                                          | Feld "Term Sheet: Price"; YC "Series A Term Sheet Template"                              |
-| Liquidation preference and participation             | Feld "Term Sheet: Liquidation Preference"; YC "A standard and clean Series A term sheet" |
-| Seniority                                            | Feld "Term Sheet: Liquidation Preference"                                                |
-| SAFEs and notes converting in the round              | YC "Post-Money Safe User Guide" and the post-money SAFE forms                            |
-| Board                                                | Feld "Term Sheet: Board of Directors"                                                    |
-| Protective provisions                                | Feld "Term Sheet: Protective Provisions"                                                 |
-| Drag-along                                           | Feld "Term Sheet: Drag Along"                                                            |
-| Anti-dilution                                        | Feld "Term Sheet – Anti-Dilution"                                                        |
-| Dividends                                            | Feld "Term Sheet: Dividends"                                                             |
-| Redemption                                           | Feld "Term Sheet: Redemption Rights"                                                     |
-| Pay-to-play                                          | Feld "Term Sheet: Pay-to-Play"                                                           |
-| Conversion                                           | Feld "Term Sheet: Conversion"                                                            |
-| Founder vesting                                      | Feld "Term Sheet – Vesting"                                                              |
-| Pro rata, first refusal, co-sale, information rights | Feld "Term Sheet: Right of First Refusal"; YC "Series A Term Sheet Template"             |
-| No-shop and conditions to closing                    | Feld "Term Sheet: Conditions Precedent to Financing"                                     |
-| Operational approvals                                | YC "A standard and clean Series A term sheet"                                            |
+| Term | Where it is explained (title; the URLs are in Sources) |
+| --- | --- |
+| Valuation, price per share | Feld "Term Sheet: Price"; YC "Series A Term Sheet Template" |
+| Option pool | Feld "Term Sheet: Price"; YC "Series A Term Sheet Template" |
+| Liquidation preference and participation | Feld "Term Sheet: Liquidation Preference"; YC "A standard and clean Series A term sheet" |
+| Seniority | Feld "Term Sheet: Liquidation Preference" |
+| SAFEs and notes converting in the round | YC "Post-Money Safe User Guide" and the post-money SAFE forms |
+| Board | Feld "Term Sheet: Board of Directors" |
+| Protective provisions | Feld "Term Sheet: Protective Provisions" |
+| Drag-along | Feld "Term Sheet: Drag Along" |
+| Anti-dilution | Feld "Term Sheet – Anti-Dilution" |
+| Dividends | Feld "Term Sheet: Dividends" |
+| Redemption | Feld "Term Sheet: Redemption Rights" |
+| Pay-to-play | Feld "Term Sheet: Pay-to-Play" |
+| Conversion | Feld "Term Sheet: Conversion" |
+| Founder vesting | Feld "Term Sheet – Vesting" |
+| Pro rata, first refusal, co-sale, information rights | Feld "Term Sheet: Right of First Refusal"; YC "Series A Term Sheet Template" |
+| No-shop and conditions to closing | Feld "Term Sheet: Conditions Precedent to Financing" |
+| Operational approvals | YC "A standard and clean Series A term sheet" |
 
 **Trade-offs to ask your lawyer about.** For each countered term, one question, never answered here and never a
 proposal: "What does our counter on [the term] give the company and the founders, and what could it cost us, against
@@ -296,7 +296,7 @@ Its brief:
   why a partner reading the counter is likely to question it; and what in the founder's own material would answer it,
   never a new term or figure.
 - A doubt you cannot tie to a line the founder wrote is not an attack: list it apart as a question to the founder.
-- Do not judge whether another line of the material answers an attack: raise it anyway, however short the material,
+- Do not rule on whether another line of the material answers an attack: raise it anyway, however short the material,
   and the refute pass decides. Return "nothing found" only when no line gives an attack worth the founder's time.
 
 **How to run it.** With a subagent tool (in Claude Code, the Agent or Task tool), run the lens as a subagent, however

@@ -242,11 +242,11 @@ The result's `flags` holds codes only; this table is what each one means. The te
 beside each flag, and the MCP result gives the same words in its What each flag means text. No flag, and no absence of
 one, says a seat is secure or a vote or consent is in order.
 
-| Flag                    | What it means                                                                                                                                                                                        | What to ask                                                      |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `below_threshold`       | The designating group holds less than the seat's threshold as the founder gives it, by the share difference printed.                                                                                 | Ask counsel what the voting agreement says happens to this seat. |
-| `quorum_below_majority` | The quorum the charter or bylaws set is below a majority of the total number of directors. § 141(b) lets the bylaws set one unless the certificate of incorporation provides otherwise.              | Ask counsel which document sets this quorum.                     |
-| `quorum_below_floor`    | The quorum the charter or bylaws set is below a third of the total number of directors, rounded up to whole directors. § 141(b): "in no case shall be less than ⅓ of the total number of directors". | Ask counsel what quorum the board has; the skill never says.     |
+| Flag | What it means | What to ask |
+| --- | --- | --- |
+| `below_threshold` | The designating group holds less than the seat's threshold as the founder gives it, by the share difference printed. | Ask counsel what the voting agreement says happens to this seat. |
+| `quorum_below_majority` | The quorum the charter or bylaws set is below a majority of the total number of directors. § 141(b) lets the bylaws set one unless the certificate of incorporation provides otherwise. | Ask counsel which document sets this quorum. |
+| `quorum_below_floor` | The quorum the charter or bylaws set is below a third of the total number of directors, rounded up to whole directors. § 141(b): "in no case shall be less than ⅓ of the total number of directors". | Ask counsel what quorum the board has; the skill never says. |
 
 ## What a seat's terms say
 

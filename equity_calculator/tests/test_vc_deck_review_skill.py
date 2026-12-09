@@ -281,7 +281,7 @@ def test_the_attack_stage_runs_independent_lenses_named_by_what_they_test() -> N
     assert "do no arithmetic" in attack
     assert "do not go through the lenses" in attack
     # A lens that sees the answering line must still raise the objection, or the refute pass has nothing to drop.
-    assert "Do not judge whether another line of the material answers an objection: raise it anyway" in attack
+    assert "Do not rule on whether another line of the material answers an objection: raise it anyway" in attack
     assert "rather than a weak objection" not in attack
     # A subagent lens gets no other section, so the competition lens's test names the four levels itself.
     (competition,) = (row for row in _table("### Stage A: attack") if row[0] == "Competition")

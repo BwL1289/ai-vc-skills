@@ -16,7 +16,10 @@ many skills it checked. The rules:
 - no file named ``SKILL.md`` sits anywhere but ``skills/<folder>/SKILL.md``: ``npx skills add`` listed the template as a
   skill when it was ``template/SKILL.md``, and other installers and skill directories may search the same way, so the
   template is ``template/SKILL.md.template``. Folders that never reach the published repository are skipped, among
-  them ``.agents/``, where ``npx skills add`` installs the skills when it runs inside a checkout (git ignores it).
+  them ``.agents/``, where ``npx skills add`` installs the skills when it runs inside a checkout (git ignores it);
+- no line of Markdown in ``skills/`` outside a fenced block holds a run of 80 or more spaces or hyphens: tables stay
+  compact (``| a | b |`` with ``---`` separators, never padded to the widest cell), since static skill scanners read
+  such runs as hidden padding (calculator output inside a fence is left as printed).
 """
 
 from __future__ import annotations
@@ -56,6 +59,10 @@ LOCAL_ONLY_DIRS = {
     "htmlcov",
     ".agents",
 }
+# Static skill scanners read a long run of spaces or hyphens as hidden padding; a padded Markdown table makes one.
+PADDING = re.compile(r" {80,}|-{80,}")
+MARKDOWN_FENCE = re.compile(r"^\s*(```|~~~)")
+PADDED_LINE = "a run of {count} {kind}: keep tables compact (| a | b | with --- separators), never padded"
 STRAY_SKILL_FILE = (
     "only skills/<folder>/SKILL.md may be named SKILL.md: installers can list this file as a skill; "
     "rename it, or, if it is an installed copy, git-ignore its folder and add it to LOCAL_ONLY_DIRS"
@@ -118,6 +125,23 @@ def stray_skill_files(root: Path) -> list[str]:
     return strays
 
 
+def padded_lines(root: Path) -> list[str]:
+    """Every line of Markdown in ``skills/`` outside a fenced block that holds a run of 80 or more spaces or hyphens."""
+    problems = []
+    for path in sorted((root / "skills").rglob("*.md")):
+        fenced = False
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            if MARKDOWN_FENCE.match(line):
+                fenced = not fenced
+                continue
+            run = None if fenced else PADDING.search(line)
+            if run:
+                kind = "spaces" if run.group().startswith(" ") else "hyphens"
+                where = path.relative_to(root).as_posix()
+                problems.append(f"{where}:{number}: " + PADDED_LINE.format(count=len(run.group()), kind=kind))
+    return problems
+
+
 def check_plugin(root: Path) -> list[str]:
     """Every problem with the plugin's layout: its manifest in the skills folder, the marketplace's source, no root
     manifest, and the license's copy in the plugin folder."""
@@ -166,6 +190,7 @@ def check_repository(root: Path) -> tuple[int, list[str]]:
             problems.append(f"README.md: no link to skills/{folder.name}/ in the skills table")
 
     problems += check_plugin(root)
+    problems += padded_lines(root)
     for path in stray_skill_files(root):
         problems.append(f"{path}: {STRAY_SKILL_FILE}")
     return len(folders), problems
