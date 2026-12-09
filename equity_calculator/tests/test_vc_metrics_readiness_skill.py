@@ -26,6 +26,7 @@ from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity_metrics_check import MetricsCheckInput, MetricsCheckResult, MetricsFlag
 from equity_calculator.text import render_sheet
 from pydantic import ValidationError
+from tests.support_handoffs import hands_off_to
 from tests.test_vc_claims_check_skill import _READ_SOURCES as _SHARED_READ_SOURCES
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -254,7 +255,7 @@ def test_every_skill_it_hands_off_to_exists_and_vc_positioning_points_to_it() ->
     handoff = _unwrapped(_section("## When to use it"))
 
     for name in _HANDOFF_SKILLS:
-        assert f"the {name} skill" in handoff, name
+        assert hands_off_to(name, handoff), name
         assert (_ROOT / "skills" / name / "SKILL.md").is_file(), name
     assert "the vc-metrics-readiness skill" in _unwrapped(_section("## When to use it", _POSITIONING))
     assert "Planned, not yet shipped" not in handoff
@@ -412,7 +413,7 @@ def test_the_attack_stage_runs_independent_lenses_named_by_what_they_test() -> N
     assert "do no arithmetic" in brief
     assert "do not go through the lenses" in attack
     # A lens that sees the answering line must still raise the objection, or the refute pass has nothing to drop.
-    assert "Do not judge whether another line of the material answers an objection: raise it anyway" in brief
+    assert "Do not rule on whether another line of the material answers an objection: raise it anyway" in brief
     assert "Never turn an objection into a gap because another line may answer it" in brief
     assert "run the lenses as parallel subagents, however short the material" in attack
     assert "rather than a weak objection" not in attack
@@ -440,7 +441,7 @@ def test_the_refute_stage_uses_only_the_founders_material_and_says_why_each_obje
     assert not _names_a_person_or_firm(brief)
     assert "one subagent per objection" in handoff
     assert "launch one subagent per objection in a single message" in handoff
-    assert "never put two objections in one subagent, and never judge them in the main agent instead" in handoff
+    assert "never put two objections in one subagent, and never weigh them in the main agent instead" in handoff
     # The refute pass is handed claims-check's pattern list, so the column must exist there under that name.
     assert "the Pattern column of this skill's pattern table and of vc-claims-check's discount table" in handoff
     assert "| Pattern" in _section("## Discount patterns", _CLAIMS_CHECK)

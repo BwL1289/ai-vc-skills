@@ -364,7 +364,7 @@ def test_the_attack_brief_raises_every_objection_and_the_refute_pass_judges_one_
     refute = _unwrapped(_section("### Stage B: refute"))
 
     # A lens that sees the answering line must still raise the objection, or the refute pass has nothing to drop.
-    assert "Do not judge whether another line of the material answers an objection: raise it anyway" in attack
+    assert "Do not rule on whether another line of the material answers an objection: raise it anyway" in attack
     assert "however short the material; the refute pass decides" in attack
     assert "rather than a weak objection" not in attack
     assert "launch one subagent per objection in a single message" in refute

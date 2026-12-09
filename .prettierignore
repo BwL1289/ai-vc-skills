@@ -1,0 +1,4 @@
+# The skills' Markdown keeps compact tables (`| a | b |`, `---` separators). Prettier pads every table column to
+# its widest cell, which puts runs of hundreds of spaces in the wide tables, and static skill scanners read those
+# runs as hidden padding. The other pre-commit hooks (trailing whitespace, end of file) still run on these files.
+skills/**/*.md

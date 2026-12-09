@@ -71,12 +71,12 @@ The grouping is the pack's own, unverified: the one the vc-deck-review and vc-cl
 split into three kinds and doing nothing widened into substitutes. Every competitor the founder names goes at exactly
 one level, the one a buyer would compare it at.
 
-| Level       | What it covers                                                                                                                                                                                   | The buyer's question                     |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
-| Direct      | A product that does the same job for the same kind of buyer, even one aimed at bigger or smaller buyers                                                                                          | Which products would I put side by side? |
-| Indirect    | A different kind of product that meets the same need for the same buyer                                                                                                                          | What else could I buy for this need?     |
-| Adjacent    | One of three kinds: a company with the same technology aimed at another use; one that sells something else to the same buyer; a platform the buyer already uses that could add this as a feature | Who could move into this?                |
-| Substitutes | What the buyer does without buying a product for this: by hand (spreadsheets, email, phone calls), a person or an outside service, or doing nothing and living with the problem                  | What do I do if I buy nothing?           |
+| Level | What it covers | The buyer's question |
+| --- | --- | --- |
+| Direct | A product that does the same job for the same kind of buyer, even one aimed at bigger or smaller buyers | Which products would I put side by side? |
+| Indirect | A different kind of product that meets the same need for the same buyer | What else could I buy for this need? |
+| Adjacent | One of three kinds: a company with the same technology aimed at another use; one that sells something else to the same buyer; a platform the buyer already uses that could add this as a feature | Who could move into this? |
+| Substitutes | What the buyer does without buying a product for this: by hand (spreadsheets, email, phone calls), a person or an outside service, or doing nothing and living with the problem | What do I do if I buy nothing? |
 
 A level is not an axis placement. The skill proposes each competitor's level from the founder's own description,
 quoting the line that decides it, and the founder may move it. When the description does not say what the competitor
@@ -184,18 +184,18 @@ A draft in the founder's words, for the founder to edit:
 Signals, not rules: a founder may have a reason. Flag, quote the line, explain, and let them decide. Every row is this
 skill's own judgment, unverified, except the first, which the vc-claims-check skill's discount table also lists.
 
-| Pattern                                                                      | What a partner is likely to hear                               | Fix                                                                            |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| "No competitors", "nobody else does this", "the only company that"           | The need is not real, or the founder has not looked            | What buyers use today at all four levels, substitutes included                 |
-| A grid of logos with no reason customers pick the company                    | A list, not an answer                                          | One "why customers pick us" line per competitor, with what shows it            |
-| A 2x2 with the company alone in the best corner                              | A position, not a reason; the axes may have been picked for it | Axes buyers choose on, with their evidence, and the reason customers pick you  |
-| The company at 5 on every axis, or every competitor in the low half          | Placements nobody could check                                  | Each placement with its evidence; a weak spot owned reads as judgment          |
-| An axis with no anchors ("better", "easier", "more modern")                  | Nothing a partner could check                                  | Anchors a buyer could observe at 1, 3 and 5                                    |
-| An axis named after the company's own feature or description                 | Built so only the company can top it                           | A quality buyers weigh that a competitor could top                             |
-| Only direct competitors; substitutes or doing nothing left out               | The founder has not looked at what buyers do today             | The substitutes level, with the founder's evidence                             |
-| A competitor's weakness with no source ("their product is outdated")         | Runs a competitor down; a partner may know them                | The founder's source, or leave it off                                          |
-| "Too small for them to bother", "they will never build this", with no reason | A guess about another company's plans                          | The founder's reasons, as their view, and what the company does if it is built |
-| The company's plans set beside competitors' shipped products                 | A roadmap compared with a product                              | Compare what exists today; plans labelled as plans                             |
+| Pattern | What a partner is likely to hear | Fix |
+| --- | --- | --- |
+| "No competitors", "nobody else does this", "the only company that" | The need is not real, or the founder has not looked | What buyers use today at all four levels, substitutes included |
+| A grid of logos with no reason customers pick the company | A list, not an answer | One "why customers pick us" line per competitor, with what shows it |
+| A 2x2 with the company alone in the best corner | A position, not a reason; the axes may have been picked for it | Axes buyers choose on, with their evidence, and the reason customers pick you |
+| The company at 5 on every axis, or every competitor in the low half | Placements nobody could check | Each placement with its evidence; a weak spot owned reads as judgment |
+| An axis with no anchors ("better", "easier", "more modern") | Nothing a partner could check | Anchors a buyer could observe at 1, 3 and 5 |
+| An axis named after the company's own feature or description | Built so only the company can top it | A quality buyers weigh that a competitor could top |
+| Only direct competitors; substitutes or doing nothing left out | The founder has not looked at what buyers do today | The substitutes level, with the founder's evidence |
+| A competitor's weakness with no source ("their product is outdated") | Runs a competitor down; a partner may know them | The founder's source, or leave it off |
+| "Too small for them to bother", "they will never build this", with no reason | A guess about another company's plans | The founder's reasons, as their view, and what the company does if it is built |
+| The company's plans set beside competitors' shipped products | A roadmap compared with a product | Compare what exists today; plans labelled as plans |
 
 ## Steps
 
@@ -238,13 +238,13 @@ survived and what was tested and fell.
 Each lens tests one thing and is named by it. The lenses are frameworks, never people: none is a named investor, firm
 or author, and none speaks in the first person as an investor.
 
-| Lens                      | What it tests                                                                                                                         |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Coverage                  | Whether all four levels are on the map, substitutes and doing nothing included, and whether the alternatives a buyer weighs are there |
-| Honest axes               | Whether each axis is one buyers choose on, its anchors are observable, and each placement carries evidence                            |
-| Why customers pick us     | Whether each line rests on what the founder's evidence shows (a deal won, a switch, a customer's words), not a feature claimed        |
-| Platform risk             | Whether the answer says why the platform has not built this, what a feature would lack, and what the company does if it is built      |
-| Substitutes and switching | Whether the substitutes story shows what managing today costs the buyer and why some have switched                                    |
+| Lens | What it tests |
+| --- | --- |
+| Coverage | Whether all four levels are on the map, substitutes and doing nothing included, and whether the alternatives a buyer weighs are there |
+| Honest axes | Whether each axis is one buyers choose on, its anchors are observable, and each placement carries evidence |
+| Why customers pick us | Whether each line rests on what the founder's evidence shows (a deal won, a switch, a customer's words), not a feature claimed |
+| Platform risk | Whether the answer says why the platform has not built this, what a feature would lack, and what the company does if it is built |
+| Substitutes and switching | Whether the substitutes story shows what managing today costs the buyer and why some have switched |
 
 Every lens gets the same brief, with its own name and test filled in:
 
@@ -257,7 +257,7 @@ Every lens gets the same brief, with its own name and test filled in:
   it, or minor).
 - A reason you cannot tie to a line the founder wrote is not an objection. List it apart as a gap, worded as a
   question to the founder.
-- Do not judge whether another line of the material answers an objection: raise it anyway, however short the
+- Do not rule on whether another line of the material answers an objection: raise it anyway, however short the
   material, and the refute pass decides. Return "nothing found" only when no line of the material gives this lens an
   objection worth a partner's time.
 

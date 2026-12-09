@@ -67,28 +67,28 @@ and stop.
 
 Each decision is marked Clear, Needs work or Missing on each check, quoting the line that decides it.
 
-| Check      | What a clear answer does                                                                                                                                               |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Clarity    | A reader could say back what was decided, what was turned down, and why, from the founder's line alone                                                                 |
+| Check | What a clear answer does |
+| --- | --- |
+| Clarity | A reader could say back what was decided, what was turned down, and why, from the founder's line alone |
 | Usefulness | The reason ties to the core workflow, a named kind of customer, or that customer's trust (an honesty or disclosure choice), not to how the product looks or to a trend |
-| Trust      | A customer would trust the product more for it, and the founder names what shows it or labels it a judgment                                                            |
+| Trust | A customer would trust the product more for it, and the founder names what shows it or labels it a judgment |
 
 ## Flags
 
 Signals, not rules: a founder may have a reason. Flag, quote the line, explain, and let them decide. Every row is this
 skill's own judgment; no public source behind it was read.
 
-| Flag            | Pattern                                                                                                                                                         | What a partner is likely to hear                  | Fix                                                                                          |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Generic         | A decision any company in any market could state: "we keep it simple", "customer-first", "quality over quantity"                                                | No decision was made                              | Name the specific thing cut or chosen, and for whom                                          |
-| Generic         | A NO nobody would have built anyway, or a list of decisions with no NO at all                                                                                   | No trade-off was faced                            | The NO that cost something: a feature customers asked for, a channel that would have worked  |
-| AI-sounding     | Stacked abstractions or stock phrases: "seamless, intuitive and powerful", "unlock", "empower", "in today's fast-paced world"                                   | Boilerplate; the founder's own voice is missing   | The customer's words for the job, one concrete noun per claim                                |
-| AI-sounding     | Brand or outreach tactics the founder lists that read as automated: mass personalised openers, fake urgency, chatbot greeters                                   | The brand will feel like everyone else's inbox    | Say what the founder does instead, and why it fits the customer                              |
-| Copycat         | A reason that is only that another company does it: "because [company] does it", "industry standard", "users expect it"                                         | The angle is borrowed, not the founder's own      | The customer reason, or the founder's reason for departing from the borrowed choice          |
-| Taste-washed    | A polish claim ("beautifully designed", "delightful", "premium", "crafted") with no cut or trade-off in the decisions behind it                                 | Surface over substance; the core may be generic   | The decision under the polish: what was removed or refused so the core job is better         |
-| Taste-washed    | The words taste, design-led or opinionated claimed in the material rather than shown by a decision                                                              | A claim to judgment, which is the thing in doubt  | Drop the word; show one decision and its NO                                                  |
+| Flag | Pattern | What a partner is likely to hear | Fix |
+| --- | --- | --- | --- |
+| Generic | A decision any company in any market could state: "we keep it simple", "customer-first", "quality over quantity" | No decision was made | Name the specific thing cut or chosen, and for whom |
+| Generic | A NO nobody would have built anyway, or a list of decisions with no NO at all | No trade-off was faced | The NO that cost something: a feature customers asked for, a channel that would have worked |
+| AI-sounding | Stacked abstractions or stock phrases: "seamless, intuitive and powerful", "unlock", "empower", "in today's fast-paced world" | Boilerplate; the founder's own voice is missing | The customer's words for the job, one concrete noun per claim |
+| AI-sounding | Brand or outreach tactics the founder lists that read as automated: mass personalised openers, fake urgency, chatbot greeters | The brand will feel like everyone else's inbox | Say what the founder does instead, and why it fits the customer |
+| Copycat | A reason that is only that another company does it: "because [company] does it", "industry standard", "users expect it" | The angle is borrowed, not the founder's own | The customer reason, or the founder's reason for departing from the borrowed choice |
+| Taste-washed | A polish claim ("beautifully designed", "delightful", "premium", "crafted") with no cut or trade-off in the decisions behind it | Surface over substance; the core may be generic | The decision under the polish: what was removed or refused so the core job is better |
+| Taste-washed | The words taste, design-led or opinionated claimed in the material rather than shown by a decision | A claim to judgment, which is the thing in doubt | Drop the word; show one decision and its NO |
 | Claimed quality | A quality of the founder or team claimed in place of a decision: "deep domain know-how", "an obsessive eye for detail", "we know this buyer better than anyone" | A claim to the judgment the decisions should show | Keep the fact behind it if the founder gives one; show the decision it stands for and its NO |
-| Scope           | A feature added for a demo, a trend or one loud customer, with no tie to the core workflow                                                                      | Bloat; the founder cannot say no                  | Cut it, or name the workflow step it serves                                                  |
+| Scope | A feature added for a demo, a trend or one loud customer, with no tie to the core workflow | Bloat; the founder cannot say no | Cut it, or name the workflow step it serves |
 
 "AI-sounding" describes how a line reads. Never say or imply that a model wrote it. "Claimed quality" is the same
 signal as the second Taste-washed row for any quality other than taste: expertise, craft, care, speed. A fact the
@@ -138,13 +138,13 @@ that material does not answer reach the founder, who sees both what survived and
 Each lens tests one thing and is named by it. The lenses are frameworks, never people: none is a named investor, firm,
 founder or designer, and none speaks in the first person as an investor.
 
-| Lens                                  | What it tests                                                                                                     |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Scope discipline                      | Whether each addition and each cut serves the core workflow, and whether the NOs are real trade-offs              |
-| Distinctiveness                       | Whether a choice differs from the alternatives the founder names, for a reason a customer would notice            |
-| Coherence of product, brand and story | Whether the decisions, the brand words and the pitch say the same thing about who the product is for              |
-| Customer trust                        | Whether a choice makes a customer trust the product more, and whether the founder's material shows it             |
-| Timing and angle                      | Whether the founder's stated "what changed" makes this the moment for this angle, and whether the angle is theirs |
+| Lens | What it tests |
+| --- | --- |
+| Scope discipline | Whether each addition and each cut serves the core workflow, and whether the NOs are real trade-offs |
+| Distinctiveness | Whether a choice differs from the alternatives the founder names, for a reason a customer would notice |
+| Coherence of product, brand and story | Whether the decisions, the brand words and the pitch say the same thing about who the product is for |
+| Customer trust | Whether a choice makes a customer trust the product more, and whether the founder's material shows it |
+| Timing and angle | Whether the founder's stated "what changed" makes this the moment for this angle, and whether the angle is theirs |
 
 Every lens gets the same brief, with its own name and test filled in:
 
@@ -160,7 +160,7 @@ Every lens gets the same brief, with its own name and test filled in:
   question to the founder.
 - A call the founder labels a judgment before data, saying how they will know it was right, is not untrustworthy for
   lacking data yet.
-- Do not judge whether another line of the material answers an objection: raise it anyway, however short the
+- Do not rule on whether another line of the material answers an objection: raise it anyway, however short the
   material, and the refute pass decides. Return "nothing found" only when no line of the material gives this lens an
   objection worth a partner's time.
 

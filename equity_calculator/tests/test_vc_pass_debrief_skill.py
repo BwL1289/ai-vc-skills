@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from tests.support_handoffs import hands_off_to
 from tests.test_vc_claims_check_skill import _READ_SOURCES
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -175,7 +176,7 @@ def test_every_skill_it_hands_off_to_exists() -> None:
 
     for name in _HANDOFF_SKILLS:
         suffix = "" if name in _NO_SUFFIX else " (preview)"
-        assert f"the {name} skill{suffix}" in when, name
+        assert hands_off_to(name, when, suffix), name
         if name in _NO_SUFFIX:
             assert f"the {name} skill (preview)" not in when, name
         assert (_ROOT / "skills" / name / "SKILL.md").is_file(), name

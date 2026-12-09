@@ -114,26 +114,26 @@ Each row: the term, what it does in plain words, what the baseline says, how its
 behind the row. "Feld" is Brad Feld and Jason Mendelson's term sheet series (2005): say its date when a founder
 leans on it.
 
-| Term                                                               | What it does                                                                                                                  | Baseline (YC template)                                                                           | Worked by                          | Source                                                       |
-| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------- | ------------------------------------------------------------ |
-| Amount and valuation                                               | How much comes in and at what price; whether the valuation is pre- or post-money                                              | A post-money valuation that includes the option pool                                             | `equity_deal_check`                | YC template; Feld "Price"                                    |
-| Option pool                                                        | Shares set aside for hires; inside the valuation it lowers the founders' real price                                           | Pool sized as a percent of the post-closing fully diluted shares, inside the valuation           | `equity_deal_check`, `equity_pool` | YC template; Feld "Price"                                    |
-| Liquidation preference                                             | What preferred stock takes back first in a sale or wind-down                                                                  | 1x                                                                                               | `equity_waterfall`                 | YC template and article; Feld "Liquidation Preference"       |
-| Participation                                                      | Whether preferred takes its preference and a share of the rest too, or chooses one                                            | Non-participating                                                                                | `equity_waterfall`                 | YC template and article; Feld "Liquidation Preference"       |
-| Seniority                                                          | Whether a later series is paid before earlier ones or beside them                                                             | One Series A; SAFEs and notes convert into shadow series                                         | `equity_waterfall` (rank)          | YC template; Feld "Liquidation Preference"                   |
-| Dividends                                                          | A yearly percent owed to preferred; cumulative ones add to the preference                                                     | Non-cumulative, only when the board declares them                                                | not modelled                       | YC template and article; Feld "Dividends"                    |
-| Conversion                                                         | When preferred becomes common, by choice or automatically                                                                     | At the holder's option; automatic at an IPO or by a preferred majority; 1-to-1                   | `equity_waterfall` (1-to-1 only)   | YC template; Feld "Conversion"                               |
-| Anti-dilution                                                      | How the conversion price moves if a later round is priced lower                                                               | Broad-based weighted average                                                                     | not modelled                       | YC template; Feld "Anti-Dilution"                            |
-| Protective provisions                                              | Actions that need the preferred holders' consent                                                                              | A short list; the vetoes on a new financing and on a sale matter most                            | none (text)                        | YC template and article note 2; Feld "Protective Provisions" |
-| Board                                                              | Who holds the seats, and so who can replace the CEO                                                                           | Lead investor 1 seat, common majority 2                                                          | none (text)                        | YC template and article; Feld "Board of Directors"           |
-| Operational approvals                                              | An investor director's consent for budgets, hiring, a pivot                                                                   | Not in the template                                                                              | none (text)                        | YC article                                                   |
-| Drag-along                                                         | Who can force every holder to vote for a sale                                                                                 | Needs the board, a preferred majority and a common majority                                      | none (text)                        | YC template; Feld "Drag Along"                               |
-| Founder vesting                                                    | Whether founders' shares re-vest, with any credit for time served and any acceleration                                        | Founders: left blank to negotiate; employees: 4 years monthly with a 1-year cliff                | `equity_vesting` on request        | YC template; Feld "Vesting"                                  |
-| Pro rata, first refusal, co-sale, information, registration rights | Investors' rights to buy into later rounds and to see information; a multiple on the right to buy is the part to check (Feld) | "Standard" rights                                                                                | none (text)                        | YC template; Feld "Right of First Refusal"                   |
-| Redemption                                                         | Investors can make the company buy their shares back                                                                          | Not in the template                                                                              | not modelled                       | Feld "Redemption Rights"                                     |
-| Pay-to-play                                                        | Investors who skip a later round lose rights                                                                                  | Not in the template                                                                              | not modelled                       | Feld "Pay-to-Play"                                           |
-| Warrants                                                           | Extra shares for the investor beyond the price paid                                                                           | Not in the template                                                                              | not modelled                       | YC article; Feld "Price"                                     |
-| No-shop and conditions                                             | What binds now (the no-shop, fees) and what must happen before closing                                                        | A 30-day binding no-shop; everything else non-binding; company pays the lead's capped legal fees | none (text)                        | YC template; Feld "Conditions Precedent"                     |
+| Term | What it does | Baseline (YC template) | Worked by | Source |
+| --- | --- | --- | --- | --- |
+| Amount and valuation | How much comes in and at what price; whether the valuation is pre- or post-money | A post-money valuation that includes the option pool | `equity_deal_check` | YC template; Feld "Price" |
+| Option pool | Shares set aside for hires; inside the valuation it lowers the founders' real price | Pool sized as a percent of the post-closing fully diluted shares, inside the valuation | `equity_deal_check`, `equity_pool` | YC template; Feld "Price" |
+| Liquidation preference | What preferred stock takes back first in a sale or wind-down | 1x | `equity_waterfall` | YC template and article; Feld "Liquidation Preference" |
+| Participation | Whether preferred takes its preference and a share of the rest too, or chooses one | Non-participating | `equity_waterfall` | YC template and article; Feld "Liquidation Preference" |
+| Seniority | Whether a later series is paid before earlier ones or beside them | One Series A; SAFEs and notes convert into shadow series | `equity_waterfall` (rank) | YC template; Feld "Liquidation Preference" |
+| Dividends | A yearly percent owed to preferred; cumulative ones add to the preference | Non-cumulative, only when the board declares them | not modelled | YC template and article; Feld "Dividends" |
+| Conversion | When preferred becomes common, by choice or automatically | At the holder's option; automatic at an IPO or by a preferred majority; 1-to-1 | `equity_waterfall` (1-to-1 only) | YC template; Feld "Conversion" |
+| Anti-dilution | How the conversion price moves if a later round is priced lower | Broad-based weighted average | not modelled | YC template; Feld "Anti-Dilution" |
+| Protective provisions | Actions that need the preferred holders' consent | A short list; the vetoes on a new financing and on a sale matter most | none (text) | YC template and article note 2; Feld "Protective Provisions" |
+| Board | Who holds the seats, and so who can replace the CEO | Lead investor 1 seat, common majority 2 | none (text) | YC template and article; Feld "Board of Directors" |
+| Operational approvals | An investor director's consent for budgets, hiring, a pivot | Not in the template | none (text) | YC article |
+| Drag-along | Who can force every holder to vote for a sale | Needs the board, a preferred majority and a common majority | none (text) | YC template; Feld "Drag Along" |
+| Founder vesting | Whether founders' shares re-vest, with any credit for time served and any acceleration | Founders: left blank to negotiate; employees: 4 years monthly with a 1-year cliff | `equity_vesting` on request | YC template; Feld "Vesting" |
+| Pro rata, first refusal, co-sale, information, registration rights | Investors' rights to buy into later rounds and to see information; a multiple on the right to buy is the part to check (Feld) | "Standard" rights | none (text) | YC template; Feld "Right of First Refusal" |
+| Redemption | Investors can make the company buy their shares back | Not in the template | not modelled | Feld "Redemption Rights" |
+| Pay-to-play | Investors who skip a later round lose rights | Not in the template | not modelled | Feld "Pay-to-Play" |
+| Warrants | Extra shares for the investor beyond the price paid | Not in the template | not modelled | YC article; Feld "Price" |
+| No-shop and conditions | What binds now (the no-shop, fees) and what must happen before closing | A 30-day binding no-shop; everything else non-binding; company pays the lead's capped legal fees | none (text) | YC template; Feld "Conditions Precedent" |
 
 Never quote a share of deals that use a term: no figure from a market survey appears in the answer. Cooley's Q2 2026
 Venture Financing Report says liquidation-preference structures "remained favorable to companies"; quote those
@@ -141,18 +141,18 @@ words, with the report and its date, when a founder asks whether a 1x non-partic
 
 ## Protective-provisions map
 
-A mode of its own, for a founder who asks which planned actions need whose approval, or whether they can act without
-asking the investors. It is not the review: the review's Inputs and Steps do not apply, no tool is called, no term is
+A mode of its own, for a founder who asks which planned actions need whose approval, or whether they must ask the
+investors first. It is not the review: the review's Inputs and Steps do not apply, no tool is called, no term is
 marked and no lens or refute pass runs. From the founder's term sheet or charter it lists each protective provision in
 the text's own order and words, the approval each names (the Requisite Holders, the Requisite Directors or both, in the
 text's own words), whether the founder's investors' rights agreement repeats it, and what the founder's definition says
 when a preferred seat is vacant ("then seated"), with each planned action set beside the provisions whose words name it,
 so the founder sees which approvals to raise before the board acts. Follow
 [references/protective-provisions-map.md](references/protective-provisions-map.md) step by step. It never says an action
-is approved, void or curable, or that it needs no consent, and never drafts or redlines a waiver, consent, minutes or
-resolution. Whether a plan comes within a provision, whether a threshold is met and what a vacancy changes are questions
-for the founder's lawyer; § 204 of the Delaware General Corporation Law, on ratification, is named only, inside such a
-question, for a Delaware corporation.
+is approved, void or curable, or that it does not need consent, and never drafts or redlines a waiver, consent, minutes
+or resolution. Whether a plan comes within a provision, whether a threshold is met and what a vacancy changes are
+questions for the founder's lawyer; § 204 of the Delaware General Corporation Law, on ratification, is named only,
+inside such a question, for a Delaware corporation.
 
 ## Steps
 
@@ -283,12 +283,12 @@ objection using only the founder's material, and only what that material does no
 Each lens tests one thing and is named by it. The lenses are frameworks, never people: none is a named investor,
 firm or lawyer, and none speaks in the first person.
 
-| Lens                  | What it tests                                                                                                                                                                       |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lens | What it tests |
+| --- | --- |
 | The next round's lead | Terms a later investor is likely to ask to match, or to ask existing investors to drop: preference multiple, participation, seniority, separate class votes, rights with a multiple |
-| An acquirer           | What makes a sale harder or splits the price away from common: the preference stack at the exit values run, consent and drag-along thresholds, redemption, acceleration             |
-| The team and the pool | What employees and founders take at low exits (from the tool output given), the pool's size and timing, vesting and acceleration                                                    |
-| Control               | Board seats, protective provisions, operational approvals, conditions to close, and what binds before signing                                                                       |
+| An acquirer | What makes a sale harder or splits the price away from common: the preference stack at the exit values run, consent and drag-along thresholds, redemption, acceleration |
+| The team and the pool | What employees and founders take at low exits (from the tool output given), the pool's size and timing, vesting and acceleration |
+| Control | Board seats, protective provisions, operational approvals, conditions to close, and what binds before signing |
 
 Every lens gets the same brief, with its own name and test filled in:
 
@@ -301,7 +301,7 @@ Every lens gets the same brief, with its own name and test filled in:
   a later deal is likely to ask about it, or minor).
 - An objection you cannot tie to a line of the sheet is not an objection. List it apart as a gap, worded as a
   question.
-- Do not judge whether another line of the sheet answers an objection: raise it anyway, however short the material;
+- Do not rule on whether another line of the sheet answers an objection: raise it anyway, however short the material;
   the refute pass decides. Return "nothing found" only when no line of the sheet gives this lens an objection worth
   the founder's time. Say nothing about whether to sign.
 
@@ -418,20 +418,20 @@ Lead with the reminder, then the terms, then the money, then what a later reader
 command line prints beside it. This is what each means for the founder: a question a later reader is likely to ask,
 never an error.
 
-| Flag                                  | What it means for the founder                                                                                   |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `valuation_back_solved`               | No valuation was given, so the post-money was worked from the raise and the percent: the sheet should say which |
-| `pool_in_pre_money_lowers_price`      | The new pool is paid for out of the pre-money, so the effective pre-money and the price are below the headline  |
-| `pool_in_post_money_dilutes_investor` | The pool is counted after the money, so the investor gets less than raise / post-money                          |
-| `pool_already_large_enough`           | The unissued pool already meets the target, so no new pool shares are needed                                    |
-| `conversions_bought_by_pre_money`     | SAFE and note shares come out of the pre-round holders, so their stake falls by more than the percent sold      |
-| `discount_beat_cap`                   | A discount gave a lower price than the cap, so a cap-only conversion would be wrong                             |
-| `note_interest_converts`              | Note interest converts too, so a note gets more than its principal's worth of shares                            |
-| `consistent_beyond_rounding`          | A stated percent or runway holds by the tolerance alone, not as the tool's figure rounded to its own places     |
-| `net_burn_not_positive`               | Revenue covers the burn on those figures, so there is no net runway on them                                     |
-| `current_burn_runway_longer`          | Runway on today's burn is longer than on the planned burn                                                       |
-| `runway_below_band`                   | Planned runway is under the tool's runway benchmark (a common benchmark, not a rule)                            |
-| `dilution_above_band`                 | The investors get more than the tool's dilution benchmark in one round (a common benchmark, not a rule)         |
+| Flag | What it means for the founder |
+| --- | --- |
+| `valuation_back_solved` | No valuation was given, so the post-money was worked from the raise and the percent: the sheet should say which |
+| `pool_in_pre_money_lowers_price` | The new pool is paid for out of the pre-money, so the effective pre-money and the price are below the headline |
+| `pool_in_post_money_dilutes_investor` | The pool is counted after the money, so the investor gets less than raise / post-money |
+| `pool_already_large_enough` | The unissued pool already meets the target, so no new pool shares are needed |
+| `conversions_bought_by_pre_money` | SAFE and note shares come out of the pre-round holders, so their stake falls by more than the percent sold |
+| `discount_beat_cap` | A discount gave a lower price than the cap, so a cap-only conversion would be wrong |
+| `note_interest_converts` | Note interest converts too, so a note gets more than its principal's worth of shares |
+| `consistent_beyond_rounding` | A stated percent or runway holds by the tolerance alone, not as the tool's figure rounded to its own places |
+| `net_burn_not_positive` | Revenue covers the burn on those figures, so there is no net runway on them |
+| `current_burn_runway_longer` | Runway on today's burn is longer than on the planned burn |
+| `runway_below_band` | Planned runway is under the tool's runway benchmark (a common benchmark, not a rule) |
+| `dilution_above_band` | The investors get more than the tool's dilution benchmark in one round (a common benchmark, not a rule) |
 
 ## Sources
 
@@ -492,6 +492,6 @@ repository's own method.
   say whether a named investor offers better terms.
 - The adversarial review predicts likely objections from the sheet's text; a real investor or acquirer may raise
   others.
-- The protective-provisions map never says an action is approved, void or curable, or that it needs no consent, and
-  never drafts or redlines a waiver, consent, minutes or resolution: it lists the founder's own text and asks.
+- The protective-provisions map never says an action is approved, void or curable, or that it does not need consent,
+  and never drafts or redlines a waiver, consent, minutes or resolution: it lists the founder's own text and asks.
 - It works from the founder's text and sends nothing anywhere.

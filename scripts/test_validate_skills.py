@@ -179,3 +179,25 @@ def test_the_installer_folder_the_validator_skips_is_git_ignored() -> None:
 
     assert ".agents" in LOCAL_ONLY_DIRS
     assert "/.agents/" in ignored
+
+
+@pytest.mark.parametrize(
+    ("line", "expected"),
+    [
+        ("| a | b" + " " * 80 + "|", "a run of 80 spaces"),
+        ("| " + "-" * 120 + " | --- |", "a run of 120 hyphens"),
+    ],
+)
+def test_a_padded_table_line_is_named(tmp_path: Path, line: str, expected: str) -> None:
+    text = _GOOD.format(name="deal-math") + "\n| a | b |\n| --- | --- |\n" + line + "\n"
+    _, problems = check_repository(_repo(tmp_path, {"deal-math": text}))
+
+    assert any(problem.startswith("skills/deal-math/SKILL.md:10: ") and expected in problem for problem in problems)
+
+
+def test_a_compact_table_and_padding_inside_a_fence_pass(tmp_path: Path) -> None:
+    table = "| a | b |\n| --- | --- |\n| " + "word " * 60 + "| c |\n"
+    fenced = "```\nCompany AB" + " " * 90 + "$1.00\n```\n"
+    text = _GOOD.format(name="deal-math") + "\n" + table + "\n" + fenced
+
+    assert check_repository(_repo(tmp_path, {"deal-math": text})) == (1, [])

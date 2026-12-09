@@ -39,6 +39,7 @@ from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity_runway_plan import RunwayPlanFlag, RunwayPlanInput, RunwayPlanResult
 from equity_calculator.text import render_sheet
 from pydantic import ValidationError
+from tests.support_handoffs import hands_off_to
 
 _ROOT = Path(__file__).resolve().parents[2]
 _FOLDER = _ROOT / "skills" / "vc-prospective-investor-update"
@@ -280,17 +281,21 @@ def test_every_skill_it_hands_off_to_exists_and_points_back() -> None:
     handoff = _unwrapped(_section("## When to use it"))
 
     for name in _HANDOFF_SKILLS:
-        assert f"the {name} skill" in handoff, name
+        assert hands_off_to(name, handoff), name
         assert (_ROOT / "skills" / name / "SKILL.md").is_file(), name
-    assert "the vc-prospective-investor-update skill" in _unwrapped(_section("## When to use it", _POSITIONING))
-    assert "the vc-prospective-investor-update skill" in _unwrapped(_section("## When to use it", _SIBLING))
+    assert "before the raise: vc-prospective-investor-update (preview)" in _unwrapped(
+        _section("## When to use it", _POSITIONING)
+    )
+    assert "same period: vc-prospective-investor-update (preview)" in _unwrapped(
+        _section("## When to use it", _SIBLING)
+    )
 
 
 def test_no_hand_off_is_left_planned_and_the_runway_call_stays_plain() -> None:
     handoff = _unwrapped(_section("## When to use it"))
 
     assert _PLANNED not in _TEXT
-    assert "keeps a definition the same over time without judging it" in handoff
+    assert "keeps a definition the same over time without ruling on it" in handoff
     assert "This skill's runway call carries no raise and no milestone" in handoff
 
 
@@ -603,7 +608,7 @@ def test_the_refute_pass_uses_only_the_founders_material() -> None:
     assert 'everything from "The refute brief:" to the end of this stage' in handoff
     # A live run gave six objections to one refute subagent.
     assert "launch one subagent per objection in a single message" in handoff
-    assert "never put two objections in one subagent, and never judge them in the main agent instead" in handoff
+    assert "never put two objections in one subagent, and never weigh them in the main agent instead" in handoff
     for rule in (
         "you argue neither side",
         "Bring in no outside fact, and do no arithmetic",

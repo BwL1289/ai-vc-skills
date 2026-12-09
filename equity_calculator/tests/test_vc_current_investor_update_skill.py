@@ -33,6 +33,7 @@ from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity_runway_plan import RunwayPlanFlag, RunwayPlanInput, RunwayPlanResult
 from equity_calculator.text import render_sheet
 from pydantic import ValidationError
+from tests.support_handoffs import hands_off_to
 
 _ROOT = Path(__file__).resolve().parents[2]
 _SKILL = _ROOT / "skills" / "vc-current-investor-update" / "SKILL.md"
@@ -238,16 +239,16 @@ def test_every_skill_it_hands_off_to_exists_and_vc_positioning_points_to_it() ->
     handoff = _unwrapped(_section("## When to use it"))
 
     for name in _HANDOFF_SKILLS:
-        assert f"the {name} skill" in handoff, name
+        assert hands_off_to(name, handoff), name
         assert (_ROOT / "skills" / name / "SKILL.md").is_file(), name
-    assert "the vc-current-investor-update skill" in _unwrapped(_section("## When to use it", _POSITIONING))
+    assert "themselves: vc-current-investor-update (preview)" in _unwrapped(_section("## When to use it", _POSITIONING))
 
 
 def test_no_skill_it_points_to_is_still_planned_and_prospect_updates_are_handed_off() -> None:
     handoff = _unwrapped(_section("## When to use it"))
 
     assert _PLANNED not in _TEXT
-    assert "cut from this one when both go out in the same period: the vc-prospective-investor-update skill" in handoff
+    assert "cut from this one when both go out in the same period: vc-prospective-investor-update (preview)" in handoff
     assert "it writes no version for people who are not yet investors" in handoff
 
 
@@ -256,7 +257,7 @@ def test_the_skill_writes_for_current_investors_only() -> None:
 
     assert "Built for the founder's current investors" in _unwrapped(_section("## When to use it"))
     assert "It writes for current investors only" in limits
-    assert "goes to the vc-prospective-investor-update skill" in limits
+    assert "goes to vc-prospective-investor-update." in limits
     assert "prospect version" not in _TEXT.lower()
     assert "## Current and prospective investors" not in _TEXT
 
@@ -551,7 +552,7 @@ def test_the_refute_pass_uses_only_the_founders_material() -> None:
     assert 'everything from "The refute brief:" to the end of this stage' in handoff
     # A live run judged the objections in the main agent; another gave six to one subagent.
     assert "launch one subagent per objection in a single message" in handoff
-    assert "never put two objections in one subagent, and never judge them in the main agent instead" in handoff
+    assert "never put two objections in one subagent, and never weigh them in the main agent instead" in handoff
     for rule in (
         "you argue neither side",
         "Bring in no outside fact, and do no arithmetic",

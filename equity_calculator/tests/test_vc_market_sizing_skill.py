@@ -433,7 +433,7 @@ def test_the_three_lenses_are_named_by_what_they_test() -> None:
     assert "you are not an investor and do not speak as one, named or not" in attack
     # A lens that sees the answering line must still raise the objection, or the refute pass has nothing to drop.
     assert (
-        "Do not judge whether another line of the material answers an objection: raise it anyway, however short the "
+        "Do not rule on whether another line of the material answers an objection: raise it anyway, however short the "
         "material; the refute pass decides." in attack
     )
     assert "rather than a weak objection" not in attack

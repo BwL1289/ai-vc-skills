@@ -205,8 +205,8 @@ calls for, each as a question, and never answer them yourself:
 - For each MFN holder: do the terms of any instrument issued after it reach its MFN, which terms does the holder take,
   and does the company owe the holder a notice, in what form and by when?
 - For each side letter: what does it grant, and does each pro rata right reach the next priced round?
-- For each issuance: did the board approve it, at a meeting or by written consent, and, if no approval is on file, how
-  should the company deal with it before the round?
+- For each issuance: did the board approve it, at a meeting or by written consent, and, if no board approval is on file,
+  how should the company deal with it before the round?
 - For each note: has it reached its maturity, and does its interest convert or is it paid in cash?
 
 ## Answering

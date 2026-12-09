@@ -39,11 +39,11 @@ adds a fact about the company that the founder did not give.
   - How much to raise and what it buys: the vc-round-sizing skill.
   - A term sheet you were offered: the vc-term-sheet-review skill (preview).
   - Diligence after the first meeting, with a data-room checklist: the vc-diligence-questions skill.
-  - Writing the investor updates themselves: the vc-current-investor-update skill (preview).
+  - Writing the investor updates themselves: vc-current-investor-update (preview).
   - Metrics and their definitions: the vc-metrics-readiness skill (preview).
   - The memo a champion partner is likely to write for the partnership: the vc-investor-memo skill.
   - Market size, bottom-up: the vc-market-sizing skill.
-  - Keeping prospective investors updated before the raise: the vc-prospective-investor-update skill (preview).
+  - Keeping prospective investors updated before the raise: vc-prospective-investor-update (preview).
   - The competition map and slide: the vc-competitive-landscape skill (preview).
   - The intro emails themselves (a forwardable blurb, a cold email, follow-ups): the vc-intro-email skill (preview).
   - Passes investors have already sent, read and answered: the vc-pass-debrief skill (preview).
@@ -79,20 +79,20 @@ Each row is a question a partner answers about the company whether or not they a
 are this skill's own terms, not headings in the sources; every other row follows a named public source. The last
 column names the adversarial lens that attacks the row.
 
-| #   | Dimension          | What a clear answer does                                                              | Source                                                                        | Lens                     |
-| --- | ------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------ |
-| 1   | What you do        | One matter-of-fact sentence a reader could describe back; "X for Y" is fine           | YC seven questions (1); Sequoia "Company purpose"; YC "How to Apply"          | Clarity and problem      |
-| 2   | Category           | Tells the partner which known kind of company this is, so they know how to compare it | Our term; YC "How to Apply" (a variant of something known)                    | Clarity and problem      |
-| 3   | Problem            | Whose pain, how it is handled today, why that falls short                             | Sequoia "Problem"; YC seed deck guide                                         | Clarity and problem      |
-| 4   | Why now            | What changed that makes this possible or needed now, and why it was not built before  | Sequoia "Why now?"; YC seed fundraising guide (the solution slide)            | Market and why now       |
-| 5   | Insight and wedge  | What the founders know that others do not, and the narrow first market they win from  | YC seven questions (4); YC "How to Apply" (insight, a toehold); wedge is ours | Competition and wedge    |
-| 6   | Traction           | Period-by-period numbers with definitions; progress for the time spent                | YC seven questions (3); YC seed deck guide; a16z "16 Startup Metrics"         | Traction and proof       |
-| 7   | Market             | Who exactly buys, how many, what they pay: bottom-up, with evidence                   | YC seven questions (2); YC seed fundraising guide                             | Market and why now       |
-| 8   | Competition        | Direct and indirect alternatives, earlier attempts, and why customers pick this       | Sequoia "Competition / alternatives"; Dixon "The idea maze"                   | Competition and wedge    |
-| 9   | Business model     | One simple way the company makes money, owned plainly                                 | YC seven questions (5); Sequoia "Business model"                              | Traction and proof       |
-| 10  | Team               | Why these founders: one specific achievement each, founders before advisors           | YC seven questions (6); YC "How to Apply"; YC seed deck guide                 | Team and why you         |
-| 11  | Ask and milestones | How much, on what instrument, and what it gets the company to                         | YC seven questions (7); YC seed deck guide; YC seed fundraising guide         | The ask and milestones   |
-| 12  | Contrarian insight | One-sentence belief most people reject today; who disagrees and why; the evidence     | Thiel, "Zero to One"; YC "How to Apply" (best ideas seem crazy at first)      | Is it really contrarian? |
+| # | Dimension | What a clear answer does | Source | Lens |
+| --- | --- | --- | --- | --- |
+| 1 | What you do | One matter-of-fact sentence a reader could describe back; "X for Y" is fine | YC seven questions (1); Sequoia "Company purpose"; YC "How to Apply" | Clarity and problem |
+| 2 | Category | Tells the partner which known kind of company this is, so they know how to compare it | Our term; YC "How to Apply" (a variant of something known) | Clarity and problem |
+| 3 | Problem | Whose pain, how it is handled today, why that falls short | Sequoia "Problem"; YC seed deck guide | Clarity and problem |
+| 4 | Why now | What changed that makes this possible or needed now, and why it was not built before | Sequoia "Why now?"; YC seed fundraising guide (the solution slide) | Market and why now |
+| 5 | Insight and wedge | What the founders know that others do not, and the narrow first market they win from | YC seven questions (4); YC "How to Apply" (insight, a toehold); wedge is ours | Competition and wedge |
+| 6 | Traction | Period-by-period numbers with definitions; progress for the time spent | YC seven questions (3); YC seed deck guide; a16z "16 Startup Metrics" | Traction and proof |
+| 7 | Market | Who exactly buys, how many, what they pay: bottom-up, with evidence | YC seven questions (2); YC seed fundraising guide | Market and why now |
+| 8 | Competition | Direct and indirect alternatives, earlier attempts, and why customers pick this | Sequoia "Competition / alternatives"; Dixon "The idea maze" | Competition and wedge |
+| 9 | Business model | One simple way the company makes money, owned plainly | YC seven questions (5); Sequoia "Business model" | Traction and proof |
+| 10 | Team | Why these founders: one specific achievement each, founders before advisors | YC seven questions (6); YC "How to Apply"; YC seed deck guide | Team and why you |
+| 11 | Ask and milestones | How much, on what instrument, and what it gets the company to | YC seven questions (7); YC seed deck guide; YC seed fundraising guide | The ask and milestones |
+| 12 | Contrarian insight | One-sentence belief most people reject today; who disagrees and why; the evidence | Thiel, "Zero to One"; YC "How to Apply" (best ideas seem crazy at first) | Is it really contrarian? |
 
 Row 12 is not row 5: row 5 is what the founders know, row 12 is a belief the business rests on that most people,
 investors included, would reject today. One line may serve both; quote it under each. Contrarian and wrong is only
@@ -192,15 +192,15 @@ objections that material does not answer reach the founder. The founder then see
 Each lens tests one thing and is named by it. The lenses are frameworks, never people: none is a named investor, firm
 or author, and none speaks in the first person as an investor.
 
-| Lens                     | What it tests                                                                                             | Dimensions |
-| ------------------------ | --------------------------------------------------------------------------------------------------------- | ---------- |
-| Clarity and problem      | Could a partner say back what the company does, which known kind of company it is, and whose pain it ends | 1, 2, 3    |
-| Market and why now       | Who exactly buys, how many there are, and what changed to make this the moment                            | 4, 7       |
-| Traction and proof       | Whether the numbers show progress, each with a definition and a period, and how the company makes money   | 6, 9       |
-| Competition and wedge    | The alternatives (doing nothing included), earlier attempts, the insight, and the narrow first market     | 5, 8       |
-| Team and why you         | Why these founders, shown by specific achievements rather than adjectives                                 | 10         |
-| The ask and milestones   | The amount, the instrument, what the money reaches, and whether the obvious risk is named                 | 11         |
-| Is it really contrarian? | Whether the founder's contrarian belief is held by few, shown right, and needed by the business (below)   | 12         |
+| Lens | What it tests | Dimensions |
+| --- | --- | --- |
+| Clarity and problem | Could a partner say back what the company does, which known kind of company it is, and whose pain it ends | 1, 2, 3 |
+| Market and why now | Who exactly buys, how many there are, and what changed to make this the moment | 4, 7 |
+| Traction and proof | Whether the numbers show progress, each with a definition and a period, and how the company makes money | 6, 9 |
+| Competition and wedge | The alternatives (doing nothing included), earlier attempts, the insight, and the narrow first market | 5, 8 |
+| Team and why you | Why these founders, shown by specific achievements rather than adjectives | 10 |
+| The ask and milestones | The amount, the instrument, what the money reaches, and whether the obvious risk is named | 11 |
+| Is it really contrarian? | Whether the founder's contrarian belief is held by few, shown right, and needed by the business (below) | 12 |
 
 **Is it really contrarian?** tests one thing, whether the founder's contrarian belief holds up, through four
 questions, and its brief carries this paragraph as its test. Is the belief the founder states as contrarian one that
@@ -226,7 +226,7 @@ paragraph above):
   or minor).
 - A reason you cannot tie to a line the founder wrote is not an objection. List it apart as a gap, worded as a
   question to the founder.
-- Do not judge whether another line of the material answers an objection: raise it anyway, however short the
+- Do not rule on whether another line of the material answers an objection: raise it anyway, however short the
   material; the refute pass decides. Return "nothing found" only when no line of the material gives this lens an
   objection worth a partner's time.
 
@@ -327,20 +327,20 @@ existing investor can say whether new investors will raise them too.
 Signals, not rules: a founder may have a reason. Flag, explain, and let them decide. A row marked unverified has no
 public source behind it that this skill's authors read; say so when you use it.
 
-| Phrase or pattern                                                                | What a partner is likely to hear                         | Say instead                                                                                    | Source                                                                                                             |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| "We have no competitors", "nobody else does this"                                | The market is not real, or the founder has not looked    | Name the alternatives, including doing it by hand or doing nothing, and why customers pick you | Sequoia "Competition / alternatives"; YC "How to Apply" (obstacles you have not considered); Dixon "The idea maze" |
-| "We only need 1% of the market", "if we get just 1% of a $X billion market"      | Top-down sizing that never narrowed the customer         | Who exactly buys, how many of them, what each pays: the founder's own numbers                  | YC seven questions (2); YC seed fundraising guide (what not to do: inflated market sizes)                          |
-| "Our projections are conservative"                                               | A claim no one can check; the assumptions are what count | Label projections as a plan and show the two or three assumptions that drive them              | Unverified; YC seed fundraising guide advises against detailed financials at seed                                  |
-| "Transforming", "revolutionizing", "AI-powered platform for"                     | Nothing a reader could describe back                     | What it is, for whom, in plain words; an "X for Y" analogy is fine                             | YC "How to Apply" (marketing language); YC seven questions (jargon)                                                |
-| "Our edge is a better UX", "we execute better", "easy to use"                    | A claim to execute well, not an insight                  | The specific thing you know or do that others do not                                           | YC "How to Apply"; YC seven questions (4)                                                                          |
-| "Strong traction", "great momentum" with no number; cumulative charts; downloads | Vanity, or a number being hidden                         | A period-by-period figure with its definition                                                  | a16z "16 Startup Metrics" (13, 14); YC seed deck guide                                                             |
-| Letters of intent or bookings called revenue; GMV called revenue                 | An inflated top line that diligence will undo            | Name each metric for what it is                                                                | a16z "16 Startup Metrics" (1, 6)                                                                                   |
-| "We're raising $X" with nothing after it                                         | Cannot tell what the money buys                          | The amount and the milestones it reaches                                                       | YC seed deck guide; YC seven questions (7)                                                                         |
-| Team as adjectives ("passionate", "world-class"); advisors up front              | Generic claims that carry no weight                      | One specific achievement per founder; founders before advisors                                 | YC "How to Apply"; YC seed deck guide                                                                              |
-| The obvious risk left out                                                        | The founder has not thought of it                        | Name it and the plan for it                                                                    | YC "How to Apply"                                                                                                  |
-| "What do you think?" as the close                                                | No ask                                                   | State the ask                                                                                  | YC seven questions (7)                                                                                             |
-| Asking for an NDA; negotiating valuation in the first meeting                    | Inexperience                                             | Drop the NDA; take terms away to discuss later                                                 | YC seed fundraising guide (what not to do)                                                                         |
+| Phrase or pattern | What a partner is likely to hear | Say instead | Source |
+| --- | --- | --- | --- |
+| "We have no competitors", "nobody else does this" | The market is not real, or the founder has not looked | Name the alternatives, including doing it by hand or doing nothing, and why customers pick you | Sequoia "Competition / alternatives"; YC "How to Apply" (obstacles you have not considered); Dixon "The idea maze" |
+| "We only need 1% of the market", "if we get just 1% of a $X billion market" | Top-down sizing that never narrowed the customer | Who exactly buys, how many of them, what each pays: the founder's own numbers | YC seven questions (2); YC seed fundraising guide (what not to do: inflated market sizes) |
+| "Our projections are conservative" | A claim no one can check; the assumptions are what count | Label projections as a plan and show the two or three assumptions that drive them | Unverified; YC seed fundraising guide advises against detailed financials at seed |
+| "Transforming", "revolutionizing", "AI-powered platform for" | Nothing a reader could describe back | What it is, for whom, in plain words; an "X for Y" analogy is fine | YC "How to Apply" (marketing language); YC seven questions (jargon) |
+| "Our edge is a better UX", "we execute better", "easy to use" | A claim to execute well, not an insight | The specific thing you know or do that others do not | YC "How to Apply"; YC seven questions (4) |
+| "Strong traction", "great momentum" with no number; cumulative charts; downloads | Vanity, or a number being hidden | A period-by-period figure with its definition | a16z "16 Startup Metrics" (13, 14); YC seed deck guide |
+| Letters of intent or bookings called revenue; GMV called revenue | An inflated top line that diligence will undo | Name each metric for what it is | a16z "16 Startup Metrics" (1, 6) |
+| "We're raising $X" with nothing after it | Cannot tell what the money buys | The amount and the milestones it reaches | YC seed deck guide; YC seven questions (7) |
+| Team as adjectives ("passionate", "world-class"); advisors up front | Generic claims that carry no weight | One specific achievement per founder; founders before advisors | YC "How to Apply"; YC seed deck guide |
+| The obvious risk left out | The founder has not thought of it | Name it and the plan for it | YC "How to Apply" |
+| "What do you think?" as the close | No ask | State the ask | YC seven questions (7) |
+| Asking for an NDA; negotiating valuation in the first meeting | Inexperience | Drop the NDA; take terms away to discuss later | YC seed fundraising guide (what not to do) |
 
 ## Calculator flags
 
@@ -350,32 +350,32 @@ meaning, so a flag reaches the founder in words. A flag is a question a partner 
 no milestone, months to raise or landing month passed, `equity_runway_plan` returns only `runway_below_band`,
 `cash_never_runs_out` and `consistent_beyond_rounding`; a milestone the founder names brings the rest of its table.
 
-| Flag                                  | What it means for the founder                                                                                   | What to change or prepare                                                                      |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `valuation_back_solved`               | No valuation was given, so the post-money was worked from the raise and the percent.                            | Label the valuation pre- or post-money in the deck; a VC will ask which it is.                 |
-| `pool_in_pre_money_lowers_price`      | The new pool is paid for out of the pre-money, so the effective pre-money and the price are below the headline. | Expect a VC to price it this way; show the effective pre-money beside the headline.            |
-| `pool_in_post_money_dilutes_investor` | The pool is counted after the money, so the investor gets less than raise / post-money.                         | Expect a VC to ask to move the pool into the pre-money; show what that does to the founders.   |
-| `pool_already_large_enough`           | The unissued pool already meets the target, so no new pool shares are needed.                                   | Say so in the deck; a VC may still ask for a bigger target.                                    |
-| `conversions_bought_by_pre_money`     | SAFE and note shares come out of the pre-round holders, so their stake falls by more than the percent sold.     | Show ownership with the SAFEs and notes converted, as a VC reads the cap table.                |
-| `discount_beat_cap`                   | A discount gave a lower price than the cap.                                                                     | Model that instrument at its discount price; a cap-only conversion in the deck would be wrong. |
-| `note_interest_converts`              | Note interest converts too, so a note gets more than its principal's worth of shares.                           | Count the interest in the cap table.                                                           |
-| `consistent_beyond_rounding`          | A stated percent or runway holds by the tolerance alone: it is not the tool's figure rounded to its own places. | Quote the tool's figure; a VC recomputing gets it.                                             |
-| `net_burn_not_positive`               | Revenue covers the burn on those figures, so there is no net runway on it.                                      | A runway claim is checked on the other burn's net runway; with none, it is not checked.        |
-| `current_burn_runway_longer`          | Runway on today's burn is longer than on the planned burn.                                                      | Say which burn the deck's runway uses; a VC will check it against the planned spend.           |
-| `runway_below_band`                   | Planned net runway is under the runway benchmark (18 months by default).                                        | Be ready to say whether the raise reaches the next milestone (a common benchmark, not a rule). |
-| `dilution_above_band`                 | The investors get more than the dilution benchmark (25% by default) in one round.                               | Be ready to say why so much is sold (a common benchmark, not a rule).                          |
+| Flag | What it means for the founder | What to change or prepare |
+| --- | --- | --- |
+| `valuation_back_solved` | No valuation was given, so the post-money was worked from the raise and the percent. | Label the valuation pre- or post-money in the deck; a VC will ask which it is. |
+| `pool_in_pre_money_lowers_price` | The new pool is paid for out of the pre-money, so the effective pre-money and the price are below the headline. | Expect a VC to price it this way; show the effective pre-money beside the headline. |
+| `pool_in_post_money_dilutes_investor` | The pool is counted after the money, so the investor gets less than raise / post-money. | Expect a VC to ask to move the pool into the pre-money; show what that does to the founders. |
+| `pool_already_large_enough` | The unissued pool already meets the target, so no new pool shares are needed. | Say so in the deck; a VC may still ask for a bigger target. |
+| `conversions_bought_by_pre_money` | SAFE and note shares come out of the pre-round holders, so their stake falls by more than the percent sold. | Show ownership with the SAFEs and notes converted, as a VC reads the cap table. |
+| `discount_beat_cap` | A discount gave a lower price than the cap. | Model that instrument at its discount price; a cap-only conversion in the deck would be wrong. |
+| `note_interest_converts` | Note interest converts too, so a note gets more than its principal's worth of shares. | Count the interest in the cap table. |
+| `consistent_beyond_rounding` | A stated percent or runway holds by the tolerance alone: it is not the tool's figure rounded to its own places. | Quote the tool's figure; a VC recomputing gets it. |
+| `net_burn_not_positive` | Revenue covers the burn on those figures, so there is no net runway on it. | A runway claim is checked on the other burn's net runway; with none, it is not checked. |
+| `current_burn_runway_longer` | Runway on today's burn is longer than on the planned burn. | Say which burn the deck's runway uses; a VC will check it against the planned spend. |
+| `runway_below_band` | Planned net runway is under the runway benchmark (18 months by default). | Be ready to say whether the raise reaches the next milestone (a common benchmark, not a rule). |
+| `dilution_above_band` | The investors get more than the dilution benchmark (25% by default) in one round. | Be ready to say why so much is sold (a common benchmark, not a rule). |
 
-| `equity_runway_plan` flag          | What it means for the founder                                                                              | What to change or prepare                                                    |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `cash_never_runs_out`              | Revenue covers the spend before the cash runs out, so there is no runway end; a stated one is not checked. | Say so; a VC will check the revenue that makes it true.                      |
-| `cash_out_before_raise_lands`      | The cash goes below the floor before a later raise lands.                                                  | That raise needs bridge money or an earlier close; show it.                  |
-| `milestone_short_on_plan`          | A raise does not reach a milestone, with the months to raise after it, even on the plan.                   | See the tool's required raise, or move the milestone.                        |
-| `downside_short_where_plan_covers` | A raise reaches a milestone on the plan but not on the downside.                                           | Be ready to say what you would cut, and when you would know.                 |
-| `covered_without_raise`            | The cash already reaches a milestone with no raise.                                                        | Say what the raise buys beyond it.                                           |
-| `start_raising_date_passed`        | On the cash alone, with the months to raise given, raising should already have started.                    | Say when the raise started or will close.                                    |
-| `no_time_to_raise_given`           | Milestones were checked at their own month, with no time left to raise the next round.                     | Give the months you allow to raise, and re-run.                              |
-| `runway_below_band`                | On the plan a raise lasts under the runway benchmark (18 months by default).                               | Be ready to say which milestone it reaches (a common benchmark, not a rule). |
-| `consistent_beyond_rounding`       | A stated runway holds by the tolerance alone: it is not the tool's runway rounded to its own places.       | Quote the tool's runway; a VC recomputing gets it.                           |
+| `equity_runway_plan` flag | What it means for the founder | What to change or prepare |
+| --- | --- | --- |
+| `cash_never_runs_out` | Revenue covers the spend before the cash runs out, so there is no runway end; a stated one is not checked. | Say so; a VC will check the revenue that makes it true. |
+| `cash_out_before_raise_lands` | The cash goes below the floor before a later raise lands. | That raise needs bridge money or an earlier close; show it. |
+| `milestone_short_on_plan` | A raise does not reach a milestone, with the months to raise after it, even on the plan. | See the tool's required raise, or move the milestone. |
+| `downside_short_where_plan_covers` | A raise reaches a milestone on the plan but not on the downside. | Be ready to say what you would cut, and when you would know. |
+| `covered_without_raise` | The cash already reaches a milestone with no raise. | Say what the raise buys beyond it. |
+| `start_raising_date_passed` | On the cash alone, with the months to raise given, raising should already have started. | Say when the raise started or will close. |
+| `no_time_to_raise_given` | Milestones were checked at their own month, with no time left to raise the next round. | Give the months you allow to raise, and re-run. |
+| `runway_below_band` | On the plan a raise lasts under the runway benchmark (18 months by default). | Be ready to say which milestone it reaches (a common benchmark, not a rule). |
+| `consistent_beyond_rounding` | A stated runway holds by the tolerance alone: it is not the tool's runway rounded to its own places. | Quote the tool's runway; a VC recomputing gets it. |
 
 ## The tightened narrative
 

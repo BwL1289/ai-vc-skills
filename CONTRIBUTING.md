@@ -67,6 +67,11 @@ skills/<skill-name>/
 
 `python scripts/validate_skills.py` checks both, and that the README's skills table links the folder.
 
+Keep every table in `skills/` compact: `| a | b |` with `---` separators, never padded to its widest cell. Prettier
+pads tables, so `.prettierignore` leaves the Markdown in `skills/` to the other hooks, and the validator names any line
+outside a fenced block with a run of 80 or more spaces or hyphens: static skill scanners read such a run as hidden
+padding.
+
 #### The rules every skill here follows
 
 1. **Numbers come from tools.** Call the `equity_calculator` MCP tools for every figure; never let the model do
@@ -141,7 +146,8 @@ upload (below), and on any other it should pass.
 Every release moves five versions together, to the same number; a test fails when they differ:
 
 1. The plugin's: `version` in [`skills/.claude-plugin/plugin.json`](skills/.claude-plugin/plugin.json).
-2. The marketplace's: `metadata.version` in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
+2. The marketplace's: `metadata.version` and the plugin entry's `version` in
+   [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
 3. The package's: `version` in [`equity_calculator/pyproject.toml`](equity_calculator/pyproject.toml) and `__version__`
    in [`equity_calculator/src/equity_calculator/__init__.py`](equity_calculator/src/equity_calculator/__init__.py),
    which `equity_calculator --version` prints and each tool's Check it yourself text names. After the `__init__.py`

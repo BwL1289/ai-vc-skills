@@ -89,7 +89,7 @@ _NOT_RUN_LIVE = "has not been run in a live session"
 _RECORDED_HEADING = "\n## Recorded answer\n"
 _ONE_PER_SUBAGENT = "launch one subagent per objection in a single message; never put two objections in one subagent"
 _RAISE_ANYWAY = (
-    "Do not judge whether another line answers an objection: raise it anyway, however short the material; the refute "
+    "Do not rule on whether another line answers an objection: raise it anyway, however short the material; the refute "
     "pass decides."
 )
 _PROGRAM = "equity_calculator "
