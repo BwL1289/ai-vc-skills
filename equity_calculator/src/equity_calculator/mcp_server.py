@@ -37,7 +37,7 @@ the Excel library (openpyxl) also writes and then deletes a short-lived file in 
 ``--output-dir`` the server writes nothing at all.
 
 The package's own code reads no network, database or settings; all it takes from the environment is ``HOME``, to
-expand a leading ``~`` in ``--output-dir``. The MCP SDK it runs on (``mcp`` 1.28.1) reads ``FASTMCP_*`` environment
+expand a leading ``~`` in ``--output-dir``. The MCP SDK it runs on (``mcp`` 1.30.0) reads ``FASTMCP_*`` environment
 variables, in any letter case, and a ``.env`` file in the folder the server starts in. No value there changes this
 server's settings, but three things stop it at start-up: a ``.env`` the server has no permission to read, or that is
 not valid text in the system's encoding (UTF-8 on most systems); any value of ``FASTMCP_DEPENDENCIES`` that is not
@@ -64,7 +64,7 @@ try:
 except ModuleNotFoundError as error:  # a dependency, so missing only from an environment changed by hand
     if (error.name or "").partition(".")[0] != "mcp":
         raise
-    raise SystemExit("The equity calculator's MCP server needs the MCP SDK: pip install 'mcp==1.28.1'") from None
+    raise SystemExit("The equity calculator's MCP server needs the MCP SDK: pip install 'mcp==1.30.0'") from None
 
 from equity_calculator.cli_arguments import server_arguments
 from equity_calculator.errors import EquityComputeError

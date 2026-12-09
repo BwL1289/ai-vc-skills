@@ -126,7 +126,7 @@ segment: "Tuple should have at least 1 item after validation, not 0"); the first
 command line leaves that extra line out. Money and percents are best sent as JSON strings (`"7"`, `"1.10"`, `"8000000"`): a JSON number
 with a decimal point reaches the server as a binary float, which keeps about 15 digits. Without `--output-dir` the
 server writes nothing at all, and its own code never reads the network or a database. From the environment that code
-takes only `HOME`, to expand a leading `~` in `--output-dir`. The MCP SDK under it (`mcp` 1.28.1) also reads `FASTMCP_*`
+takes only `HOME`, to expand a leading `~` in `--output-dir`. The MCP SDK under it (`mcp` 1.30.0) also reads `FASTMCP_*`
 variables, in any letter case, and a `.env` file in the folder the server starts in. No value there changes this
 server's settings, but three things stop it at start-up: a `.env` the server has no permission to read, or that is not
 valid text in the system's encoding (UTF-8 on most systems); any value of `FASTMCP_DEPENDENCIES` that is not valid

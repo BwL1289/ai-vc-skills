@@ -12,7 +12,7 @@ All notable changes to this repository. Dates are UTC.
   not change. The release makes the `skills` folder the plugin (under Changed), so plugin directories and installers
   read only the skills, and the new version lets existing installs pick up the marketplace's new source. It tightens
   `vc-director-protection-check` after its first live run and records the first live runs of it and
-  `vc-board-after-round`, both Pass with shortfalls noted (below), and fixes four wording points left by the
+  `vc-board-after-round`, both Pass with shortfalls noted (below), and fixes three wording points left by the
   repositioning review. Still 30 skills and 21 calculator tools. Because an installed copy starts
   `equity_calculator==0.8.1` from PyPI, this release needs its PyPI upload before it is merged.
 - `skills/README.md`, the plugin folder's README and so the text a plugin directory lists: what the pack does in six
@@ -867,7 +867,7 @@ All notable changes to this repository. Dates are UTC.
   CONTRIBUTING (the release's version list, and `claude plugin validate --strict skills` among the checks), AGENTS, the
   README's layout table, the install guide and the model-vs-calculator eval's command read the manifest at its new
   place.
-- Four wording points from the repositioning review. The `vc-term-sheet-review` card on the site asks "Which provisions
+- Three wording points from the repositioning review. The `vc-term-sheet-review` card on the site asks "Which provisions
   name our plans, and whose approval does each ask for?" instead of "Which of our plans need the investors'
   approval?", a question the skill leaves to the lawyer. AGENTS.md names the Serverdex listing badge beside M8ven's as
   the only images the site loads from elsewhere. AGENTS.md and CONTRIBUTING.md say a new skill gets a row in its stage's
@@ -879,6 +879,10 @@ All notable changes to this repository. Dates are UTC.
   skill now never predicts what anyone will do, raise or ask (counsel on either side, the fund, the new director, the
   broker or a court); a point that turns on it becomes a question for counsel or the broker. Its tests check both, and a
   guard over the skill and its evals catches a prediction like the run's.
+- The calculator's MCP SDK pin moves from `mcp==1.28.1` to `mcp==1.30.0` (released 2026-09-07). The tests'
+  table of the SDK's settings adds the four `FASTMCP_*` settings 1.30.0 reads (`MAX_REQUEST_BODY_SIZE`,
+  `SESSION_IDLE_TIMEOUT`, `MAX_SESSIONS` and `AUTH__VALIDATE_TOKEN_RESOURCE`), so each is checked to change nothing;
+  the server's docstring, its install hint and the package README name the new version.
 - The README, the website, both banners, the site's share titles, `AGENTS.md` and the plugin's and the marketplace's
   descriptions present the pack as the founder's whole deal, from first split to final sale, in six stages: own,
   prepare, raise, negotiate, govern and sell. Before, they led with term sheets. The site's long opening sentence
