@@ -6,6 +6,17 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.8.1. The five versions move to 0.8.1 together (the plugin's, the marketplace's, the
+  `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so an
+  installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.1`. The calculator's results do not
+  change. The release makes the `skills` folder the plugin (under Changed), so plugin directories and installers read
+  only the skills, and the new version lets existing installs pick up the marketplace's new source. It tightens
+  `vc-director-protection-check` after its first live run and records the first live runs of it and
+  `vc-board-after-round`, both Pass with shortfalls noted (below), and fixes four wording points left by the
+  repositioning review. Still 30 skills and 21 calculator tools. Because an installed copy starts
+  `equity_calculator==0.8.1` from PyPI, this release needs its PyPI upload before it is merged.
+- `skills/README.md`, the plugin folder's README and so the text a plugin directory lists: what the pack does in six
+  stages and the one-line install, with no images and with links to the full README, the site and the install guide.
 - A live run each of the `vc-board-after-round` eval Company KB and the `vc-director-protection-check` eval Company DB
   (Claude Code 2.1.339, `claude-fable-5-2`, 2026-12-09, plugin 0.8.0, $0.75 and $0.58), recorded whole in their evals:
   both Pass, each with shortfalls against its expected answer noted. Each session loaded its skill with its first tool
@@ -845,6 +856,21 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The plugin is now the `skills` folder. People who install a plugin get only its folder, and plugin directories read
+  and scan only that folder; until now it was the whole repository, with its 470-odd files, the playground's zip and
+  the package README over 256 KiB. The manifest and the icon move to `skills/.claude-plugin/`, with `"skills": "."`, and
+  the marketplace stays at the root and takes the plugin from `./skills`. The plugin folder holds the 30 skill folders,
+  the manifest, the icon and its README. `scripts/validate_skills.py` skips the hidden `.claude-plugin` folder and checks
+  the manifest's new place, the marketplace's source and that no manifest is left at the root. The playground and site
+  tests, CI's PyPI check, CONTRIBUTING (the release's version list, and `claude plugin validate --strict skills` among
+  the checks), AGENTS, the README's layout table, the install guide and the model-vs-calculator eval's command read the
+  manifest at its new place.
+- Four wording points from the repositioning review. The `vc-term-sheet-review` card on the site asks "Which provisions
+  name our plans, and whose approval does each ask for?" instead of "Which of our plans need the investors'
+  approval?", a question the skill leaves to the lawyer. AGENTS.md names the Serverdex listing badge beside M8ven's as
+  the only images the site loads from elsewhere. AGENTS.md and CONTRIBUTING.md say a new skill gets a row in its stage's
+  table in the README, a chip and a card on the site, and a changelog line. The install section's opening is left as
+  it is.
 - `vc-director-protection-check`, after its first live run: a binder or declarations that state no extended reporting
   period now leave a gap, never an answer: the tail is "not stated" in its row, the broker is asked, and
   `[the D&O policy's extended reporting period, as the binder states it]` goes under "Needs from the founder" too. The
