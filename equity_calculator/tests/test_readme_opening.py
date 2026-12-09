@@ -72,7 +72,7 @@ _TITLE = "# Founder Deal Skills"
 _DEFINITION_HEAD = "Founder Deal Skills is a Claude Code plugin and MCP server that pairs "
 _DEFINITION_TAIL = (
     " skills for founders with a local equity calculator worked in exact fractions, so each cap-table, dilution and"
-    " deal-term figure the calculator works out comes with a command you can run yourself to print it again."
+    " deal-term figure a skill takes from the calculator comes with a command you can run yourself to print it again."
 )
 _BADGE_ROW = '<p align="center">\n  <a href="https://github.com/BwL1289/founder-deal-skills/actions/workflows/ci.yml">'
 _CODE_BLOCK = re.compile(r"^```.*?^```$", re.MULTILINE | re.DOTALL)

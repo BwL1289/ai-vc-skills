@@ -38,8 +38,8 @@ its model provider is governed by that client.
 
 ## Reporting a vulnerability
 
-Please report security problems privately through GitHub's
-[private vulnerability reporting](https://github.com/BwL1289/founder-deal-skills/security/advisories/new) rather than in a
-public issue. Include what you ran, what happened, and what you expected. Where GitHub does not offer that form, open an
-[issue](https://github.com/BwL1289/founder-deal-skills/issues) that only asks for a private contact, with no details of
-the problem, and send your report to the contact a maintainer gives in reply.
+Please report security problems privately, never with their details in a public issue. Open an
+[issue](https://github.com/BwL1289/founder-deal-skills/issues/new) that only asks for a private contact, with no details
+of the problem, and send your report to the contact a maintainer gives in reply. If the link to GitHub's
+[private vulnerability reporting](https://github.com/BwL1289/founder-deal-skills/security/advisories/new) opens a form
+for you, you can report there instead. Either way, include what you ran, what happened, and what you expected.
