@@ -81,18 +81,18 @@ Bullet points and short paragraphs, in this order. The shape is this skill's own
 skill's authors read describes a venture firm's internal memo, and each firm has its own. It follows the founder
 guides below, so the partner gets the material in the order those guides use, and can re-cut it for their firm.
 
-| Section                   | What it holds                                                                                                                                                 | Source                                                                                      |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Summary                   | Three to five points the case rests on, each one a fact from the sections below                                                                               | YC seed guide (deck part 11, "3-5 key takeaways")                                           |
-| The company               | What it does in one declarative sentence, for whom                                                                                                            | Sequoia "Company purpose"; YC seed guide (deck part 1)                                      |
-| Why now                   | What changed that makes this possible or needed now                                                                                                           | Sequoia "Why now?"; YC seed guide (deck part 5)                                             |
-| Market and competition    | Who buys, how many, what each pays, with the founder's evidence; the alternatives at four levels                                                              | Sequoia "Market potential", "Competition / alternatives"; YC seed guide (6, 7)              |
-| Traction                  | Period-by-period figures with their definitions, as the founder states them                                                                                   | YC seed guide (deck part 8); Sequoia "Financials"; periods and definitions ours, unverified |
-| Team                      | Why these founders, one specific achievement each, and roles                                                                                                  | Sequoia "Team"; YC seed guide (deck part 10); one achievement each ours, unverified         |
-| The round                 | Amount, instrument, valuation with its label, ownership sold, what the money reaches, from the calculator                                                     | YC seed guide (deck part 12, "Fundraising"); the calculator                                 |
-| Top risks and mitigations | The three to five risks most likely to stop the case, then every other risk the founder's material shows, each with the founder's mitigation and its evidence | Ours, unverified                                                                            |
-| The outcome case          | What the round's stake pays at the founder's own exit values, from the calculator, labelled assumptions                                                       | Graham, "Black Swan Farming"; Sequoia "Vision"; the calculator                              |
-| Open questions            | What the material does not answer yet, each as a bracketed ask                                                                                                | Ours, unverified                                                                            |
+| Section | What it holds | Source |
+| --- | --- | --- |
+| Summary | Three to five points the case rests on, each one a fact from the sections below | YC seed guide (deck part 11, "3-5 key takeaways") |
+| The company | What it does in one declarative sentence, for whom | Sequoia "Company purpose"; YC seed guide (deck part 1) |
+| Why now | What changed that makes this possible or needed now | Sequoia "Why now?"; YC seed guide (deck part 5) |
+| Market and competition | Who buys, how many, what each pays, with the founder's evidence; the alternatives at four levels | Sequoia "Market potential", "Competition / alternatives"; YC seed guide (6, 7) |
+| Traction | Period-by-period figures with their definitions, as the founder states them | YC seed guide (deck part 8); Sequoia "Financials"; periods and definitions ours, unverified |
+| Team | Why these founders, one specific achievement each, and roles | Sequoia "Team"; YC seed guide (deck part 10); one achievement each ours, unverified |
+| The round | Amount, instrument, valuation with its label, ownership sold, what the money reaches, from the calculator | YC seed guide (deck part 12, "Fundraising"); the calculator |
+| Top risks and mitigations | The three to five risks most likely to stop the case, then every other risk the founder's material shows, each with the founder's mitigation and its evidence | Ours, unverified |
+| The outcome case | What the round's stake pays at the founder's own exit values, from the calculator, labelled assumptions | Graham, "Black Swan Farming"; Sequoia "Vision"; the calculator |
+| Open questions | What the material does not answer yet, each as a bracketed ask | Ours, unverified |
 
 Rules for the text:
 
@@ -316,13 +316,13 @@ answer reaches the ranked fix list. The founder sees both: what survived, and wh
 Each lens tests one thing and is named by it. The lenses are frameworks, never people: none is a named investor, firm
 or author, and none speaks in the first person as an investor.
 
-| Lens                  | What it tests                                                                                              | Sections                        |
-| --------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Market and why now    | Who exactly buys, how many there are, what changed, and whether the alternatives at four levels are faced  | Why now; Market and competition |
-| Traction and evidence | Whether each figure has a definition and a period, and whether the summary claims more than the figures    | Summary; Traction               |
-| Team                  | Why these founders, shown by specific achievements and roles rather than adjectives or advisors            | Team                            |
-| Round and outcome     | What the money reaches, whether the round's figures agree, and whether each exit value has a stated basis  | The round; The outcome case     |
-| Risks left out        | A risk the founder's material shows that the memo leaves out, and mitigations that are hopes, not evidence | Top risks and mitigations       |
+| Lens | What it tests | Sections |
+| --- | --- | --- |
+| Market and why now | Who exactly buys, how many there are, what changed, and whether the alternatives at four levels are faced | Why now; Market and competition |
+| Traction and evidence | Whether each figure has a definition and a period, and whether the summary claims more than the figures | Summary; Traction |
+| Team | Why these founders, shown by specific achievements and roles rather than adjectives or advisors | Team |
+| Round and outcome | What the money reaches, whether the round's figures agree, and whether each exit value has a stated basis | The round; The outcome case |
+| Risks left out | A risk the founder's material shows that the memo leaves out, and mitigations that are hopes, not evidence | Top risks and mitigations |
 
 Every lens gets the same brief, with its own name and test filled in:
 
@@ -410,16 +410,16 @@ The verdicts:
 The refute pass invents nothing on the founder's behalf. Spacing and line breaks aside, an answering line that is not in
 the material word for word does not drop the objection, and neither does one that is the objected line itself.
 
-| Pattern                                                                             | Why a partner arguing against the deal uses it         | Source                                                                         |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| A market size with no basis, or a top-down figure only                              | Nothing ties it to who will buy                        | YC seed guide (DON'T list); vc-claims-check                                    |
-| "No competitors", or a competition section with no doing-nothing level              | The need is not real or the founder has not looked     | Sequoia "Competition / alternatives"; the doing-nothing level ours, unverified |
-| A target written as a result ("will reach", "is on track") with no figure behind it | A plan presented as traction                           | Ours, unverified                                                               |
-| A risks section with no risk the founder has not already answered                   | Reads as spin; the dissent will name the real risk     | Ours, unverified                                                               |
-| A mitigation that names an intention, not an action under way or its evidence       | A hope, not a mitigation                               | Ours, unverified                                                               |
-| An exit value with no stated basis, or an outcome stated as a certainty             | The outcome case rests on nothing a partner can repeat | YC seed guide (DON'T "Claim you know something that you don't")                |
-| Team described by adjectives ("world-class", "serial") or by advisors               | Nothing specific to check                              | vc-claims-check (its credentials and advisors rows)                            |
-| A summary point that no section below supports                                      | The summary claims more than the memo shows            | Ours, unverified                                                               |
+| Pattern | Why a partner arguing against the deal uses it | Source |
+| --- | --- | --- |
+| A market size with no basis, or a top-down figure only | Nothing ties it to who will buy | YC seed guide (DON'T list); vc-claims-check |
+| "No competitors", or a competition section with no doing-nothing level | The need is not real or the founder has not looked | Sequoia "Competition / alternatives"; the doing-nothing level ours, unverified |
+| A target written as a result ("will reach", "is on track") with no figure behind it | A plan presented as traction | Ours, unverified |
+| A risks section with no risk the founder has not already answered | Reads as spin; the dissent will name the real risk | Ours, unverified |
+| A mitigation that names an intention, not an action under way or its evidence | A hope, not a mitigation | Ours, unverified |
+| An exit value with no stated basis, or an outcome stated as a certainty | The outcome case rests on nothing a partner can repeat | YC seed guide (DON'T "Claim you know something that you don't") |
+| Team described by adjectives ("world-class", "serial") or by advisors | Nothing specific to check | vc-claims-check (its credentials and advisors rows) |
+| A summary point that no section below supports | The summary claims more than the memo shows | Ours, unverified |
 
 ### The ranked fix list
 

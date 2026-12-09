@@ -74,17 +74,17 @@ with at most two questions each (the Stage A brief's cap). Stage lenses carry no
 by sector, region and year, and this skill quotes no benchmark of its own. Questions about competition read it at four
 levels: Direct, Indirect, Adjacent and platform, and Doing nothing (the grouping is this skill's own, unverified).
 
-| Lens          | Kind       | What it tests                                                                               |
-| ------------- | ---------- | ------------------------------------------------------------------------------------------- |
-| Pre-seed      | Stage      | Why these founders, the insight, and the smallest proof that someone wants this             |
-| Seed          | Stage      | Early pull from users or customers, and the path from this round to the next one            |
-| Series A      | Stage      | Whether growth repeats, the numbers behind it as the founder states them, the team to scale |
-| Later stage   | Stage      | Efficiency, the size of the outcome, and what the new money changes                         |
-| Operator      | Background | How the work gets done: the last hire, the last thing that broke, the next 90 days          |
-| Finance       | Background | The ask, the cap table, burn and runway, and the downside if the plan slips                 |
-| Product       | Background | What a user does first, why they come back, and what the product does that others do not    |
-| Network       | Background | Who knows the founders and customers, and who the partner can call                          |
-| Sector thesis | Background | What changed in the market, why now, and where the category is going                        |
+| Lens | Kind | What it tests |
+| --- | --- | --- |
+| Pre-seed | Stage | Why these founders, the insight, and the smallest proof that someone wants this |
+| Seed | Stage | Early pull from users or customers, and the path from this round to the next one |
+| Series A | Stage | Whether growth repeats, the numbers behind it as the founder states them, the team to scale |
+| Later stage | Stage | Efficiency, the size of the outcome, and what the new money changes |
+| Operator | Background | How the work gets done: the last hire, the last thing that broke, the next 90 days |
+| Finance | Background | The ask, the cap table, burn and runway, and the downside if the plan slips |
+| Product | Background | What a user does first, why they come back, and what the product does that others do not |
+| Network | Background | Who knows the founders and customers, and who the partner can call |
+| Sector thesis | Background | What changed in the market, why now, and where the category is going |
 
 ## Steps
 

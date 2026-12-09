@@ -283,36 +283,36 @@ more than eight and lean mode, which other review skills use past eight, never a
 
 Signals, not rules. A row marked unverified has no public source its authors read; say so when you use it.
 
-| Pattern                                                                   | Why a partner is likely to doubt it                 | Fix                                                                            | Source                                                                                                                                                                                                                             |
-| ------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "Raising for N months" with no milestone named                            | Months of runway say how long, not what for         | Name the milestone the money reaches, with its month                           | Unverified: this skill's own judgment. The YC seed fundraising guide calls "raising for N months" a "great answer"; it backs only the fix (the amount "must be tied to a believable plan", sized to the next "fundable" milestone) |
-| One amount only, no plan for a smaller raise                              | No answer when the round comes in light             | Show the smaller amount with its own (lean) plan and what it still reaches     | YC seed fundraising guide ("create multiple plans assuming different amounts raised")                                                                                                                                              |
-| A milestone with no number, date or check ("product-market fit", "scale") | Nothing the next investor could check               | A result with a number and a month, in the founder's terms                     | Unverified                                                                                                                                                                                                                         |
-| Revenue in the plan rising with no evidence named                         | The plan's runway rests on revenue not yet earned   | Name what backs it (signed contracts, pipeline by stage), or show the downside | Unverified                                                                                                                                                                                                                         |
-| No downside case                                                          | No answer to what happens if the plan slips         | The founder's own downside, run through the tool                               | Unverified                                                                                                                                                                                                                         |
-| A revenue milestone with no monthly figure (ARR beside revenue a month)   | Nothing shows the plan reaches the result it is for | Give the revenue a month the milestone stands for, beside the plan's phase     | Unverified                                                                                                                                                                                                                         |
-| A monthly revenue milestone above the plan's revenue a month then         | The plan does not reach the milestone it raises for | Change the plan, the milestone or its month, and run the tool again            | Unverified                                                                                                                                                                                                                         |
-| Runway that ends at the milestone month                                   | No time left to raise on the result                 | Allow months to raise after the milestone; show the tool's slack               | Unverified                                                                                                                                                                                                                         |
-| Runway quoted on today's burn while the plan hires                        | The deck's months will not survive the hiring plan  | Quote the plan case's runway from the tool                                     | Unverified                                                                                                                                                                                                                         |
-| Detailed multi-year financials at seed                                    | Precision the stage cannot support                  | A few phases and the two or three assumptions that drive them                  | YC seed fundraising guide (its list of things not to do: "Create detailed financials"); "multi-year", "at seed" and the reason are this skill's own, unverified                                                                    |
-| A large share of the company sold in the round                            | A large stake gone early                            | Be ready to say why; show the smaller option beside it                         | The `dilution_band` row of `equity_deal_check`, quoted as it prints (its source: unverified)                                                                                                                                       |
+| Pattern | Why a partner is likely to doubt it | Fix | Source |
+| --- | --- | --- | --- |
+| "Raising for N months" with no milestone named | Months of runway say how long, not what for | Name the milestone the money reaches, with its month | Unverified: this skill's own judgment. The YC seed fundraising guide calls "raising for N months" a "great answer"; it backs only the fix (the amount "must be tied to a believable plan", sized to the next "fundable" milestone) |
+| One amount only, no plan for a smaller raise | No answer when the round comes in light | Show the smaller amount with its own (lean) plan and what it still reaches | YC seed fundraising guide ("create multiple plans assuming different amounts raised") |
+| A milestone with no number, date or check ("product-market fit", "scale") | Nothing the next investor could check | A result with a number and a month, in the founder's terms | Unverified |
+| Revenue in the plan rising with no evidence named | The plan's runway rests on revenue not yet earned | Name what backs it (signed contracts, pipeline by stage), or show the downside | Unverified |
+| No downside case | No answer to what happens if the plan slips | The founder's own downside, run through the tool | Unverified |
+| A revenue milestone with no monthly figure (ARR beside revenue a month) | Nothing shows the plan reaches the result it is for | Give the revenue a month the milestone stands for, beside the plan's phase | Unverified |
+| A monthly revenue milestone above the plan's revenue a month then | The plan does not reach the milestone it raises for | Change the plan, the milestone or its month, and run the tool again | Unverified |
+| Runway that ends at the milestone month | No time left to raise on the result | Allow months to raise after the milestone; show the tool's slack | Unverified |
+| Runway quoted on today's burn while the plan hires | The deck's months will not survive the hiring plan | Quote the plan case's runway from the tool | Unverified |
+| Detailed multi-year financials at seed | Precision the stage cannot support | A few phases and the two or three assumptions that drive them | YC seed fundraising guide (its list of things not to do: "Create detailed financials"); "multi-year", "at seed" and the reason are this skill's own, unverified |
+| A large share of the company sold in the round | A large stake gone early | Be ready to say why; show the smaller option beside it | The `dilution_band` row of `equity_deal_check`, quoted as it prints (its source: unverified) |
 
 ## Flags
 
 The result's `flags` holds codes only; this is what each means for the founder. A flag is a question to prepare for,
 never an error, and never changes a verdict.
 
-| Flag                               | What it means for the founder                                                                       | What to change or prepare                                                      |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `cash_never_runs_out`              | On that case, revenue covers spend before the cash goes, so there is no runway end.                 | Say so; a partner will check the revenue that makes it true.                   |
-| `cash_out_before_raise_lands`      | Waiting runs the cash below the floor before the money arrives.                                     | That option needs bridge money or an earlier close; show it.                   |
-| `milestone_short_on_plan`          | An amount does not reach a milestone, with time to raise, even on plan.                             | See the tool's required raise, move the milestone, or name a lean plan.        |
-| `downside_short_where_plan_covers` | The plan reaches the milestone; the downside does not, with the same raise or none.                 | Be ready to say what you would cut, and when you would know.                   |
-| `covered_without_raise`            | Cash on hand already reaches a milestone on some case.                                              | Say what the raise buys beyond it.                                             |
-| `start_raising_date_passed`        | On cash alone, raising should already have started, given the months to raise.                      | Say when the raise started or will close; quote this meaning, not advice.      |
-| `no_time_to_raise_given`           | Milestones were checked at their bare month, with no time to raise after them.                      | Give the months you allow, and re-run.                                         |
-| `runway_below_band`                | An amount's plan runway ends before the top of the tool's runway band.                              | A common benchmark, not a rule: quote the tool's `runway_band` row and source. |
-| `consistent_beyond_rounding`       | A runway claim holds by the tolerance alone: it is not the tool's runway rounded to its own places. | Quote the tool's runway; a partner recomputing gets it.                        |
+| Flag | What it means for the founder | What to change or prepare |
+| --- | --- | --- |
+| `cash_never_runs_out` | On that case, revenue covers spend before the cash goes, so there is no runway end. | Say so; a partner will check the revenue that makes it true. |
+| `cash_out_before_raise_lands` | Waiting runs the cash below the floor before the money arrives. | That option needs bridge money or an earlier close; show it. |
+| `milestone_short_on_plan` | An amount does not reach a milestone, with time to raise, even on plan. | See the tool's required raise, move the milestone, or name a lean plan. |
+| `downside_short_where_plan_covers` | The plan reaches the milestone; the downside does not, with the same raise or none. | Be ready to say what you would cut, and when you would know. |
+| `covered_without_raise` | Cash on hand already reaches a milestone on some case. | Say what the raise buys beyond it. |
+| `start_raising_date_passed` | On cash alone, raising should already have started, given the months to raise. | Say when the raise started or will close; quote this meaning, not advice. |
+| `no_time_to_raise_given` | Milestones were checked at their bare month, with no time to raise after them. | Give the months you allow, and re-run. |
+| `runway_below_band` | An amount's plan runway ends before the top of the tool's runway band. | A common benchmark, not a rule: quote the tool's `runway_band` row and source. |
+| `consistent_beyond_rounding` | A runway claim holds by the tolerance alone: it is not the tool's runway rounded to its own places. | Quote the tool's runway; a partner recomputing gets it. |
 
 A benchmark flag asks which milestone the amount reaches: say that, and never present it as a shortfall ("short of
 the benchmark", "just under it"); the tool's `runway_band` row says what the band means.
@@ -323,20 +323,20 @@ the benchmark", "just under it"); the tool's `runway_band` row says what the ban
 means for the founder. A benchmark flag quotes its band
 only from the tool's `dilution_band` or `runway_band` row.
 
-| Flag                                  | What it means for the founder                                                                         | What to change or prepare                                                    |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `valuation_back_solved`               | No valuation was given, so the post-money was worked from the raise and the percent.                  | Label the valuation pre- or post-money; a partner will ask which it is.      |
-| `pool_in_pre_money_lowers_price`      | The new pool is paid for out of the pre-money, so the effective pre-money and price are below it.     | Show the effective pre-money beside the headline.                            |
-| `pool_in_post_money_dilutes_investor` | The pool is counted after the money, so the investor gets less than raise / post-money.               | Expect a partner to ask to move the pool into the pre-money.                 |
-| `pool_already_large_enough`           | The unissued pool already meets the target, so no new pool shares are needed.                         | Say so; a partner may still ask for a bigger target.                         |
-| `conversions_bought_by_pre_money`     | SAFE and note shares come out of the pre-round holders, so their stake falls by more than the sale.   | Show ownership with the SAFEs and notes converted.                           |
-| `discount_beat_cap`                   | A discount gave a lower price than the cap.                                                           | Model that instrument at its discount price.                                 |
-| `note_interest_converts`              | Note interest converts too, so a note gets more than its principal's worth of shares.                 | Count the interest in the cap table.                                         |
-| `consistent_beyond_rounding`          | A stated percent holds by the tolerance alone: it is not the tool's figure rounded to its own places. | Quote the tool's figure; a partner recomputing gets it.                      |
-| `net_burn_not_positive`               | Revenue covers the burn on those figures, so there is no net runway on it.                            | The runway comes from `equity_runway_plan` here; say so.                     |
-| `current_burn_runway_longer`          | Runway on today's burn is longer than on the planned burn.                                            | The runway comes from `equity_runway_plan` here; say which burn a deck uses. |
-| `runway_below_band`                   | Planned net runway is under the tool's runway band.                                                   | Say which milestone the raise reaches (a common benchmark, not a rule).      |
-| `dilution_above_band`                 | The investors get more than the tool's dilution band in one round.                                    | Be ready to say why so much is sold (a common benchmark, not a rule).        |
+| Flag | What it means for the founder | What to change or prepare |
+| --- | --- | --- |
+| `valuation_back_solved` | No valuation was given, so the post-money was worked from the raise and the percent. | Label the valuation pre- or post-money; a partner will ask which it is. |
+| `pool_in_pre_money_lowers_price` | The new pool is paid for out of the pre-money, so the effective pre-money and price are below it. | Show the effective pre-money beside the headline. |
+| `pool_in_post_money_dilutes_investor` | The pool is counted after the money, so the investor gets less than raise / post-money. | Expect a partner to ask to move the pool into the pre-money. |
+| `pool_already_large_enough` | The unissued pool already meets the target, so no new pool shares are needed. | Say so; a partner may still ask for a bigger target. |
+| `conversions_bought_by_pre_money` | SAFE and note shares come out of the pre-round holders, so their stake falls by more than the sale. | Show ownership with the SAFEs and notes converted. |
+| `discount_beat_cap` | A discount gave a lower price than the cap. | Model that instrument at its discount price. |
+| `note_interest_converts` | Note interest converts too, so a note gets more than its principal's worth of shares. | Count the interest in the cap table. |
+| `consistent_beyond_rounding` | A stated percent holds by the tolerance alone: it is not the tool's figure rounded to its own places. | Quote the tool's figure; a partner recomputing gets it. |
+| `net_burn_not_positive` | Revenue covers the burn on those figures, so there is no net runway on it. | The runway comes from `equity_runway_plan` here; say so. |
+| `current_burn_runway_longer` | Runway on today's burn is longer than on the planned burn. | The runway comes from `equity_runway_plan` here; say which burn a deck uses. |
+| `runway_below_band` | Planned net runway is under the tool's runway band. | Say which milestone the raise reaches (a common benchmark, not a rule). |
+| `dilution_above_band` | The investors get more than the tool's dilution band in one round. | Be ready to say why so much is sold (a common benchmark, not a rule). |
 
 ## Answering
 

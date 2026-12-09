@@ -66,6 +66,11 @@ skills/<skill-name>/
 
 `python scripts/validate_skills.py` checks both, and that the README's skills table links the folder.
 
+Keep every table in `skills/` compact: `| a | b |` with `---` separators, never padded to its widest cell. Prettier
+pads tables, so `.prettierignore` leaves the Markdown in `skills/` to the other hooks, and the validator names any line
+outside a fenced block with a run of 80 or more spaces or hyphens: static skill scanners read such a run as hidden
+padding.
+
 #### The rules every skill here follows
 
 1. **Numbers come from tools.** Call the `equity_calculator` MCP tools for every figure; never let the model do

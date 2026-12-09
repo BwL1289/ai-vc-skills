@@ -73,28 +73,28 @@ The definitions this skill checks against. "Computed" names the calculator's out
 it here, so it is quoted as stated with "not checked: no tool computes this". A row marked ours is this skill's own
 wording, unverified.
 
-| Metric                  | Definition                                                                                                                | What a partner checks for                               | Computed or quoted        | Source                                                                                                               |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| ARR                     | Recurring revenue on an annual basis, without one-time fees, services or variable usage fees                              | A month's total revenue times 12 called ARR             | Computed: ARR             | a16z "16 More" (2); a16z "16 Startup Metrics" (2)                                                                    |
-| Revenue run-rate        | The latest month's or quarter's revenue, annualised; how marketplaces state size                                          | Presented as ARR                                        | Computed: run-rate        | a16z "16 More" (2)                                                                                                   |
-| Bookings, LOIs, GMV     | A contract's value; letters of intent are neither; GMV flows through, revenue is the take                                 | Called revenue                                          | Quoted                    | a16z "16 Startup Metrics" (1, 6)                                                                                     |
-| Gross revenue retention | Of recurring revenue at the start of a period, the share kept after downgrades and cancellations, no expansion            | Expansion netted in                                     | Computed: GRR             | Bessemer                                                                                                             |
-| Net revenue retention   | The same with expansion from the same starting customers; new customers left out                                          | New customers counted in                                | Computed: NRR             | Bessemer (gross against net); Skok; leaving new customers out, and counting them in as the mistake: ours, unverified |
-| Gross revenue churn     | Recurring revenue lost (downgrades and cancellations) over recurring revenue at the start                                 | Only the net figure shown                               | Computed                  | a16z "16 Startup Metrics" (11)                                                                                       |
-| Net revenue churn       | Revenue lost less expansion, over recurring revenue at the start                                                          | Shown alone, it understates the losses                  | Computed                  | a16z "16 Startup Metrics" (11)                                                                                       |
-| Logo churn              | Customers lost over customers at the start of the period                                                                  | "Churn" with no basis                                   | Computed                  | a16z "16 Startup Metrics" (11); Skok                                                                                 |
-| CAC                     | Full acquisition cost over new customers (blended); over customers from paid channels (paid)                              | Costs left out; blended only                            | Computed: CAC             | a16z "16 Startup Metrics" (8)                                                                                        |
-| CAC payback             | Months for new recurring revenue, after gross margin, to repay acquisition spend                                          | Worked on revenue, not margin                           | Computed: payback         | Bessemer (margin-adjusted); the formula is ours, unverified                                                          |
-| Burn multiple           | Net burn over net new ARR, for the same period                                                                            | New ARR instead of net new; gross burn                  | Computed: burn multiple   | Sacks                                                                                                                |
-| Net and gross burn      | Net: spend less incoming cash; gross: spend alone                                                                         | Gross presented as the burn                             | Quoted (runway: step 4)   | a16z "16 Startup Metrics" (12)                                                                                       |
-| Gross margin            | Revenue less cost of revenue, over revenue                                                                                | What is in cost of revenue left unsaid                  | Quoted (used for payback) | a16z "16 Startup Metrics" (3); Bessemer                                                                              |
-| Growth                  | Compounded monthly growth rather than the simple average of monthly rates                                                 | A simple average                                        | Quoted                    | a16z "16 Startup Metrics" (10)                                                                                       |
-| Active users            | A defined action, applied the same way every period                                                                       | "Active" undefined                                      | Quoted                    | a16z "16 Startup Metrics" (9); a16z "16 More" (12)                                                                   |
-| Customer concentration  | The largest customer's revenue over total revenue, same period                                                            | Not shown                                               | Computed: concentration   | a16z "16 More" (14)                                                                                                  |
-| LTV                     | What one account earns after margin over its expected life: ARPA times margin over the period's churn, undiscounted       | Revenue or gross margin in place of contribution margin | Computed: LTV             | a16z "16 Startup Metrics" (5), its one-month formula; churn basis, longer periods, no discounting: ours, unverified  |
-| LTV/CAC                 | LTV over blended CAC                                                                                                      | An LTV on revenue; a CAC with costs left out            | Computed: LTV/CAC         | a16z "16 Startup Metrics" (5), a contribution-margin LTV over CAC; blended CAC: ours, unverified                     |
-| Rule of 40              | The founder's revenue growth percent plus a profit margin percent, the margin's basis named                               | The margin unnamed, or gross margin in its place        | Computed: Rule of 40      | Unverified (a common rule of thumb, its sources not read)                                                            |
-| Magic number            | Four times a quarter's revenue change over the prior quarter's sales and marketing spend; on ARR, the change with no four | The four left out; the same quarter's spend             | Computed: magic number    | Unverified (a common definition, its sources not read)                                                               |
+| Metric | Definition | What a partner checks for | Computed or quoted | Source |
+| --- | --- | --- | --- | --- |
+| ARR | Recurring revenue on an annual basis, without one-time fees, services or variable usage fees | A month's total revenue times 12 called ARR | Computed: ARR | a16z "16 More" (2); a16z "16 Startup Metrics" (2) |
+| Revenue run-rate | The latest month's or quarter's revenue, annualised; how marketplaces state size | Presented as ARR | Computed: run-rate | a16z "16 More" (2) |
+| Bookings, LOIs, GMV | A contract's value; letters of intent are neither; GMV flows through, revenue is the take | Called revenue | Quoted | a16z "16 Startup Metrics" (1, 6) |
+| Gross revenue retention | Of recurring revenue at the start of a period, the share kept after downgrades and cancellations, no expansion | Expansion netted in | Computed: GRR | Bessemer |
+| Net revenue retention | The same with expansion from the same starting customers; new customers left out | New customers counted in | Computed: NRR | Bessemer (gross against net); Skok; leaving new customers out, and counting them in as the mistake: ours, unverified |
+| Gross revenue churn | Recurring revenue lost (downgrades and cancellations) over recurring revenue at the start | Only the net figure shown | Computed | a16z "16 Startup Metrics" (11) |
+| Net revenue churn | Revenue lost less expansion, over recurring revenue at the start | Shown alone, it understates the losses | Computed | a16z "16 Startup Metrics" (11) |
+| Logo churn | Customers lost over customers at the start of the period | "Churn" with no basis | Computed | a16z "16 Startup Metrics" (11); Skok |
+| CAC | Full acquisition cost over new customers (blended); over customers from paid channels (paid) | Costs left out; blended only | Computed: CAC | a16z "16 Startup Metrics" (8) |
+| CAC payback | Months for new recurring revenue, after gross margin, to repay acquisition spend | Worked on revenue, not margin | Computed: payback | Bessemer (margin-adjusted); the formula is ours, unverified |
+| Burn multiple | Net burn over net new ARR, for the same period | New ARR instead of net new; gross burn | Computed: burn multiple | Sacks |
+| Net and gross burn | Net: spend less incoming cash; gross: spend alone | Gross presented as the burn | Quoted (runway: step 4) | a16z "16 Startup Metrics" (12) |
+| Gross margin | Revenue less cost of revenue, over revenue | What is in cost of revenue left unsaid | Quoted (used for payback) | a16z "16 Startup Metrics" (3); Bessemer |
+| Growth | Compounded monthly growth rather than the simple average of monthly rates | A simple average | Quoted | a16z "16 Startup Metrics" (10) |
+| Active users | A defined action, applied the same way every period | "Active" undefined | Quoted | a16z "16 Startup Metrics" (9); a16z "16 More" (12) |
+| Customer concentration | The largest customer's revenue over total revenue, same period | Not shown | Computed: concentration | a16z "16 More" (14) |
+| LTV | What one account earns after margin over its expected life: ARPA times margin over the period's churn, undiscounted | Revenue or gross margin in place of contribution margin | Computed: LTV | a16z "16 Startup Metrics" (5), its one-month formula; churn basis, longer periods, no discounting: ours, unverified |
+| LTV/CAC | LTV over blended CAC | An LTV on revenue; a CAC with costs left out | Computed: LTV/CAC | a16z "16 Startup Metrics" (5), a contribution-margin LTV over CAC; blended CAC: ours, unverified |
+| Rule of 40 | The founder's revenue growth percent plus a profit margin percent, the margin's basis named | The margin unnamed, or gross margin in its place | Computed: Rule of 40 | Unverified (a common rule of thumb, its sources not read) |
+| Magic number | Four times a quarter's revenue change over the prior quarter's sales and marketing spend; on ARR, the change with no four | The four left out; the same quarter's spend | Computed: magic number | Unverified (a common definition, its sources not read) |
 
 ## The four verdicts
 
@@ -240,24 +240,24 @@ parts]`.
 Signals, not rules: a founder may have a reason. Flag, explain, and let them decide. A row marked unverified has no
 public source behind it that this skill's authors read.
 
-| Pattern                                                        | Why a partner is likely to discount it                                                   | Fix                                                                       | Source                                             |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------- |
-| "ARR" that is a month's total revenue times 12                 | A run-rate, which one-time revenue in that month can inflate                             | Call it a run-rate, or state ARR from recurring revenue alone             | a16z "16 More" (2)                                 |
-| ARR that includes setup, services, hardware or usage fees      | Non-recurring revenue presented as recurring                                             | ARR from recurring revenue only; other revenue on its own line            | a16z "16 Startup Metrics" (2); a16z "16 More" (2)  |
-| Net retention that counts revenue from new customers           | Growth presented as retention                                                            | Net retention from the starting customers only, with the period           | Unverified                                         |
-| "Churn" with no basis (customers or revenue, gross or net)     | Each basis tells a different story                                                       | Name the basis, and show logo and gross revenue churn beside net          | a16z "16 Startup Metrics" (11); Skok               |
-| Net revenue churn shown alone                                  | Expansion can hide what is lost                                                          | Show gross revenue churn beside it                                        | a16z "16 Startup Metrics" (11)                     |
-| CAC that leaves out costs (referral fees, credits, discounts)  | Understates what growth costs                                                            | Count every acquisition cost; say what is in the spend                    | a16z "16 Startup Metrics" (8)                      |
-| Blended CAC only                                               | Says nothing about whether paid growth works                                             | Show paid CAC beside blended                                              | a16z "16 Startup Metrics" (8)                      |
-| CAC payback worked on revenue, not gross margin                | Understates how long acquisition takes to repay                                          | Work it on gross-margin-adjusted new recurring revenue                    | Bessemer                                           |
-| Burn multiple on new ARR (churn left out), or on gross burn    | Flatters efficiency                                                                      | Net burn over net new ARR, for one period                                 | Sacks                                              |
-| A burn multiple before there is revenue                        | The ratio does not compute                                                               | Drop it; show net burn by month                                           | Sacks                                              |
-| Monthly growth as the simple average of monthly rates          | Overstates growth in a growing business                                                  | Compounded monthly growth, or each month's figure                         | a16z "16 Startup Metrics" (10)                     |
-| LTV on revenue or gross margin rather than contribution margin | Sets too high a ceiling on acquisition spend                                             | LTV on contribution margin, or 12- and 24-month value to date             | a16z "16 Startup Metrics" (5)                      |
-| A Rule of 40 that names no margin, or adds gross margin        | Gross margin is not a profit margin, so the sum flatters the company                     | Name the margin (EBITDA, operating, free cash flow or net) beside the sum | Unverified                                         |
-| A magic number from one quarter's change, without the four     | A quarter's new revenue set against a year's worth of efficiency reads low or is misread | Annualise the change, or say it is the quarterly figure                   | Unverified                                         |
-| "Active users" with no stated action                           | Nothing to check                                                                         | Name the action and the period, and keep the definition fixed             | a16z "16 Startup Metrics" (9); a16z "16 More" (12) |
-| A ratio with no period ("NRR 120%")                            | Cannot be compared with anything                                                         | State the period beside every ratio                                       | Unverified                                         |
+| Pattern | Why a partner is likely to discount it | Fix | Source |
+| --- | --- | --- | --- |
+| "ARR" that is a month's total revenue times 12 | A run-rate, which one-time revenue in that month can inflate | Call it a run-rate, or state ARR from recurring revenue alone | a16z "16 More" (2) |
+| ARR that includes setup, services, hardware or usage fees | Non-recurring revenue presented as recurring | ARR from recurring revenue only; other revenue on its own line | a16z "16 Startup Metrics" (2); a16z "16 More" (2) |
+| Net retention that counts revenue from new customers | Growth presented as retention | Net retention from the starting customers only, with the period | Unverified |
+| "Churn" with no basis (customers or revenue, gross or net) | Each basis tells a different story | Name the basis, and show logo and gross revenue churn beside net | a16z "16 Startup Metrics" (11); Skok |
+| Net revenue churn shown alone | Expansion can hide what is lost | Show gross revenue churn beside it | a16z "16 Startup Metrics" (11) |
+| CAC that leaves out costs (referral fees, credits, discounts) | Understates what growth costs | Count every acquisition cost; say what is in the spend | a16z "16 Startup Metrics" (8) |
+| Blended CAC only | Says nothing about whether paid growth works | Show paid CAC beside blended | a16z "16 Startup Metrics" (8) |
+| CAC payback worked on revenue, not gross margin | Understates how long acquisition takes to repay | Work it on gross-margin-adjusted new recurring revenue | Bessemer |
+| Burn multiple on new ARR (churn left out), or on gross burn | Flatters efficiency | Net burn over net new ARR, for one period | Sacks |
+| A burn multiple before there is revenue | The ratio does not compute | Drop it; show net burn by month | Sacks |
+| Monthly growth as the simple average of monthly rates | Overstates growth in a growing business | Compounded monthly growth, or each month's figure | a16z "16 Startup Metrics" (10) |
+| LTV on revenue or gross margin rather than contribution margin | Sets too high a ceiling on acquisition spend | LTV on contribution margin, or 12- and 24-month value to date | a16z "16 Startup Metrics" (5) |
+| A Rule of 40 that names no margin, or adds gross margin | Gross margin is not a profit margin, so the sum flatters the company | Name the margin (EBITDA, operating, free cash flow or net) beside the sum | Unverified |
+| A magic number from one quarter's change, without the four | A quarter's new revenue set against a year's worth of efficiency reads low or is misread | Annualise the change, or say it is the quarterly figure | Unverified |
+| "Active users" with no stated action | Nothing to check | Name the action and the period, and keep the definition fixed | a16z "16 Startup Metrics" (9); a16z "16 More" (12) |
+| A ratio with no period ("NRR 120%") | Cannot be compared with anything | State the period beside every ratio | Unverified |
 
 ## Adversarial review
 
@@ -270,13 +270,13 @@ founder's material answers, so the founder spends their time on real exposure.
 Each lens tests one family of definitions and is named by it. The lenses are frameworks, never people: none is a named
 investor, firm or author, and none speaks in the first person as an investor.
 
-| Lens                    | What it tests                                                                                                                                                             |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Revenue definitions     | Whether ARR, run-rate, bookings, GMV and revenue are each named for what they are, with a period                                                                          |
-| Retention and churn     | The basis of every churn and retention figure, its period, and whether new customers or expansion hide losses                                                             |
-| Acquisition and payback | What CAC counts, blended against paid, and whether payback is worked on margin                                                                                            |
-| Burn and efficiency     | Net or gross burn, net new or new ARR, and whether both are for the same period                                                                                           |
-| Stage fit               | Which metrics a fund at the founder's stage expects that the material does not show; its objection quotes the line that states the stage, or the metrics slide as a whole |
+| Lens | What it tests |
+| --- | --- |
+| Revenue definitions | Whether ARR, run-rate, bookings, GMV and revenue are each named for what they are, with a period |
+| Retention and churn | The basis of every churn and retention figure, its period, and whether new customers or expansion hide losses |
+| Acquisition and payback | What CAC counts, blended against paid, and whether payback is worked on margin |
+| Burn and efficiency | Net or gross burn, net new or new ARR, and whether both are for the same period |
+| Stage fit | Which metrics a fund at the founder's stage expects that the material does not show; its objection quotes the line that states the stage, or the metrics slide as a whole |
 
 Every lens gets the same brief, with its own name and test filled in, and the Definitions table:
 
@@ -380,31 +380,31 @@ facts, a tool value or a bracketed ask.
 The tool's `flags` holds codes only; this table is what each one means for the founder. A flag is a question to be
 ready for, never an error.
 
-| Flag                                        | What it means for the founder                                                                                                                                | What to change or prepare                                                     |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| `stated_arr_matches_run_rate`               | The stated ARR agrees with 12 times the month's total revenue, not with recurring revenue                                                                    | Call it a run-rate, or restate ARR from recurring revenue                     |
-| `arr_movement_and_month_disagree`           | The ARR movement's ending ARR and the latest month's ARR differ by more than the tolerance                                                                   | Say which figure the slide shows and why the two differ                       |
-| `run_rate_includes_non_recurring`           | The month has one-time or usage revenue, so run-rate and ARR differ                                                                                          | Show both, each named                                                         |
-| `stated_nrr_includes_new`                   | The stated net retention agrees with ending over starting revenue, which counts customers who were not there at the start                                    | Restate net retention on the starting customers                               |
-| `expansion_hides_churn`                     | Net revenue churn is zero or below while gross revenue churn is above zero                                                                                   | Show gross revenue churn beside net                                           |
-| `churn_basis_unlabelled`                    | The stated churn names no basis; the tool checked it against each (a churn below zero only as net revenue churn)                                             | Name the basis on the slide                                                   |
-| `blended_cac_only`                          | No paid-channel split was given                                                                                                                              | Be ready with paid CAC                                                        |
-| `payback_not_margin_adjusted`               | No gross margin was given, so payback is on revenue only                                                                                                     | Give gross margin; a partner works payback on margin                          |
-| `stated_payback_not_margin_adjusted`        | The stated payback agrees with the revenue payback, not the margin one                                                                                       | Restate it on gross margin                                                    |
-| `stated_burn_multiple_uses_new_not_net_arr` | The stated multiple agrees with net burn over new ARR, churn left out (also beside a multiple the tool cannot work)                                          | Restate it on net new ARR                                                     |
-| `ltv_on_gross_margin`                       | No contribution margin was given, so the tool's LTV is on gross margin                                                                                       | Give the contribution margin; a partner works LTV on it                       |
-| `contribution_margin_above_gross_margin`    | The contribution margin given is above the gross margin, though it takes out more costs; the two may be swapped or mislabelled                               | Check which margin is which; LTV is on the contribution margin as given       |
-| `stated_ltv_uses_revenue_not_margin`        | The stated LTV or LTV/CAC agrees with the figure on revenue alone, no margin taken out                                                                       | Restate it on margin                                                          |
-| `stated_ltv_uses_gross_margin`              | The stated LTV agrees with the figure on gross margin, not on the contribution margin given                                                                  | Restate it on contribution margin                                             |
-| `rule_of_40_margin_basis_unlabelled`        | The profit margin in the Rule of 40 names no basis                                                                                                           | Name the margin on the slide                                                  |
-| `stated_rule_of_40_uses_gross_margin`       | The stated Rule of 40 agrees with growth plus gross margin, not the profit margin given                                                                      | Restate it on the profit margin, and name it                                  |
-| `stated_magic_number_not_annualised`        | The stated magic number agrees with the quarter's change without the four that annualises it                                                                 | Restate it with the four, or label it quarterly                               |
-| `consistent_beyond_rounding`                | The stated figure holds by the tool's tolerance alone: it is not the tool's figure rounded to its own places                                                 | Quote the tool's figure; a partner recomputing gets it                        |
-| `burn_multiple_not_defined`                 | Net new ARR is zero or below in the period                                                                                                                   | Drop the multiple; show net burn and the ARR movement                         |
-| `no_net_burn`                               | Net burn is zero or below in the period                                                                                                                      | Say the company is not burning cash in that period                            |
-| `payback_above_band`                        | Payback on gross margin is at or above the tool's benchmark for the segment (with no margin given, the revenue payback already is, so the margin one is too) | Be ready to say why; quote the tool's assumption row, a benchmark, not a rule |
-| `burn_multiple_above_band`                  | The multiple is at or above the tool's benchmark                                                                                                             | Be ready to say why; quote the tool's assumption row, a benchmark, not a rule |
-| `net_revenue_churn_above_band`              | One month's net revenue churn is above the tool's benchmark                                                                                                  | Be ready to say why; quote the tool's assumption row, a benchmark, not a rule |
+| Flag | What it means for the founder | What to change or prepare |
+| --- | --- | --- |
+| `stated_arr_matches_run_rate` | The stated ARR agrees with 12 times the month's total revenue, not with recurring revenue | Call it a run-rate, or restate ARR from recurring revenue |
+| `arr_movement_and_month_disagree` | The ARR movement's ending ARR and the latest month's ARR differ by more than the tolerance | Say which figure the slide shows and why the two differ |
+| `run_rate_includes_non_recurring` | The month has one-time or usage revenue, so run-rate and ARR differ | Show both, each named |
+| `stated_nrr_includes_new` | The stated net retention agrees with ending over starting revenue, which counts customers who were not there at the start | Restate net retention on the starting customers |
+| `expansion_hides_churn` | Net revenue churn is zero or below while gross revenue churn is above zero | Show gross revenue churn beside net |
+| `churn_basis_unlabelled` | The stated churn names no basis; the tool checked it against each (a churn below zero only as net revenue churn) | Name the basis on the slide |
+| `blended_cac_only` | No paid-channel split was given | Be ready with paid CAC |
+| `payback_not_margin_adjusted` | No gross margin was given, so payback is on revenue only | Give gross margin; a partner works payback on margin |
+| `stated_payback_not_margin_adjusted` | The stated payback agrees with the revenue payback, not the margin one | Restate it on gross margin |
+| `stated_burn_multiple_uses_new_not_net_arr` | The stated multiple agrees with net burn over new ARR, churn left out (also beside a multiple the tool cannot work) | Restate it on net new ARR |
+| `ltv_on_gross_margin` | No contribution margin was given, so the tool's LTV is on gross margin | Give the contribution margin; a partner works LTV on it |
+| `contribution_margin_above_gross_margin` | The contribution margin given is above the gross margin, though it takes out more costs; the two may be swapped or mislabelled | Check which margin is which; LTV is on the contribution margin as given |
+| `stated_ltv_uses_revenue_not_margin` | The stated LTV or LTV/CAC agrees with the figure on revenue alone, no margin taken out | Restate it on margin |
+| `stated_ltv_uses_gross_margin` | The stated LTV agrees with the figure on gross margin, not on the contribution margin given | Restate it on contribution margin |
+| `rule_of_40_margin_basis_unlabelled` | The profit margin in the Rule of 40 names no basis | Name the margin on the slide |
+| `stated_rule_of_40_uses_gross_margin` | The stated Rule of 40 agrees with growth plus gross margin, not the profit margin given | Restate it on the profit margin, and name it |
+| `stated_magic_number_not_annualised` | The stated magic number agrees with the quarter's change without the four that annualises it | Restate it with the four, or label it quarterly |
+| `consistent_beyond_rounding` | The stated figure holds by the tool's tolerance alone: it is not the tool's figure rounded to its own places | Quote the tool's figure; a partner recomputing gets it |
+| `burn_multiple_not_defined` | Net new ARR is zero or below in the period | Drop the multiple; show net burn and the ARR movement |
+| `no_net_burn` | Net burn is zero or below in the period | Say the company is not burning cash in that period |
+| `payback_above_band` | Payback on gross margin is at or above the tool's benchmark for the segment (with no margin given, the revenue payback already is, so the margin one is too) | Be ready to say why; quote the tool's assumption row, a benchmark, not a rule |
+| `burn_multiple_above_band` | The multiple is at or above the tool's benchmark | Be ready to say why; quote the tool's assumption row, a benchmark, not a rule |
+| `net_revenue_churn_above_band` | One month's net revenue churn is above the tool's benchmark | Be ready to say why; quote the tool's assumption row, a benchmark, not a rule |
 
 The three benchmark flags are common benchmarks, not rules: say so, and quote the source and date the tool's
 assumption row gives, never a figure from memory.
@@ -414,12 +414,12 @@ assumption row gives, never a figure from memory.
 Which metrics a fund at each stage usually expects to see, never what values: the skill rates no figure against a
 stage bar. The mapping of stage to metric is this skill's own judgment, unverified, built from the sources' lines.
 
-| Stage and model             | Metrics a fund usually expects to see                                                                                                                               | Source                                                                        |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Pre-seed, any model         | A product in use; a defined active user; cohort retention of early users                                                                                            | YC seed fundraising guide; a16z "16 More" (10); a16z "16 Startup Metrics" (9) |
-| Seed, any model             | The above, plus revenue or usage month by month, its growth, and net burn                                                                                           | YC seed fundraising guide; a16z "16 Startup Metrics" (12, 14)                 |
-| Series A, recurring revenue | ARR and its movement (new, expansion, contraction, churn), gross and net revenue retention, logo churn, CAC and payback, burn multiple, gross margin, concentration | Bessemer; Skok; Sacks; a16z "16 More" (14)                                    |
-| Marketplace or transactions | GMV and revenue on separate lines, a run-rate on the latest month or quarter, the take as the founder states it; ARR does not apply                                 | a16z "16 Startup Metrics" (6); a16z "16 More" (2)                             |
+| Stage and model | Metrics a fund usually expects to see | Source |
+| --- | --- | --- |
+| Pre-seed, any model | A product in use; a defined active user; cohort retention of early users | YC seed fundraising guide; a16z "16 More" (10); a16z "16 Startup Metrics" (9) |
+| Seed, any model | The above, plus revenue or usage month by month, its growth, and net burn | YC seed fundraising guide; a16z "16 Startup Metrics" (12, 14) |
+| Series A, recurring revenue | ARR and its movement (new, expansion, contraction, churn), gross and net revenue retention, logo churn, CAC and payback, burn multiple, gross margin, concentration | Bessemer; Skok; Sacks; a16z "16 More" (14) |
+| Marketplace or transactions | GMV and revenue on separate lines, a run-rate on the latest month or quarter, the take as the founder states it; ARR does not apply | a16z "16 Startup Metrics" (6); a16z "16 More" (2) |
 
 Mark each expected metric Present (quoted, with its place) or Missing (a bracketed ask). When the stage the founder
 states and what the metrics show disagree, say so as a question a partner is likely to ask, without a threshold.

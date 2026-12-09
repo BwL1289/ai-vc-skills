@@ -75,11 +75,11 @@ segment with a SOM has its own Horizon row: `<N> years (founder's)` when the fou
 `<N> years (the call's one horizon; the founder gave none for this segment)`, with the ask step 3 gives. A horizon
 sent as `som_months` is written in months the same way, `<N> months (founder's)`, never converted to years.
 
-| Kind              | When                                                                                                              |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Own data          | The founder's records: customers paying today, signed prices, a pricing test, a count built from a list they hold |
-| Named third party | A publisher, a year and a definition the founder can show (a registry, a census table, an analyst report)         |
-| Estimate          | The founder's judgment, or a source with no publisher or year                                                     |
+| Kind | When |
+| --- | --- |
+| Own data | The founder's records: customers paying today, signed prices, a pricing test, a count built from a list they hold |
+| Named third party | A publisher, a year and a definition the founder can show (a registry, a census table, an analyst report) |
+| Estimate | The founder's judgment, or a source with no publisher or year |
 
 The kinds are this skill's own grouping (unverified). The skill never upgrades a row: a figure with no publisher stays
 an Estimate. It never describes a source the founder did not name.
@@ -262,11 +262,11 @@ lenses attack the market story; a refute pass keeps an objection only when the f
 
 Each lens tests one thing and is named by it; none is a person or a firm.
 
-| Lens      | What it tests                                                                                                                                                                                                  |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lens | What it tests |
+| --- | --- |
 | Inflation | Whether the number is revenue this company can earn from buyers who have the problem: no top-down or "1% of" size, no whole category counted, no gross spend counted for a fee business, a price customers pay |
-| Path      | Whether the SOM rests on customers, a channel and a year, rather than a share picked with nothing behind it                                                                                                    |
-| Overlap   | Whether a buyer or a dollar is counted twice: nested or overlapping segments, seats and companies both, both sides of one marketplace                                                                          |
+| Path | Whether the SOM rests on customers, a channel and a year, rather than a share picked with nothing behind it |
+| Overlap | Whether a buyer or a dollar is counted twice: nested or overlapping segments, seats and companies both, both sides of one marketplace |
 
 Every lens gets the same brief, with its own name and test filled in:
 
@@ -357,19 +357,19 @@ quoted, why a partner is likely to read it that way, and the fix in the founder'
 
 Signals, not rules. A row marked unverified has no public source this skill's authors read; say so when you use it.
 
-| Pattern                                                                           | Lens      | Fix                                                                                      | Source                                                                                                                                                         |
-| --------------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A market size from an analyst figure only, or "if we get 1% of it"                | Inflation | Build it bottom-up: who buys, how many, what each pays; the figure only as a cross-check | YC seven questions (2), the top-down pitfall; YC seed fundraising guide (its DON'T list: "ridiculous / silly market size numbers without clear justification") |
-| Every buyer in a broad category counted                                           | Inflation | Count only the buyers who have the problem, and say how they were counted                | YC seven questions (2) ("assuming all women are in your market")                                                                                               |
-| Total spend or GMV counted as the market of a company that keeps a fee            | Inflation | Give the take rate; the market is the revenue the company keeps                          | YC seed fundraising guide (glossary: TAM is "the estimated total revenue available for the product(s) you are selling")                                        |
-| A one-off purchase priced as if bought every year                                 | Inflation | Give the months the price covers                                                         | YC seven questions (2) (the activity tracker's two-year "lifecycle")                                                                                           |
-| A price no customer pays yet                                                      | Inflation | Use what customers pay today, or show the pricing test                                   | Unverified                                                                                                                                                     |
-| A market size with no publisher or year, or figures from different years mixed    | Inflation | Name the publisher, year and definition, or drop it                                      | Unverified                                                                                                                                                     |
-| A SOM given only as a share, with no customers, channel or year                   | Path      | The customers you plan to win, by when, and through which channel                        | Unverified                                                                                                                                                     |
-| A SOM many times today's customers with nothing named to get there                | Path      | Name the channel behind the tool's new customers a year; its capacity is a question      | Unverified                                                                                                                                                     |
-| Segments that overlap, or add up to more than the population they come from       | Overlap   | Cut the segments so no buyer is in two; give the population                              | Unverified                                                                                                                                                     |
-| The same buyer counted per seat and per company, or both sides of one marketplace | Overlap   | Count each buyer once, at the level that pays                                            | Unverified                                                                                                                                                     |
-| A bottom-up figure above the top-down figure it is compared with                  | Overlap   | Find the double count, or show why the definitions differ                                | Unverified                                                                                                                                                     |
+| Pattern | Lens | Fix | Source |
+| --- | --- | --- | --- |
+| A market size from an analyst figure only, or "if we get 1% of it" | Inflation | Build it bottom-up: who buys, how many, what each pays; the figure only as a cross-check | YC seven questions (2), the top-down pitfall; YC seed fundraising guide (its DON'T list: "ridiculous / silly market size numbers without clear justification") |
+| Every buyer in a broad category counted | Inflation | Count only the buyers who have the problem, and say how they were counted | YC seven questions (2) ("assuming all women are in your market") |
+| Total spend or GMV counted as the market of a company that keeps a fee | Inflation | Give the take rate; the market is the revenue the company keeps | YC seed fundraising guide (glossary: TAM is "the estimated total revenue available for the product(s) you are selling") |
+| A one-off purchase priced as if bought every year | Inflation | Give the months the price covers | YC seven questions (2) (the activity tracker's two-year "lifecycle") |
+| A price no customer pays yet | Inflation | Use what customers pay today, or show the pricing test | Unverified |
+| A market size with no publisher or year, or figures from different years mixed | Inflation | Name the publisher, year and definition, or drop it | Unverified |
+| A SOM given only as a share, with no customers, channel or year | Path | The customers you plan to win, by when, and through which channel | Unverified |
+| A SOM many times today's customers with nothing named to get there | Path | Name the channel behind the tool's new customers a year; its capacity is a question | Unverified |
+| Segments that overlap, or add up to more than the population they come from | Overlap | Cut the segments so no buyer is in two; give the population | Unverified |
+| The same buyer counted per seat and per company, or both sides of one marketplace | Overlap | Count each buyer once, at the level that pays | Unverified |
+| A bottom-up figure above the top-down figure it is compared with | Overlap | Find the double count, or show why the definitions differ | Unverified |
 
 ## Flags
 
@@ -377,20 +377,20 @@ The result's `flags` holds codes; over MCP a What each flag means text gives eac
 line prints beside it, and this table is what each means for the founder. A flag is a question to prepare for and never
 changes a verdict.
 
-| Flag                         | What it means for the founder                                                                  | Tier             |
-| ---------------------------- | ---------------------------------------------------------------------------------------------- | ---------------- |
-| `price_period_defaulted`     | A price was sent with no months, so it was read as yearly: ask for the months and run it again | weakens it       |
-| `no_market_count`            | A segment gives the customers to win and no count of its whole market, so no TAM or SAM        | weakens it       |
-| `segments_exceed_population` | The segments add up to more customers than the population you gave: a double count             | ends the meeting |
-| `bottom_up_above_top_down`   | Your bottom-up figure is above the top-down figure you compared it with                        | ends the meeting |
-| `sam_equals_tam`             | No segment is narrowed to the customers you can serve today                                    | minor            |
-| `som_not_given`              | A segment has no customers to win, so the SOM is not totalled                                  | minor            |
-| `som_as_percent_only`        | A SOM rests on a share, not a number of customers                                              | weakens it       |
-| `som_from_zero_customers`    | A segment's SOM starts from no customers today                                                 | minor            |
-| `som_below_customers_today`  | A segment's SOM is fewer customers than you have today                                         | minor            |
-| `no_horizon_given`           | A SOM has no year by which it is won                                                           | minor            |
-| `som_below_target`           | The SOM is below the revenue your own plan needs from this market                              | weakens it       |
-| `som_target_out_of_reach`    | No sensitivity row you gave reaches your plan's revenue at a value its segment can take        | minor            |
+| Flag | What it means for the founder | Tier |
+| --- | --- | --- |
+| `price_period_defaulted` | A price was sent with no months, so it was read as yearly: ask for the months and run it again | weakens it |
+| `no_market_count` | A segment gives the customers to win and no count of its whole market, so no TAM or SAM | weakens it |
+| `segments_exceed_population` | The segments add up to more customers than the population you gave: a double count | ends the meeting |
+| `bottom_up_above_top_down` | Your bottom-up figure is above the top-down figure you compared it with | ends the meeting |
+| `sam_equals_tam` | No segment is narrowed to the customers you can serve today | minor |
+| `som_not_given` | A segment has no customers to win, so the SOM is not totalled | minor |
+| `som_as_percent_only` | A SOM rests on a share, not a number of customers | weakens it |
+| `som_from_zero_customers` | A segment's SOM starts from no customers today | minor |
+| `som_below_customers_today` | A segment's SOM is fewer customers than you have today | minor |
+| `no_horizon_given` | A SOM has no year by which it is won | minor |
+| `som_below_target` | The SOM is below the revenue your own plan needs from this market | weakens it |
+| `som_target_out_of_reach` | No sensitivity row you gave reaches your plan's revenue at a value its segment can take | minor |
 
 The tiers are this skill's own ranking (unverified). A survivor from the lenses can still outrank a flag. The fix for
 `som_as_percent_only` is always the three asks `[the number of <buyers> you plan to win]`,

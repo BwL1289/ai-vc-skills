@@ -105,18 +105,18 @@ the line, name the pattern, say what an investor is likely to read in it, and gi
 facts or a bracketed ask. Signals, not rules: a founder may have a reason. Every row is this skill's own judgment,
 unverified.
 
-| Pattern                                                                                           | What an investor is likely to read in it          | Fix                                                                     |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------- |
-| Hype words: "revolutionary", "disruptive", "game-changing", "world's first", "the next big thing" | Nothing they could check; the claim does the work | What the product does, for whom, in plain words                         |
-| A claim with no source the founder can show ("the leading", "the fastest-growing", "the only")    | A claim the first call will test                  | The founder's evidence, or drop the claim; to the vc-claims-check skill |
-| A figure that disagrees with the same figure in another of the founder's documents                | Two numbers for one fact                          | One figure, confirmed by the founder; to the vc-claims-check skill      |
-| A figure with no period or definition ("$1M in revenue")                                          | Cannot tell what is counted, or when              | The figure with its definition and period, as the founder states it     |
-| "AI-powered" with nothing that says what the model does                                           | A label, not a reason                             | What the model does for the customer, or drop the label                 |
-| Other investors named or hinted at ("several funds are already in", "closing fast")               | Pressure, and it may break a confidence           | Leave other investors and deadlines out                                 |
-| More than one ask, or no ask                                                                      | Nothing to act on                                 | One ask: a call or a meeting                                            |
-| Flattery that rests on a fact the founder did not give ("loved your recent post")                 | A line written without reading their work         | The founder's own reason for this investor, or drop it                  |
-| A long email, paragraphs of context, an attachment not asked for                                  | It goes unread                                    | At most five short sentences; a link only if the founder gives one      |
-| A request for an NDA or for feedback on the whole deck                                            | A request a stranger is unlikely to grant         | Ask for the meeting                                                     |
+| Pattern | What an investor is likely to read in it | Fix |
+| --- | --- | --- |
+| Hype words: "revolutionary", "disruptive", "game-changing", "world's first", "the next big thing" | Nothing they could check; the claim does the work | What the product does, for whom, in plain words |
+| A claim with no source the founder can show ("the leading", "the fastest-growing", "the only") | A claim the first call will test | The founder's evidence, or drop the claim; to the vc-claims-check skill |
+| A figure that disagrees with the same figure in another of the founder's documents | Two numbers for one fact | One figure, confirmed by the founder; to the vc-claims-check skill |
+| A figure with no period or definition ("$1M in revenue") | Cannot tell what is counted, or when | The figure with its definition and period, as the founder states it |
+| "AI-powered" with nothing that says what the model does | A label, not a reason | What the model does for the customer, or drop the label |
+| Other investors named or hinted at ("several funds are already in", "closing fast") | Pressure, and it may break a confidence | Leave other investors and deadlines out |
+| More than one ask, or no ask | Nothing to act on | One ask: a call or a meeting |
+| Flattery that rests on a fact the founder did not give ("loved your recent post") | A line written without reading their work | The founder's own reason for this investor, or drop it |
+| A long email, paragraphs of context, an attachment not asked for | It goes unread | At most five short sentences; a link only if the founder gives one |
+| A request for an NDA or for feedback on the whole deck | A request a stranger is unlikely to grant | Ask for the meeting |
 
 Every flag revises the drafts: a hype word or a claim with no source gives way to what the founder's material shows or
 to a bracketed ask, and a figure that disagrees stays out. Every flag on a claim's source or on figures that disagree

@@ -71,17 +71,17 @@ customer", "a regional grocer"); the event and its figures are kept.
 
 Bullet points, short lines, the same sections in the same order every time.
 
-| Section         | What it holds                                                                                    | Source                                                                                                    |
-| --------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| Summary         | Two or three sentences: was the period good, bad or in between, and the takeaway                 | Mercury guide (introduction)                                                                              |
-| Metrics         | The same few metrics every time, each with its definition and period, last value beside this one | Mercury guide (performance); 500 Global guide (key updates); last value beside this one: ours, unverified |
-| Highlights      | What went right, with the figure or the name the founder gave                                    | Mercury guide; 500 Global guide                                                                           |
-| Lowlights       | What went wrong, slipped or was lost, said plainly, with what the founder is doing about it      | Mercury guide; 500 Global guide                                                                           |
-| Asks            | Specific introductions or help: who, and why                                                     | Mercury guide (asks)                                                                                      |
-| Cash and runway | Cash on hand with its date, monthly spend and revenue, runway from the calculator                | Mercury guide; 500 Global guide (cash in bank)                                                            |
-| Next period     | What is happening next, not a forecast of metrics                                                | Mercury guide (next month)                                                                                |
-| Thanks          | Optional: investors who helped since the last update, by name only if they agree                 | 500 Global guide                                                                                          |
-| Definitions     | Every metric's definition, word for word the same each time; a change says so                    | Ours; a16z "16 Startup Metrics" (9)                                                                       |
+| Section | What it holds | Source |
+| --- | --- | --- |
+| Summary | Two or three sentences: was the period good, bad or in between, and the takeaway | Mercury guide (introduction) |
+| Metrics | The same few metrics every time, each with its definition and period, last value beside this one | Mercury guide (performance); 500 Global guide (key updates); last value beside this one: ours, unverified |
+| Highlights | What went right, with the figure or the name the founder gave | Mercury guide; 500 Global guide |
+| Lowlights | What went wrong, slipped or was lost, said plainly, with what the founder is doing about it | Mercury guide; 500 Global guide |
+| Asks | Specific introductions or help: who, and why | Mercury guide (asks) |
+| Cash and runway | Cash on hand with its date, monthly spend and revenue, runway from the calculator | Mercury guide; 500 Global guide (cash in bank) |
+| Next period | What is happening next, not a forecast of metrics | Mercury guide (next month) |
+| Thanks | Optional: investors who helped since the last update, by name only if they agree | 500 Global guide |
+| Definitions | Every metric's definition, word for word the same each time; a change says so | Ours; a16z "16 Startup Metrics" (9) |
 
 Keep the founder's words where they are clear. The Definitions block is this skill's own addition, unverified: it
 makes the next update's tie-out possible. A founder who asks to leave a section out, cash and runway included, hears
@@ -231,10 +231,10 @@ runway's entry in the ranked fix list names the pattern "The same runway figure 
 cost trust) and says it is unverified: the mismatch's entry, or, when the claim holds, its own entry in the worth fixing
 tier, whose fix is the printed runway.
 
-| Flag                         | What it means for the founder                                                                         | What the update does                                                                                         |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `cash_never_runs_out`        | Revenue covers the spend before the cash runs out, so the runway has no end                           | Says so instead of a runway figure; a stated runway is not checked                                           |
-| `start_raising_date_passed`  | With the months to raise given, the date to start raising is already at or past today                 | Says the next raise should already be under way, and what is being done                                      |
+| Flag | What it means for the founder | What the update does |
+| --- | --- | --- |
+| `cash_never_runs_out` | Revenue covers the spend before the cash runs out, so the runway has no end | Says so instead of a runway figure; a stated runway is not checked |
+| `start_raising_date_passed` | With the months to raise given, the date to start raising is already at or past today | Says the next raise should already be under way, and what is being done |
 | `consistent_beyond_rounding` | The stated runway holds by the tolerance alone: it is not the tool's runway rounded to its own places | May keep the claim, as a consistent one; Numbers gives the printed runway, the figure an investor recomputes |
 
 With no raise and no milestone in the call, the tool raises no other flag.
@@ -249,12 +249,12 @@ each objection using only the founder's material, and only what that material do
 
 Each lens tests one thing and is named by it. The lenses are frameworks, never people.
 
-| Lens             | What it tests                                                                                                                                                                                                   |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spin             | A summary, highlight or label that reads better than the facts under it: adjectives with no figure, a percent with no figures, a cumulative total, a plan written as a result, a lowlight framed as a highlight |
-| Missing bad news | A fact in the founder's material that the draft leaves out or buries: a loss, a slip, a departure, a metric lower than last time, a promise or target from the last update with no word now                     |
-| Definitions      | A metric whose label, definition, form or period differs from the last update's or has none; a metric dropped                                                                                                   |
-| Tie-out          | The same metric, in the same form, for the same period, stated differently between the last update and the draft, or in two places in the draft                                                                 |
+| Lens | What it tests |
+| --- | --- |
+| Spin | A summary, highlight or label that reads better than the facts under it: adjectives with no figure, a percent with no figures, a cumulative total, a plan written as a result, a lowlight framed as a highlight |
+| Missing bad news | A fact in the founder's material that the draft leaves out or buries: a loss, a slip, a departure, a metric lower than last time, a promise or target from the last update with no word now |
+| Definitions | A metric whose label, definition, form or period differs from the last update's or has none; a metric dropped |
+| Tie-out | The same metric, in the same form, for the same period, stated differently between the last update and the draft, or in two places in the draft |
 
 Every lens gets the same brief, with its own name and test filled in:
 
@@ -350,23 +350,23 @@ bracketed ask. The draft is revised for every kept entry.
 Signals, not rules: a founder may have a reason. A row marked unverified has no public source behind it that this
 skill's authors read; say so when it is used.
 
-| Pattern                                                                                              | Why an investor is likely to discount it                                       | Fix                                                                       | Source                                                      |
-| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| A summary of adjectives ("another great month", "strong momentum") with no figure                    | Nothing to check, and it reads as hiding the facts                             | Say whether the period was good, bad or in between, and the key takeaways | Mercury guide (introduction); pattern and reason unverified |
-| Highlights and no lowlights                                                                          | Investors assume something is being hidden                                     | The lowlights the founder gave, said plainly                              | Mercury guide (mistakes to avoid)                           |
-| Updates that stop, or a bad month skipped                                                            | Silence is read as a warning that things are going badly                       | Send it, on the usual schedule, with the lowlights                        | Mercury guide (mistakes to avoid)                           |
-| A metric from the last update missing now                                                            | The picture over time stops being consistent and predictable                   | Put it back, or say it is dropped and why                                 | Mercury guide (performance)                                 |
-| "Active" or another metric with no definition, or a definition changed without notice                | Figures cannot be compared from one update to the next                         | Define it; announce any change with both values for the overlap period    | a16z "16 Startup Metrics" (9)                               |
-| A percent change with no absolute figures                                                            | A percent off a small base sounds bigger than it is                            | Give both figures beside the percent                                      | a16z "16 Startup Metrics" (15)                              |
-| A cumulative total in place of the period's figure                                                   | Cumulative figures rise even when the business shrinks                         | The period's figure                                                       | a16z "16 Startup Metrics" (14)                              |
-| Bookings or letters of intent called revenue; one-time fees in recurring revenue; GMV called revenue | An inflated top line                                                           | Name each metric for what it is, with its own figure                      | a16z "16 Startup Metrics" (1, 2, 6)                         |
-| Churn with no gross or net said                                                                      | Net churn blends upsells with losses and understates them                      | Say which, and keep it the same each time                                 | a16z "16 Startup Metrics" (11)                              |
-| Burn with no gross or net said                                                                       | Gross and net burn differ; investors read how long the cash lasts off net burn | Say which, and keep it the same each time                                 | a16z "16 Startup Metrics" (12)                              |
-| A growth rate with no method or period                                                               | A simple average and a compounded rate differ                                  | Name the method and the period; the rate stays the founder's              | a16z "16 Startup Metrics" (10)                              |
-| A target or forecast written as a result, or forecasts in the next-period section                    | A promise that the next update will have to walk back                          | Results as results; the next period says what is happening, not metrics   | Mercury guide (next month); target as result unverified     |
-| A "next month" item, target or open lowlight from the last update with no word now                   | Investors remember what they were told to expect                               | One line on what happened, in the founder's words                         | Unverified                                                  |
-| The same runway figure two updates running                                                           | A month passed; the reader asks what changed                                   | The calculator's runway on the current plan                               | Unverified                                                  |
-| An ask with no who and no why ("any intros welcome")                                                 | Nothing an investor can act on                                                 | Name the kind of person, the company type and why                         | Mercury guide (asks); specificity unverified                |
+| Pattern | Why an investor is likely to discount it | Fix | Source |
+| --- | --- | --- | --- |
+| A summary of adjectives ("another great month", "strong momentum") with no figure | Nothing to check, and it reads as hiding the facts | Say whether the period was good, bad or in between, and the key takeaways | Mercury guide (introduction); pattern and reason unverified |
+| Highlights and no lowlights | Investors assume something is being hidden | The lowlights the founder gave, said plainly | Mercury guide (mistakes to avoid) |
+| Updates that stop, or a bad month skipped | Silence is read as a warning that things are going badly | Send it, on the usual schedule, with the lowlights | Mercury guide (mistakes to avoid) |
+| A metric from the last update missing now | The picture over time stops being consistent and predictable | Put it back, or say it is dropped and why | Mercury guide (performance) |
+| "Active" or another metric with no definition, or a definition changed without notice | Figures cannot be compared from one update to the next | Define it; announce any change with both values for the overlap period | a16z "16 Startup Metrics" (9) |
+| A percent change with no absolute figures | A percent off a small base sounds bigger than it is | Give both figures beside the percent | a16z "16 Startup Metrics" (15) |
+| A cumulative total in place of the period's figure | Cumulative figures rise even when the business shrinks | The period's figure | a16z "16 Startup Metrics" (14) |
+| Bookings or letters of intent called revenue; one-time fees in recurring revenue; GMV called revenue | An inflated top line | Name each metric for what it is, with its own figure | a16z "16 Startup Metrics" (1, 2, 6) |
+| Churn with no gross or net said | Net churn blends upsells with losses and understates them | Say which, and keep it the same each time | a16z "16 Startup Metrics" (11) |
+| Burn with no gross or net said | Gross and net burn differ; investors read how long the cash lasts off net burn | Say which, and keep it the same each time | a16z "16 Startup Metrics" (12) |
+| A growth rate with no method or period | A simple average and a compounded rate differ | Name the method and the period; the rate stays the founder's | a16z "16 Startup Metrics" (10) |
+| A target or forecast written as a result, or forecasts in the next-period section | A promise that the next update will have to walk back | Results as results; the next period says what is happening, not metrics | Mercury guide (next month); target as result unverified |
+| A "next month" item, target or open lowlight from the last update with no word now | Investors remember what they were told to expect | One line on what happened, in the founder's words | Unverified |
+| The same runway figure two updates running | A month passed; the reader asks what changed | The calculator's runway on the current plan | Unverified |
+| An ask with no who and no why ("any intros welcome") | Nothing an investor can act on | Name the kind of person, the company type and why | Mercury guide (asks); specificity unverified |
 
 ## Answering
 

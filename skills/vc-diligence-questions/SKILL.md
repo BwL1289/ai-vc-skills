@@ -78,33 +78,33 @@ questions from memory and cite no bank ID.
 From each bank row this skill reads the ID, Question, Probes, Stages, Grounding and Diligence columns; it does not use
 the Lenses column, which belongs to the partner-meeting rehearsal. Each bank category belongs to one area:
 
-| Bank category            | Area                     | Also read by                  |
-| ------------------------ | ------------------------ | ----------------------------- |
-| The one sentence         | Product                  |                               |
-| Insight and wedge        | Product                  |                               |
-| Risks and what breaks    | Product                  | Legal reads RISK-3 and RISK-4 |
-| Why now                  | Market                   |                               |
-| Market                   | Market                   |                               |
-| Competition              | Market                   |                               |
-| Users and growth         | Traction and metrics     |                               |
-| Business model           | Traction and metrics     |                               |
-| Team                     | Team                     |                               |
-| The ask and use of funds | Financials and cap table |                               |
-| The round                | Financials and cap table |                               |
+| Bank category | Area | Also read by |
+| --- | --- | --- |
+| The one sentence | Product |  |
+| Insight and wedge | Product |  |
+| Risks and what breaks | Product | Legal reads RISK-3 and RISK-4 |
+| Why now | Market |  |
+| Market | Market |  |
+| Competition | Market |  |
+| Users and growth | Traction and metrics |  |
+| Business model | Traction and metrics |  |
+| Team | Team |  |
+| The ask and use of funds | Financials and cap table |  |
+| The round | Financials and cap table |  |
 
 The bank holds meeting questions; diligence also asks about the company's legal footing and the cap table's own
 records, which no meeting question covers. Those questions, and the data-room checklist, are in this skill's own
 file, [`references/data-room.md`](references/data-room.md). Each checklist row names the bank IDs whose Diligence
 cell it answers, so the bank stays the one place a question is worded.
 
-| Area                     | What a partner checks in diligence                                                           |
-| ------------------------ | -------------------------------------------------------------------------------------------- |
-| Team                     | Who the founders are, shown by checkable achievements; who else is on the team; references   |
-| Market                   | Who buys and how many there are, from what source; the alternatives at four levels; why now  |
-| Product                  | What exists and works today, what the technology does, what breaks, the next quarter's plan  |
-| Traction and metrics     | Each metric's definition, its history period by period, its source records, its customers    |
-| Financials and cap table | The plan, the cash, the ask, who owns what before and after the round, every SAFE and note   |
-| Legal                    | The company's formation, who owns the work, the main contracts, disputes, rules it must meet |
+| Area | What a partner checks in diligence |
+| --- | --- |
+| Team | Who the founders are, shown by checkable achievements; who else is on the team; references |
+| Market | Who buys and how many there are, from what source; the alternatives at four levels; why now |
+| Product | What exists and works today, what the technology does, what breaks, the next quarter's plan |
+| Traction and metrics | Each metric's definition, its history period by period, its source records, its customers |
+| Financials and cap table | The plan, the cash, the ask, who owns what before and after the round, every SAFE and note |
+| Legal | The company's formation, who owns the work, the main contracts, disputes, rules it must meet |
 
 ## Steps
 
@@ -396,32 +396,32 @@ prints beside it.
 These tables are what each code means for the founder. A flag is a question to prepare for, never an error, and
 never changes a verdict. `equity_round` returns no flags.
 
-| `equity_deal_check` flag              | What it means for the founder                                                                                  |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `valuation_back_solved`               | No valuation was given, so the post-money was worked from the raise and the percent: label it                  |
-| `pool_in_pre_money_lowers_price`      | The new pool is paid for out of the pre-money, so the effective pre-money and the price are below the headline |
-| `pool_in_post_money_dilutes_investor` | The pool is counted after the money, so the investor gets less than raise / post-money                         |
-| `pool_already_large_enough`           | The unissued pool already meets the target, so no new pool shares are needed                                   |
-| `conversions_bought_by_pre_money`     | SAFE and note shares come out of the pre-round holders, so their stake falls by more than the percent sold     |
-| `discount_beat_cap`                   | A discount gave a lower price than the cap, so a cap-only conversion would be wrong                            |
-| `note_interest_converts`              | Note interest converts too, so a note gets more than its principal's worth of shares                           |
-| `consistent_beyond_rounding`          | A stated percent or runway holds by the tolerance alone, not as the tool's figure rounded to its own places    |
-| `net_burn_not_positive`               | Revenue covers the burn on those figures, so there is no net runway on them                                    |
-| `current_burn_runway_longer`          | Runway on today's burn is longer than on the planned burn: say which one a runway claim uses                   |
-| `runway_below_band`                   | Planned runway is under the tool's runway benchmark (a common benchmark, not a rule)                           |
-| `dilution_above_band`                 | The investors get more than the tool's dilution benchmark in one round (a common benchmark, not a rule)        |
+| `equity_deal_check` flag | What it means for the founder |
+| --- | --- |
+| `valuation_back_solved` | No valuation was given, so the post-money was worked from the raise and the percent: label it |
+| `pool_in_pre_money_lowers_price` | The new pool is paid for out of the pre-money, so the effective pre-money and the price are below the headline |
+| `pool_in_post_money_dilutes_investor` | The pool is counted after the money, so the investor gets less than raise / post-money |
+| `pool_already_large_enough` | The unissued pool already meets the target, so no new pool shares are needed |
+| `conversions_bought_by_pre_money` | SAFE and note shares come out of the pre-round holders, so their stake falls by more than the percent sold |
+| `discount_beat_cap` | A discount gave a lower price than the cap, so a cap-only conversion would be wrong |
+| `note_interest_converts` | Note interest converts too, so a note gets more than its principal's worth of shares |
+| `consistent_beyond_rounding` | A stated percent or runway holds by the tolerance alone, not as the tool's figure rounded to its own places |
+| `net_burn_not_positive` | Revenue covers the burn on those figures, so there is no net runway on them |
+| `current_burn_runway_longer` | Runway on today's burn is longer than on the planned burn: say which one a runway claim uses |
+| `runway_below_band` | Planned runway is under the tool's runway benchmark (a common benchmark, not a rule) |
+| `dilution_above_band` | The investors get more than the tool's dilution benchmark in one round (a common benchmark, not a rule) |
 
-| `equity_runway_plan` flag          | What it means for the founder                                                                    |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `cash_never_runs_out`              | Revenue covers the spend before the cash runs out, so that runway has no end and is not checked  |
-| `cash_out_before_raise_lands`      | The cash goes below the floor before a later raise lands                                         |
-| `milestone_short_on_plan`          | A raise does not reach a milestone, even on the plan                                             |
-| `downside_short_where_plan_covers` | A raise reaches a milestone on the plan but not on the downside                                  |
-| `covered_without_raise`            | The cash already reaches a milestone with no raise                                               |
-| `start_raising_date_passed`        | With the months to raise given, the date to start raising is already at or past today            |
-| `no_time_to_raise_given`           | Milestones were checked at their own month, with no time left to raise the next round            |
-| `runway_below_band`                | A raise lasts under the tool's runway benchmark on the plan (a common benchmark, not a rule)     |
-| `consistent_beyond_rounding`       | A stated runway holds by the tolerance alone, not as the tool's runway rounded to its own places |
+| `equity_runway_plan` flag | What it means for the founder |
+| --- | --- |
+| `cash_never_runs_out` | Revenue covers the spend before the cash runs out, so that runway has no end and is not checked |
+| `cash_out_before_raise_lands` | The cash goes below the floor before a later raise lands |
+| `milestone_short_on_plan` | A raise does not reach a milestone, even on the plan |
+| `downside_short_where_plan_covers` | A raise reaches a milestone on the plan but not on the downside |
+| `covered_without_raise` | The cash already reaches a milestone with no raise |
+| `start_raising_date_passed` | With the months to raise given, the date to start raising is already at or past today |
+| `no_time_to_raise_given` | Milestones were checked at their own month, with no time left to raise the next round |
+| `runway_below_band` | A raise lasts under the tool's runway benchmark on the plan (a common benchmark, not a rule) |
+| `consistent_beyond_rounding` | A stated runway holds by the tolerance alone, not as the tool's runway rounded to its own places |
 
 With no milestone, no landing month and no months to raise in the call, as in step 2, only `cash_never_runs_out`,
 `runway_below_band` and `consistent_beyond_rounding` can come back.

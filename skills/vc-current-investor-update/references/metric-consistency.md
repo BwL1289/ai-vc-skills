@@ -24,14 +24,14 @@ Every metric and every figure is set beside the last update's, as stated. Each g
 figures are compared as written, and whether one is larger may be said, never by how much. Two figures under different
 labels or definitions (Changed definition) are not compared at all, not even as larger or smaller.
 
-| Status             | When                                                                                                                                         |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Same               | The same metric, label, definition and form; every period both updates give has the same value                                               |
-| Restated           | The same metric, in the same form, for a period both updates give, with a different value                                                    |
-| Different form     | The two lines state the metric in different forms (MRR and ARR, a month and a quarter), between the two updates or in two lines of the draft |
-| Changed definition | The label or definition differs from the last update's                                                                                       |
-| Dropped            | The last update reported it; this draft does not                                                                                             |
-| New                | This draft reports it; the last update did not                                                                                               |
+| Status | When |
+| --- | --- |
+| Same | The same metric, label, definition and form; every period both updates give has the same value |
+| Restated | The same metric, in the same form, for a period both updates give, with a different value |
+| Different form | The two lines state the metric in different forms (MRR and ARR, a month and a quarter), between the two updates or in two lines of the draft |
+| Changed definition | The label or definition differs from the last update's |
+| Dropped | The last update reported it; this draft does not |
+| New | This draft reports it; the last update did not |
 
 A count given as an event ("signed our 12th paying clinic") and a count given as a level ("14 paying clinics") of the
 same thing are Same, unless the founder says one counts something else; ask once whether any left in between. The last

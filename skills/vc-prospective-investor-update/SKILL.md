@@ -83,17 +83,17 @@ this skill's own (below).
 
 Short, bullet points, the same sections in the same order every time, so a reader can lay two updates side by side.
 
-| Section                   | What it holds                                                                                                                | Source                                                                                             |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Where we are              | Two or three sentences: was the period good, bad or in between, and the key takeaways                                        | Mercury guide (introduction)                                                                       |
-| The line                  | The same few metrics every time, each with this period's value beside the values sent before (next section)                  | Mercury guide (performance); Suster post (lines, not dots); the table's layout is ours, unverified |
-| Last time we said         | Each thing the last update said would happen by now, and what did, in the founder's words, with its status                   | Suster post (what you plan to achieve by next time)                                                |
-| Highlights                | What went right, with the figure or name the founder gave                                                                    | Mercury guide; 500 Global guide                                                                    |
-| Lowlights                 | What went wrong or slipped, said plainly, with what the founder is doing about it                                            | Mercury guide; 500 Global guide; Suster post (adversity)                                           |
-| By the next update        | The few things the founder plans to have done by the next update, not a forecast of metrics; next time's "Last time we said" | Suster post (what you plan to achieve by next time); Mercury guide (next month)                    |
-| One ask                   | One specific request: who or what, and why                                                                                   | Mercury guide (asks); one ask only is ours, unverified                                             |
-| Cash and runway, optional | Cash with its date and the runway as the calculator gives it, when the founder chooses to show it                            | Mercury guide (burn rate and cash runway)                                                          |
-| Definitions               | Every metric's definition, word for word the same each time; a change says so                                                | The shared rules file                                                                              |
+| Section | What it holds | Source |
+| --- | --- | --- |
+| Where we are | Two or three sentences: was the period good, bad or in between, and the key takeaways | Mercury guide (introduction) |
+| The line | The same few metrics every time, each with this period's value beside the values sent before (next section) | Mercury guide (performance); Suster post (lines, not dots); the table's layout is ours, unverified |
+| Last time we said | Each thing the last update said would happen by now, and what did, in the founder's words, with its status | Suster post (what you plan to achieve by next time) |
+| Highlights | What went right, with the figure or name the founder gave | Mercury guide; 500 Global guide |
+| Lowlights | What went wrong or slipped, said plainly, with what the founder is doing about it | Mercury guide; 500 Global guide; Suster post (adversity) |
+| By the next update | The few things the founder plans to have done by the next update, not a forecast of metrics; next time's "Last time we said" | Suster post (what you plan to achieve by next time); Mercury guide (next month) |
+| One ask | One specific request: who or what, and why | Mercury guide (asks); one ask only is ours, unverified |
+| Cash and runway, optional | Cash with its date and the runway as the calculator gives it, when the founder chooses to show it | Mercury guide (burn rate and cash runway) |
+| Definitions | Every metric's definition, word for word the same each time; a change says so | The shared rules file |
 
 The section names are this skill's own. Two of the sources describe updates to investors already on the cap table; one
 of those notes that sending updates to potential investors has been suggested as a fundraising tactic. The third (about
@@ -275,10 +275,10 @@ printed runway. A mismatch with the claim below the printed runway understates i
 printed runway, and it goes in the minor tier at most. An exact claim the verdict row calls consistent may stay as the
 founder wrote it, and the Numbers section gives the printed runway. A claim stated as a floor follows the rule above.
 
-| Flag                         | What it means for the founder                                                                         | What the update does                                                                                         |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `cash_never_runs_out`        | Revenue covers the spend before the cash runs out, so the runway has no end                           | Says so in the founder's words with the plan behind it; no runway figure; a stated one is not checked        |
-| `start_raising_date_passed`  | With the months to raise given, the date to start raising is already at or past today                 | Nothing; the founder hears, outside the update, that the raise should already be starting                    |
+| Flag | What it means for the founder | What the update does |
+| --- | --- | --- |
+| `cash_never_runs_out` | Revenue covers the spend before the cash runs out, so the runway has no end | Says so in the founder's words with the plan behind it; no runway figure; a stated one is not checked |
+| `start_raising_date_passed` | With the months to raise given, the date to start raising is already at or past today | Nothing; the founder hears, outside the update, that the raise should already be starting |
 | `consistent_beyond_rounding` | The stated runway holds by the tolerance alone: it is not the tool's runway rounded to its own places | May keep the claim, as a consistent one; Numbers gives the printed runway, the figure an investor recomputes |
 
 With no raise and no milestone in the call, the tool raises no other flag.
@@ -294,12 +294,12 @@ reaches the founder.
 
 Each lens tests one thing and is named by it. The lenses are frameworks, never people.
 
-| Lens                | What it tests                                                                                                                                                                                                   |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spin                | A summary, highlight or label that reads better than the facts under it: adjectives with no figure, a percent with no figures, a cumulative total, a plan written as a result, a lowlight framed as a highlight |
-| Moved goalposts     | A target or "By the next update" item from an earlier update that comes back later, lower, narrower or as another metric, without the update saying so                                                          |
-| Changed definitions | A metric whose label, definition, form or period differs from an earlier update's, has none, or is gone; a new metric that takes the place of one that fell                                                     |
-| Unreported promise  | An item an earlier update said would happen by now, or a question readers asked, with no line in the draft                                                                                                      |
+| Lens | What it tests |
+| --- | --- |
+| Spin | A summary, highlight or label that reads better than the facts under it: adjectives with no figure, a percent with no figures, a cumulative total, a plan written as a result, a lowlight framed as a highlight |
+| Moved goalposts | A target or "By the next update" item from an earlier update that comes back later, lower, narrower or as another metric, without the update saying so |
+| Changed definitions | A metric whose label, definition, form or period differs from an earlier update's, has none, or is gone; a new metric that takes the place of one that fell |
+| Unreported promise | An item an earlier update said would happen by now, or a question readers asked, with no line in the draft |
 
 Every lens gets the same brief, with its own name and test filled in:
 
@@ -406,21 +406,21 @@ and the change, using only the founder's facts or a bracketed ask. The draft is 
 Signals, not rules: a founder may have a reason. A row marked unverified has no public source behind it that this
 skill's authors read; say so when it is used.
 
-| Pattern                                                                   | Why an investor is likely to discount it                      | Fix                                                                       | Source                                                                                               |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| A summary of adjectives ("great momentum") with no figure                 | Nothing to check, and it reads as hiding the facts            | Say whether the period was good, bad or in between, and the key takeaways | Mercury guide (introduction); pattern and reason unverified                                          |
-| Highlights and no lowlights                                               | Investors assume something is being hidden                    | The lowlights the founder gave, said plainly                              | Mercury guide (mistakes to avoid)                                                                    |
-| Updates that stop, or a bad month skipped                                 | Silence is read as a warning that things are going badly      | Send on the same schedule, good or bad                                    | Mercury guide (mistakes to avoid); 500 Global guide (every month, good or bad)                       |
-| A metric from an earlier update missing now                               | The picture over time stops being consistent and predictable  | Keep it in the line, or say it is dropped and why                         | Mercury guide (performance)                                                                          |
-| A new metric that appears as an old one falls                             | Reads as changing the scoreboard                              | Keep the old metric beside the new one, with both definitions             | Unverified                                                                                           |
-| A definition changed without notice                                       | The line breaks: two points that cannot be compared           | Announce it, with both labels and definitions                             | Unverified (the rule is in the shared rules file)                                                    |
-| A target that comes back later, lower or narrower without saying so       | A moved goalpost, read as a miss being hidden                 | Name the move: the old target, the new one, and why                       | Unverified                                                                                           |
-| An item from "By the next update" with no word now                        | The reader was told to expect it                              | One line on what happened, in the founder's words                         | Suster post (what you plan to achieve by next time); the gap is ours, unverified                     |
-| A target written as a result, or a metric target with no date or no label | A promise that the next update will have to walk back         | Results as results; a target labelled as one, with its date               | Mercury guide (next month); target as result unverified                                              |
-| Paragraphs of prose; an update that takes long to read                    | It goes unread                                                | Bullet points, short lines                                                | 500 Global guide (no paragraphs); Suster post (low-key and short, about meetings); reason unverified |
-| More than one ask, or an ask with no who and no why                       | Nothing a reader can act on                                   | One ask: the kind of person or help, and why                              | Mercury guide (asks); one ask and specificity unverified                                             |
-| Other investors named or hinted at ("several funds are already in")       | Reads as pressure, and may break a confidence                 | Leave other investors out                                                 | Unverified                                                                                           |
-| A figure that differs from this period's update to current investors      | A reader who later sees both finds two figures for one period | The same figure, word for word                                            | Unverified                                                                                           |
+| Pattern | Why an investor is likely to discount it | Fix | Source |
+| --- | --- | --- | --- |
+| A summary of adjectives ("great momentum") with no figure | Nothing to check, and it reads as hiding the facts | Say whether the period was good, bad or in between, and the key takeaways | Mercury guide (introduction); pattern and reason unverified |
+| Highlights and no lowlights | Investors assume something is being hidden | The lowlights the founder gave, said plainly | Mercury guide (mistakes to avoid) |
+| Updates that stop, or a bad month skipped | Silence is read as a warning that things are going badly | Send on the same schedule, good or bad | Mercury guide (mistakes to avoid); 500 Global guide (every month, good or bad) |
+| A metric from an earlier update missing now | The picture over time stops being consistent and predictable | Keep it in the line, or say it is dropped and why | Mercury guide (performance) |
+| A new metric that appears as an old one falls | Reads as changing the scoreboard | Keep the old metric beside the new one, with both definitions | Unverified |
+| A definition changed without notice | The line breaks: two points that cannot be compared | Announce it, with both labels and definitions | Unverified (the rule is in the shared rules file) |
+| A target that comes back later, lower or narrower without saying so | A moved goalpost, read as a miss being hidden | Name the move: the old target, the new one, and why | Unverified |
+| An item from "By the next update" with no word now | The reader was told to expect it | One line on what happened, in the founder's words | Suster post (what you plan to achieve by next time); the gap is ours, unverified |
+| A target written as a result, or a metric target with no date or no label | A promise that the next update will have to walk back | Results as results; a target labelled as one, with its date | Mercury guide (next month); target as result unverified |
+| Paragraphs of prose; an update that takes long to read | It goes unread | Bullet points, short lines | 500 Global guide (no paragraphs); Suster post (low-key and short, about meetings); reason unverified |
+| More than one ask, or an ask with no who and no why | Nothing a reader can act on | One ask: the kind of person or help, and why | Mercury guide (asks); one ask and specificity unverified |
+| Other investors named or hinted at ("several funds are already in") | Reads as pressure, and may break a confidence | Leave other investors out | Unverified |
+| A figure that differs from this period's update to current investors | A reader who later sees both finds two figures for one period | The same figure, word for word | Unverified |
 
 ## Built from this period's current-investor update
 
