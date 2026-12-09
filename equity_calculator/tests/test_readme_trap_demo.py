@@ -6,6 +6,10 @@ that command prints today, as must every figure the section quotes to the cent o
 section shows, dark and light, must be in ``assets/`` and stay small enough for a README. They are rendered from
 ``assets/demo-trap.cast`` (``examples/recording/trap_demo.py``), and that recorded session must show the example file
 as it is and, after the typed ``grep``, exactly the rows the command prints today, cut where the recording cuts them.
+
+The README's "Quick start" is the smallest run that prints a visible result: the pip line, then this same command, its
+code block's lines byte for byte the section's, and the lines it shows are lines the section shows, each one printed by
+the command today.
 """
 
 from __future__ import annotations
@@ -21,6 +25,8 @@ _ROOT = Path(__file__).resolve().parents[2]
 _README = _ROOT / "README.md"
 _EXAMPLE = _ROOT / "examples" / "option-pool-shuffle.sh"
 _SECTION = re.compile(r"^## See it catch a trap\n(.*?)^## ", re.MULTILINE | re.DOTALL)
+_QUICK_START = re.compile(r"^## Quick start\n(.*?)^## ", re.MULTILINE | re.DOTALL)
+_PIP_LINE = "pip install equity_calculator"
 _FENCE = re.compile(r"^```(\w*)\n(.*?)^```$", re.MULTILINE | re.DOTALL)
 _FIGURE = re.compile(r"-?\$[\d,]+\.\d\d\b|-?\d+\.\d{4}%")
 _RECORDINGS = ("assets/demo-trap-dark.gif", "assets/demo-trap-light.gif")
@@ -74,6 +80,24 @@ async def test_the_readme_example_prints_every_line_it_shows() -> None:
     assert shown
     missing = [line for line in shown if line not in printed]
     assert missing == []
+
+
+async def test_the_quick_start_installs_the_package_and_runs_the_trap_s_command_with_lines_it_prints() -> None:
+    quick_start = _QUICK_START.search(_README.read_text(encoding="utf-8"))
+    assert quick_start is not None
+    (command_lang, command_body), (shown_lang, shown_body) = _FENCE.findall(quick_start.group(1))
+    ((_, trap_body), _) = _FENCE.findall(_section())
+    _, trap_shown = _readme_example()
+    shown = shown_body.splitlines()
+    printed = await _printed()
+
+    assert (command_lang, shown_lang) == ("sh", "text")
+    assert command_body == f"{_PIP_LINE}\n{trap_body}"
+    script = shlex.split(_joined(_EXAMPLE.read_text(encoding="utf-8").splitlines())[0])
+    assert script[:-1] == shlex.split(_joined(command_body.splitlines())[0])
+    assert shown
+    assert [line for line in shown if line not in trap_shown] == []
+    assert [line for line in shown if line not in printed] == []
 
 
 async def test_every_exact_figure_the_section_quotes_is_printed() -> None:

@@ -1,3 +1,9 @@
+# Founder Deal Skills
+
+Founder Deal Skills is a Claude Code plugin and MCP server that pairs thirty skills for founders with a local equity
+calculator worked in exact fractions, so each cap-table, dilution and deal-term figure the calculator works out comes
+with a command you can run yourself to print it again.
+
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img alt="Founder Deal Skills: from first split to final sale, worked from your side. A $12M pre-money with the pool and two SAFEs inside it is an effective pre-money of $10,058,823.53" src="assets/banner-light.svg" width="100%"></picture></p>
 
 <p align="center">
@@ -20,13 +26,16 @@
 
 <p align="center">
   <a href="https://bwl1289.github.io/founder-deal-skills/">Website</a> ·
+  <a href="#quick-start">Quick start</a> ·
   <a href="#what-it-covers">What it covers</a> ·
   <a href="#install">Install</a> ·
   <a href="#see-it-catch-a-trap">Demos</a> ·
+  <a href="#examples">Examples</a> ·
   <a href="#skills">Skills</a> ·
   <a href="#what-you-can-ask">What you can ask</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#roadmap">Roadmap</a> ·
+  <a href="#getting-help">Getting help</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
@@ -63,6 +72,46 @@ It never picks a term sheet, a funding path or a split for you. Not investment, 
 Claude Code (as a plugin), Claude Desktop, Cursor and any client that speaks [MCP](https://modelcontextprotocol.io) or
 reads [Agent Skills](https://agentskills.io).
 
+## Who it is for
+
+**For** founders working through a split of founder stock, a raise, a term sheet, a board after a round or the sale of
+the company, and early employees checking a grant: what has vested, what it is worth above the strike and the valuation
+it was priced against. You bring your own cap table, deck, term sheet or offer; a skill asks for what is missing.
+
+**Not for:**
+
+- **A system of record for your cap table.** It has no accounts and no database and keeps no cap table between runs:
+  you give it the figures each time.
+- **Legal, tax or investment advice.** It never picks a term sheet, a funding path or a split for you, and it hands the
+  judgment calls to your lawyer or accountant as questions.
+
+## Quick start
+
+With Python 3.12 or later, install the calculator and run the trap from the top of this page:
+
+```sh
+pip install equity_calculator
+equity_calculator deal_check --pre-money 12000000 --investment 3000000 \
+    --fully-diluted-shares 10000000 --unissued-pool-shares 500000 --target-pool-percent 10 \
+    --safe "200000 valuation-cap=8000000" --safe "150000 valuation-cap=10000000" \
+    --holder-percent 85 --stated-investor-percent 20 --stated-holder-percent 68
+```
+
+It prints the whole report, each line with how it was computed, then the assumptions it rests on and their sources.
+Among its lines:
+
+```text
+  Effective pre-money                                                       $10,058,823.53  (FD - U)·p: the pre-round holders' shares at the round price
+  Holder group's percent after: the deck says                                     68.0000%  given
+  Holder group's percent after: the calculator gives                              60.0000%  h·(share every pre-round share keeps)
+  Holder group's percent after: verdict                                           mismatch  within the tolerance, or rounding to the deck's, is consistent
+  Overall verdict                                                                 mismatch  mismatch if any check is; consistent if all are; not_checked with none
+```
+
+No install: [the same round in your browser](https://bwl1289.github.io/founder-deal-skills/playground/#trap). In
+Claude Code, the plugin's two lines under [Install](#install) add every skill and the calculator; then ask in plain
+words, as under [What you can ask](#what-you-can-ask).
+
 ## What it covers
 
 Six stages, in the order a founder lives them. Each stage links to its skills; most are in preview, and the
@@ -85,6 +134,16 @@ Six stages, in the order a founder lives them. Each stage links to its skills; m
 
 The skills are plain instructions; they tell the model to take every number from the `equity_calculator` MCP server,
 which runs on your own machine and makes no network calls.
+
+### Requirements
+
+- **Python 3.12 or later** for the command line, the Python package and a server installed with pip.
+- **[uv](https://docs.astral.sh/uv/)** for the Claude Code plugin, which starts the calculator's server with `uvx` on
+  Python 3.12; uv downloads Python 3.12 when none is installed.
+- **Any MCP client** for the server, and Claude Code or any agent that reads Agent Skills for the skills. The `npx`
+  skills installer below needs Node.js 22.20 or later.
+- **An operating system:** the pack names none. The package is marked OS independent on PyPI, and CI tests it on Linux
+  only.
 
 ### Claude Code (recommended)
 
@@ -368,6 +427,46 @@ The recording keeps the revenue check's rows below and cuts each after its figur
 ```
 
 </details>
+
+## Examples
+
+Four common tasks, each with something to try now and a worked example to read:
+
+| Task                                                 | Try it                                                                                                                                                      | A worked example                                                                                                                                          |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Check your deck's ask and figures before a VC does   | [See it review a deck](#see-it-review-a-deck), or [the trap in your browser](https://bwl1289.github.io/founder-deal-skills/playground/#trap)                | [`examples/deck-demo/`](examples/deck-demo/README.md), a made-up seed deck with one script per check, and the [`vc-deal-math` evals](evals/vc-deal-math/) |
+| Set term sheets side by side on your cap table       | [Term sheets side by side](https://bwl1289.github.io/founder-deal-skills/playground/#sheets)                                                                | [Company TC](evals/vc-term-sheet-compare/company-tc-two-sheets-for-the-same-raise.md): two sheets for the same raise                                     |
+| Split founder stock between co-founders              | [Splitting founder stock](https://bwl1289.github.io/founder-deal-skills/playground/#founders)                                                              | [Company FD](evals/vc-founder-split/company-fd-we-agreed-45-35-20.md): "we agreed 45/35/20"                                                              |
+| See what each holder takes home from a sale          | [What do I take home at this exit?](https://bwl1289.github.io/founder-deal-skills/playground/#exit)                                                         | [Company XD](evals/vc-acquisition-loi-review/company-xd-what-do-we-actually-take-home.md): an LOI with escrow and an earn-out                             |
+
+Each eval is a prompt with the calculator call it expects and the expected answer, its figures pasted from what the
+calculator printed; Company TC, FD and XD also hold an excerpt of a recorded live run with its verdict. [`evals/`](evals/)
+has more for every skill, and the playground's other two tabs set [SAFEs in a priced
+round](https://bwl1289.github.io/founder-deal-skills/playground/#safes) and [funding paths side by
+side](https://bwl1289.github.io/founder-deal-skills/playground/#paths).
+
+## Why exact
+
+- **Exact fractions.** Every figure is worked as a fraction and rounded once, for display (one marked exception: a
+  note's interest over a part period). Add `--json` to a command to see each value's exact fraction beside its
+  rounding.
+- **The same answer each time.** The same inputs give the same exact answer, and each result names the command line
+  that prints it again and the calculator version that worked it: the **Check it yourself** part every calculator
+  answer ends with.
+- **Assumptions printed.** Each result lists the conventions it rests on, such as how a SAFE converts and whether the
+  new pool is made inside the pre-money, as labelled assumptions, each with its source or marked `unverified`.
+- **Figures re-run by the tests.** The trap's, the made-up deck's and the real deck's figures on this page are run
+  through the calculator again by the repository's tests, which CI runs on every pull request.
+- **Local.** The calculator runs on your machine and makes no network calls ([SECURITY.md](SECURITY.md)).
+
+Asking a model directly can give the same figures: in both rounds of the pack's own
+[dated eval](evals/model-vs-calculator/README.md) a model with no tools tied the model with the pack, and neither round
+shows more accurate figures with the pack. What differs is what you can check. Unlike an answer from a model alone,
+each figure here comes from a deterministic calculator, in exact fractions, with the command that prints it again.
+Unlike a spreadsheet, the conventions a round turns on (a SAFE's cap, when the pool is made, how SAFEs and notes
+convert) are built into the calculator's scenarios and printed as labelled assumptions, not left to formulas you write
+and check yourself. Unlike a cap-table platform, it is not a system of record: no accounts, no database and no cap table
+kept between runs; you give it the figures each time.
 
 ## Skills
 
@@ -783,6 +882,25 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/founder-d
 | [`docs/`](docs/)                           | [Install guide per client](docs/install.md), the [website](https://bwl1289.github.io/founder-deal-skills/)'s one page, `index.html`, and the [playground](https://bwl1289.github.io/founder-deal-skills/playground/) (`playground/`), which runs the calculator in the browser.                                                                                                                                                      |
 | [`examples/`](examples/)                   | Inputs for the recordings in this README and on the site, as commands anyone can rerun (`option-pool-shuffle.sh`; `deck-demo/`, a made-up seed deck with one script per calculator check; and [`airbnb-2008/`](examples/airbnb-2008/README.md), a reading exercise on a real early deck, AirBed&Breakfast's, with two scripts for slide 7's revenue chain), and `recording/`, the scripts that record them.                          |
 | [`AGENTS.md`](AGENTS.md)                   | Instructions for AI coding agents working on this repository.                                                                                                                                                                                                                                                                                                                                                                        |
+
+## Getting help
+
+- **A question:** open an [issue](https://github.com/BwL1289/founder-deal-skills/issues/new).
+- **A bug or a wrong number:** open a
+  [bug report](https://github.com/BwL1289/founder-deal-skills/issues/new?template=bug_report.yml) with the exact command
+  or prompt, what it printed, and the number you expected with its source.
+- **A security problem:** report it privately, as [SECURITY.md](SECURITY.md#reporting-a-vulnerability) says, not in a
+  public issue.
+- **Conduct:** everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
+
+**Listed on** Glama, Serverdex and M8ven (the badges at the top) and MCPRush:
+
+[![Equity Calculator MCP server](https://mcprush.com/badge/equity-calculator-mcp/card.svg)](https://mcprush.com/to/equity-calculator-mcp?ref=badge)
+
+What each claims: Glama's badge shows the rating its directory gives the calculator's server; M8ven's "continuously
+verified" says the publisher has proved control of the repository and M8ven re-reads its code on every push (its
+listing's grade is left off the badge); Serverdex's badge and MCPRush's card say that each directory lists the server,
+the card with MCPRush's own summary of it.
 
 ## Contributing
 
