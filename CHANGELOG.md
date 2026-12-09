@@ -16,6 +16,29 @@ All notable changes to this repository. Dates are UTC.
   question below.
   Still 30 skills and 21 calculator tools. Because an installed copy starts `equity_calculator==0.8.2` from PyPI, this
   release needs its PyPI upload before it is merged.
+- The README starts with a plain-text title and one sentence that says what the pack is (a Claude Code plugin and MCP
+  server pairing the skills with a local calculator worked in exact fractions, each figure a skill takes from it with a
+  command that prints it again), then the banner and the badges, and gains five sections: "Who it is for" (and what it
+  is not for: a system of record for the cap table, or legal, tax or investment advice), "Quick start" (the pip install
+  line, with a virtual environment where pip refuses an externally managed Python, then the trap's own command and lines
+  it prints, the same as in "See it catch a trap", with the result named in words above them), "Examples" (four common
+  tasks, each linked to a playground tab and an existing eval or example), "Why exact" (five checkable points and how
+  the pack differs from asking a model, a spreadsheet and a cap-table platform, with the dated eval's tie stated) and
+  "Getting help" (questions to GitHub Discussions, bugs to issues, security problems as SECURITY.md says). Its install
+  section lists the requirements the pack documents: Python 3.12 or later (in a virtual environment where pip refuses
+  the system's Python), uv for the plugin's server, an MCP client, Node.js 22.20 or later for the skills installer, and
+  no operating system named. `CODE_OF_CONDUCT.md` is the Contributor Covenant 2.1, linked from CONTRIBUTING.md and the
+  README. It, SECURITY.md and the README's "Getting help" send a report through a new issue with "conduct" or "security"
+  in its title that only asks the maintainer for a private channel, with no details (and, for conduct, no names), and
+  the report goes to the channel the maintainer gives in reply. The README's "Why exact" and "How it works" and the site
+  say which figures are rounded before the display: whole shares, parts that must add up to their total and the amount a
+  note owes, each by a rule the result prints, and the one marked approximation, a note's interest over a part period.
+  The README says an MCP tool's result names its command and the calculator version, and that on the command line the
+  command is the one you ran and `equity_calculator --version` prints the version. The README and the site show the
+  calculator's MCPRush listing card, the README says in one line what each listing badge (Glama, M8ven, Serverdex,
+  MCPRush) claims, M8ven's in its badge's own words with a link to M8ven's page on how it verifies, and the site's image
+  check names the card beside the M8ven and Serverdex badges. Tests pin the title and the sentence, its skill count tied
+  to the lede's, and the quick start's command and lines against the trap's.
 - Plugin version 0.8.1. The five versions move to 0.8.1 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
   an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.1`. The calculator's results do

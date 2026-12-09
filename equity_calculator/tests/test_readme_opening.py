@@ -14,7 +14,9 @@ and the skills ask every calculator answer to end with it, in a Check it yoursel
 links both rounds of the model-vs-calculator eval and claims no gain over a model alone, since both rounds tied. It
 says what the pack never does: pick a term sheet, a funding path or a split. Every figure to the cent or to four places
 that the opening, the hero and the banners show is one the trap demo's command prints today, and the round they
-describe is that command's.
+describe is that command's. The README starts with its plain-text title, its only level-one heading, and one sentence
+under it that says what the pack is and how a figure is checked, counting the skills in the lede's word, then the
+banner and the badge row.
 """
 
 from __future__ import annotations
@@ -64,6 +66,16 @@ _LEDE_TAIL = (
     " of the table."
 )
 _NEVER = "It never picks a term sheet, a funding path or a split for you. Not investment, legal or tax advice."
+# The README's first lines: a plain-text title, then one sentence that says what the pack is and how a figure is
+# checked, then the banner, then the badge row. The sentence counts the skills in the same word as the lede.
+_TITLE = "# Founder Deal Skills"
+_DEFINITION_HEAD = "Founder Deal Skills is a Claude Code plugin and MCP server that pairs "
+_DEFINITION_TAIL = (
+    " skills for founders with a local equity calculator worked in exact fractions, so each cap-table, dilution and"
+    " deal-term figure a skill takes from the calculator comes with a command you can run yourself to print it again."
+)
+_BADGE_ROW = '<p align="center">\n  <a href="https://github.com/BwL1289/founder-deal-skills/actions/workflows/ci.yml">'
+_CODE_BLOCK = re.compile(r"^```.*?^```$", re.MULTILINE | re.DOTALL)
 _SUBTITLE = "From first split to final sale, worked from your side"
 # What a screen reader says for either banner, and how the README's description of it starts.
 _LABEL = "Founder Deal Skills: from first split to final sale, worked from your side"
@@ -199,6 +211,24 @@ def _site_stages() -> list[tuple[str, str, list[tuple[bool, str, str]], list[tup
             coming.append((name, skill))
         cards.append((label.group(1), _flat(html.unescape(line.group(1))), chips, coming))
     return cards
+
+
+def test_the_readme_starts_with_its_title_and_one_sentence_that_says_what_it_is_then_the_banner_and_badges() -> None:
+    text = _README.read_text(encoding="utf-8")
+    title, definition, banner, badges = text.split("\n\n", 4)[:4]
+    lede = re.search(r"([\w-]+) " + re.escape(_LEDE_TAIL), _opening())
+    sentence = _flat(definition)
+
+    assert title == _TITLE
+    # The title is the README's only level-one heading; a "# " line inside a code block is a comment, not a heading.
+    assert [line for line in _CODE_BLOCK.sub("", text).splitlines() if line.startswith("# ")] == [_TITLE]
+    assert sentence.startswith(_DEFINITION_HEAD) and sentence.endswith(_DEFINITION_TAIL), sentence
+    assert sentence.count(". ") == 0, "one sentence"
+    # The same count as the lede's, which the site's lede repeats and the site's tests tie to the skill folders.
+    assert lede is not None
+    assert sentence.removeprefix(_DEFINITION_HEAD).removesuffix(_DEFINITION_TAIL) == lede.group(1).lower()
+    assert _BANNER_ALT.search(banner) is not None
+    assert badges.startswith(_BADGE_ROW)
 
 
 def test_the_readme_opens_with_the_six_stages_and_the_site_s_lede_and_says_its_tagline_once() -> None:

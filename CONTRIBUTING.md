@@ -1,6 +1,7 @@
 # Contributing
 
-Thanks for helping. Ideas for new skills, fixes to the math, clearer docs: all welcome.
+Thanks for helping. Ideas for new skills, fixes to the math, clearer docs: all welcome. Everyone taking part follows
+the [code of conduct](CODE_OF_CONDUCT.md), the Contributor Covenant 2.1.
 
 ## Requesting a skill
 
