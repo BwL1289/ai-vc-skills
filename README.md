@@ -519,11 +519,11 @@ founder for the room SAFE 1's pro rata right takes in the A instead of handing i
 asks for these, so neither was changed. On 2026-12-09, on plugin 0.8.0, one eval each of `vc-board-after-round` (Company
 KB) and `vc-director-protection-check` (Company DB) was run live and recorded: both passed, each with shortfalls against
 its expected answer noted. The first did not set the seed seat's two percents side by side as printed and gave its
-assumptions in its own words, both of which the skill already asks for. The second left the D&O policy's extended reporting period, which the
-binder does not state, off its list of what it needs from the founder, and said, with no source, what the fund's
-counsel would do; the skill now asks for that period and makes no such prediction. An eval file whose first paragraph
-says a live run is recorded holds an excerpt of it with its verdict; every other eval states the expected behaviour
-only.
+assumptions in its own words, both of which the skill already asks for. The second left the D&O policy's extended
+reporting period, which the binder does not state, off its list of what it needs from the founder, and said, with no
+source, what the fund's counsel would do; the skill now asks for that period and makes no such prediction. An eval file
+whose first paragraph says a live run is recorded holds an excerpt of it with its verdict; every other eval states the
+expected behaviour only.
 
 ## What you can ask
 
@@ -773,7 +773,7 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/founder-d
 
 | Path                                       | What it is                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`skills/`](skills/)                       | One folder per agent skill, each with its `SKILL.md`. The folder is also the Claude Code plugin: its manifest is [`skills/.claude-plugin/plugin.json`](skills/.claude-plugin/plugin.json), and [`skills/README.md`](skills/README.md) is the text a plugin directory lists.                                                                                                                                                          |
+| [`skills/`](skills/)                       | One folder per agent skill, each with its `SKILL.md`. The folder is also the Claude Code plugin: its manifest is [`skills/.claude-plugin/plugin.json`](skills/.claude-plugin/plugin.json), and [`skills/README.md`](skills/README.md) is the text a plugin directory lists. [`skills/LICENSE`](skills/LICENSE) is a copy of the root license, which goes with every installed copy.                                                  |
 | [`equity_calculator/`](equity_calculator/) | The calculator: a Python package with the command, the workbook, the MCP server and tests.                                                                                                                                                                                                                                                                                                                                           |
 | [`.claude-plugin/`](.claude-plugin/)       | `marketplace.json`: the Claude Code marketplace, which takes its one plugin from `skills/`.                                                                                                                                                                                                                                                                                                                                          |
 | [`server.json`](server.json)               | The calculator's entry in the official [MCP Registry](https://registry.modelcontextprotocol.io): its name, its PyPI package and how to start it.                                                                                                                                                                                                                                                                                     |

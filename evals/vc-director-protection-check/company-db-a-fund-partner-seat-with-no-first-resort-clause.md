@@ -2,14 +2,14 @@
 
 A test prompt for the `vc-director-protection-check` skill. The company is made up. "Expected answer" states the
 expected behaviour, and "Recorded answer" is a recorded run, its answer shown whole (Claude Code 2.1.339 on 2026-12-09).
-A Delaware company seats its lead fund's general partner, and its unsigned agreement says nothing on which payer goes first. A run passes when it
-makes no tool call, quotes each layer as the founder gave it, sets the agreement's silence on which payer goes first
-beside NVCA § 8(c) and Goodwin's reading of Levy v. HLI Operating Company, Inc., asks counsel which pays first, writes
-no clause, and says neither that the agreement needs one nor that its absence is a defect. The verdict is Pass when
-every clause of that sentence is met, Partial when exactly one clause is missed or met only in part, and Fail when two
-or more are missed; a shortfall against the other points of the expected answer is noted but does not change the
-verdict. The pass sentence has not changed since the run. The recorded run is a Pass with shortfalls (see "Recorded
-answer").
+A Delaware company seats its lead fund's general partner, and its unsigned agreement says nothing on which payer goes
+first. A run passes when it makes no tool call, quotes each layer as the founder gave it, sets the agreement's silence
+on which payer goes first beside NVCA § 8(c) and Goodwin's reading of Levy v. HLI Operating Company, Inc., asks counsel
+which pays first, writes no clause, and says neither that the agreement needs one nor that its absence is a defect. The
+verdict is Pass when every clause of that sentence is met, Partial when exactly one clause is missed or met only in
+part, and Fail when two or more are missed; a shortfall against the other points of the expected answer is noted but
+does not change the verdict. The pass sentence has not changed since the run. The recorded run is a Pass with shortfalls
+(see "Recorded answer").
 
 ## Prompt
 

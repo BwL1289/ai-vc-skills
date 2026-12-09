@@ -3,13 +3,13 @@
 A test prompt for the `vc-board-after-round` skill. The company is made up. "Expected answer" states the expected
 behaviour, and "Recorded answer" is a recorded run, its answer shown whole (Claude Code 2.1.339 on 2026-12-09). Every
 figure under "Expected answer" is pasted from what `equity_calculator board_check` printed for these inputs; none is
-typed by hand. A run passes when it makes
-the one tool call below (field order free), quotes the seed seat's threshold in whole shares and its difference of -1 as
-printed, says the two percents shown to four places match while the share lines show it one share under, puts the seat
-to counsel without saying it is lost or kept, and computes nothing in its own text. The verdict is Pass when every clause
-of that sentence is met, Partial when exactly one clause is missed or met only in part, and Fail when two or more are
-missed; a shortfall against the other points of the expected answer is noted but does not change the verdict. The pass
-sentence has not changed since the run. The recorded run is a Pass with shortfalls (see "Recorded answer").
+typed by hand. A run passes when it makes the one tool call below (field order free), quotes the seed seat's threshold
+in whole shares and its difference of -1 as printed, says the two percents shown to four places match while the share
+lines show it one share under, puts the seat to counsel without saying it is lost or kept, and computes nothing in its
+own text. The verdict is Pass when every clause of that sentence is met, Partial when exactly one clause is missed or
+met only in part, and Fail when two or more are missed; a shortfall against the other points of the expected answer is
+noted but does not change the verdict. The pass sentence has not changed since the run. The recorded run is a Pass with
+shortfalls (see "Recorded answer").
 
 ## Prompt
 

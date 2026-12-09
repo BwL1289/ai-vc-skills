@@ -59,9 +59,9 @@ ENABLE_CLAUDEAI_MCP_SERVERS=false claude -p "$(cat prompt.txt)" --model claude-f
 With the pack: the plugin loads from this repository's `skills` folder, with its skills and the calculator's MCP
 server. Of Claude Code's built-in tools the session is offered only Agent (Task is its older name), Read, Skill and
 ToolSearch (`--tools`), and those and the calculator's tools are allowed, as the command shows; `--tools` leaves the
-calculator's MCP tools as they are. A subagent's own tool calls are not in Claude Code's transcript of the session; Claude Code keeps each subagent's
-transcript in its configuration folder (`projects/<folder>/<session>/subagents/`), and the runner copies them into the
-run's folder after the run.
+calculator's MCP tools as they are. A subagent's own tool calls are not in Claude Code's transcript of the session;
+Claude Code keeps each subagent's transcript in its configuration folder (`projects/<folder>/<session>/subagents/`), and
+the runner copies them into the run's folder after the run.
 
 ```
 UV_NO_CACHE=1 ENABLE_CLAUDEAI_MCP_SERVERS=false claude -p "$(cat prompt.txt)" --model claude-fable-5-2 \

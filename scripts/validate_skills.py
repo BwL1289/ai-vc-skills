@@ -7,9 +7,11 @@ many skills it checked. The rules:
 - ``name`` equals the folder, is at most 64 characters, and uses only lowercase letters, digits and single hyphens;
 - ``description`` is at most 1,024 characters, and neither field contains ``<`` or ``>``;
 - the root README links every skill folder, so the skills table never falls behind;
-- the plugin is the ``skills`` folder: its manifest, ``skills/.claude-plugin/plugin.json``, points its ``skills`` field at
-  that folder itself (``"."``), the marketplace at the root (``.claude-plugin/marketplace.json``) takes the plugin from
-  ``./skills``, and no ``plugin.json`` sits at the root, so plugin directories and installers read the skills only;
+- the plugin is the ``skills`` folder: its manifest, ``skills/.claude-plugin/plugin.json``, points its ``skills`` field
+  at that folder itself (``"."``), the marketplace at the root (``.claude-plugin/marketplace.json``) takes the plugin
+  from ``./skills``, and no ``plugin.json`` sits at the root, so plugin directories and installers read the skills only;
+- the plugin folder carries the license: ``skills/LICENSE`` is the root ``LICENSE`` byte for byte, since an installed
+  copy holds only that folder and the MIT license asks that its text go with every copy;
 - every folder in ``skills/`` but the hidden ``.claude-plugin`` is a skill;
 - no file named ``SKILL.md`` sits anywhere but ``skills/<folder>/SKILL.md``: ``npx skills add`` listed the template as a
   skill when it was ``template/SKILL.md``, and other installers and skill directories may search the same way, so the
@@ -37,6 +39,9 @@ MARKETPLACE = Path(".claude-plugin") / "marketplace.json"
 ROOT_MANIFEST = Path(".claude-plugin") / "plugin.json"
 PLUGIN_SKILLS = (".", "./")
 PLUGIN_SOURCE = ("./skills", "./skills/")
+# An installed copy holds only the plugin folder, and the MIT license asks that its text go with every copy.
+LICENSE = Path("LICENSE")
+PLUGIN_LICENSE = Path("skills") / "LICENSE"
 # Folders a clone may hold that never reach the published repository: git's own, virtual environments, caches, builds,
 # and `.agents`, where `npx skills add` installs the skills when it runs inside a checkout. Git never tracks `.git`,
 # and .gitignore lists every other one.
@@ -115,7 +120,7 @@ def stray_skill_files(root: Path) -> list[str]:
 
 def check_plugin(root: Path) -> list[str]:
     """Every problem with the plugin's layout: its manifest in the skills folder, the marketplace's source, no root
-    manifest."""
+    manifest, and the license's copy in the plugin folder."""
     problems = []
     manifest = root / PLUGIN_MANIFEST
     if manifest.is_file():
@@ -133,9 +138,14 @@ def check_plugin(root: Path) -> list[str]:
     if marketplace.is_file():
         for plugin in json.loads(marketplace.read_text(encoding="utf-8")).get("plugins", []):
             if plugin.get("source") not in PLUGIN_SOURCE:
-                problems.append(
-                    f"{MARKETPLACE.as_posix()}: {plugin.get('name')!r} has source {plugin.get('source')!r}, not './skills'"
-                )
+                name, source = plugin.get("name"), plugin.get("source")
+                problems.append(f"{MARKETPLACE.as_posix()}: {name!r} has source {source!r}, not './skills'")
+    license_file, license_copy = root / LICENSE, root / PLUGIN_LICENSE
+    if license_file.is_file():
+        if not license_copy.is_file():
+            problems.append(f"{PLUGIN_LICENSE.as_posix()}: missing; copy {LICENSE.as_posix()} into the plugin folder")
+        elif license_copy.read_bytes() != license_file.read_bytes():
+            problems.append(f"{PLUGIN_LICENSE.as_posix()}: differs from {LICENSE.as_posix()}; copy it again")
     return problems
 
 

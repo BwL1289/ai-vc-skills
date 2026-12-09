@@ -99,6 +99,37 @@ def test_a_missing_manifest_a_root_manifest_and_a_marketplace_source_elsewhere_a
     ]
 
 
+def test_the_plugin_folder_carries_the_repository_license() -> None:
+    """An installed copy holds only the plugin folder, so the MIT license's text must be inside it."""
+    assert (ROOT / "skills" / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()
+
+
+@pytest.mark.parametrize(
+    ("copy", "expected"),
+    [
+        (None, "skills/LICENSE: missing; copy LICENSE into the plugin folder"),
+        ("MIT License\n\nCopyright (c) someone else\n", "skills/LICENSE: differs from LICENSE; copy it again"),
+    ],
+)
+def test_a_missing_or_stale_license_copy_is_named(tmp_path: Path, copy: str | None, expected: str) -> None:
+    root = _repo(tmp_path, {"deal-math": _GOOD.format(name="deal-math")})
+    (root / "LICENSE").write_text("MIT License\n\nCopyright (c) 2026 Benjamin Leff\n", encoding="utf-8")
+    if copy is not None:
+        (root / "skills" / "LICENSE").write_text(copy, encoding="utf-8")
+
+    _, problems = check_repository(root)
+
+    assert problems == [expected]
+
+
+def test_a_matching_license_copy_passes(tmp_path: Path) -> None:
+    root = _repo(tmp_path, {"deal-math": _GOOD.format(name="deal-math")})
+    (root / "LICENSE").write_text("MIT License\n", encoding="utf-8")
+    (root / "skills" / "LICENSE").write_text("MIT License\n", encoding="utf-8")
+
+    assert check_repository(root) == (1, [])
+
+
 def test_no_skills_at_all_is_named(tmp_path: Path) -> None:
     (tmp_path / "README.md").write_text("", encoding="utf-8")
 
