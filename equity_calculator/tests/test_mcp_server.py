@@ -87,12 +87,16 @@ _SDK_SETTINGS = {
     "FASTMCP_WARN_ON_DUPLICATE_PROMPTS": "false",
     "FASTMCP_DEPENDENCIES": '["requests"]',
     "FASTMCP_LIFESPAN": "null",
+    "FASTMCP_MAX_REQUEST_BODY_SIZE": "1",
+    "FASTMCP_SESSION_IDLE_TIMEOUT": "1",
+    "FASTMCP_MAX_SESSIONS": "1",
     "FASTMCP_AUTH__ISSUER_URL": "http://0.0.0.0:9/",
     "FASTMCP_AUTH__SERVICE_DOCUMENTATION_URL": "http://0.0.0.0:9/docs",
     "FASTMCP_AUTH__CLIENT_REGISTRATION_OPTIONS__ENABLED": "true",
     "FASTMCP_AUTH__REVOCATION_OPTIONS__ENABLED": "true",
     "FASTMCP_AUTH__REQUIRED_SCOPES": '["read"]',
     "FASTMCP_AUTH__RESOURCE_SERVER_URL": "http://0.0.0.0:9/mcp",
+    "FASTMCP_AUTH__VALIDATE_TOKEN_RESOURCE": "true",
     "FASTMCP_TRANSPORT_SECURITY__ENABLE_DNS_REBINDING_PROTECTION": "false",
     "FASTMCP_TRANSPORT_SECURITY__ALLOWED_HOSTS": '["0.0.0.0:*"]',
     "FASTMCP_TRANSPORT_SECURITY__ALLOWED_ORIGINS": '["http://0.0.0.0:9"]',
@@ -1227,9 +1231,9 @@ def test_without_the_mcp_sdk_the_server_names_the_pinned_install_command(start: 
         check=False,
     )
 
-    assert [pin for pin in dependencies if pin.startswith("mcp")] == ["mcp==1.28.1"]
+    assert [pin for pin in dependencies if pin.startswith("mcp")] == ["mcp==1.30.0"]
     assert finished.returncode == 1
-    assert finished.stderr.strip() == "The equity calculator's MCP server needs the MCP SDK: pip install 'mcp==1.28.1'"
+    assert finished.stderr.strip() == "The equity calculator's MCP server needs the MCP SDK: pip install 'mcp==1.30.0'"
 
 
 def test_the_mcp_sdk_is_a_dependency_and_the_mcp_extra_an_empty_alias() -> None:
@@ -1237,7 +1241,7 @@ def test_the_mcp_sdk_is_a_dependency_and_the_mcp_extra_an_empty_alias() -> None:
     extra stays, empty, so install lines that name it (`equity_calculator[mcp]`) keep working."""
     project = tomllib.loads(_PYPROJECT.read_text())["project"]
 
-    assert "mcp==1.28.1" in project["dependencies"]
+    assert "mcp==1.30.0" in project["dependencies"]
     assert project["optional-dependencies"]["mcp"] == []
     assert project["scripts"]["equity_calculator_mcp"] == "equity_calculator.mcp_server:main"
 

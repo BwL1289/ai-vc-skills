@@ -832,6 +832,10 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The calculator's MCP SDK pin moves from `mcp==1.28.1` to `mcp==1.30.0` (released 2026-09-07). The tests'
+  table of the SDK's settings adds the four `FASTMCP_*` settings 1.30.0 reads (`MAX_REQUEST_BODY_SIZE`,
+  `SESSION_IDLE_TIMEOUT`, `MAX_SESSIONS` and `AUTH__VALIDATE_TOKEN_RESOURCE`), so each is checked to change nothing;
+  the server's docstring, its install hint and the package README name the new version.
 - The README, the website, both banners, the site's share titles, `AGENTS.md` and the plugin's and the marketplace's
   descriptions present the pack as the founder's whole deal, from first split to final sale, in six stages: own,
   prepare, raise, negotiate, govern and sell. Before, they led with term sheets. The site's long opening sentence

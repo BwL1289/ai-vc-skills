@@ -21,7 +21,7 @@ dependencies = [
   # Exact pin: the workbook's formats and formulas were checked cell by cell against this release.
   "openpyxl==3.1.5",
   # The MCP SDK, for the MCP server (`equity_calculator mcp`, or `equity_calculator_mcp`): a dependency of every
-  # install, so the server needs no extra named. Exact pin, released 2026-06-26. A scenario never imports it.
+  # install, so the server needs no extra named. Exact pin, released 2026-09-07. A scenario never imports it.
   "mcp==1.30.0",
 ]
 # No License classifier: `license` above states the license, and PEP 639 deprecates the classifiers.
