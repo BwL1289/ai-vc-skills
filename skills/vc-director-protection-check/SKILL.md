@@ -64,7 +64,9 @@ the founder**, the open asks under that name; a live drill waits for the founder
    and any cover for the fund itself; and the period it lasts after the director leaves.
 6. **The D&O insurance:** the binder or the policy's declarations, and from them, in their own words, whether Side A,
    Side B and Side C are named, the policy period, and any extended reporting period (the tail) with its length as
-   stated. A limit, retention, premium or insurer the founder gives is listed as given and never discussed.
+   stated. A limit, retention, premium or insurer the founder gives is listed as given and never discussed. A binder
+   or declarations that state no extended reporting period leave a gap, never an answer: the tail is "not stated", and
+   its bracketed ask below goes under **Needs from the founder**.
 7. **The term sheet's lines** on the board seat and on D&O insurance, if any, word for word.
 
 A missing input becomes a named gap, written as a bracketed ask: `[the state the company is incorporated in]`, `[the
@@ -136,9 +138,11 @@ states it]`. A gap holds only its own layer: every layer given goes ahead.
    the company's indemnification is not available "(i.e., bankruptcy or derivative suits)". Beside it (Delaware only),
    § 145(g): "A corporation shall have power to purchase and maintain insurance on behalf of any person who is or was a
    director, officer". The tail is the binder's extended reporting period, with its length as the binder states it, or
-   "not stated". The model's insurance clause states no policy limit and does not promise that an insurer pays
-   (OpenAgreements, adapted). Ask the broker; never say whether the coverage is enough, and never recommend a limit, a
-   retention, a premium or an insurer.
+   "not stated". When the binder or the declarations state none, write "not stated" in its row, ask the broker about
+   it, and list `[the D&O policy's extended reporting period, as the binder states it]` under **Needs from the
+   founder** as well: a binder's silence is never read as a tail or as no tail. The model's insurance clause states no
+   policy limit and does not promise that an insurer pays (OpenAgreements, adapted). Ask the broker; never say whether
+   the coverage is enough, and never recommend a limit, a retention, a premium or an insurer.
 7. **Where the layers do not line up.** List each place two layers differ, both sides quoted as stated, each as a
    question with whom to ask. Never work out how two periods compare, never call either side short, long or a defect,
    and never say which document should change. Look for these:
@@ -182,9 +186,14 @@ For the insurance broker:
 3. **Where the layers do not line up:** each place, both sides quoted, as a question, with whom to ask.
 4. **Questions for counsel,** then **questions for the insurance broker,** numbered, only those the documents raise.
 5. **Sources** the answer quotes, each with its link and, for OpenAgreements, its credit line.
-6. **Needs from the founder:** every bracketed gap still open.
+6. **Needs from the founder:** every bracketed gap still open, the D&O policy's extended reporting period among them
+   whenever the binder states none.
 7. **Close:** have counsel and the broker review the four layers before the director joins; not legal, tax,
    insurance or investment advice.
+
+State only what the founder's documents and the lines in Sources say. Never predict what anyone will do, raise or ask
+(counsel on either side, the fund, the new director, the broker or a court), and never say when a point will come up:
+where the answer would turn on what someone will do, write a question for counsel or the broker instead.
 
 For example, Company DY (made up), a Delaware corporation seating an independent director, gives a charter, bylaws, a
 signed agreement and a binder. Part of the answer:
@@ -268,5 +277,8 @@ The four layers, the places to look where they do not line up and the questions 
 - Every clause, period, Side and date is the founder's, from the company's documents. It supplies none, quotes no
   source beyond the lines in Sources, and never says what other companies, funds or directors do.
 - It never role-plays or speaks as an investor, a director, a named firm, an insurer or anyone's counsel.
+- It never predicts what anyone will do, raise or ask (counsel on either side, the fund, the new director, the broker
+  or a court), and no line in Sources makes such a prediction: a point that turns on one becomes a question for
+  counsel or the broker.
 - It works from the founder's text and files the agent can read in this session, looks nothing up, and sends nothing
   anywhere.

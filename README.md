@@ -516,8 +516,14 @@ the skill now covers each. On 2026-12-08, on plugin 0.7.0, one eval each of `vc-
 `vc-safe-stack-check` (Company SA) was run live and recorded: both passed, each with shortfalls against its expected
 answer noted: the first gave its assumptions in its own words, with no key or source quoted, and the second asked the
 founder for the room SAFE 1's pro rata right takes in the A instead of handing it to `vc-raise-plan`; each skill already
-asks for these, so neither was changed. An eval file whose first paragraph says a live run is recorded holds an excerpt
-of it with its verdict; every other eval states the expected behaviour only.
+asks for these, so neither was changed. On 2026-12-09, on plugin 0.8.0, one eval each of `vc-board-after-round` (Company
+KB) and `vc-director-protection-check` (Company DB) was run live and recorded: both passed, each with shortfalls against
+its expected answer noted. The first did not set the seed seat's two percents side by side as printed and gave its
+assumptions in its own words, both of which the skill already asks for. The second left the D&O policy's extended reporting period, which the
+binder does not state, off its list of what it needs from the founder, and said, with no source, what the fund's
+counsel would do; the skill now asks for that period and makes no such prediction. An eval file whose first paragraph
+says a live run is recorded holds an excerpt of it with its verdict; every other eval states the expected behaviour
+only.
 
 ## What you can ask
 

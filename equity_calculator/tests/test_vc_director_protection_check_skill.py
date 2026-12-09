@@ -166,7 +166,21 @@ _BANNED = (_RULING, _DRAFTING, _PICKING, _COVERAGE, _COMPARING)
 _BANNED_IDS = ("rule", "draft", "pick", "coverage", "compare")
 _NORM = re.compile(r"\b(?:typical(?:ly)?|customar(?:y|ily)|normal(?:ly)?|the norm|usual(?:ly)?|standard)\b", re.I)
 _EVAL_COMPANIES = ("da", "db", "dc", "dd", "de")
-_EVAL_OPENING = ("The company is made up.", "A run passes when", "this eval has not been run in a live session.")
+_EVAL_OPENING = ("The company is made up.", "A run passes when")
+# An eval with no recorded run says it has not been run; one with a recorded run says so and holds the run's answer
+# after the expected answer, opening with its verdict.
+_UNRECORDED = "this eval has not been run in a live session."
+_RECORDED = "## Recorded answer"
+_RECORDED_OPENING = '"Recorded answer" is a recorded run, its answer shown whole'
+_RECORDED_EVALS = ("db",)
+_VERDICT_LINE = re.compile(r"\*\*(?:Pass|Partial|Fail)\b[^*]*\*\*")
+_TAIL_ASK = "`[the D&O policy's extended reporting period, as the binder states it]`"
+# A prediction of what someone will do or raise, in a page's own words: the live run of Company DB said one.
+_PREDICTION = re.compile(
+    r"\bexpect (?:the|their|your|her|his|its)\b|\bwill (?:likely |probably )?(?:raise|push|insist|object)\b"
+    r"|\b(?:is|are) (?:likely|bound|sure) to (?:raise|push|insist|object)\b",
+    re.IGNORECASE,
+)
 _TERM_SHEET_REVIEW = "vc-term-sheet-review"
 _BOARD = "vc-board-after-round"
 _BACK = f"the {_NAME} skill (preview)"
@@ -215,7 +229,8 @@ def _eval(company: str) -> str:
 
 
 def _answer(text: str) -> str:
-    return _unwrapped(text.split("\n## Expected answer\n", 1)[1])
+    """The expected answer, unwrapped, without a recorded run's answer after it."""
+    return _unwrapped(text.split("\n## Expected answer\n", 1)[1].split(f"\n{_RECORDED}\n", 1)[0])
 
 
 def _prompt(text: str) -> str:
@@ -439,6 +454,13 @@ def test_there_are_five_evals_one_per_made_up_company() -> None:
         for words in _EVAL_OPENING:
             assert words in opening, (path.name, words)
         assert "## Prompt" in text and "## Expected answer" in text
+        recorded = f"\n{_RECORDED}\n" in text
+        assert recorded is (companies[number - 1] in _RECORDED_EVALS), path.name
+        assert (_UNRECORDED in opening) is not recorded and (_RECORDED_OPENING in opening) is recorded, path.name
+        if recorded:
+            assert text.index(f"\n{_RECORDED}\n") > text.index("\n## Expected answer\n"), path.name
+            assert _VERDICT_LINE.match(_section(_RECORDED, text).strip("\n").split("\n\n")[1]), path.name
+            assert "The answer is shown whole." in _unwrapped(_section(_RECORDED, text)), path.name
 
 
 @pytest.mark.parametrize("path", _EVALS, ids=lambda path: path.stem)
@@ -446,7 +468,8 @@ def test_each_eval_answer_quotes_only_its_prompt_a_confirmed_line_or_a_label(pat
     text = path.read_text(encoding="utf-8")
     prompt = _prompt(text)
 
-    for passage in _quoted(text.split("\n## Expected answer\n", 1)[1]):
+    # A recorded run's answer, after the expected one, is the run's own words and is graded in its verdict instead.
+    for passage in _quoted(text.split("\n## Expected answer\n", 1)[1].split(f"\n{_RECORDED}\n", 1)[0]):
         confirmed = any(passage in line for line in _ALL_CONFIRMED)
         assert confirmed or passage in prompt or passage in _LABELS, (path.name, passage)
 
@@ -565,3 +588,59 @@ def test_no_sentence_advises_or_sets_what_most_companies_do_as_a_norm(path: Path
 @pytest.mark.parametrize("planted", ADVICE_PLANTS)
 def test_the_advice_guard_catches_each_planted_sentence(planted: str) -> None:
     assert planted in advice_or_norm(_own_words(f"{_TEXT}\n{planted}\n"))
+
+
+def test_a_binder_that_states_no_tail_puts_its_ask_under_needs_from_the_founder() -> None:
+    """The live run of Company DB asked the broker about the tail but left the founder's ask out of its list."""
+    inputs = _unwrapped(_section("## Inputs"))
+    steps = _unwrapped(_section("## Steps"))
+    answering = _unwrapped(_section("## Answering"))
+
+    assert "A binder or declarations that state no extended reporting period leave a gap, never an answer" in inputs
+    assert _TAIL_ASK.strip("`") in inputs
+    assert (
+        f'When the binder or the declarations state none, write "not stated" in its row, ask the broker about it, and'
+        f" list {_TAIL_ASK} under **Needs from the founder** as well" in steps
+    )
+    assert "a binder's silence is never read as a tail or as no tail" in steps
+    assert "the D&O policy's extended reporting period among them whenever the binder states none" in answering
+    # Every eval whose binder states no tail expects that ask.
+    for path in _EVALS:
+        text = path.read_text(encoding="utf-8")
+        if "nothing about an extended reporting period" in _prompt(text):
+            assert _TAIL_ASK in _answer(text), path.name
+
+
+def test_the_skill_never_predicts_what_anyone_will_do() -> None:
+    """The live run of Company DB said the fund's counsel would raise the clause; no document or source says so."""
+    limits = _unwrapped(_section("## Limits"))
+
+    assert (
+        "It never predicts what anyone will do, raise or ask (counsel on either side, the fund, the new director, the"
+        " broker or a court), and no line in Sources makes such a prediction" in limits
+    )
+    assert "Never predict what anyone will do, raise or ask" in _unwrapped(_section("## Answering"))
+    for path in (_SKILL, *_EVALS):
+        assert _PREDICTION.search(_own_words(path.read_text(encoding="utf-8"))) is None, path.name
+
+
+def test_the_prediction_guard_catches_the_recorded_runs_sentence() -> None:
+    assert _PREDICTION.search("Expect the fund's counsel to raise this before closing if yours does not.")
+    assert _PREDICTION.search("Their counsel will likely raise it at closing.")
+    assert _PREDICTION.search("The fund is likely to insist on a first-resort clause.")
+
+
+def test_the_company_db_run_is_recorded_as_a_pass_with_its_shortfalls() -> None:
+    """The first live run, on plugin 0.8.0, met every clause of the pass sentence; its list of needs left out the tail
+    the binder does not state, and it predicted what the fund's counsel would do. The skill now covers both."""
+    text = _eval("db")
+    recorded = _unwrapped(_section(_RECORDED, text)).strip()
+
+    assert recorded.startswith("Recorded with Claude Code 2.1.339 on 2026-12-09, with `claude-fable-5-2`, plugin 0.8.0")
+    assert "**Pass, with shortfalls against the expected answer.** It met every clause of the pass sentence above." in (
+        recorded
+    )
+    assert "did not ask for the D&O policy's extended reporting period, though the binder states none" in recorded
+    assert "Expect the fund's counsel to raise this before closing if yours does not." in recorded
+    assert "The eval has not been run again." in recorded
+    assert _TAIL_ASK in _answer(text)

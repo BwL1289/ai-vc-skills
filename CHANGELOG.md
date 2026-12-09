@@ -6,6 +6,19 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- A live run each of the `vc-board-after-round` eval Company KB and the `vc-director-protection-check` eval Company DB
+  (Claude Code 2.1.339, `claude-fable-5-2`, 2026-12-09, plugin 0.8.0, $0.75 and $0.58), recorded whole in their evals:
+  both Pass, each with shortfalls against its expected answer noted. Each session loaded its skill with its first tool
+  call. The board check made the one `equity_board_check` call, its input the expected call's in every figure with the
+  founder's own labels, quoted the seed seat's 1,000,001-share threshold and its difference of -1 as printed, said the
+  10.0000% shows only because of rounding, and put the seat to the lawyer without saying it is kept or lost; short of the
+  expected answer, it did not set the seed seat's two percents side by side as printed and gave its assumptions in its
+  own words, with no source quoted, both of which the skill already asks for. The director protection check made no
+  calculator call, quoted each layer as stated, set the agreement's silence on her fund beside NVCA § 8(c) and Goodwin's
+  reading of Levy, asked counsel which pays first and wrote no clause; short of the expected answer, its list of what it
+  needs from the founder left out the D&O policy's extended reporting period, which the binder does not state, and it
+  said, with no source, that the fund's counsel would raise the clause. Both pass sentences are pinned as they stood at
+  the run. Both skills stay in preview.
 - The README and the site link the calculator's Serverdex listing with its badge (the link is what makes that listing
   live); the site's image check now names that badge beside the M8ven one.
 - Plugin version 0.8.0. The five versions move to 0.8.0 together (the plugin's, the marketplace's, the
@@ -832,6 +845,12 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- `vc-director-protection-check`, after its first live run: a binder or declarations that state no extended reporting
+  period now leave a gap, never an answer: the tail is "not stated" in its row, the broker is asked, and
+  `[the D&O policy's extended reporting period, as the binder states it]` goes under "Needs from the founder" too. The
+  skill now never predicts what anyone will do, raise or ask (counsel on either side, the fund, the new director, the
+  broker or a court); a point that turns on it becomes a question for counsel or the broker. Its tests check both, and a
+  guard over the skill and its evals catches a prediction like the run's.
 - The README, the website, both banners, the site's share titles, `AGENTS.md` and the plugin's and the marketplace's
   descriptions present the pack as the founder's whole deal, from first split to final sale, in six stages: own,
   prepare, raise, negotiate, govern and sell. Before, they led with term sheets. The site's long opening sentence
