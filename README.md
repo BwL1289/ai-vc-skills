@@ -885,7 +885,7 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/founder-d
 
 ## Getting help
 
-- **A question:** open an [issue](https://github.com/BwL1289/founder-deal-skills/issues/new).
+- **A question:** ask in [GitHub Discussions](https://github.com/BwL1289/founder-deal-skills/discussions).
 - **A bug or a wrong number:** open a
   [bug report](https://github.com/BwL1289/founder-deal-skills/issues/new?template=bug_report.yml) with the exact command
   or prompt, what it printed, and the number you expected with its source.

@@ -13,7 +13,8 @@ All notable changes to this repository. Dates are UTC.
   then the trap's own command and lines it prints, the same as in "See it catch a trap"), "Examples" (four common
   tasks, each linked to a playground tab and an existing eval or example), "Why exact" (five checkable
   points and how the pack differs from asking a model, a spreadsheet and a cap-table platform, with the dated eval's tie
-  stated) and "Getting help" (questions and bugs to issues, security problems as SECURITY.md says). Its install section
+  stated) and "Getting help" (questions to GitHub Discussions, bugs to issues, security problems as SECURITY.md says).
+  Its install section
   lists the requirements the pack documents: Python 3.12 or later, uv for the plugin's server, an MCP client, Node.js
   22.20 or later for the skills installer, and no operating system named. `CODE_OF_CONDUCT.md` is the Contributor
   Covenant 2.1, its contact the private reporting route SECURITY.md names, linked from CONTRIBUTING.md and the README.
