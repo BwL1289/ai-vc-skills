@@ -66,8 +66,8 @@ _LEDE_TAIL = (
     " of the table."
 )
 _NEVER = "It never picks a term sheet, a funding path or a split for you. Not investment, legal or tax advice."
-# The README's first lines: a plain-text title, then one sentence that says what the pack is and how a figure is checked,
-# then the banner, then the badge row. The sentence counts the skills in the same word as the lede.
+# The README's first lines: a plain-text title, then one sentence that says what the pack is and how a figure is
+# checked, then the banner, then the badge row. The sentence counts the skills in the same word as the lede.
 _TITLE = "# Founder Deal Skills"
 _DEFINITION_HEAD = "Founder Deal Skills is a Claude Code plugin and MCP server that pairs "
 _DEFINITION_TAIL = (
