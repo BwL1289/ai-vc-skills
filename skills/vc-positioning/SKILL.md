@@ -39,11 +39,11 @@ adds a fact about the company that the founder did not give.
   - How much to raise and what it buys: the vc-round-sizing skill.
   - A term sheet you were offered: the vc-term-sheet-review skill (preview).
   - Diligence after the first meeting, with a data-room checklist: the vc-diligence-questions skill.
-  - Writing the investor updates themselves: the vc-current-investor-update skill (preview).
+  - Writing the investor updates themselves: vc-current-investor-update (preview).
   - Metrics and their definitions: the vc-metrics-readiness skill (preview).
   - The memo a champion partner is likely to write for the partnership: the vc-investor-memo skill.
   - Market size, bottom-up: the vc-market-sizing skill.
-  - Keeping prospective investors updated before the raise: the vc-prospective-investor-update skill (preview).
+  - Keeping prospective investors updated before the raise: vc-prospective-investor-update (preview).
   - The competition map and slide: the vc-competitive-landscape skill (preview).
   - The intro emails themselves (a forwardable blurb, a cold email, follow-ups): the vc-intro-email skill (preview).
   - Passes investors have already sent, read and answered: the vc-pass-debrief skill (preview).
@@ -226,7 +226,7 @@ paragraph above):
   or minor).
 - A reason you cannot tie to a line the founder wrote is not an objection. List it apart as a gap, worded as a
   question to the founder.
-- Do not judge whether another line of the material answers an objection: raise it anyway, however short the
+- Do not rule on whether another line of the material answers an objection: raise it anyway, however short the
   material; the refute pass decides. Return "nothing found" only when no line of the material gives this lens an
   objection worth a partner's time.
 

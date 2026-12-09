@@ -337,7 +337,7 @@ Every lens gets the same brief, with its own name and test filled in:
   and how much it hurts (sinks the case, weakens it, or minor).
 - A reason you cannot tie to a line of the memo or the material is not an objection. List it apart as a gap, worded as
   a question to the founder.
-- Do not judge whether another line answers an objection: raise it anyway, however short the material; the refute
+- Do not rule on whether another line answers an objection: raise it anyway, however short the material; the refute
   pass decides. A line that
   carries its own answer (a risk stated with what is being done and what shows it) is not objected to for lacking
   that answer. Return "nothing found" only when no line gives this lens an objection worth the partnership's time.

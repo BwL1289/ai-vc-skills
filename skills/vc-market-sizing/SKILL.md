@@ -277,7 +277,7 @@ Every lens gets the same brief, with its own name and test filled in:
 - Return at most three objections, strongest first. For each: the founder's line, quoted word for word with its
   place; why a partner is likely to doubt it; and how much it hurts (ends the meeting, weakens it, or minor).
 - A doubt you cannot tie to a line the founder wrote is not an objection: list it apart as a question to the founder.
-- Do not judge whether another line of the material answers an objection: raise it anyway, however short the
+- Do not rule on whether another line of the material answers an objection: raise it anyway, however short the
   material; the refute pass decides. Return "nothing found" only when no line of the material gives this lens an objection worth a partner's
   time.
 

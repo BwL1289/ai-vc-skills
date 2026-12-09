@@ -35,7 +35,7 @@ reason, figure or event the founder did not give.
     skill.
   - Questions the founder could not answer in the meeting: the vc-partner-meeting skill.
   - Product decisions that read as generic: the vc-taste-check skill.
-  - Keeping a fund that said "come back later" up to date: the vc-prospective-investor-update skill (preview).
+  - Keeping a fund that said "come back later" up to date: vc-prospective-investor-update (preview).
 - Back to the raise, a hand-off with no group of its own: the investor list and the tracker (who to write to next, who
   passed and why, what is left of the round): the vc-raise-plan skill (preview).
 
@@ -81,7 +81,7 @@ goes to Other, as stated, never to the nearest group. The groups are this skill'
 | Belief in a claim      | A figure or claim questioned, "not sure the numbers hold up"                                   | The vc-claims-check skill                                                                |
 | Round and terms        | "the round is too big", "the valuation", "the use of funds"                                    | The vc-round-sizing skill; the ask's arithmetic, the vc-deal-math skill                  |
 | Product                | "feels like a feature", "not differentiated enough"                                            | The vc-taste-check skill; the vc-competitive-landscape skill when a rival is named       |
-| Stage or timing        | "too early for us", "come back when ..."                                                       | The come-back list; the vc-prospective-investor-update skill                             |
+| Stage or timing        | "too early for us", "come back when ..."                                                       | The come-back list; vc-prospective-investor-update                                       |
 | Answers in the meeting | "left with open questions on ...", "couldn't get clear answers on ..."                         | The vc-partner-meeting skill                                                             |
 | Other, as stated       | A reason no other row covers (a regulatory risk, the business model, the cap table)            | No skill named: quote it and ask `[what would answer this, in your view]`                |
 | Fund fit               | "outside our thesis", "we don't lead seed rounds", "a portfolio conflict", "too small a check" | Nothing to fix in the company: as stated, the reason is about the fund, not the business |
@@ -146,8 +146,8 @@ One short reply per pass the founder wants to answer, in the founder's voice, re
   asking them to reconsider.
 - **Names their reason** in their own words, briefly, when that helps ("Understood on the traction").
 - **Keeps the door open:** when the pass names a come-back condition and the founder agrees, it says the founder will
-  write when it is met; when the founder wants to send occasional updates, it offers one (the
-  vc-prospective-investor-update skill); otherwise it ends on one line that keeps the door open and promises nothing
+  write when it is met; when the founder wants to send occasional updates, it offers one
+  (vc-prospective-investor-update); otherwise it ends on one line that keeps the door open and promises nothing
   ("I'd welcome staying in touch."). Every reply has one of the three; none offers updates the founder did not ask
   to send.
 - **Asks for at most one referral,** and only when the founder wants to: one person, a founder or an investor, the

@@ -1,6 +1,6 @@
 ---
 name: vc-prospective-investor-update
-description: Helps a founder write the short update they send to investors they hope to raise from, in the months before the raise, so each reader sees a line of progress and not a single dot. It keeps the same few metrics with the same definitions in every update, shows each metric's earlier values as stated, ties the last update's promises to what happened, and makes one ask. Investors are only names the founder supplies; it looks nobody up and sends nothing. A runway figure, when the update shows one, goes to the calculator's runway_plan tool. A skeptical reader pass has independent lenses flag spin, moved goalposts, changed metric definitions and promises left unreported, and a refute pass drops what the founder's material answers. Use when a founder says write an update for the VCs we're warming up, draft my monthly update to prospective investors, keep investors warm before our raise, or review my prospect update. Never invents or hides numbers. Not investment or legal advice.
+description: Helps a founder write the short update for investors they hope to raise from, in the months before the raise, so each reader sees a line of progress and not a single dot. It keeps the same few metrics with the same definitions in every update, shows each metric's earlier values as stated, ties the last update's promises to what happened, and makes one ask. Investors are only names the founder supplies; it looks nobody up and sends nothing. A runway figure, when the update shows one, goes to the calculator's runway_plan tool. A skeptical reader pass has independent lenses flag spin, moved goalposts, changed metric definitions and promises left unreported, and a refute pass drops what the founder's material answers. Use when a founder says write an update for the VCs we're warming up, draft my monthly update to prospective investors, keep investors warm before our raise, or review my prospect update. Never invents or hides numbers. Not investment or legal advice.
 ---
 
 # VC prospective investor update
@@ -25,7 +25,7 @@ adds a figure, customer, event or investor the founder did not give, and never l
   the founder's list of names, or this period's update to current investors. Any of these may come as a file the agent
   can read in this session.
 - Hand off:
-  - The update to investors already on the cap table: the vc-current-investor-update skill. When the founder sends
+  - The update to investors already on the cap table: vc-current-investor-update. When the founder sends
     both in one period, write that one first; this skill then takes its figures (the section "Built from this period's
     current-investor update").
   - Each claim's evidence across a deck and a one-pager sent with the update: the vc-claims-check skill.
@@ -33,7 +33,7 @@ adds a figure, customer, event or investor the founder did not give, and never l
   - How much to raise and which milestone it buys: the vc-round-sizing skill. This skill's runway call carries no raise
     and no milestone.
   - Whether a metric's definition is the one investors expect: the vc-metrics-readiness skill. This skill keeps a
-    definition the same over time without judging it.
+    definition the same over time without ruling on it.
   - The first email to an investor (an intro blurb, a cold email, follow-ups): the vc-intro-email skill (preview).
   - A fund that passed and said when to come back, read and answered: the vc-pass-debrief skill (preview).
 
@@ -68,7 +68,7 @@ grocer"); the event and its figures are kept.
 ## The shared rules for metrics
 
 The rules for keeping metrics consistent from one update to the next, and the six status words for tying each metric
-to the last update, live in one file the vc-current-investor-update skill keeps:
+to the last update, live in one file that vc-current-investor-update keeps:
 [`../vc-current-investor-update/references/metric-consistency.md`](../vc-current-investor-update/references/metric-consistency.md)
 from this skill's folder (the plugin installs both folders side by side under `skills/`). Read it at step 3. This skill
 keeps no copy. If the file is not there (the vc-current-investor-update folder was not installed), say so in one line,
@@ -316,7 +316,7 @@ Every lens gets the same brief, with its own name and test filled in:
   minor).
 - A reason you cannot tie to a line of the material is not an objection. List it apart as a question to the founder.
   Never turn an objection into a question because another line may answer it.
-- Do not judge whether another line of the draft answers an objection: raise it anyway, and the refute pass decides.
+- Do not rule on whether another line of the draft answers an objection: raise it anyway, and the refute pass decides.
   Return "nothing found" only when no line of the material gives this lens an objection worth an investor's time.
 
 **How to run the lenses.** With a subagent tool (in Claude Code, the Agent or Task tool), run the four lenses as
@@ -343,7 +343,7 @@ objection about the same line merge, keeping both lens names. Questions go to th
 ### Stage B: refute
 
 Each objection gets its own refute pass. With a subagent tool, launch one subagent per objection in a single message,
-so they run in parallel; never put two objections in one subagent, and never judge them in the main agent instead. Give
+so they run in parallel; never put two objections in one subagent, and never weigh them in the main agent instead. Give
 each the founder's material, the draft, that one objection, the Pattern column of the table below, and everything from
 "The refute brief:" to the end of this stage, and nothing else. Without a subagent tool, decide the objections one at a
 time against the same brief.
@@ -424,7 +424,7 @@ skill's authors read; say so when it is used.
 
 ## Built from this period's current-investor update
 
-When the founder also sends an update to current investors this period (the vc-current-investor-update skill), this
+When the founder also sends an update to current investors this period (vc-current-investor-update), this
 update is cut from it, never written apart from it:
 
 - The same figures, word for word, and the same metric definitions. Step 5 sets each figure and definition the founder
@@ -473,7 +473,7 @@ These are frameworks, not voices: the post's author and the people the guides qu
 is about meeting potential investors early, not written updates, and is from 2010; say so when a founder leans on it.
 The section names, the line table's layout, the one ask, the promise statuses, the rows marked unverified and the rules
 for an update cut from the current-investor one are this skill's own judgment, unverified. The metric rules and the
-Definitions block come from the shared rules file, which is the vc-current-investor-update skill's: that skill's
+Definitions block come from the shared rules file, which vc-current-investor-update keeps: that skill's
 pattern table gives their sources, not re-read for this one, so here they are unverified. The two-stage reader pass
 (attack, then refute with the founder's own material) is this repository's own method.
 

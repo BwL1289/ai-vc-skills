@@ -242,7 +242,7 @@ Every lens gets the same brief, with its own name and test filled in:
   its slide; why a partner is likely to read that line as a reason to pass; and how much it hurts (ends the meeting,
   weakens it, or minor).
 - A reason you cannot tie to a line of the deck is not an objection. List it apart as a gap, worded as a question.
-- Do not judge whether another line of the material answers an objection: raise it anyway, however short the
+- Do not rule on whether another line of the material answers an objection: raise it anyway, however short the
   material; the refute pass decides. Return "nothing found" only when no line of the deck gives this lens an objection
   worth a partner's time.
 

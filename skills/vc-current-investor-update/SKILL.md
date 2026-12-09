@@ -35,7 +35,7 @@ adds a figure, customer or event the founder did not give, and never leaves out 
   - Whether a metric's definition is the one investors expect, and ARR, retention, churn, CAC payback or burn multiple
     checked from their parts: the vc-metrics-readiness skill (preview).
   - The short update a founder sends prospective investors before a raise, cut from this one when both go out in the
-    same period: the vc-prospective-investor-update skill (preview). This skill's runway call carries no raise and no
+    same period: vc-prospective-investor-update (preview). This skill's runway call carries no raise and no
     milestone, and it writes no version for people who are not yet investors.
 
 ## Inputs
@@ -91,8 +91,8 @@ once that the update keeps the same sections every time; the section stays, with
 
 The rules for metrics and their definitions, the six status words for tying each metric out to the last update, the
 Definitions block and the figures no tool here checks live in one file this skill keeps:
-[`references/metric-consistency.md`](references/metric-consistency.md). Read it before step 3. The
-vc-prospective-investor-update skill reads the same file, so the two updates keep their metrics the same way. In short:
+[`references/metric-consistency.md`](references/metric-consistency.md). Read it before step 3.
+vc-prospective-investor-update reads the same file, so the two updates keep their metrics the same way. In short:
 the same metrics with the same definitions every time; each metric set beside the last update's as stated, with one
 status, compared as written and never computed; every figure no tool computes quoted as stated, unchecked.
 
@@ -269,7 +269,7 @@ Every lens gets the same brief, with its own name and test filled in:
   it as a reason to trust the founder less; and how much it costs (fix before sending, worth fixing, or minor).
 - A reason you cannot tie to a line of the material is not an objection. List it apart as a question to the founder.
   Never turn an objection into a question because another line may answer it.
-- Do not judge whether another line of the draft answers an objection: raise it anyway, and the refute pass decides.
+- Do not rule on whether another line of the draft answers an objection: raise it anyway, and the refute pass decides.
   Return "nothing found" only when no line of the material gives this lens an objection worth an investor's time.
 
 **How to run the lenses.** With a subagent tool (in Claude Code, the Agent or Task tool), run the four lenses as
@@ -294,7 +294,7 @@ objection about the same line merge, keeping both lens names. Questions go to th
 ### Stage B: refute
 
 Each objection gets its own refute pass. With a subagent tool, launch one subagent per objection in a single message,
-so they run in parallel; never put two objections in one subagent, and never judge them in the main agent instead. Give
+so they run in parallel; never put two objections in one subagent, and never weigh them in the main agent instead. Give
 each the founder's material, the draft, that one objection, the Pattern column of the table below, and everything from
 "The refute brief:" to the end of this stage, and nothing else. Without a subagent tool, decide the objections one at a
 time against the same brief.
@@ -405,8 +405,8 @@ tie-out statuses and the rows marked unverified are this skill's own judgment, u
 
 - Not investment, legal or tax advice. It does not say what a founder must disclose, or to whom.
 - It drafts and reviews only. It sends nothing, keeps no list of investors, and looks nothing up.
-- It writes for current investors only; an update for people who are not yet investors goes to the
-  vc-prospective-investor-update skill.
+- It writes for current investors only; an update for people who are not yet investors goes to
+  vc-prospective-investor-update.
 - It never invents, strengthens or hides a figure, customer, event or lowlight, in a draft or in a refute pass. A
   founder who asks to leave out bad news hears once why it costs trust; the draft keeps it.
 - No arithmetic outside the equity calculator's tools: no growth rates, deltas, cash bridges or conversions. Two

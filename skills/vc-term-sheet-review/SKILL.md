@@ -141,18 +141,18 @@ words, with the report and its date, when a founder asks whether a 1x non-partic
 
 ## Protective-provisions map
 
-A mode of its own, for a founder who asks which planned actions need whose approval, or whether they can act without
-asking the investors. It is not the review: the review's Inputs and Steps do not apply, no tool is called, no term is
+A mode of its own, for a founder who asks which planned actions need whose approval, or whether they must ask the
+investors first. It is not the review: the review's Inputs and Steps do not apply, no tool is called, no term is
 marked and no lens or refute pass runs. From the founder's term sheet or charter it lists each protective provision in
 the text's own order and words, the approval each names (the Requisite Holders, the Requisite Directors or both, in the
 text's own words), whether the founder's investors' rights agreement repeats it, and what the founder's definition says
 when a preferred seat is vacant ("then seated"), with each planned action set beside the provisions whose words name it,
 so the founder sees which approvals to raise before the board acts. Follow
 [references/protective-provisions-map.md](references/protective-provisions-map.md) step by step. It never says an action
-is approved, void or curable, or that it needs no consent, and never drafts or redlines a waiver, consent, minutes or
-resolution. Whether a plan comes within a provision, whether a threshold is met and what a vacancy changes are questions
-for the founder's lawyer; § 204 of the Delaware General Corporation Law, on ratification, is named only, inside such a
-question, for a Delaware corporation.
+is approved, void or curable, or that it does not need consent, and never drafts or redlines a waiver, consent, minutes
+or resolution. Whether a plan comes within a provision, whether a threshold is met and what a vacancy changes are
+questions for the founder's lawyer; § 204 of the Delaware General Corporation Law, on ratification, is named only,
+inside such a question, for a Delaware corporation.
 
 ## Steps
 
@@ -301,7 +301,7 @@ Every lens gets the same brief, with its own name and test filled in:
   a later deal is likely to ask about it, or minor).
 - An objection you cannot tie to a line of the sheet is not an objection. List it apart as a gap, worded as a
   question.
-- Do not judge whether another line of the sheet answers an objection: raise it anyway, however short the material;
+- Do not rule on whether another line of the sheet answers an objection: raise it anyway, however short the material;
   the refute pass decides. Return "nothing found" only when no line of the sheet gives this lens an objection worth
   the founder's time. Say nothing about whether to sign.
 
@@ -492,6 +492,6 @@ repository's own method.
   say whether a named investor offers better terms.
 - The adversarial review predicts likely objections from the sheet's text; a real investor or acquirer may raise
   others.
-- The protective-provisions map never says an action is approved, void or curable, or that it needs no consent, and
-  never drafts or redlines a waiver, consent, minutes or resolution: it lists the founder's own text and asks.
+- The protective-provisions map never says an action is approved, void or curable, or that it does not need consent,
+  and never drafts or redlines a waiver, consent, minutes or resolution: it lists the founder's own text and asks.
 - It works from the founder's text and sends nothing anywhere.

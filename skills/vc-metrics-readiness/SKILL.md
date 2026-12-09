@@ -24,9 +24,9 @@ score and never says "ready" or "not ready", and never adds a figure the founder
 - Hand off:
   - The ask, ownership after the round, the SAFE stack, the pool and the runway a priced round buys: the vc-deal-math
     skill. A runway with no raise, or on a SAFE or note raise, and how much to raise: the vc-round-sizing skill.
-  - Writing the update itself, with the same metric definitions every time: to current investors, the
-    vc-current-investor-update skill; to investors the founder hopes to raise from, the vc-prospective-investor-update
-    skill. This skill checks whether each definition is the one investors expect.
+  - Writing the update itself, with the same metric definitions every time: to current investors,
+    vc-current-investor-update; to investors the founder hopes to raise from, vc-prospective-investor-update. This
+    skill checks whether each definition is the one investors expect.
   - Every other claim in the materials (customers, team, market, competition): the vc-claims-check skill, whose steps
     this skill follows for metrics.
   - The story and the one-liner: the vc-positioning skill. One equity question with no metrics: the equity-calculator
@@ -289,7 +289,7 @@ Every lens gets the same brief, with its own name and test filled in, and the De
   weakens it, or minor).
 - A reason you cannot tie to a line the founder wrote is not an objection. List it apart as a gap, worded as a
   question. Never turn an objection into a gap because another line may answer it.
-- Do not judge whether another line of the material answers an objection: raise it anyway, and the refute pass
+- Do not rule on whether another line of the material answers an objection: raise it anyway, and the refute pass
   decides. Return "nothing found" only when no line of the material gives this lens an objection worth a partner's
   time.
 
@@ -324,7 +324,7 @@ mismatch on merges into that mismatch's entry and keeps the lens name. Gaps from
 ### Stage B: refute
 
 Each objection gets its own refute pass. With a subagent tool, launch one subagent per objection in a single message,
-so they run in parallel; never put two objections in one subagent, and never judge them in the main agent instead. Give
+so they run in parallel; never put two objections in one subagent, and never weigh them in the main agent instead. Give
 each the founder's material, that one objection, the Pattern column of this skill's pattern table and of
 vc-claims-check's discount table, and everything from "The refute brief:" to the end of this stage, and nothing else.
 Without a subagent tool, decide the objections one at a time against the same brief.

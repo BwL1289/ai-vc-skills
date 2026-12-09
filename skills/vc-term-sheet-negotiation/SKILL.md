@@ -296,7 +296,7 @@ Its brief:
   why a partner reading the counter is likely to question it; and what in the founder's own material would answer it,
   never a new term or figure.
 - A doubt you cannot tie to a line the founder wrote is not an attack: list it apart as a question to the founder.
-- Do not judge whether another line of the material answers an attack: raise it anyway, however short the material,
+- Do not rule on whether another line of the material answers an attack: raise it anyway, however short the material,
   and the refute pass decides. Return "nothing found" only when no line gives an attack worth the founder's time.
 
 **How to run it.** With a subagent tool (in Claude Code, the Agent or Task tool), run the lens as a subagent, however

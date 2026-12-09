@@ -48,7 +48,7 @@ skill; a priced round now weighed against a convertible note now, with a next ro
 the vc-deal-math skill's step 7; how much to raise on a phased plan to the vc-round-sizing skill; traction metrics to
 the vc-metrics-readiness skill; a market slide to the vc-market-sizing skill; one term sheet to the vc-term-sheet-review
 skill, and two to four priced term sheets set side by side to the vc-term-sheet-compare skill (preview); an update to
-current investors to the vc-current-investor-update skill; a hiring plan against a term sheet's pool ask to the
+current investors to vc-current-investor-update; a hiring plan against a term sheet's pool ask to the
 vc-option-pool-plan skill; whom to pitch, in what order, and whether the pipeline fills the round to the vc-raise-plan
 skill; a cap table to tie out to the vc-cap-table-check skill (preview); the SAFEs and notes listed one by one before a
 priced round (each form as stated, the MFN holders, side letters, the board's approval of each issuance) to the

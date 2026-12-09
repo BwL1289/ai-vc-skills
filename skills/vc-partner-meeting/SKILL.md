@@ -120,7 +120,7 @@ lenses" says, so the lenses do not anchor on the numbers or the bank; step 4 the
    - The founder's runway if no new money comes in: `equity_runway_plan`, with today's cash, one `plan` case of
      today's monthly spend and revenue, and the founder's figure as the top-level `stated_runway_months`:
      `{"inputs": {"cash_on_hand": "...", "cases": [{"name": "plan", "phases": [{"from_month": 1, "gross_burn": "...", "revenue": "..."}]}], "stated_runway_months": "..."}}`.
-     With no cash or burn given, ask for them; never divide cash by burn yourself. Never send cash the founder did not
+     With no cash or burn given, ask for them; never divide cash by burn by hand. Never send cash the founder did not
      give (no stand-in zero): with it missing, no runway call runs and each runway line reads "not computed: waiting
      for [cash in the bank today]", never 0.00 months. A zero the founder states is theirs: send it, and quote the
      tool's runway as printed.
@@ -194,7 +194,7 @@ how many questions a lens returns: three, or two for each background lens run be
   weak answer hurts (ends the meeting, weakens it, or minor).
 - A question you cannot tie to a line the founder wrote is not an attack. List it apart as a gap, worded as a
   question to the founder.
-- Do not judge whether another line of the material answers a question: raise it anyway, however short the material,
+- Do not rule on whether another line of the material answers a question: raise it anyway, however short the material,
   and the refute pass decides. Return "nothing found" only when no line of the material gives this lens a question
   worth a partner's time.
 

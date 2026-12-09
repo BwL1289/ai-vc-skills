@@ -15,6 +15,7 @@ from typing import Any
 
 import pytest
 from equity_calculator.__main__ import _INPUT_MODELS, run
+from tests.support_handoffs import hands_off_to
 
 # The skill sits in the repository root's skills/ folder, where the Claude Code plugin finds it.
 _SKILL = Path(__file__).resolve().parents[2] / "skills" / "equity-calculator" / "SKILL.md"
@@ -300,5 +301,5 @@ def test_the_skill_asks_the_founders_basis_assumes_no_figure_and_points_to_the_r
         "vc-term-sheet-review",
         "vc-current-investor-update",
     ):
-        assert f"the {name} skill" in text, name
+        assert hands_off_to(name, text), name
         assert (_SKILL.parents[1] / name / "SKILL.md").is_file(), name

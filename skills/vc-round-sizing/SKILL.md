@@ -230,7 +230,7 @@ Its brief:
 - Return at most three attacks, strongest first. For each: the founder's line, quoted word for word; why a partner is
   likely to doubt it; and the evidence that would answer it, or the pattern it matches.
 - A doubt you cannot tie to a line the founder wrote is not an attack: list it apart as a question to the founder.
-- Do not judge whether another line of the material answers an attack: raise it anyway, however short the material,
+- Do not rule on whether another line of the material answers an attack: raise it anyway, however short the material,
   and the refute pass decides. Return "nothing found" only when no line of the material gives an attack worth a
   partner's time.
 

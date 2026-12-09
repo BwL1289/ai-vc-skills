@@ -257,7 +257,7 @@ Every lens gets the same brief, with its own name and test filled in:
   it, or minor).
 - A reason you cannot tie to a line the founder wrote is not an objection. List it apart as a gap, worded as a
   question to the founder.
-- Do not judge whether another line of the material answers an objection: raise it anyway, however short the
+- Do not rule on whether another line of the material answers an objection: raise it anyway, however short the
   material, and the refute pass decides. Return "nothing found" only when no line of the material gives this lens an
   objection worth a partner's time.
 

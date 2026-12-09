@@ -100,7 +100,7 @@ _SKILL_MARKS = {_CAP_UNCHECKED, _NEXT_ROUND, _IF_ASKED, _STAGE_RULE}
 _FD_ASK = "`[fully diluted shares before the round, SAFEs and notes left out]`"
 # The attack brief's fixed sentence and the refute pass's one-question-per-subagent rule, shared across the pack.
 _RAISE_ANYWAY = (
-    "Do not judge whether another line of the material answers a question: raise it anyway, however short the "
+    "Do not rule on whether another line of the material answers a question: raise it anyway, however short the "
     "material; the refute pass decides."
 )
 _ONE_PER_SUBAGENT = "launch one subagent per question in a single message; never put two questions in one subagent"

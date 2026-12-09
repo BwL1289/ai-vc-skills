@@ -28,8 +28,8 @@ contact details, and never adds a figure, customer, credential or fact the found
     founder to it when the one-liner is not clear; an email cannot fix an unclear story.
   - Each claim's evidence, and figures that disagree across the documents: the vc-claims-check skill (preview). The
     reader pass hands it every such flag.
-  - The update the founder sends prospective investors once a conversation has started: the
-    vc-prospective-investor-update skill (preview).
+  - The update the founder sends prospective investors once a conversation has started:
+    vc-prospective-investor-update (preview).
   - The deck the email links to: the vc-deck-review skill.
   - A reply to an investor who passed: the vc-pass-debrief skill (preview).
   - The investor list and the tracker (who to write to next, who passed and why, what is left of the round): the
@@ -82,7 +82,7 @@ note and the blurb and say so in one line.
 - **Follow-up 1:** shorter than the email, with one new fact from the founder's material since the last email, or a
   bracketed ask for one; never the same email again, never a guilt line ("just bumping this").
 - **Follow-up 2:** the last one: one line of news if the founder has it, and an easy way to say no; it offers to keep
-  the investor updated, which the vc-prospective-investor-update skill drafts.
+  the investor updated, which vc-prospective-investor-update drafts.
 - **Timing:** the founder picks when to send each follow-up; the skill suggests no interval.
 
 ## Figures as the founder gave them

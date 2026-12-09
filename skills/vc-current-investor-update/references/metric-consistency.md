@@ -1,7 +1,7 @@
 # Keeping metrics consistent from one update to the next
 
-Two skills read this file: the vc-current-investor-update skill, which keeps it, and the vc-prospective-investor-update
-skill, which reads it in place from `../vc-current-investor-update/references/`. Neither skill keeps a copy. Both
+Two skills read this file: vc-current-investor-update, which keeps it, and vc-prospective-investor-update, which
+reads it in place from `../vc-current-investor-update/references/`. Neither skill keeps a copy. Both
 skills' tests check the status words below, so a change here is a change to both.
 
 ## Metrics and their definitions
@@ -46,7 +46,7 @@ Every metric's definition, word for word the same in every update; a change says
 
 ## Not checked here
 
-ARR, retention, churn, CAC payback and burn multiple are not checked by either update skill: each is quoted as stated
+ARR, retention, churn, CAC payback and burn multiple are not checked by either skill: each is quoted as stated
 with "not checked here: the vc-metrics-readiness skill checks it from its parts", and the answer points the founder to
 that skill; so are LTV, LTV/CAC, the Rule of 40 and the magic number. Figures no tool computes stay quoted as stated
 with "not checked: no tool computes this": growth rates and the change in cash between the two updates. For the

@@ -160,7 +160,7 @@ Every lens gets the same brief, with its own name and test filled in:
   question to the founder.
 - A call the founder labels a judgment before data, saying how they will know it was right, is not untrustworthy for
   lacking data yet.
-- Do not judge whether another line of the material answers an objection: raise it anyway, however short the
+- Do not rule on whether another line of the material answers an objection: raise it anyway, however short the
   material, and the refute pass decides. Return "nothing found" only when no line of the material gives this lens an
   objection worth a partner's time.
 
