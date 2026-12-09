@@ -36,7 +36,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement: open an issue at <https://github.com/BwL1289/founder-deal-skills/issues/new> that only asks for a private contact, with no details of the incident and no names, and send your report to the contact a community leader gives in reply. If the private reporting link [SECURITY.md](SECURITY.md#reporting-a-vulnerability) names, <https://github.com/BwL1289/founder-deal-skills/security/advisories/new>, opens a form for you, you can report there instead. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement. To report, open a new issue at <https://github.com/BwL1289/founder-deal-skills/issues/new> with "conduct" in its title that only asks the maintainer for a private channel. The issue is public, so put no details of the incident and no names in it. The maintainer replies in the issue with a private channel, and you send your report there. All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

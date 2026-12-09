@@ -18,14 +18,17 @@ All notable changes to this repository. Dates are UTC.
   section lists the requirements the pack documents: Python 3.12 or later (in a virtual environment where pip refuses
   the system's Python), uv for the plugin's server, an MCP client, Node.js 22.20 or later for the skills installer, and
   no operating system named. `CODE_OF_CONDUCT.md` is the Contributor Covenant 2.1, linked from CONTRIBUTING.md and the
-  README. It and SECURITY.md first send a report through an issue that only asks for a private contact, with no details
-  (and, for conduct, no names), and name GitHub's private reporting form second, for when its link opens a form. The
-  README's "Why exact" and "How it works" and the site say which figures are not rounded once for display: whole shares
-  and parts that must add up to their total, each by a rule the result prints, and the one marked approximation, a
-  note's interest over a part period. The README and the site show the calculator's MCPRush listing card, the README
-  says in one line what each listing badge (Glama, M8ven, Serverdex, MCPRush) claims, and the site's image check names
-  the card beside the M8ven and Serverdex badges. Tests pin the title and the sentence, its skill count tied to the
-  lede's, and the quick start's command and lines against the trap's.
+  README. It, SECURITY.md and the README's "Getting help" send a report through a new issue with "conduct" or "security"
+  in its title that only asks the maintainer for a private channel, with no details (and, for conduct, no names), and
+  the report goes to the channel the maintainer gives in reply. The README's "Why exact" and "How it works" and the site
+  say which figures are rounded before the display: whole shares, parts that must add up to their total and the amount a
+  note owes, each by a rule the result prints, and the one marked approximation, a note's interest over a part period.
+  The README says an MCP tool's result names its command and the calculator version, and that on the command line the
+  command is the one you ran and `equity_calculator --version` prints the version. The README and the site show the
+  calculator's MCPRush listing card, the README says in one line what each listing badge (Glama, M8ven, Serverdex,
+  MCPRush) claims, M8ven's in its badge's own words with a link to M8ven's page on how it verifies, and the site's image
+  check names the card beside the M8ven and Serverdex badges. Tests pin the title and the sentence, its skill count tied
+  to the lede's, and the quick start's command and lines against the trap's.
 - Plugin version 0.8.1. The five versions move to 0.8.1 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
   an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.1`. The calculator's results do

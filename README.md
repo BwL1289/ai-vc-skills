@@ -56,7 +56,8 @@ effective pre-money of $10,058,823.53, and the founders keep 60.0000%, not the 6
 - **Checkable.** The calculator's report says how each line was computed, each result lists its assumptions and their
   sources, and each calculator call comes with the command line that prints the same result. The skills ask every
   calculator answer to end with it, in a short **Check it yourself** part, with the calculator version that worked the
-  figures.
+  figures. An MCP tool's result names both; on the command line, the command is the one you ran, and
+  `equity_calculator --version` prints the version.
 - **Local.** The calculator runs on your machine and makes no network calls.
 - **On your side.** You are always the founder. An investor's view is only a lens the reviews apply: the skills never
   screen deals and never speak as a named investor or firm.
@@ -452,15 +453,16 @@ side](https://bwl1289.github.io/founder-deal-skills/playground/#paths).
 
 ## Why exact
 
-- **Exact fractions.** Every figure is worked as a fraction and rounded once, for display, except where the result
-  says otherwise: share counts given in whole shares and parts that must add up to their total (a founder split's
-  shares, payouts split to the cent) are rounded by a rule the result prints, and the one approximation, a note's
-  interest over a part period, is worked to 50 digits and marked. Add `--json` to a command to see each value's exact
+- **Exact fractions.** Every figure is worked as a fraction and rounded for display at the end, except where the
+  result prints a rule for rounding sooner: share counts given in whole shares (a founder split's shares and reserve,
+  vested shares, a pool in whole shares), parts that must add up to their total (payouts split to the cent) and the
+  amount a note owes, rounded to the cent before it converts. The one approximation, a note's interest over a part
+  period, is worked to 50 digits and marked. Add `--json` to a command to see each value's exact
   fraction beside its rounding.
 - **The same answer each time.** The same inputs give the same exact answer. Each scenario result the MCP server
   returns names the command line that prints it again and the calculator version that worked it, and the skills ask
   every calculator answer to end with them, in a **Check it yourself** part (when a skill falls back to the command
-  line, the command it ran).
+  line, the command it ran and the version `equity_calculator --version` prints).
 - **Assumptions printed.** Each result lists the conventions it rests on, such as how a SAFE converts and whether the
   new pool is made inside the pre-money, as labelled assumptions, each with its source or marked `unverified`.
 - **Figures re-run by the tests.** The trap's, the made-up deck's and the real deck's figures on this page are run
@@ -743,7 +745,7 @@ Once the plugin is installed, ask in plain words.
 2. **The calculator does the math.** Every figure a skill works out is meant to come from the exact equity calculator
    (its MCP tools or its command). Its report says how each line was computed, and each result lists its assumptions and
    their sources. The model reads, asks and writes; the skills tell it never to do the arithmetic itself, and to end
-   each answer with a **Check it yourself** part: the command line that prints the same figures again (each call's
+   each answer that uses its figures with a **Check it yourself** part: the command line that prints the same figures again (each call's
    inputs as one `--inputs` argument), with the calculator version that worked them, and, where its form takes those
    inputs, a link that opens the [playground](https://bwl1289.github.io/founder-deal-skills/playground/)'s tab with exactly
    them. A [dated eval](evals/model-vs-calculator/README.md) puts five cap-table questions about made-up companies to
@@ -781,15 +783,16 @@ The calculator's part, for the investor test:
     Selling 7% breaks even at a 7.53% gain."  + the formula, its source and every assumption
 ```
 
-- **Exact.** Every number is a fraction, rounded once for display, except whole shares and parts that must add up to
-  their total, each rounded by a rule the result prints, and the one marked approximation, a note's interest over a
-  part period. No floating point inside a result.
+- **Exact.** Every number is a fraction, rounded for display at the end, except whole shares, parts that must add up
+  to their total and the amount a note owes, each rounded sooner by a rule the result prints, and the one marked
+  approximation, a note's interest over a part period. No floating point inside a result.
 - **Checkable.** Each line of a result says how it was computed; each result lists the assumptions it rests on and
   their sources (Paul Graham, Sam Altman, Y Combinator's SAFE documents and its seed fundraising guide, and for the
   traction metrics a16z's two startup-metrics posts, Bessemer's "Scaling to $100 Million", David Sacks's "The Burn
   Multiple" and David Skok's "SaaS Metrics 2.0", and for market size Y Combinator's "How to Pitch Your Company"), and
-  marks the rest `unverified`. Each calculator call comes with the command line that prints the same result, and the
-  skills ask every calculator answer to end with it, as a short Check it yourself part.
+  marks the rest `unverified`. Each calculator call comes with the command line that prints the same result (an MCP
+  tool's result names it, with the calculator version; on the command line, it is the command you ran), and the skills
+  ask every calculator answer to end with it, as a short Check it yourself part.
 - **Five ways to run it.** The MCP server for agents, a command, an `.xlsx` workbook whose investor verdict re-works
   when you change a cell (`--xlsx deal.xlsx`), a Python package, and the website's
   [playground](https://bwl1289.github.io/founder-deal-skills/playground/), in your browser.
@@ -899,17 +902,20 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/founder-d
 - **A bug or a wrong number:** open a
   [bug report](https://github.com/BwL1289/founder-deal-skills/issues/new?template=bug_report.yml) with the exact command
   or prompt, what it printed, and the number you expected with its source.
-- **A security problem:** follow [SECURITY.md](SECURITY.md#reporting-a-vulnerability), and keep the details out of
-  public issues.
-- **Conduct:** everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
+- **A security problem:** open a new [issue](https://github.com/BwL1289/founder-deal-skills/issues/new) with
+  "security" in its title that only asks the maintainer for a private channel, with no details of the problem, and send
+  your report to the channel the maintainer gives in reply ([SECURITY.md](SECURITY.md#reporting-a-vulnerability)).
+- **Conduct:** everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). To report a problem, open a new
+  [issue](https://github.com/BwL1289/founder-deal-skills/issues/new) with "conduct" in its title that only asks the
+  maintainer for a private channel, with no details and no names, and send your report to the channel the maintainer
+  gives in reply.
 
 **Listed on** Glama, Serverdex and M8ven (the badges at the top) and MCPRush:
 
 [![Equity Calculator MCP server](https://mcprush.com/badge/equity-calculator-mcp/card.svg)](https://mcprush.com/to/equity-calculator-mcp?ref=badge)
 
 What each claims: Glama's badge shows the rating its directory gives the calculator's server; M8ven's badge says
-"Live: continuously verified", and its listing says the publisher has proved control of the repository and M8ven
-re-checks it on every push (the listing's grade is left off the badge); Serverdex's badge says that directory lists the server; MCPRush's card says
+"Live: continuously verified" ([how M8ven verifies](https://m8ven.ai/verified/how-we-verify)); Serverdex's badge says that directory lists the server; MCPRush's card says
 the same and carries MCPRush's own security rating of the server, with the access it needs, its tool count and the
 version MCPRush last read.
 
