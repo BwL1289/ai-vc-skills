@@ -442,8 +442,9 @@ report prints. That is a change of notation, not a calculation.
 - Y Combinator, "Series A Term Sheet Template": https://www.ycombinator.com/series_a_term_sheet
 - Y Combinator, "Post-Money Safe User Guide" and the post-money SAFE forms: https://www.ycombinator.com/documents
 
-These are the pages the pack's term sheet review cites, less its market survey, and Y Combinator's SAFE documents,
-which the calculator's assumptions cite; this skill names them as where a term is explained and quotes none of them.
+These are the pages the pack's term sheet review cites for its terms, less its market survey, and Y Combinator's SAFE
+documents, which the calculator's assumptions cite; this skill names them as where a term is explained and quotes none
+of them.
 The calculator's own sources are named in its assumptions. The lens, the patterns it tests, the drafting rules and
 every question for the lawyer are this skill's own, unverified. The two-stage review (attack, then refute with the
 founder's own material) is this repository's own method.

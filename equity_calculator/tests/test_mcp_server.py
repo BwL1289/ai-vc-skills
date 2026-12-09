@@ -32,6 +32,7 @@ from equity_calculator.schemas.equity import RaisePipelineResult, ScenarioInput
 from equity_calculator.text import render_sheet
 from openpyxl import load_workbook
 from tests.support import (
+    BOARD_KS,
     CAP_TABLE_CQ,
     COMPARE_BU,
     COMPARE_DX,
@@ -159,6 +160,7 @@ _SAMPLES: dict[str, dict[str, object]] = {
     "founder_split": FOUNDER_SPLIT_FA,
     "acquisition_proceeds": ACQUISITION_XB,
     "option_grant_check": OPTION_GRANT_OG,
+    "board_check": BOARD_KS,
 }
 # $1M in at a $1M pre-money with a 25% pre-money pool target and a $250k SAFE at a 50% discount: the pooled price is
 # exactly zero, so the round has no price (the same case as test_round_pool.py).
@@ -244,7 +246,7 @@ async def test_one_read_only_tool_per_scenario_and_no_workbook_tool_without_a_fo
     tools = await _tools(mcp_server.build_server())
 
     assert sorted(tool.name for tool in tools) == sorted(f"equity_{scenario}" for scenario in _INPUT_MODELS)
-    assert len(tools) == len(_SAMPLES) == 20
+    assert len(tools) == len(_SAMPLES) == 21
     for tool in tools:
         assert tool.annotations.readOnlyHint is True
         assert tool.annotations.openWorldHint is False
@@ -441,10 +443,11 @@ def _report_line(printed: str, code: str, words: str) -> list[str]:
     return [line for line in printed.splitlines() if code in line and line.endswith(f"  {words}")]
 
 
-def test_the_thirteen_scenarios_that_return_flags_are_the_ones_whose_results_carry_them() -> None:
+def test_the_fourteen_scenarios_that_return_flags_are_the_ones_whose_results_carry_them() -> None:
     """A new scenario with flags joins the checks below by itself; this list says which ones they reach."""
     assert set(_FLAGGED) == {
         "acquisition_proceeds",
+        "board_check",
         "cap_table_check",
         "deal_check",
         "dilution_paths",
@@ -495,7 +498,7 @@ async def test_each_tools_flag_words_are_what_its_check_it_yourself_command_prin
 
 
 def test_the_samples_raise_a_flag_in_every_scenario_that_has_flags_but_the_founder_split() -> None:
-    """So the check above reaches the tool's flag text for twelve scenarios; Company FA's split raises none."""
+    """So the check above reaches the tool's flag text for thirteen scenarios; Company FA's split raises none."""
     quiet = [
         scenario
         for scenario in _FLAGGED

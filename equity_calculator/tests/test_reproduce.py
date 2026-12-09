@@ -39,6 +39,7 @@ from equity_calculator.schemas.equity import ScenarioInput
 from equity_calculator.text import render_sheet
 from openpyxl import load_workbook
 from tests.support import (
+    BOARD_KS,
     CAP_TABLE_CQ,
     COMPARE_BU,
     DEAL_B,
@@ -86,6 +87,7 @@ _CALLS: dict[str, dict[str, object]] = {
     "founder_split": FOUNDER_SPLIT_FA,
     "acquisition_proceeds": ACQUISITION_XB,
     "option_grant_check": OPTION_GRANT_OG,
+    "board_check": BOARD_KS,
 }
 # A made-up split whose roles hold a quote mark, a letter beyond ASCII, an ampersand and a hash, each of which a shell
 # or a terminal could read as something else; no departure, so the founders tab takes it.

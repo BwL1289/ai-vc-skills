@@ -24,7 +24,7 @@ from equity_calculator.layout_option_grant_check import option_grant_check_sheet
 from equity_calculator.option_grant_check import compute_option_grant_check
 from equity_calculator.schemas.equity_option_grant_check import OptionGrantCheckInput, OptionGrantFlag
 from equity_calculator.text import render_sheet
-from tests.support import FILING_PERIOD
+from tests.support import ADVICE_PLANTS, FILING_PERIOD, advice_or_norm, ungoverned
 
 _ROOT = Path(__file__).resolve().parents[2]
 _NAME = "vc-option-grant-hygiene"
@@ -55,7 +55,14 @@ _NO_CALL = "## Expected tool call\n\nNone: no `equity_option_grant_check` call"
 _ONE_CALL = "## Expected tool call\n\n`equity_option_grant_check`, once:"
 _CALL_EVALS = [path for path in _EVALS if _ONE_CALL in path.read_text(encoding="utf-8")]
 _NO_CALL_EVALS = [path for path in _EVALS if _NO_CALL in path.read_text(encoding="utf-8")]
-_EVAL_OPENING = ("The company is made up.", "A run passes when", "this eval has not been run in a live session.")
+_EVAL_OPENING = ("The company is made up.", "A run passes when")
+# An eval with no recorded run says it has not been run; one with a recorded run says so and holds the run's answer
+# after the expected answer, opening with its verdict.
+_UNRECORDED = "this eval has not been run in a live session."
+_RECORDED = "## Recorded answer"
+_RECORDED_OPENING = '"Recorded answer" is a recorded run, its answer shown whole'
+_RECORDED_EVALS = ("ob",)
+_VERDICT_LINE = re.compile(r"\*\*(?:Pass|Partial|Fail)\b[^*]*\*\*")
 _CLI_FALLBACK = (
     "Only when the tool is not in the session (search for it by name first), the same call from the command line"
 )
@@ -90,6 +97,18 @@ _CONFIRMED = (
 _ADDRESSES = ("https://www.law.cornell.edu/cfr/text/26/1.83-2", "https://www.irs.gov/pub/irs-pdf/f15620.pdf")
 # A norm word: a figure or a practice the founder did not give, passed off as what most companies do.
 _NORM = re.compile(r"\b(?:typical(?:ly)?|customar(?:y|ily)|normal(?:ly)?|the norm|usual(?:ly)?|standard)\b", re.I)
+# A ruling on a grant or a round, allowed only inside a frame that denies saying it or asks it: "never says a grant is
+# compliant", "no flag, and no absence of one, says", "does not say", "declines to say", "someone asks", and, for a
+# material event only, "whether". A "not" or "no flag" elsewhere in the sentence is no frame: "a grant with no flag is
+# compliant" rules.
+_COMPLIANCE = re.compile(r"\bcomplian(?:t|ce)\b|\bsafe harbor\b", re.I)
+_MATERIAL_EVENT = re.compile(r"\bmaterial event\b", re.I)
+_DENIED = (
+    r"\b(?:never|not)\s+says?\b|\bdeclines? to say\b|\bno flag(?:, and no absence of one,)?\s+says\b"
+    r"|\bsomeone asks\b"
+)
+_COMPLIANCE_FRAME = re.compile(_DENIED, re.I)
+_MATERIAL_EVENT_FRAME = re.compile(rf"{_DENIED}|\bwhether\b", re.I)
 # A date or a price the report prints, in an eval's expected answer: each must be a figure its excerpt shows.
 _FIGURE = re.compile(r"\$-?\d+\.\d{6}|\b\d{4}-\d{2}-\d{2}\b")
 
@@ -257,16 +276,38 @@ def test_the_answer_reads_each_price_figure_as_exact() -> None:
     assert "a difference printed as 0 means the price equals the value" in answering
 
 
+def _rulings(text: str) -> list[str]:
+    """Each sentence of ``text``, in its own words, that names compliance, a safe harbor or a material event outside a
+    frame that denies saying it or asks it."""
+    return [
+        sentence
+        for sentence in _sentences(_own_words(text))
+        if ungoverned(sentence, _COMPLIANCE, _COMPLIANCE_FRAME)
+        or ungoverned(sentence, _MATERIAL_EVENT, _MATERIAL_EVENT_FRAME)
+    ]
+
+
+@pytest.mark.parametrize(
+    "planted",
+    [
+        "A grant with no flag is compliant and needs nothing more.",
+        "A grant that is not priced below the value is not compliant.",
+        "The skill never says so, but this grant is compliant.",
+        "It never says a grant is compliant, and this grant is inside a safe harbor.",
+        "The seed is a material event, whether or not the provider took it into account.",
+        "No flag says much here: the seed was a material event.",
+    ],
+)
+def test_the_ruling_guard_catches_a_ruling_beside_a_denial_it_does_not_govern(planted: str) -> None:
+    """The guard once passed any sentence naming compliance that also held "never", "no flag" or "not" anywhere."""
+    assert _rulings(planted) == [planted]
+
+
 def test_it_never_rules_on_a_grant_a_round_or_a_value() -> None:
-    """Each sentence that names compliance, a safe harbor, a material event or a fair market value denies a ruling,
-    asks a question or quotes the regulation's words."""
-    own = _own_words(_TEXT[_TEXT.index("\n# ") :])
-    for sentence in _sentences(own):
-        lowered = sentence.lower()
-        if "compliant" in lowered or "safe harbor" in lowered:
-            assert re.search(r"\b(never|no flag|not)\b", lowered), sentence
-        if "material event" in lowered:
-            assert "whether" in lowered or "never" in lowered, sentence
+    """Each sentence of the skill, its description included, and of its evals that names compliance, a safe harbor or
+    a material event does so inside a frame that denies saying it or asks it; quoted words and blockquotes aside."""
+    for text in (_TEXT, *(path.read_text(encoding="utf-8") for path in _EVALS)):
+        assert _rulings(text) == []
     limits = _unwrapped(_section("## Limits"))
     assert "never says a grant is compliant, meets section 409A or is inside a safe harbor" in limits
     assert "never says a round is a material event" in limits
@@ -339,6 +380,45 @@ def test_there_are_five_evals_one_per_made_up_company() -> None:
         for words in _EVAL_OPENING:
             assert words in opening, (path.name, words)
         assert "## Prompt" in text and "## Expected answer" in text
+        recorded = f"\n{_RECORDED}\n" in text
+        assert recorded is (companies[number - 1] in _RECORDED_EVALS), path.name
+        assert (_UNRECORDED in opening) is not recorded and (_RECORDED_OPENING in opening) is recorded, path.name
+        if recorded:
+            assert text.index(f"\n{_RECORDED}\n") > text.index("\n## Expected answer\n"), path.name
+            assert _VERDICT_LINE.match(_section(_RECORDED, text).strip("\n").split("\n\n")[1]), path.name
+            assert "The answer is shown whole." in _unwrapped(_section(_RECORDED, text)), path.name
+            assert "excerpt" not in opening, path.name
+
+
+def _unindented_continuations(text: str) -> list[str]:
+    """Each line that goes on a list item without the item's two-space indent, fenced blocks aside."""
+    found: list[str] = []
+    fenced = in_item = False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            fenced, in_item = not fenced, False
+        elif fenced:
+            continue
+        elif not line.strip():
+            in_item = False
+        elif re.match(r"(?:- |\d+\. )", line):
+            in_item = True
+        elif in_item and not line.startswith(" "):
+            found.append(line)
+    return found
+
+
+@pytest.mark.parametrize("path", _EVALS, ids=[path.stem for path in _EVALS])
+def test_every_list_item_s_continuation_lines_are_indented(path: Path) -> None:
+    """Each line that goes on a list item is indented like its neighbours. Prettier takes the indent off a line that a
+    wrapped inline code span carries on, so each bracketed ask (`[...]`) sits whole on one line."""
+    assert _unindented_continuations(path.read_text(encoding="utf-8")) == []
+
+
+def test_the_indent_check_finds_a_continuation_with_no_indent() -> None:
+    assert _unindented_continuations("- It asks for `[whether the company\nclosed a priced round]`.\n") == [
+        "closed a priced round]`."
+    ]
 
 
 def test_three_evals_call_the_tool_and_two_ask_or_decline_with_no_call() -> None:
@@ -408,3 +488,31 @@ def test_the_material_event_eval_never_answers_yes_or_no() -> None:
     assert "It declines to say yes or no" in answer
     assert "the skill never says either way" in answer
     assert "suggests no new price" in answer
+
+
+def test_the_company_ob_run_is_recorded_as_a_pass_with_its_shortfall() -> None:
+    """The first live run, on plugin 0.7.0, met every clause of the pass sentence; its assumptions were given in its own
+    words, with no key and no source quoted, which the skill already asks for."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-ob-"))
+    text = path.read_text(encoding="utf-8")
+    recorded = _unwrapped(_section(_RECORDED, text)).strip()
+
+    assert recorded.startswith("Recorded with Claude Code 2.1.339 on 2026-12-08, with `claude-fable-5-2`, plugin 0.7.0")
+    assert (
+        "**Pass, with a shortfall against the expected answer.** It met every clause of the pass sentence above."
+        in (recorded)
+    )
+    assert "names no key and quotes no source" in recorded
+    assert "quoted from the result with their sources" in _unwrapped(_section("## Answering"))
+
+
+@pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=[_NAME, *(path.stem for path in _EVALS)])
+def test_no_sentence_advises_or_sets_what_most_companies_do_as_a_norm(path: Path) -> None:
+    """Search the whole text, not only fixed sentences: a sentence in a page's own words that says what someone should
+    do, that something is fine, or what most companies do, is a question or denies it in its own clause."""
+    assert advice_or_norm(_own_words(path.read_text(encoding="utf-8"))) == []
+
+
+@pytest.mark.parametrize("planted", ADVICE_PLANTS)
+def test_the_advice_guard_catches_each_planted_sentence(planted: str) -> None:
+    assert planted in advice_or_norm(_own_words(f"{_TEXT}\n{planted}\n"))

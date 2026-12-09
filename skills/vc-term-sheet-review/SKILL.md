@@ -1,6 +1,6 @@
 ---
 name: vc-term-sheet-review
-description: Helps a founder understand a VC term sheet before the lawyer call. It explains each term plainly, sets it beside a published standard-and-clean Series A sheet, and marks it matching, differing from or not covered by the baseline. The economics run on the calculator, never by hand - valuation and pool shuffle with deal_check and pool, the founders' stake after the round, and a waterfall at several exits, low ones too, beside a 1x non-participating baseline when the preference differs. An adversarial review reads the terms as the next lead, an acquirer, the team and board will; a refute pass drops what the sheet answers. It ends with questions for the lawyer. Use when a founder says review my term sheet, what does this term mean, is this term sheet standard, what do I get at a low exit, or what is the liquidation preference doing. Two to four sheets side by side go to vc-term-sheet-compare. Preparing a counter goes to vc-term-sheet-negotiation. Never says whether to sign. Not legal, tax or investment advice.
+description: Helps a founder understand a VC term sheet before the lawyer call. It explains each term plainly and marks it against a published standard-and-clean Series A sheet. The economics run on the calculator, never by hand - valuation, pool shuffle, the founders' stake and a waterfall at several exits, low ones too. An adversarial review reads the terms as the next lead, an acquirer, the team and board will; a refute pass drops what the sheet answers. It ends with questions for the lawyer. A protective-provisions map shows which planned actions need the investors' or preferred directors' approval. Use when a founder says review my term sheet, what does this term mean, is this term sheet standard, what do I get at a low exit, what is the liquidation preference doing, or can we do this without asking the investors. Two to four sheets side by side go to vc-term-sheet-compare. Preparing a counter goes to vc-term-sheet-negotiation. Never says whether to sign. Not legal, tax or investment advice.
 ---
 
 # VC term sheet review
@@ -26,6 +26,8 @@ the founder did not give. It always tells the founder to have a lawyer review th
   with their lawyer.
 - "Is this term sheet standard?": never answer yes or no. Say which terms match the YC baseline, which differ and which
   it does not cover, each from the marks table, and that "standard" here means only that baseline.
+- "Which of our plans need the investors' consent?" "Can we just do it without asking the investors?" "What if our
+  investor director's seat is empty?": the protective-provisions map below, from the founder's term sheet or charter.
 - A pasted term sheet, a summary of its key terms, or a term sheet file the agent can read in this session, with or
   without the pro forma cap table that came with it.
 - Hand off:
@@ -50,6 +52,11 @@ the founder did not give. It always tells the founder to have a lawyer review th
     (preview).
   - An acquisition LOI (a buyer for the whole company, not an investor buying new shares): the
     vc-acquisition-loi-review skill (preview).
+  - The protection the company gives the director the sheet seats (the charter's exculpation, the bylaws'
+    indemnification, an indemnification agreement and D&O insurance), from the company's own documents: the
+    vc-director-protection-check skill (preview).
+  - The board once the round has closed (each seat, who designates it and its threshold set against the holdings, the
+    quorum, votes and consents): the vc-board-after-round skill (preview).
 
 ## Inputs
 
@@ -131,6 +138,21 @@ leans on it.
 Never quote a share of deals that use a term: no figure from a market survey appears in the answer. Cooley's Q2 2026
 Venture Financing Report says liquidation-preference structures "remained favorable to companies"; quote those
 words, with the report and its date, when a founder asks whether a 1x non-participating preference is still usual.
+
+## Protective-provisions map
+
+A mode of its own, for a founder who asks which planned actions need whose approval, or whether they can act without
+asking the investors. It is not the review: the review's Inputs and Steps do not apply, no tool is called, no term is
+marked and no lens or refute pass runs. From the founder's term sheet or charter it lists each protective provision in
+the text's own order and words, the approval each names (the Requisite Holders, the Requisite Directors or both, in the
+text's own words), whether the founder's investors' rights agreement repeats it, and what the founder's definition says
+when a preferred seat is vacant ("then seated"), with each planned action set beside the provisions whose words name it,
+so the founder sees which approvals to raise before the board acts. Follow
+[references/protective-provisions-map.md](references/protective-provisions-map.md) step by step. It never says an action
+is approved, void or curable, or that it needs no consent, and never drafts or redlines a waiver, consent, minutes or
+resolution. Whether a plan comes within a provision, whether a threshold is met and what a vacancy changes are questions
+for the founder's lawyer; § 204 of the Delaware General Corporation Law, on ratification, is named only, inside such a
+question, for a Delaware corporation.
 
 ## Steps
 
@@ -434,6 +456,17 @@ never an error.
   - "Term Sheet: Right of First Refusal": https://feld.com/archives/2005/06/term-sheet-right-of-first-refusal/
 - Cooley, "Q2 2026 Venture Financing Report" (17 August 2026), the web page (the PDF was not read):
   https://www.cooley.com/news/insight/2026/2026-08-17-q2-2026-venture-financing-report
+- NVCA, model Certificate of Incorporation (Fall 2026, last updated November 2026), Article Fourth, Part B, § 3.2 and
+  § 3.3, read in its Word file on 2026-12-08. All rights reserved, so the protective-provisions map quotes two short
+  lines only, attributed: https://nvca.org/model-legal-documents/
+- Steven Obiajulu, J.D., "NVCA Certificate of Incorporation in Delaware" and "NVCA Certificate of Incorporation
+  Reviewer Checklist", OpenAgreements (both last updated November 28, 2026), licensed CC BY 4.0:
+  https://creativecommons.org/licenses/by/4.0/
+  https://openagreements.org/practice-guides/startup-financing/nvca-certificate-of-incorporation
+  https://openagreements.org/checklists/venture-financing/nvca-certificate-of-incorporation
+  The map adapts their plain-language points on the directors' approval, vacant seats and an action listed in two
+  documents. Changes: shortened and reworded as this skill's steps and questions. The NVCA excerpts they quote keep
+  NVCA's rights and are not reused.
 
 The Feld series is from 2005 and written by investors; use it to explain what a term does, never as today's
 practice, and never repeat its worked figures. The YC baseline is one accelerator's view of a clean Series A, not a
@@ -459,4 +492,6 @@ repository's own method.
   say whether a named investor offers better terms.
 - The adversarial review predicts likely objections from the sheet's text; a real investor or acquirer may raise
   others.
+- The protective-provisions map never says an action is approved, void or curable, or that it needs no consent, and
+  never drafts or redlines a waiver, consent, minutes or resolution: it lists the founder's own text and asks.
 - It works from the founder's text and sends nothing anywhere.

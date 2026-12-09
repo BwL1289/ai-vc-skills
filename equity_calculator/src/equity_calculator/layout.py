@@ -4,8 +4,8 @@
 ``layout_runway_plan``, ``layout_metrics_check``, ``layout_market_sizing``, ``layout_instrument_compare``,
 ``layout_pool_plan``, ``layout_raise_pipeline``, ``layout_cap_table_check``, ``layout_dilution_paths``,
 ``layout_term_sheet_compare``, ``layout_founder_split``, ``layout_acquisition_proceeds``,
-``layout_option_grant_check``); the parts a sheet is built from (``Line``, ``Sheet``) live in ``sheet_parts`` and
-are re-exported here for callers that read a report.
+``layout_option_grant_check``, ``layout_board_check``); the parts a sheet is built from (``Line``, ``Sheet``) live in
+``sheet_parts`` and are re-exported here for callers that read a report.
 
 ``flag_meanings`` gives each flag a result raises with the words its report prints beside the code: the flag line's
 how-it-is-computed text, so the MCP server's tools hand a client the report's own meanings and no second table of
@@ -17,6 +17,7 @@ from __future__ import annotations
 from typing import assert_never
 
 from equity_calculator.layout_acquisition_proceeds import acquisition_proceeds_sheet
+from equity_calculator.layout_board_check import board_check_sheet
 from equity_calculator.layout_cap_table_check import cap_table_check_sheet
 from equity_calculator.layout_deal_check import deal_check_sheet
 from equity_calculator.layout_dilution import dilution_sheet
@@ -37,6 +38,7 @@ from equity_calculator.layout_vesting import vesting_sheet
 from equity_calculator.layout_waterfall import waterfall_sheet
 from equity_calculator.schemas.equity import (
     AcquisitionProceedsResult,
+    BoardCheckResult,
     CapTableCheckResult,
     DealCheckResult,
     DilutionPathsResult,
@@ -109,6 +111,8 @@ def sheet_for(result: ScenarioResult) -> Sheet:
             return acquisition_proceeds_sheet(result)
         case OptionGrantCheckResult():
             return option_grant_check_sheet(result)
+        case BoardCheckResult():
+            return board_check_sheet(result)
         case _:
             assert_never(result)
 

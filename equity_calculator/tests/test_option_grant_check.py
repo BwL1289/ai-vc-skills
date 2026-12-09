@@ -374,6 +374,47 @@ def test_every_flag_has_words_that_ask_and_never_rule() -> None:
     assert sheet_for(result).title == "Option grant check"
 
 
+# The 12-month flag's words for an options-only result, unchanged, and the caveat restricted stock adds to them.
+_AGE_WORDS = (
+    "The grant date is after the date 12 calendar months after the valuation in effect, and 26 CFR"
+    ' 1.409A-1(b)(5)(iv)(B)(2) reads "no more than 12 months before the relevant transaction": ask counsel and the'
+    " valuation provider whether the valuation could be relied on for this grant"
+)
+_AGE_CAVEAT = (
+    "; for restricted stock, that sentence is about options, so ask the accountant and counsel what the valuation's age"
+    " means for the holder, an 83(b) election included"
+)
+_LATE = "2026-02-23"  # 392 days after the valuation: flagged
+_IN_TIME = "2025-06-02"  # inside the 12 months: not flagged
+
+
+@pytest.mark.parametrize(
+    ("grants", "caveat"),
+    [
+        ((("restricted_stock", _LATE),), True),
+        ((("option", _LATE),), False),
+        ((("early_exercised_option", _LATE),), False),
+        ((("option", _LATE), ("restricted_stock", _LATE)), True),
+        ((("option", _LATE), ("restricted_stock", _IN_TIME)), False),
+    ],
+    ids=["restricted-stock", "option", "early-exercised-option", "both-flagged", "only-the-option-flagged"],
+)
+def test_the_12_month_flag_says_its_sentence_is_about_options_when_restricted_stock_carries_it(
+    grants: tuple[tuple[str, str], ...], caveat: bool
+) -> None:
+    """The 12-month sentence, like the exercise price one, is about options: when restricted stock carries the flag its
+    words say so and ask the accountant, as purchase_price_below_valuation's do; with no restricted stock carrying it,
+    the words are the same as before, in the report and in the MCP tool's What each flag means."""
+    result = option_grant_check(
+        valuations=[{"effective_date": "2025-01-27", "value_per_share": "0.42"}],
+        grants=[_grant(grant_date, kind=kind) for kind, grant_date in grants],
+    )
+    words = dict(flag_meanings(result))["valuation_older_than_12_months"]
+
+    assert words == (_AGE_WORDS + _AGE_CAVEAT if caveat else _AGE_WORDS)
+    assert words in render_sheet(option_grant_check_sheet(result))
+
+
 # The brute force: every rule restated over plain dates, with no code shared with the scenario.
 def _brute_add_months(start: date, months: int) -> date:
     year = start.year + (start.month - 1 + months) // 12

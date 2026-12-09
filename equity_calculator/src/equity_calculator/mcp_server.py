@@ -11,10 +11,10 @@ Each scenario is one tool, ``equity_<scenario>`` (``equity_investor``, ``equity_
 ``equity_round``, ``equity_dilution``, ``equity_vesting``, ``equity_waterfall``, ``equity_deal_check``,
 ``equity_runway_plan``, ``equity_metrics_check``, ``equity_market_sizing``, ``equity_instrument_compare``,
 ``equity_pool_plan``, ``equity_raise_pipeline``, ``equity_cap_table_check``, ``equity_dilution_paths``,
-``equity_term_sheet_compare``, ``equity_founder_split``, ``equity_acquisition_proceeds``,
-``equity_option_grant_check``), each written out in full in ``_add_scenario_tools``: its name, title, description and
-four safety hints (read-only, not destructive, idempotent, closed world) as literals, so a reader of the code sees every
-tool as a client lists it. A tool takes one argument, ``inputs``: that scenario's input model
+``equity_term_sheet_compare``, ``equity_founder_split``, ``equity_acquisition_proceeds``, ``equity_option_grant_check``,
+``equity_board_check``), each written out in full in ``_add_scenario_tools``: its name, title, description and four
+safety hints (read-only, not destructive, idempotent, closed world) as literals, so a reader of the code sees every tool
+as a client lists it. A tool takes one argument, ``inputs``: that scenario's input model
 (``equity_calculator.schemas``). It returns two texts, or three when the result raises a flag. The first is exactly the
 text ``equity_calculator <scenario> --json`` prints: the result model as JSON, exact fractions and labelled assumptions
 included. When the result's ``flags`` holds a code, the next text, ``What each flag means``, gives each code with the
@@ -73,6 +73,7 @@ from equity_calculator.reproduce import check_it_yourself
 from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity import (
     AcquisitionProceedsInput,
+    BoardCheckInput,
     CapTableCheckInput,
     DealCheckInput,
     DilutionInput,
@@ -486,6 +487,31 @@ _SCENARIOS: dict[str, tuple[type[ScenarioInput], str, str]] = {
         "refused. No flag, and no absence of one, says a grant meets section 409A or a safe harbor, and nothing "
         "estimates a fair market value. Every date and figure is the founder's: never assume one.",
     ),
+    "board_check": (
+        BoardCheckInput,
+        "Board check (each seat against its threshold, the quorum and votes; never a ruling)",
+        "A board after a round, from the founder's own voting agreement, charter or bylaws and cap table; share "
+        "counts as whole numbers, a percent as a string. board_size (the total number of directors); seats "
+        "({label, designated_by (a holder group's label, or the agreement's own words), threshold_shares with "
+        "threshold_class (one class, or a list of the classes the threshold counts, their shares added up), or "
+        "threshold_percent (of the outstanding capital stock on an as-converted basis; over 100 refused), never "
+        "both}; at most board_size); holdings ({label, shares_by_class ({share_class, shares}), "
+        "as_converted_shares}: each holder group after the round, as the cap table states it); "
+        "outstanding_as_converted_shares (as the cap table states it; a percent threshold without it is refused, "
+        "and the groups given are never added up in its place); quorum_override (a quorum the charter or bylaws "
+        "set, in directors; more than board_size refused). For each seat with a threshold: the designating group's "
+        "holding (its shares of the class or classes, or its as-converted total), the threshold in whole shares (a "
+        "percent turned into the fewest whole shares at or above it) and the holding less the threshold, below 0 "
+        "flagged below_threshold (ask counsel what the voting agreement says happens to this seat). The board "
+        "under 8 Del. C. § 141(b): the quorum, a majority of the total number of "
+        "directors; the floor no bylaw quorum may go below, a third rounded up to whole directors (unverified); a "
+        "quorum given below a majority flagged quorum_below_majority, below the floor quorum_below_floor; the "
+        "votes a majority of the directors present needs, for each number present from the quorum to the whole "
+        "board; and under § 141(f) the consents board action without a meeting needs, every director "
+        "(unverified). Also the seats per designator and the seats the agreement does not name. Negative shares "
+        "are refused. No figure or flag says a seat, a vote, a quorum or a consent is valid, and nothing says how "
+        "to vote. Every figure is the founder's: never assume one.",
+    ),
 }
 
 _INSTRUCTIONS = (
@@ -522,7 +548,8 @@ _INSTRUCTIONS = (
     "from an acquisition LOI: at close, with the escrow released, and with the earn-out earned, never a "
     "recommendation), equity_option_grant_check (each option or restricted stock grant beside the valuation in "
     "effect at its grant date: the valuation's age, priced rounds since and the price against the value, flagged; "
-    "never a ruling on section 409A). Pass the "
+    "never a ruling on section 409A), equity_board_check (each seat's holding against its threshold after a round; "
+    "quorum, majority and consent counts; never a ruling). Pass the "
     "scenario's fields in `inputs`; give money and percents as JSON strings to keep every digit. Quote the result's "
     "numbers and its labelled assumptions; never round them further without saying so. A value whose unit is "
     "fraction is a share of the whole: show it as a percent by moving the decimal point of its rounded value two "
@@ -1297,6 +1324,46 @@ def _add_scenario_tools(server: FastMCP) -> None:
         annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False),
         structured_output=False,
     )
+    server.add_tool(
+        _scenario_tool(BoardCheckInput),
+        name="equity_board_check",
+        title="Board check (each seat against its threshold, the quorum and votes; never a ruling)",
+        description=(
+            "A board after a round, from the founder's own voting agreement, charter or bylaws and cap table; "
+            "share counts as whole numbers, a percent as a string. board_size (the total number of directors); "
+            "seats ({label, designated_by (a holder group's label, or the agreement's own words), "
+            "threshold_shares with threshold_class (one class, or a list of the classes the threshold counts, their "
+            "shares added up), or threshold_percent (of the outstanding capital stock on an as-converted basis; over "
+            "100 refused), never both}; at most board_size); holdings ({label, shares_by_class ({share_class, "
+            "shares}), as_converted_shares}: each holder group after the round, as the cap table states it); "
+            "outstanding_as_converted_shares (as the cap table states it; a percent threshold without it is refused, "
+            "and the groups given are never added up in its place); quorum_override (a quorum the charter or bylaws "
+            "set, in directors; more than board_size refused). For each seat with a threshold: the designating "
+            "group's holding (its shares of the class or classes, or its as-converted total), the threshold in "
+            "whole shares (a percent turned into the fewest whole shares at or above it) and the holding less the "
+            "threshold, below 0 flagged below_threshold (ask counsel what the voting agreement says happens to this "
+            "seat). The board under 8 Del. C. § 141(b): "
+            "the quorum, a majority of the total number of directors; the floor no bylaw quorum may go below, a "
+            "third rounded up to whole directors (unverified); a quorum given below a majority flagged "
+            "quorum_below_majority, below the floor quorum_below_floor; the votes a majority of the directors "
+            "present needs, for each number present from the quorum to the whole board; and under § 141(f) the "
+            "consents board action without a meeting needs, every director (unverified). Also the seats per "
+            "designator and the seats the agreement does not name. Negative shares are refused. No figure or flag "
+            "says a seat, a vote, a quorum or a consent is valid, and nothing says how to vote. Every figure is "
+            "the founder's: never assume one.\n\n"
+            "Returns the exact result as JSON text, the same text `equity_calculator board_check --json` prints: "
+            "every value, the exact fractions, and the labelled assumptions with their sources. When the result "
+            "raises a flag, a text, What each flag means, follows it: each code in `flags` with the words the "
+            "command line's report prints beside it. The last text, Check it yourself, gives the calculator's "
+            "version, the command line that prints the same result and, when the browser playground's form takes "
+            "these inputs, a link that opens its tab with them. An input with no answer comes back as a tool "
+            "error that says why.\n\n"
+            'Send a number with more than 15 significant digits as a JSON string ("1234567.891234567"): a JSON '
+            "number with a decimal point reaches the calculator as a binary float, which keeps about 15 digits."
+        ),
+        annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False),
+        structured_output=False,
+    )
 
 
 def build_server(output_dir: Path | None = None) -> FastMCP:
@@ -1323,8 +1390,8 @@ def build_server(output_dir: Path | None = None) -> FastMCP:
                 f'scenario\'s input with its `scenario` tag set ("investor", "employee", "pool", "round", "dilution", '
                 f'"vesting", "waterfall", "deal_check", "runway_plan", "metrics_check", "market_sizing", '
                 f'"instrument_compare", "pool_plan", "raise_pipeline", "cap_table_check", "dilution_paths", '
-                f'"term_sheet_compare", "founder_split", "acquisition_proceeds" or "option_grant_check"). Returns '
-                f"the path written. {_DIGITS_ADVICE}"
+                f'"term_sheet_compare", "founder_split", "acquisition_proceeds", "option_grant_check" or '
+                f'"board_check"). Returns the path written. {_DIGITS_ADVICE}'
             ),
             annotations=ToolAnnotations(
                 readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False

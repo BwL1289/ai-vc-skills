@@ -20,6 +20,8 @@ from equity_calculator.__main__ import _INPUT_MODELS, main, run
 from equity_calculator.schemas.equity import EquityAssumption
 from openpyxl import load_workbook
 from tests.support import (
+    BOARD_KS,
+    BOARD_KS_ARGV,
     CAP_TABLE_CR,
     CAP_TABLE_CR_ARGV,
     COMPARE_BU,
@@ -32,6 +34,7 @@ from tests.support import (
     POOL_PLAN_CP,
     RAISE_PIPELINE_RA,
     RUNWAY_Y,
+    board_check,
     cap_table_check,
     deal_check,
     employee,
@@ -323,6 +326,7 @@ async def test_pool_report_has_both_timings_and_names_the_deal() -> None:
         (["founder_split", *FOUNDER_SPLIT_FB_ARGV], founder_split(**FOUNDER_SPLIT_FB).assumptions),
         (shlex.split(XB_COMMAND)[1:], acquisition_proceeds(**ACQUISITION_XB).assumptions),
         (OPTION_GRANT_OG_ARGV, option_grant_check(**OPTION_GRANT_OG).assumptions),
+        (BOARD_KS_ARGV, board_check(**BOARD_KS).assumptions),
     ],
     ids=[
         "investor",
@@ -341,6 +345,7 @@ async def test_pool_report_has_both_timings_and_names_the_deal() -> None:
         "founder_split",
         "acquisition_proceeds",
         "option_grant_check",
+        "board_check",
     ],
 )
 async def test_every_assumption_prints_with_its_setting_statement_and_source(

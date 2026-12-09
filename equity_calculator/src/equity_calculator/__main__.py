@@ -6,8 +6,10 @@ convertible note now, the option pool a hiring plan needs set beside the pool a 
 pipeline: the allocation left, the term sheets a founder's funnel is expected to give and when to start raising, a
 founder's cap table checked against itself, up to four funding paths side by side: the founders' ownership after
 each round and take-home at each exit, up to four priced term sheets side by side on one cap table, the founders'
-own split of founder stock, what each holder takes home from an acquisition LOI, or each option or restricted stock
-grant set beside the valuation in effect at its grant date. Or, with ``mcp``, it starts the calculator's MCP server.
+own split of founder stock, what each holder takes home from an acquisition LOI, each option or restricted stock
+grant set beside the valuation in effect at its grant date, or a board after a round: each seat's designating group
+against its threshold and the board's quorum, votes and consents. Or, with ``mcp``, it starts the calculator's MCP
+server.
 
     equity_calculator investor (--equity-percent N | --pre-money V --investment I)
         (--outcome-multiplier M | --growth-percent G) [--holder-percent H]
@@ -96,6 +98,8 @@ grant set beside the valuation in effect at its grant date. Or, with ``mcp``, it
         [--option-treatment cash_out|net_exercise] --outstanding-safes-and-notes N
     equity_calculator option_grant_check [--valuation "[LABEL:] TERMS"]... [--priced-round "LABEL: TERMS"]...
         (--grant "HOLDER: TERMS")...
+    equity_calculator board_check --board-size N (--seat 'LABEL: TERMS')... [--holder-group 'LABEL: TERMS']...
+        [--outstanding-as-converted-shares S] [--quorum-override Q]
     equity_calculator mcp [--output-dir DIR]
 
 ``mcp`` is not a scenario: it starts the MCP server over stdio, the same server ``equity_calculator_mcp`` starts, with
@@ -121,12 +125,14 @@ file in the system's temporary folder (``TMPDIR`` if set), so that folder must b
 ``--segment``, ``--top-down``, ``--sensitivity``, ``--priced-preference``, ``--next-round``, ``--hire``,
 ``--commitment``, ``--stage``, ``--share-class``, ``--holder``, ``--preview``, ``--planned-round``, ``--path``,
 ``--path-round``, ``--path-safe``, ``--path-note``, ``--sheet``, ``--founder``, ``--series``, ``--option``,
-``--valuation``, ``--priced-round`` or ``--grant`` is one argument of terms (``equity_calculator.cli_instruments``;
-a path's in ``equity_calculator.cli_dilution_paths``, a term sheet's in ``equity_calculator.cli_term_sheet_compare``,
-a founder's, with a founder split's other flags, in ``equity_calculator.cli_founder_split``, an acquisition's
-``--option``, with its other flags, in ``equity_calculator.cli_acquisition_proceeds``, and a grant check's in
-``equity_calculator.cli_option_grant_check``); a runway plan's flags become its cases and raises in
-``equity_calculator.cli_runway_plan``, a raise pipeline's cash and burn flags its runway in
+``--valuation``, ``--priced-round``, ``--grant``, ``--seat`` or ``--holder-group`` is one argument of terms
+(``equity_calculator.cli_instruments``; a path's in ``equity_calculator.cli_dilution_paths``, a term sheet's in
+``equity_calculator.cli_term_sheet_compare``, a founder's, with a founder split's other flags, in
+``equity_calculator.cli_founder_split``, an acquisition's ``--option``, with its other flags, in
+``equity_calculator.cli_acquisition_proceeds``, a grant check's in ``equity_calculator.cli_option_grant_check``, and a
+board check's, whose terms may be quoted as a shell quotes, in ``equity_calculator.cli_board_check``); a runway plan's
+flags become its cases and raises in ``equity_calculator.cli_runway_plan``, a raise pipeline's cash and burn flags its
+runway in
 ``equity_calculator.cli_raise_pipeline``, and a dilution path's flags its nested paths in
 ``equity_calculator.cli_dilution_paths``. A refusal names the flag, or a repeated flag's item as ``--note #2`` (the
 second instrument in the order given) and its term.
@@ -163,6 +169,7 @@ from equity_calculator.cli_arguments import (
     vesting_arguments,
     waterfall_arguments,
 )
+from equity_calculator.cli_board_check import board_check_arguments
 from equity_calculator.cli_dilution_paths import dilution_paths_arguments, dilution_paths_fields
 from equity_calculator.cli_founder_split import founder_split_arguments
 from equity_calculator.cli_numbers import parse_workbook_path
@@ -176,6 +183,7 @@ from equity_calculator.reproduce import INPUTS_FLAG
 from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity import (
     AcquisitionProceedsInput,
+    BoardCheckInput,
     CapTableCheckInput,
     DealCheckInput,
     DilutionInput,
@@ -230,6 +238,7 @@ _INPUT_MODELS: dict[str, type[ScenarioInput]] = {
     "founder_split": FounderSplitInput,
     "acquisition_proceeds": AcquisitionProceedsInput,
     "option_grant_check": OptionGrantCheckInput,
+    "board_check": BoardCheckInput,
 }
 # A scenario whose flags do not map one to one onto its model's fields: the fields they make, and where each came from.
 _SHAPES: dict[str, Callable[[dict[str, Any]], tuple[dict[str, object], Places]]] = {
@@ -391,6 +400,13 @@ def _build_parser() -> argparse.ArgumentParser:
             "Each option or restricted stock grant beside the valuation in effect at its grant date: the valuation's "
             "age, priced rounds since and the price against the value, flagged; never a ruling on section 409A",
             option_grant_check_arguments,
+        ),
+        (
+            "board_check",
+            "Each board seat's designating group against its ownership threshold after a round, and the board's "
+            "quorum, votes and consents under 8 Del. C. § 141(b) and (f); never a ruling on a seat, a vote or a "
+            "consent",
+            board_check_arguments,
         ),
     )
     for name, summary, add_arguments in scenarios_help:
