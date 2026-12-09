@@ -14,6 +14,7 @@ calculator comes with a command you can run yourself to print it again.
   <a href="docs/install.md"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-6e7681"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
   <a href="https://glama.ai/mcp/servers/BwL1289/founder-deal-skills"><img alt="BwL1289/founder-deal-skills MCP server" src="https://glama.ai/mcp/servers/BwL1289/founder-deal-skills/badges/score.svg"></a>
+  <a href="https://www.claudepluginhub.com/plugins/bwl1289-ai-vc-skills?ref=badge"><img alt="Listed on ClaudePluginHub" src="https://www.claudepluginhub.com/badge/bwl1289-ai-vc-skills" height="20"></a>
   <a href="https://serverdex.io/server/io-github-bwl1289-equity-calculator?utm_source=badge"><img alt="Equity Calculator — listed on Serverdex" src="https://serverdex.io/brand/badge.svg" height="20"></a>
   <a href="https://m8ven.ai/mcp/bwl1289/founder-deal-skills?s=readme"><img alt="M8ven Live: continuously verified" src="https://m8ven.ai/badge/mcp/bwl1289/founder-deal-skills?variant=verified"></a>
 </p>
@@ -917,7 +918,7 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/founder-d
 What each claims: Glama's badge shows the rating its directory gives the calculator's server; M8ven's badge says
 "Live: continuously verified" ([how M8ven verifies](https://m8ven.ai/verified/how-we-verify)); Serverdex's badge says that directory lists the server; MCPRush's card says
 the same and carries MCPRush's own security rating of the server, with the access it needs, its tool count and the
-version MCPRush last read.
+version MCPRush last read; ClaudePluginHub's badge says that directory lists the plugin.
 
 ## Contributing
 
