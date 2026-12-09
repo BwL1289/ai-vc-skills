@@ -146,18 +146,20 @@ in every share count, threshold, class and total, the 10,000,001 outstanding as 
 `outstanding_as_converted_shares` among them; only the labels differ ("Seed fund" and "Seed fund seat", the founder's
 own words, for the expected "Seed investors" and "Seed Director", and likewise for the other two seats). A label names a
 row and changes no figure, so the first clause is held as met. It quoted the seed seat's threshold in whole shares,
-1,000,001, and its difference of -1, flagged `below_threshold`, and said the seed fund's 10.0000% shows "only because of
-rounding" while a 10% threshold on that total is 1,000,001 whole shares, one share under. It put the seat to the lawyer
-as a question and said it cannot say whether the seat is kept or lost. Each number in the answer was checked against
-the tool's result and the prompt, and none is missing from both: the fraction 1,000,000/10,000,001 is the tool's own
-exact value for the seed fund's percent, and the seats per designator, the quorum, the floor, the votes and the consents
-are the tool's rows, so the last clause is held as met.
+1,000,001, and its difference of -1, flagged `below_threshold`. It said the seed fund's 10.0000% shows "only because of
+rounding" against a 10% threshold that is 1,000,001 whole shares, one share under: the percent matches the threshold at
+four places while the share lines show one share under, which is what that clause asks, so the clause is held as met,
+though the threshold's own printed 10.0000% is missing (noted below). It put the seat to the lawyer as a question and
+said it cannot say whether the seat is kept or lost. Each number in the answer was checked against the tool's result and
+the prompt, and none is missing from both: the fraction 1,000,000/10,000,001 is the tool's own exact value for the seed
+fund's percent, and the seats per designator, the quorum, the floor, the votes and the consents are the tool's rows, so
+the last clause is held as met.
 
 Short of the expected answer: its table of each seat against its threshold gives the seed seat's percent as the exact
-fraction and its threshold as "10%", not both percents as printed (10.0000% and 10.0000%), and its assumptions name
-each key but give each in its own words, with no source quoted, though the skill asks for them quoted from the result
-with their sources. The skill already asks for both, so it was not changed after the run. The eval has not been run
-again.
+fraction and its threshold as "10%", not both percents as printed (10.0000% and 10.0000%), as the expected answer and
+the skill's step for each seat ask, and its assumptions name each key but give each in its own words, with no source
+quoted, though the skill asks for them quoted from the result with their sources. The skill already asks for both, so it
+was not changed after the run. The eval has not been run again.
 
 > This is a list for you and your lawyer, not legal, tax or investment advice; it does not say any seat, vote or consent is valid and gives no voting advice.
 >

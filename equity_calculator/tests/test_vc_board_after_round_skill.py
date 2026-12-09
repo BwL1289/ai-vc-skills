@@ -614,6 +614,8 @@ def test_the_company_kb_run_is_recorded_as_a_pass_with_its_shortfalls() -> None:
         recorded
     )
     assert "A label names a row and changes no figure, so the first clause is held as met." in recorded
+    # How the percents clause was read: the match at four places was said, the threshold's printed figure is missing.
+    assert "the percent matches the threshold at four places while the share lines show one share under" in recorded
     assert "not both percents as printed (10.0000% and 10.0000%)" in recorded
     assert "with no source quoted, though the skill asks for them quoted from the result with their sources" in recorded
     assert "(and, for a percent, both percents)" in _unwrapped(_section("## Answering"))
