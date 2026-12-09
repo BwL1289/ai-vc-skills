@@ -35,6 +35,9 @@ rules on whether a share, a grant or a transfer is legally valid.
 - Hand off the SAFEs and notes listed one by one before a priced round (each form as stated, the MFN holders and what
   was issued after each, side letters, the board's approval of each issuance) to the vc-safe-stack-check skill
   (preview).
+- Hand off the board after the round (each seat, who designates it and its ownership threshold set against the
+  tied-out holdings, with the quorum, votes and consents a board of that size needs) to the vc-board-after-round skill
+  (preview).
 
 ## Steps
 

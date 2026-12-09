@@ -6,13 +6,15 @@ sell), worked from the founder's side, and the site's share titles say the same;
 the banner, and heads its text with the six stages. The README's "What it covers" list and the site's stage cards give
 each stage the same line, each stage links to its table under the README's Skills, and those tables and the cards group
 the skills the same way, every skill folder exactly once, the calculator under every stage, and the items of the next
-release shown as coming, never as links, a coming feature with the skill it comes to. Each chip on the site opens its
-skill's card and marks preview where the card does. The opening still puts work you can check first: each calculator
-call comes with the command that prints the same result, and the skills ask every calculator answer to end with it, in
-a Check it yourself part. Where it speaks of accuracy it links both rounds of the model-vs-calculator eval and claims
-no gain over a model alone, since both rounds tied. It says what the pack never does: pick a term sheet, a funding path
-or a split. Every figure to the cent or to four places that the opening, the hero and the banners show is one the trap
-demo's command prints today, and the round they describe is that command's.
+release, when there are any, shown as coming, never as links, a coming feature with the skill it comes to. A mode of a
+skill (the protective-provisions map of vc-term-sheet-review) is noted on that skill's chip and in its row, never as a
+skill or a chip of its own. Each chip on the site opens its skill's card and marks preview where the card does. The
+opening still puts work you can check first: each calculator call comes with the command that prints the same result,
+and the skills ask every calculator answer to end with it, in a Check it yourself part. Where it speaks of accuracy it
+links both rounds of the model-vs-calculator eval and claims no gain over a model alone, since both rounds tied. It
+says what the pack never does: pick a term sheet, a funding path or a split. Every figure to the cent or to four places
+that the opening, the hero and the banners show is one the trap demo's command prints today, and the round they
+describe is that command's.
 """
 
 from __future__ import annotations
@@ -46,15 +48,14 @@ _FINE = re.compile(r'<p class="fine-print">(.*?)</p>', re.DOTALL)
 _STAGES = ("Own", "Prepare", "Raise", "Negotiate", "Govern", "Sell")
 _EVERY_STAGE = "Every stage"
 _CALCULATOR = "equity-calculator"
-# The next release's three items, shown as coming until it lands: each name and the stage it sits in. When they ship,
-# the two skills become chips and links like the rest, and this list loses them.
-_COMING = {
-    "protective-provisions map": "Negotiate",
-    "vc-board-after-round": "Govern",
-    "vc-director-protection-check": "Govern",
-}
+# The next release's items, shown as coming until it lands: each name and the stage it sits in. When they ship, a skill
+# becomes a chip and a link like the rest, and this list loses it. Nothing is coming now: 0.8.0 shipped the two skills
+# and the protective-provisions map that were listed here.
+_COMING: dict[str, str] = {}
 # A coming item that is a feature of a skill that has shipped, not a skill of its own, and that skill.
-_COMING_IN = {"protective-provisions map": "vc-term-sheet-review"}
+_COMING_IN: dict[str, str] = {}
+# A mode of a skill that has shipped, not a skill of its own: its name, the skill it belongs to and that skill's stage.
+_MODES = {"protective-provisions map": ("vc-term-sheet-review", "Negotiate")}
 _COMING_PART = re.compile(r"^([a-z0-9-]+) gets an? (.+?)\.?$")
 _PITCH_LINE = "Own. Prepare. Raise. Negotiate. Govern. Sell."
 _EYEBROW_LINE = "For founders · from first split to final sale"
@@ -83,6 +84,9 @@ _STAGE_LABEL = re.compile(r"<h3>([^<]+)</h3>")
 _STAGE_LINE = re.compile(r"</h3>\s*<p>(.*?)</p>", re.DOTALL)
 _CHIP = re.compile(r'<a\s+class="chip( preview)?"\s+href="#skill-([a-z0-9-]+)"\s*>\s*<code>([a-z0-9-]+)</code')
 _COMING_CHIP = re.compile(r'<span\s+class="chip coming( part)?"\s*>(.*?)<span class="sr-only"', re.DOTALL)
+_CHIP_MODE = re.compile(
+    r'href="#skill-([a-z0-9-]+)"\s*>\s*<code>[a-z0-9-]+</code\s*>\s*<span class="chip-mode">\+ ([^<]+)</span'
+)
 _CALCULATOR_CHIP = re.compile(r'<a\s+class="chip calc"\s+href="#skill-([a-z0-9-]+)"\s*>\s*<code>([a-z0-9-]+)</code')
 _CARD_HEAD = re.compile(
     r'<div class="card-head" id="skill-([a-z0-9-]+)">\s*<h3><code>([a-z0-9-]+)</code></h3>\s*'
@@ -148,6 +152,18 @@ def _readme_skill_tables() -> dict[str, list[str]]:
         assert all(name == folder for name, folder in links), links
         tables[_anchor(heading)] = [name for name, _ in links]
     return tables
+
+
+def _stage_cards() -> dict[str, str]:
+    """Each stage card on the site, its HTML by its label."""
+    stages = _STAGE_LIST.search(_SITE.read_text(encoding="utf-8"))
+    assert stages is not None
+    cards = {}
+    for card in stages.group(1).split('<li class="stage">')[1:]:
+        label = _STAGE_LABEL.search(card)
+        assert label is not None
+        cards[label.group(1)] = card
+    return cards
 
 
 def _readme_stages() -> list[tuple[str, str, list[str], list[tuple[str, str | None]]]]:
@@ -246,6 +262,29 @@ def test_every_chip_opens_its_skill_s_card_and_marks_preview_as_the_card_does() 
     for name in _COMING:
         assert f'href="#skill-{name}"' not in text, name
         assert not (_ROOT / "skills" / name).exists(), f"{name} has shipped: make it a chip and drop it from _COMING"
+
+
+def test_a_mode_is_noted_under_its_skill_never_as_a_skill_of_its_own() -> None:
+    """The protective-provisions map is a mode of vc-term-sheet-review: the site notes it on that skill's chip, in the
+    skill's stage only, and the README's row for the skill names it, in that stage's table; it has no folder, card or
+    chip of its own."""
+    cards = _stage_cards()
+    tables = _readme_skill_tables()
+    rows = {
+        name: line
+        for line in _README.read_text(encoding="utf-8").splitlines()
+        for name in {skill for skill, _ in _MODES.values()}
+        if line.startswith(f"| [`{name}`](skills/{name}/SKILL.md)")
+    }
+    noted = {label: _CHIP_MODE.findall(card) for label, card in cards.items()}
+
+    expected: dict[str, list[tuple[str, str]]] = {label: [] for label in _STAGES}
+    for mode, (skill, stage) in _MODES.items():
+        expected[stage].append((skill, mode))
+        assert skill in tables[_anchor(f"{_STAGES.index(stage) + 1}. {stage}")], mode
+        assert f"Its {mode}, a mode of its own" in rows[skill], mode
+        assert not (_ROOT / "skills" / mode.replace(" ", "-")).exists(), mode
+    assert noted == expected
 
 
 def test_the_opening_links_both_eval_rounds_and_claims_no_gain_over_the_model_alone() -> None:

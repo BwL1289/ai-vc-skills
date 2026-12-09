@@ -5,8 +5,10 @@ price and any vesting start as given, the valuation in effect (or none), that va
 the grant in days and whole months, the date 12 calendar months after it, the priced rounds that closed after it and on
 or before the grant, the price less the value, and the grant's own flag codes. Every price, as given or set against
 another, is shown to 6 places or to every place it is typed with when that is more: each is the exact figure. Then the
-grants and the grants flagged per kind, with live ``=SUM`` totals, and one line per flag raised, in plain words. There
-is no verdict line: a grant with no flag is not said to be in order.
+grants and the grants flagged per kind, with live ``=SUM`` totals, and one line per flag raised, in plain words. When
+restricted stock carries ``valuation_older_than_12_months``, its words add that the regulation's sentence is about
+options, as the restricted stock price flag's do. There is no verdict line: a grant with no flag is not said to be in
+order.
 """
 
 from __future__ import annotations
@@ -59,11 +61,24 @@ _FLAG_WORDS: dict[OptionGrantFlag, str] = {
     "per share; the regulation's sentence on exercise prices is about options, so ask the accountant and counsel what "
     "this price means for the holder, an 83(b) election included",
 }
+# Added to the 12-month flag's words when restricted stock carries it: the 12-month sentence, like the exercise price
+# one, is about options, so for restricted stock the flag only asks (the same caveat as
+# ``purchase_price_below_valuation``).
+_AGE_ON_RESTRICTED_STOCK = (
+    "; for restricted stock, that sentence is about options, so ask the accountant and counsel what the valuation's "
+    "age means for the holder, an 83(b) election included"
+)
 
 
-def flag_words(flag: OptionGrantFlag) -> str:
-    """What a flag means for the founder, in plain words, and the question it raises (never a ruling)."""
-    return _FLAG_WORDS[flag]
+def flag_words(flag: OptionGrantFlag, result: OptionGrantCheckResult) -> str:
+    """What a flag means for the founder, in plain words, and the question it raises (never a ruling). The 12-month
+    flag adds the restricted stock caveat when a restricted stock grant in ``result`` carries it."""
+    words = _FLAG_WORDS[flag]
+    if flag == "valuation_older_than_12_months" and any(
+        check.kind not in OPTION_KINDS and flag in check.flags for check in result.grants
+    ):
+        words += _AGE_ON_RESTRICTED_STOCK
+    return words
 
 
 def _grant_name(index: int, inputs: OptionGrantCheckInput) -> str:
@@ -228,6 +243,6 @@ def option_grant_check_sheet(result: OptionGrantCheckResult) -> Sheet:
     for check in result.grants:
         lines += _grant_lines(check, inputs)
     lines += _total_lines(result)
-    lines += [Line(f"flag_{flag}", "Flag", (flag,), flag_words(flag)) for flag in result.flags]
+    lines += [Line(f"flag_{flag}", "Flag", (flag,), flag_words(flag, result)) for flag in result.flags]
 
     return Sheet(_TITLE, _HEADING, _COLUMNS, tuple(lines), result.assumptions)

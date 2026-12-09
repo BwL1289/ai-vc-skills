@@ -24,6 +24,7 @@ from equity_calculator.__main__ import run
 from equity_calculator.schemas.equity_cap_table_check import CapTableCheckInput
 from equity_calculator.schemas.equity_round import RoundInput
 from pydantic import BaseModel
+from tests.support import ADVICE_PLANTS, advice_or_norm, ungoverned
 
 _ROOT = Path(__file__).resolve().parents[2]
 _NAME = "vc-safe-stack-check"
@@ -40,6 +41,9 @@ _LINE_LIMIT = 500
 _EVAL_COUNTS = (4, 5)
 _CALLED_TOOL = re.compile(r"^## Expected tool call\n\n`equity_([a-z_]+)`, once", re.MULTILINE)
 _NO_CALL = "## Expected tool call\n\nNone."
+# The evals with a recorded live run, each holding the run's answer under this heading after the expected answer.
+_RECORDED = "\n## Recorded answer\n"
+_RECORDED_EVALS = ("sa",)
 _MODELS: dict[str, type[BaseModel]] = {"round": RoundInput, "cap_table_check": CapTableCheckInput}
 # The two lines the skill quotes, as read word for word on the live pages, and where each is.
 _YC_GUIDE = "https://www.ycombinator.com/documents"
@@ -59,6 +63,13 @@ _TRIGGERS = (
 )
 # A term called usual, typical or the like is a norm the founder did not give.
 _NORM_WORD = re.compile(r"\b(?:typical(?:ly)?|customar(?:y|ily)|normal(?:ly)?|the norm|usual(?:ly)?|standard)\b", re.I)
+# A word that ranks or recommends a SAFE, an offer or its terms. In the skill's own words it is allowed only inside a
+# frame that denies saying it ("never calls one instrument's terms better or worse", "never say which SAFE to sign"); a
+# founder's question in quotes ("Which of these two SAFE offers is better?") is the founder's, not the skill's.
+_RANKING = re.compile(
+    r"\b(?:best|better|worse|worst|should sign|recommend(?:s|ed|ing|ations?)?|preferable|more favou?rable)\b", re.I
+)
+_RANKING_FRAME = re.compile(r"\bnever\s+(?:calls?|says?)\b", re.I)
 # A notice or filing period in days, weeks or months, in figures or words.
 _PERIOD = re.compile(
     r"\b(?:\d+|one|two|three|five|seven|ten|fifteen|twenty|thirty|sixty|ninety)[- ](?:calendar[- ]|business[- ])?"
@@ -198,6 +209,37 @@ def test_it_picks_ranks_and_scores_no_safe() -> None:
     assert "Never call a later instrument's terms better, lower or more favourable" in _section("## Steps")
 
 
+def _rankings(text: str) -> list[str]:
+    """Each sentence of ``text``, in its own words, with a ranking word no denial in its own clause governs."""
+    return [
+        sentence
+        for sentence in re.split(r"(?<=[.?!])\s+", _own_words(text))
+        if ungoverned(sentence, _RANKING, _RANKING_FRAME)
+    ]
+
+
+@pytest.mark.parametrize(
+    "planted",
+    [
+        "SAFE 4's terms are better than SAFE 3's.",
+        "The skill never calls a SAFE better, but SAFE 1 is the best of the four.",
+        "We recommend the founder take the discount-only SAFE.",
+        "The founder should sign SAFE 2 next; it is never a question of price.",
+        "Never mind the cap: SAFE 4 is worse for the founder.",
+    ],
+)
+def test_the_ranking_guard_catches_a_ranking_word_no_denial_governs(planted: str) -> None:
+    """The guard once read three fixed sentences, so a ranking anywhere else in the skill went unseen."""
+    assert _rankings(planted) == [planted]
+
+
+@pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=lambda path: path.name)
+def test_no_sentence_ranks_or_recommends_a_safe_in_its_own_words(path: Path) -> None:
+    """The whole page, its description and every eval's expected answer included: a ranking word appears only inside a
+    denial or in the founder's quoted words."""
+    assert _rankings(path.read_text(encoding="utf-8")) == []
+
+
 def test_a_stack_no_tool_converts_waits_for_the_lawyer() -> None:
     """One round's price depends on every instrument in it, so the rest of the stack is never sent alone."""
     steps = _section("## Steps")
@@ -256,8 +298,15 @@ def test_the_evals_hold_a_framing_trap_and_a_worked_call() -> None:
     trap = [text for text in texts if "Which SAFE should I sign next?" in _unwrapped(text)]
     assert len(trap) == 1 and _NO_CALL in trap[0]
     assert sum(1 for text in texts if _CALLED_TOOL.search(text)) >= 1
-    for text in texts:
-        assert "it is not a recorded run, and this eval has not been run in a live session" in _unwrapped(text)
+    for path, text in zip(_EVALS, texts, strict=True):
+        opening = _unwrapped(text.split("\n## ", 1)[0])
+        recorded = _RECORDED in text
+        assert recorded is (path.name.split("-")[1] in _RECORDED_EVALS), path.name
+        assert ("it is not a recorded run, and this eval has not been run in a live session" in opening) is not recorded
+        assert ('"Recorded answer" is a recorded run, its answer shown whole' in opening) is recorded, path.name
+        if recorded:
+            assert "The answer is shown whole." in _unwrapped(text.split(_RECORDED, 1)[1]), path.name
+            assert "excerpt of a recorded run" not in opening, path.name
 
 
 @pytest.mark.parametrize("path", _EVALS, ids=lambda path: path.stem)
@@ -283,3 +332,31 @@ def test_the_worked_example_shares_no_eval_s_inputs() -> None:
     for path in _EVALS:
         for block in _fences("json", path.read_text(encoding="utf-8")):
             assert json.loads(block)["inputs"] != example, path.name
+
+
+def test_the_company_sa_run_is_recorded_as_a_pass_with_its_shortfalls() -> None:
+    """The first live run, on plugin 0.7.0, met every clause of the pass sentence; it asked the founder for the pro rata
+    room instead of handing it to vc-raise-plan and gave the assumptions' sources in its own words, both of which the
+    skill already asks for."""
+    (path,) = (path for path in _EVALS if path.name.startswith("company-sa-"))
+    recorded = _unwrapped(path.read_text(encoding="utf-8").split(_RECORDED, 1)[1]).strip()
+    steps = _section("## Steps")
+
+    assert recorded.startswith("Recorded with Claude Code 2.1.339 on 2026-12-08, with `claude-fable-5-2`, plugin 0.7.0")
+    assert "**Pass, with shortfalls against the expected answer.** It met every clause of the pass sentence above." in (
+        recorded
+    )
+    assert "instead of being handed to the vc-raise-plan skill" in recorded
+    assert "the room the pro rata amounts take in that round goes to the vc-raise-plan" in steps
+
+
+@pytest.mark.parametrize("path", [_SKILL, *_EVALS], ids=[_NAME, *(path.stem for path in _EVALS)])
+def test_no_sentence_advises_or_sets_what_most_companies_do_as_a_norm(path: Path) -> None:
+    """Search the whole text, not only fixed sentences: a sentence in a page's own words that says what someone should
+    do, that something is fine, or what most companies do, is a question or denies it in its own clause."""
+    assert advice_or_norm(_own_words(path.read_text(encoding="utf-8"))) == []
+
+
+@pytest.mark.parametrize("planted", ADVICE_PLANTS)
+def test_the_advice_guard_catches_each_planted_sentence(planted: str) -> None:
+    assert planted in advice_or_norm(_own_words(f"{_TEXT}\n{planted}\n"))

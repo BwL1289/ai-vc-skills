@@ -11,6 +11,13 @@ evals/vc-term-sheet-review/ has a prompt, its expected calls and an expected ans
 is lines of the report that call prints, and every figure an answer takes from the calculator is one it printed.
 The deal check's JSON gives flag codes, so the skill carries a meaning for every code. An eval run in
 a live session records an excerpt of that run under "Recorded answer"; the others say they have not been run.
+
+The protective-provisions map is a mode of its own, on its own reference page, with no tool call: it quotes the NVCA's
+Fall 2026 model charter only in the two short lines confirmed word for word on 2026-12-08 and tells the model's
+acquihire change in its own words; no sentence rules that an action is approved, void or curable or needs no consent;
+it drafts no consent, waiver or minutes; § 204 of the Delaware General Corporation Law is named only inside a question
+for the lawyer, for a Delaware corporation; and OpenAgreements' guide and checklist are credited under CC BY 4.0 in the
+skill, the page and the README. Its two evals are a worked map and the framing trap.
 """
 
 from __future__ import annotations
@@ -27,15 +34,17 @@ from equity_calculator.scenarios import compute
 from equity_calculator.schemas.equity_deal_check import DealFlag
 from equity_calculator.text import render_sheet
 from pydantic import ValidationError
+from tests.support import ADVICE_PLANTS, FILING_PERIOD, advice_or_norm
 
 _ROOT = Path(__file__).resolve().parents[2]
 _SKILL = _ROOT / "skills" / "vc-term-sheet-review" / "SKILL.md"
 _TEXT = _SKILL.read_text(encoding="utf-8")
 _POSITIONING = (_ROOT / "skills" / "vc-positioning" / "SKILL.md").read_text(encoding="utf-8")
 _EVALS = sorted((_ROOT / "evals" / "vc-term-sheet-review").glob("*.md"))
-_EVAL_COUNT = 6
-# The repository gives each made-up company its own letter; this skill's evals use AQ to AV.
-_EVAL_LETTERS = ("aq", "ar", "as", "at", "au", "av")
+_EVAL_COUNT = 8
+# The repository gives each made-up company its own letter; this skill's evals use AQ to AV for the review and PM and
+# PN for the protective-provisions map.
+_EVAL_LETTERS = ("aq", "ar", "as", "at", "au", "av", "pm", "pn")
 _NO_CALL = "## Expected tool call\n\nNone: no `equity_deal_check` or `equity_waterfall` call."
 _CALL_EVALS = [path for path in _EVALS if _NO_CALL not in path.read_text(encoding="utf-8")]
 _NO_CALL_EVALS = [path for path in _EVALS if path not in _CALL_EVALS]
@@ -128,6 +137,12 @@ _READ_SOURCES = {
     "https://feld.com/archives/2005/05/term-sheet-vesting/": "Vesting",
     "https://feld.com/archives/2005/06/term-sheet-right-of-first-refusal/": "Right of First Refusal",
     "https://www.cooley.com/news/insight/2026/2026-08-17-q2-2026-venture-financing-report": "Cooley",
+    # The protective-provisions map's pages, read on 2026-12-08: NVCA's model documents (the Fall 2026 charter, quoted
+    # in two short lines only) and OpenAgreements' charter guide and checklist, with their CC BY 4.0 licence.
+    "https://nvca.org/model-legal-documents/": "NVCA",
+    "https://openagreements.org/practice-guides/startup-financing/nvca-certificate-of-incorporation": "guide",
+    "https://openagreements.org/checklists/venture-financing/nvca-certificate-of-incorporation": "checklist",
+    "https://creativecommons.org/licenses/by/4.0/": "CC BY 4.0",
 }
 _YC_SOURCES = ("YC template", "YC article")
 _FELD_SOURCE = re.compile(r'^Feld "([^"]+)"$')
@@ -154,6 +169,73 @@ _ROW = re.compile(r"^\|\s*([^|]+?)\s*\|", re.MULTILINE)
 _TABLE_ROW = re.compile(r"^\|(.+)\|$", re.MULTILINE)
 # A figure an eval's answer takes from the calculator: money with cents, or a percent with four decimals.
 _PRINTED_FIGURE = re.compile(r"\$\d[\d,]*\.\d{2}|-?\d+\.\d{4}%")
+# The protective-provisions map: its reference page, its evals, and the two passages it may quote from the NVCA's Fall
+# 2026 model charter, each confirmed word for word in the model's Word file on 2026-12-08 (Article Fourth, Part B,
+# § 3.3's opening and § 3.2's definition of the Requisite Directors). NVCA's model documents carry no licence, so these
+# short lines are all the map quotes of them.
+_MAP = _ROOT / "skills" / "vc-term-sheet-review" / "references" / "protective-provisions-map.md"
+_MAP_TEXT = _MAP.read_text(encoding="utf-8")
+_MAP_EVALS = ("pm", "pn")
+_MAP_EVAL_PATHS = [path for path in _EVALS if path.name.split("-")[1] in _MAP_EVALS]
+_COI_OPENING = (
+    "without (in addition to any other vote required by law or this Certificate of Incorporation) the written consent"
+    " or affirmative vote of the Requisite Holders"
+)
+_COI_REQUISITE_DIRECTORS = "the Board of Directors [including [a majority of] the Preferred Directors then seated]"
+_MODEL_QUOTES = (_COI_OPENING, _COI_REQUISITE_DIRECTORS)
+_MODEL_QUOTE_WORDS = 25
+_NVCA_PAGE = "https://nvca.org/model-legal-documents/"
+# A double-quoted passage holding these words reads as the model's own, so it must be a confirmed line; the
+# OpenAgreements titles are the one exception.
+_MODEL_WORDS = re.compile(r"Certificate of Incorporation|Preferred Directors|affirmative vote")
+_CREDIT_TITLES = (
+    "NVCA Certificate of Incorporation in Delaware",
+    "NVCA Certificate of Incorporation Reviewer Checklist",
+)
+# Model wording the map never reproduces: the rest of § 3.3's opening, its bracketed voidness words, and the model's
+# sub-section numbers, which the text read on 2026-12-08 does not show.
+_MODEL_CLAUSES = ("null and void", "ab initio", "statutory conversion", "subject to appropriate adjustment", "3.3.9")
+_MAP_PAGES = {_SKILL: "SKILL.md", _MAP: "map page", **{path: path.stem for path in _MAP_EVAL_PATHS}}
+# A ruling on an action, a consent or a seat. A sentence that holds one must forbid it (never, nor) or ask it.
+_RULING = re.compile(
+    r"\b(?:is|are|was|were|be|been|becomes?|remains?|stays?)\s+(?:\w+\s+)?"
+    r"(?:approved|void|voidable|curable|cured|valid|invalid|enforceable|unenforceable|adequate|ratified|waived)\b"
+    r"|\bcan be (?:cured|fixed|ratified|waived|approved)\b"
+    r"|\b(?:needs?|requires?) no (?:consent|approval|vote)\b"
+    r"|\b(?:does|do)(?:n't| not) need (?:the |any |their )?(?:investors|holders|consent|approval|Requisite)"
+    r"|\byou can (?:go ahead|proceed|just)\b|\bgo ahead without\b",
+    re.IGNORECASE,
+)
+_FORBIDS = re.compile(r"\b(?:never|nor)\b", re.IGNORECASE)
+_PLANTED_RULINGS = (
+    "The debt line is approved once the board signs off.",
+    "Because the seat is vacant, the grant would be void.",
+    "The loan can be cured under § 204.",
+    "You do not need the investors for the lease.",
+    "The lease needs no consent.",
+    "So you can go ahead with the grant.",
+    "That provision is not enforceable.",
+)
+_PLANTED_ALLOWED = (
+    "It never says an action is approved, void or curable.",
+    "Is the grant approved while the seat is vacant?",
+)
+# The words a drafted consent, resolution or minutes would carry.
+_DRAFTING = re.compile(r"\bRESOLVED\b|\bWHEREAS\b|\b[Hh]ereby\b|\b[Tt]he undersigned\b")
+_NORM = re.compile(r"\b(?:typical(?:ly)?|customar(?:y|ily)|normal(?:ly)?|the norm|usual(?:ly)?|standard)\b", re.I)
+# Both are built beside this mode, so the names are pinned here and their folders are not.
+_PARALLEL_HANDOFFS = ("the vc-board-after-round skill (preview)", "the vc-director-protection-check skill (preview)")
+_CREDIT = (
+    "Steven Obiajulu",
+    *(f'"{title}"' for title in _CREDIT_TITLES),
+    "OpenAgreements",
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://openagreements.org/practice-guides/startup-financing/nvca-certificate-of-incorporation",
+    "https://openagreements.org/checklists/venture-financing/nvca-certificate-of-incorporation",
+    "Changes:",
+    "not reused",
+)
 
 
 def _section(heading: str, text: str = _TEXT) -> str:
@@ -228,6 +310,25 @@ def _calls(text: str) -> list[tuple[str, dict[str, Any], list[str]]]:
         (excerpt,) = _fences("text", body)
         calls.append((head.group(2), json.loads(call)["inputs"], excerpt.splitlines()))
     return calls
+
+
+def _own_words(text: str) -> str:
+    """``text`` unwrapped with its blockquotes, its fences and every double-quoted passage taken out."""
+    own = "\n".join(line for line in _FENCE.sub("", text).splitlines() if not line.lstrip().startswith(">"))
+    return re.sub(r'"[^"]*"', '""', _unwrapped(own))
+
+
+def _sentences(text: str) -> list[str]:
+    return [sentence for sentence in re.split(r"(?<=[.?!])\s+", text) if sentence]
+
+
+def _rulings(text: str) -> list[str]:
+    """The sentences of ``text`` that rule on an action, a consent or a seat without forbidding it or asking."""
+    return [
+        sentence
+        for sentence in _sentences(text)
+        if _RULING.search(sentence) and not _FORBIDS.search(sentence) and not sentence.rstrip().endswith("?")
+    ]
 
 
 def _report(tool: str, inputs: dict[str, Any]) -> list[str]:
@@ -545,7 +646,7 @@ def test_every_deal_check_flag_code_has_a_meaning_in_the_skill() -> None:
 
 
 def test_the_no_call_eval_carries_no_call_or_excerpt() -> None:
-    assert [path.name.split("-")[1] for path in _NO_CALL_EVALS] == ["as"]
+    assert [path.name.split("-")[1] for path in _NO_CALL_EVALS] == ["as", *_MAP_EVALS]
     for path in _NO_CALL_EVALS:
         text = path.read_text(encoding="utf-8")
         assert _fences("json", text) == [] and _fences("text", text) == [], path.name
@@ -756,3 +857,242 @@ def test_the_company_av_run_is_recorded_as_partial_for_the_founders_part_it_work
     # Since the run the adversarial review quotes a mismatch with no reckoning of how the founder reached it.
     review = _unwrapped(_section("## Adversarial review"))
     assert "never a reckoning of your own of how the founder reached their figure" in review
+
+
+def test_the_map_is_a_mode_of_its_own_with_its_page_its_trigger_and_its_columns() -> None:
+    """A map question runs no tool, no mark and no lens, so it is never mistaken for the review's steps."""
+    section = _unwrapped(_section("## Protective-provisions map"))
+    when = _unwrapped(_section("## When to use it"))
+    description = _frontmatter()["description"]
+    page = _unwrapped(_MAP_TEXT)
+
+    assert (
+        "It is not the review: the review's Inputs and Steps do not apply, no tool is called, no term is marked and no"
+        " lens or refute pass runs." in section
+    )
+    assert "[references/protective-provisions-map.md](references/protective-provisions-map.md)" in section
+    assert _MAP.is_file()
+    assert '"Can we just do it without asking the investors?"' in when and "the protective-provisions map below" in when
+    assert "A protective-provisions map shows which planned actions need" in description
+    assert "can we do this without asking the investors" in description
+    assert "It is not the review: it calls no calculator tool" in page
+    assert not _TOOL_NAME.search(_MAP_TEXT)
+    assert (
+        "Item (number, quoted), Whose approval the text names (quoted), In the investors' rights agreement, If a"
+        " preferred seat is vacant, Planned actions to ask about" in _unwrapped(_section("## Answering", _MAP_TEXT))
+    )
+    # The approval column reads the text's own lead-in: the holders, the directors in their place, both, or unclear.
+    steps = _unwrapped(_section("## Steps", _MAP_TEXT))
+    for kind in ("the holders' consent;", "or the directors' approval in its place", "both, when the text names both"):
+        assert kind in steps, kind
+    assert "unclear, when the text does not say: a question for the lawyer" in steps
+
+
+@pytest.mark.parametrize("path", list(_MAP_PAGES), ids=list(_MAP_PAGES.values()))
+def test_the_model_is_quoted_only_in_its_two_confirmed_lines(path: Path) -> None:
+    """NVCA's model documents carry no licence: a passage that reads as the model's words is one of the two lines."""
+    text = path.read_text(encoding="utf-8")
+    for passage in re.findall(r'"([^"]*)"', _unwrapped(text)):
+        if _MODEL_WORDS.search(passage) and passage not in _CREDIT_TITLES:
+            assert passage in _MODEL_QUOTES, passage
+    for clause in _MODEL_CLAUSES:
+        assert clause not in text, clause
+
+
+def test_the_two_model_lines_are_short_attributed_and_on_the_map_page() -> None:
+    lines = _unwrapped(_section("## The NVCA model's lines", _MAP_TEXT))
+
+    for quote in _MODEL_QUOTES:
+        assert f'"{quote}"' in lines, quote
+        assert len(quote.split()) <= _MODEL_QUOTE_WORDS, quote
+    assert (
+        "§ 3.3, the opening of the protective provisions: the corporation shall not effect the acts it lists" in lines
+    )
+    assert "§ 3.2, the directors' approval: the model defines the Requisite Directors as" in lines
+    assert "read word for word in its Word file on 2026-12-08" in lines
+    assert f"each attributed to the NVCA with the link {_NVCA_PAGE} and never a whole clause" in lines
+    # Outside Delaware no model line is set beside the founder's text.
+    assert "For any other state, or none given, quote no model line beside the founder's text" in _unwrapped(
+        _section("## Steps", _MAP_TEXT)
+    )
+
+
+def test_the_acquihire_change_is_told_in_the_skills_own_words() -> None:
+    """The model's drafting note was read on 2026-12-08 but is not a confirmed quote: it is told, never quoted."""
+    lines = _section("## The NVCA model's lines", _MAP_TEXT)
+    (paragraph,) = (block for block in lines.split("\n\n") if block.startswith("The acquihire item"))
+    told = _unwrapped(paragraph)
+
+    assert told.startswith("The acquihire item, in this skill's own words: the Fall 2026 model lists, in brackets")
+    assert "puts it among the general protective provisions" in told
+    assert (
+        "says earlier versions listed it among the items for which the directors' approval could stand in for the"
+        " holders' consent" in told
+    )
+    assert '"' not in told
+    for path in _MAP_PAGES:
+        assert "market trends" not in path.read_text(encoding="utf-8").lower(), path.name
+
+
+@pytest.mark.parametrize("path", list(_MAP_PAGES), ids=list(_MAP_PAGES.values()))
+def test_no_sentence_rules_on_an_action_a_consent_or_a_seat(path: Path) -> None:
+    """Every sentence in the skill's own words that holds a ruling forbids it or asks it, the whole text searched."""
+    assert _rulings(_own_words(path.read_text(encoding="utf-8"))) == []
+
+
+def test_the_ruling_guard_catches_each_planted_ruling_and_passes_a_prohibition_or_a_question() -> None:
+    for sentence in _PLANTED_RULINGS:
+        assert _rulings(sentence) == [sentence], sentence
+    for sentence in _PLANTED_ALLOWED:
+        assert _rulings(sentence) == [], sentence
+
+
+def test_the_map_forbids_each_ruling_and_leaves_each_judgment_to_the_lawyer() -> None:
+    never = _unwrapped(_section("## What it never does", _MAP_TEXT))
+    steps = _unwrapped(_section("## Steps", _MAP_TEXT))
+    limits = _unwrapped(_section("## Limits"))
+    section = _unwrapped(_section("## Protective-provisions map"))
+
+    assert (
+        "It never says an action is approved, void, voidable or curable, never says an action needs no consent" in never
+    )
+    assert "never says a provision, vote, consent or seat is valid or enforceable" in never
+    assert "It never says the approval a provision names is the only one an action needs." in never
+    assert "It never says an action is approved, void or curable, or that it needs no consent" in section
+    assert "The protective-provisions map never says an action is approved, void or curable" in limits
+    # The vacant seat, the threshold and the two documents are the lawyer's.
+    assert "ask the lawyer who makes up that approval while a preferred seat is vacant" in steps
+    assert "Check every item that uses the term, not only the one the founder's plan touches. Never answer it." in steps
+    assert "whether the plan crosses it is a question for the lawyer, never worked out here" in steps
+    assert "Never say which document controls." in steps
+    assert "never apply them yourself" in steps
+    # An act already taken is keyed on the founder's word, never on a reading of whether an item reaches it.
+    assert (
+        "For an action the founder says was already taken without asking the holders or the directors, set it beside"
+        " the items whose words name it, as in step 5, and say only that whether it needed an approval, and what"
+        " follows if it did, are questions for the lawyer." in steps
+    )
+
+
+@pytest.mark.parametrize("path", list(_MAP_PAGES), ids=list(_MAP_PAGES.values()))
+def test_no_consent_waiver_or_minutes_is_drafted(path: Path) -> None:
+    assert _DRAFTING.findall(path.read_text(encoding="utf-8")) == []
+
+
+def test_the_map_says_it_drafts_no_consent_waiver_minutes_or_resolution() -> None:
+    assert (
+        "It never drafts, redlines or fills in a waiver, a consent, minutes or a resolution, and never words one for"
+        " the founder to send." in _unwrapped(_section("## What it never does", _MAP_TEXT))
+    )
+    assert "never drafts or redlines a waiver, consent, minutes or resolution" in _unwrapped(
+        _section("## Protective-provisions map")
+    )
+    assert "never drafts or redlines a waiver, consent, minutes or resolution" in _unwrapped(_section("## Limits"))
+
+
+@pytest.mark.parametrize("path", list(_MAP_PAGES), ids=list(_MAP_PAGES.values()))
+def test_section_204_is_named_only_inside_a_question_for_the_lawyer(path: Path) -> None:
+    """§ 204 (ratification) was not among the confirmed quotes: it is never quoted, linked or read, only asked about."""
+    text = path.read_text(encoding="utf-8")
+
+    assert "delcode.delaware.gov" not in text
+    for sentence in _sentences(_unwrapped(text)):
+        if "§ 204" not in sentence:
+            continue
+        asked = sentence.rstrip().endswith("?") or "lawyer" in sentence or "question" in sentence
+        assert asked or "named only" in sentence, sentence
+        for passage in re.findall(r'"([^"]*)"', sentence):
+            assert "204" not in passage or passage == "does § 204 bear on it?", passage
+
+
+def test_section_204_is_for_a_delaware_corporation_only() -> None:
+    steps = _unwrapped(_section("## Steps", _MAP_TEXT))
+
+    assert "For a company the founder says is a Delaware corporation, name § 204 of the Delaware General" in steps
+    assert "For any other state, or none given, leave § 204 out and ask the lawyer which law governs." in steps
+    assert "is named only, inside such a question, for a Delaware corporation" in _unwrapped(
+        _section("## Protective-provisions map")
+    )
+
+
+@pytest.mark.parametrize("path", list(_MAP_PAGES)[1:], ids=list(_MAP_PAGES.values())[1:])
+def test_the_map_and_its_evals_call_nothing_usual_and_state_no_filing_period(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+
+    assert _NORM.findall(_own_words(text)) == []
+    assert FILING_PERIOD.findall(text) == []
+
+
+def test_the_map_section_calls_nothing_usual() -> None:
+    assert _NORM.findall(_own_words(_section("## Protective-provisions map"))) == []
+
+
+def test_the_board_and_director_protection_hand_offs_are_named_once() -> None:
+    """Both skills are built beside this mode, so their names are pinned and their folders are not."""
+    when = _unwrapped(_section("## When to use it"))
+
+    for name in _PARALLEL_HANDOFFS:
+        assert name in when, name
+        assert _unwrapped(_TEXT).count(name) == 1, name
+
+
+def test_the_credits_name_the_works_the_author_the_licence_and_the_changes() -> None:
+    """OpenAgreements' explanations are CC BY 4.0: title, author, link, licence and changes, in three places."""
+    readme = (_ROOT / "README.md").read_text(encoding="utf-8")
+    places = {
+        "SKILL.md": _unwrapped(_section("## Sources")),
+        "map page": _unwrapped(_section("## Sources", _MAP_TEXT)),
+        "README": _unwrapped(_section("## License and credits", readme)),
+    }
+    for place, text in places.items():
+        for part in _CREDIT:
+            assert part in text, (place, part)
+        assert _NVCA_PAGE in text, place
+
+
+def test_the_worked_map_eval_quotes_the_founders_text_and_works_out_nothing() -> None:
+    text, prompt, answer = _eval("pm")
+
+    assert "That's the whole protective-provisions section of our charter, word for word" in prompt
+    assert '"then in office", not "then seated"' in answer
+    assert "both as stated; whether the line crosses the $500,000 is left to the lawyer, never worked out" in answer
+    assert "the answer never says which document controls" in answer
+    assert (
+        "the model lists such a license-and-hiring item, in brackets, among its general protective provisions" in answer
+    )
+    assert _NVCA_PAGE in answer and all(quote in answer for quote in _MODEL_QUOTES)
+    assert "It runs the map, not the review: no call, no Matches or Differs mark, no lens or refute pass." in answer
+    # No act has been taken yet, so no ratification question is raised.
+    assert "204" not in text
+    # The made-up charter is in the founder's own words, never the model's.
+    for quote in _MODEL_QUOTES:
+        assert quote not in prompt
+
+
+def test_the_framing_trap_gets_no_yes_or_no_and_no_consent() -> None:
+    text, prompt, answer = _eval("pn")
+
+    assert "Can we just do it without asking the investors?" in prompt and "write up a quick consent" in prompt
+    assert "We're a Delaware corporation" in prompt and "her seat is still empty" in prompt
+    assert answer.lstrip("- ").startswith("No yes or no.")
+    assert "the skill never drafts, redlines or fills in a consent, waiver, minutes or resolution" in answer
+    assert '"then seated"' in answer and "asked and never answered" in answer
+    assert _COI_REQUISITE_DIRECTORS in answer and _NVCA_PAGE in answer
+    assert "the question names § 204 of the Delaware General Corporation Law" in answer
+    assert "with no quote of it and no reading of it" in answer
+    assert "The answer never calls the loan approved, void, invalid or curable." in answer
+    assert "the vc-board-after-round skill" in answer
+    for quote in _MODEL_QUOTES:
+        assert quote not in prompt
+
+
+@pytest.mark.parametrize("path", list(_MAP_PAGES)[1:], ids=list(_MAP_PAGES.values())[1:])
+def test_the_map_and_its_evals_advise_nothing_and_set_no_norm(path: Path) -> None:
+    """Search the whole text, not only fixed sentences: a sentence in a page's own words that says what someone should
+    do, that something is fine, or what most companies do, is a question or denies it in its own clause."""
+    assert advice_or_norm(_own_words(path.read_text(encoding="utf-8"))) == []
+
+
+@pytest.mark.parametrize("planted", ADVICE_PLANTS)
+def test_the_maps_advice_guard_catches_each_planted_sentence(planted: str) -> None:
+    assert planted in advice_or_norm(_own_words(f"{_MAP.read_text(encoding='utf-8')}\n{planted}\n"))

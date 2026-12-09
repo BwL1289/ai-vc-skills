@@ -69,7 +69,8 @@ OPTION_KINDS: tuple[GrantKind, ...] = ("option", "early_exercised_option")
 # ``equity_calculator.layout_option_grant_check``. ``no_valuation_before_grant``: no valuation given is dated on or
 # before the grant date, so nothing is set beside it. ``valuation_older_than_12_months``: the grant date is after the
 # date 12 calendar months after the valuation in effect (26 CFR 1.409A-1(b)(5)(iv)(B)(2): "no more than 12 months
-# before the relevant transaction"). ``priced_round_after_valuation``: a priced round closed after the valuation's date
+# before the relevant transaction"); that sentence is about options too, so on restricted stock the flag's words say so
+# and only ask. ``priced_round_after_valuation``: a priced round closed after the valuation's date
 # and on or before the grant date; whether it is a material event is for the valuation provider and counsel.
 # ``exercise_price_below_valuation``: an option's (or early-exercised option's) exercise price is below the valuation's
 # value per share (26 CFR 1.409A-1(b)(5)(i)(A)(1): "exercise price may never be less than the fair market value of the

@@ -8,7 +8,97 @@ All notable changes to this repository. Dates are UTC.
 
 - The README and the site link the calculator's Serverdex listing with its badge (the link is what makes that listing
   live); the site's image check now names that badge beside the M8ven one.
-
+- Plugin version 0.8.0. The five versions move to 0.8.0 together (the plugin's, the marketplace's, the
+  `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so an
+  installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.0`. It adds two skills,
+  `vc-director-protection-check` and `vc-board-after-round`, both in preview and neither yet run live, and one calculator
+  tool, `equity_board_check` (the `board_check` scenario), and gives `vc-term-sheet-review` a protective-provisions map
+  mode; each is described below: 30 skills and 21 calculator tools, one per scenario. It closes four gaps left in 0.7.0
+  (under Changed): the option grant check's ruling guard and the SAFE stack's ranking guard read every sentence, the
+  12-month flag on restricted stock says its sentence is about options, and two eval lines are indented. It records the
+  first live runs of `vc-option-grant-hygiene` and `vc-safe-stack-check`, both Pass with shortfalls noted (below). Because
+  an installed copy starts `equity_calculator==0.8.0` from PyPI, this release needs its PyPI upload before it is merged.
+- A live run each of the `vc-option-grant-hygiene` eval Company OB and the `vc-safe-stack-check` eval Company SA
+  (Claude Code 2.1.339, `claude-fable-5-2`, 2026-12-08, plugin 0.7.0, $0.66 and $0.72), recorded whole in their evals:
+  both Pass, each with shortfalls against its expected answer noted. Each session loaded its skill with its first tool
+  call and made the one expected call, its input the same as the expected call's, and every figure in each answer is
+  the tool's or the founder's. The grant check quoted each grant's flags as printed, said the grant on the date 12
+  calendar months after the valuation is not flagged while the next one is, and put the seed to the valuation provider
+  and counsel without saying whether it is a material event; short of the expected answer, it gave its assumptions in
+  its own words, with no key or source quoted. The SAFE stack listed the four SAFEs as stated, set SAFE 4 beside MFN
+  holder SAFE 3 with the notice as a question for counsel and no period, and quoted YC's line and § 141(f)'s; short of
+  the expected answer, it asked the founder for the room SAFE 1's pro rata right takes in the A instead of handing it
+  to `vc-raise-plan`, left out that the `mfn` assumption does not work out which later terms an MFN SAFE may take, and
+  gave the assumptions' sources in its own words. Each skill already asks for these, so neither was changed. Both pass
+  sentences are pinned as they stood at the run. Both skills stay in preview: the pack takes a skill out of preview
+  after a run on a real founder's documents, not after an eval run.
+- `vc-director-protection-check` (preview), with no new calculator tool: for a founder about to seat an investor
+  director, or to add an independent director, the skill sets the company's four layers of director protection side
+  by side from the founder's own documents, each quoted as the document states it: the charter's exculpation, beside
+  DGCL § 102(b)(7); the bylaws' indemnification, with the advancement verb ("shall" or "may") as written, beside
+  § 145(e) and § 145(f); the indemnification agreement (its parties, scope, advancement period, enforcement costs, the
+  first-resort clause where a fund partner sits, cover for the fund itself and the period after the director leaves),
+  beside short lines of the NVCA's Fall 2026 model (§§ 1, 1(d), 5, 7(d), 8(c) and 10); and the D&O binder (whether
+  Side A, Side B and Side C are named, the tail), beside Vouch's Side definitions and § 145(g). The statute, and
+  Goodwin's 2008 alert on Levy v. HLI Operating Company, Inc., are quoted only for a Delaware corporation; for any
+  other state, counsel is asked which law governs. Where the layers do not line up (an agreement's period after
+  service beside the binder's tail, no first-resort clause where a fund partner sits, "may" advancement and no
+  agreement), the skill asks counsel or the insurance broker and never calls the difference a defect. It never says a
+  provision is valid, enforceable or adequate, drafts or redlines nothing, recommends no coverage limit, retention,
+  premium or insurer, and works out no difference between two periods. Every quote was confirmed word for word on its
+  page on 2026-12-08, Cooley's 2022 alert among them. It adapts explanations from two OpenAgreements pages by Steven
+  Obiajulu, J.D., under CC BY 4.0, credited in the skill and in the README. Five evals (a framing trap, "is our
+  indemnification agreement good enough?", among them) and a test file of its own. `vc-term-sheet-review` hands
+  director protection to it, and it hands the term sheet back and the board after the round to `vc-board-after-round`.
+  The README, the site, AGENTS.md and both plugin descriptions list it.
+- `vc-board-after-round` (preview) and the calculator's twenty-first scenario, `board_check` (MCP tool
+  `equity_board_check`, command `board_check` with `--board-size`, `--seat`, `--holder-group`,
+  `--outstanding-as-converted-shares` and `--quorum-override`, and a "Board check" workbook sheet). For founders after a
+  priced round: each seat the voting agreement names, with who designates it and its ownership threshold, written as a
+  number of shares of a named class or as a percent of the outstanding capital stock on an as-converted basis (the two
+  forms the NVCA model voting agreement offers), is set against the designating group's holding after the round. A
+  share threshold may name several classes, as a list (on the command line, `threshold-class` once per class), when
+  the founder reads the agreement's term to count more than one series: the group's shares of each are added up by the
+  tool, and which classes the term counts stays a question for counsel. A percent threshold is read against the
+  outstanding capital stock on an as-converted basis as the cap table states it (`outstanding_as_converted_shares`),
+  which it needs: the groups given are never added up in its place, since a group left out would make the ones given
+  read as the whole company, so a percent threshold without that total is refused, naming the seat. It is turned into
+  the fewest whole shares at or above it, so the difference is exact: a holding one share under reads -1 even where
+  both percents round to the same four places. Below it is flagged `below_threshold`
+  ("ask counsel what the voting agreement says happens to this seat"). The board's arithmetic under 8 Del. C. § 141(b):
+  the quorum (a majority of the total number of directors), the floor no bylaw quorum may go below (a third, rounded up
+  to whole directors, unverified), a quorum the charter or bylaws set flagged below a majority (`quorum_below_majority`)
+  or below the floor (`quorum_below_floor`), and the votes a majority of the directors present needs for each number
+  present (a row with fewer present than the floor says so beside its count); under § 141(f), the consents action
+  without a meeting needs, counted as every director (unverified). More
+  seats than directors, a quorum larger than the board, a threshold over 100%, negative shares, a class listed twice in
+  one threshold, a percent threshold with no outstanding total and a threshold whose group or class is not among the
+  holdings are refused. A 300-case seeded check against a brute force and property tests
+  cover it. The skill lists the seats, runs the tool on the holdings (from the founder's cap table, or from
+  `equity_cap_table_check` or `equity_round` output), shows the § 141(b) and (f) arithmetic and the records § 142(a)
+  asks for, for a Delaware corporation only, and hands votes and consents to the lawyer. It quotes the Delaware Code word
+  for word with its links and the NVCA model voting agreement in short attributed phrases, and adapts OpenAgreements'
+  CC BY 4.0 practice guide and reviewer checklist on the voting agreement, credited in its Sources and the README. It
+  never says a seat, vote or consent is valid, never advises how to vote and never drafts minutes or consents. Five
+  evals, among them "can the investors take over our board?". `vc-cap-table-check`, `vc-term-sheet-review` and the
+  calculator skill hand the board to it; it hands a director's indemnification and D&O insurance to
+  `vc-director-protection-check`. Part of 0.8.0, with that skill: counts move to 30 skills and 21 calculator tools.
+- A protective-provisions map in `vc-term-sheet-review`, a mode of its own with no calculator call
+  (`skills/vc-term-sheet-review/references/protective-provisions-map.md`). From the founder's term sheet or charter it
+  lists each protective provision in the text's own words, the approval each names (the Requisite Holders, the
+  Requisite Directors or both), whether the founder's investors' rights agreement repeats it, and what the founder's
+  definition says when a preferred seat is vacant ("then seated"), with each planned action set beside the provisions
+  whose words name it, so the founder sees which approvals to raise before the board acts. Whether a plan comes within
+  a provision, whether a threshold is met and what a vacancy changes are questions for the lawyer; it never says an
+  action is approved, void or curable or needs no consent, never drafts a waiver, consent, minutes or resolution, and
+  names § 204 of the Delaware General Corporation Law (ratification) only inside a lawyer question, for a Delaware
+  corporation. It quotes two short lines of the NVCA's Fall 2026 model charter (§ 3.3's opening and § 3.2's definition
+  of the Requisite Directors), attributed, with a link, and mentions that the model moved its acquihire item into the
+  general protective provisions. It adapts plain-language points from OpenAgreements' NVCA charter practice guide and
+  reviewer checklist, credited under CC BY 4.0 in the skill's Sources and the README. The skill's description names
+  the map and its question "can we do this without asking the investors", and hands the board after the round to
+  `vc-board-after-round` and the directors' protection to `vc-director-protection-check`. Two evals (Company PM, a
+  worked map, and Company PN, the framing trap) are in `evals/vc-term-sheet-review/`.
 - Plugin version 0.7.0. The five versions move to 0.7.0 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so an
   installed copy starts the calculator's server from PyPI as `equity_calculator==0.7.0`. It adds two skills,
@@ -747,14 +837,40 @@ All notable changes to this repository. Dates are UTC.
   prepare, raise, negotiate, govern and sell. Before, they led with term sheets. The site's long opening sentence
   becomes a short hero (the six stages, the skill count, a strip of what makes each figure checkable and the trap the
   calculator catches) and a new "What it covers" section of six stage cards, linked from the top of the page, each skill
-  a chip that opens its card, preview marked; the next release's two skills and the protective-provisions map coming to
-  `vc-term-sheet-review` show as coming, never as links. The README heads its text with the six stages and leaves the
-  tagline to the banner and its description. Its "What it covers" is a short list, one line per stage, each linking to
-  that stage's skills table, so it reads on a phone; its install section moves up beside it and follows the site's, and
-  its skills tables and example questions are grouped by stage. The share image says the same: the tagline, the six
+  a chip that opens its card, preview marked: 0.8.0's two skills, `vc-board-after-round` and
+  `vc-director-protection-check`, sit under Govern, and its protective-provisions map is noted on
+  `vc-term-sheet-review`'s chip under Negotiate as a mode of that skill, not a skill of its own. The README heads its
+  text with the six stages and leaves the tagline to the banner and its description. Its "What it covers" is a short
+  list, one line per stage, each linking to that stage's skills table, so it reads on a phone; its install section moves
+  up beside it and follows the site's, and its skills tables and example questions are grouped by stage. The share image says the same: the tagline, the six
   stages and who the skills are for. The tests that pinned the term-sheet lead now pin the new copy the same way, and
-  two new ones check that the README's stages, its skills tables and the site's cards group every skill the same way
-  and that each chip opens its skill's card. Nothing in the skills or the calculator changes.
+  two new ones check that the README's stages, its skills tables and the site's cards group every skill the same way,
+  each of the 30 exactly once, and that each chip opens its skill's card. Nothing in the skills or the calculator
+  changes.
+- The four gaps the 0.7.0 review left open. `vc-option-grant-hygiene`'s guard against a ruling passed any sentence
+  that named compliance and held "never", "no flag" or "not" anywhere ("a grant with no flag is compliant" got
+  through); a ruling word must now sit inside a frame that denies saying it or asks it, in its own clause, across the
+  skill, its description and its evals, with planted rulings that fail, and one eval line that read as a ruling now
+  says the skill never says whether a grant is compliant. `vc-safe-stack-check`'s guard against ranking read three fixed
+  sentences; it now reads the whole skill and every eval for "best", "better", "worse", "should sign", "recommend" and
+  the like, allowed only in the founder's quoted words or inside "never calls" or "never says". The calculator's
+  `valuation_older_than_12_months` flag, when restricted stock carries it, now adds that the regulation's sentence is
+  about options and asks the accountant and counsel what the valuation's age means for the holder, as the restricted
+  stock price flag does; an options-only result prints the same words as before, and the skill's flag table and the
+  package README say so. Two option grant evals had list lines with no indent (prettier strips it from a line a wrapped
+  code span carries), so each bracketed ask now sits on one line and a test checks every list line in those evals.
+- The legal and governance pages (`vc-option-grant-hygiene`, `vc-safe-stack-check`, `vc-director-protection-check`,
+  `vc-board-after-round` and the protective-provisions map, with their evals) are now read for advice and norms as well
+  as for rulings: a sentence in a page's own words that says what someone should or ought to do, recommends, prefers,
+  calls something fine or good enough, or says what most companies, boards or funds do fails its test unless it is a
+  question or a denial of saying it governs it in its own clause (a bare "no" or "not" earlier in the sentence does
+  not). Twelve planted sentences, among them "The company should buy Side A cover before the director joins." and "Most
+  Series A boards have five seats.", each fail it. The older skills, which coach a founder's own material in their own
+  voice, are not read by it. The 83(b) guard now catches further ways of writing the period, and leaves a rate such as
+  "$180k a month after the raise" alone. The `vc-option-grant-hygiene` and `vc-safe-stack-check` evals with a recorded
+  run now say, in their opening, that the answer is shown whole, as their recorded sections do. `server.json`'s
+  description counts 21 tools, and the README's credits for the director-protection skill and the protective-provisions
+  map now sit with the other sources, before its closing line.
 - The pack is renamed Founder Deal Skills, and its repository with it: `BwL1289/ai-vc-skills` is now
   [`BwL1289/founder-deal-skills`](https://github.com/BwL1289/founder-deal-skills), and GitHub redirects the old
   repository's address. The plugin and its marketplace are both named `founder-deal-skills`, so the install lines are

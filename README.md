@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://github.com/BwL1289/founder-deal-skills/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/BwL1289/founder-deal-skills/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3fb950"></a>
-  <a href="#skills"><img alt="Skills: 28" src="https://img.shields.io/badge/skills-28-C9470D"></a>
+  <a href="#skills"><img alt="Skills: 30" src="https://img.shields.io/badge/skills-30-C9470D"></a>
   <a href="#install"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757"></a>
   <a href="docs/install.md"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-6e7681"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
@@ -15,7 +15,7 @@
 <h3 align="center">Own. Prepare. Raise. Negotiate. Govern. Sell.</h3>
 
 <p align="center">
-  Twenty-eight skills for Claude and any MCP client that take you through your equity, your raise and your sale, from your side of the table.
+  Thirty skills for Claude and any MCP client that take you through your equity, your raise and your sale, from your side of the table.
 </p>
 
 <p align="center">
@@ -73,14 +73,10 @@ Six stages, in the order a founder lives them. Each stage links to its skills; m
 - **[2. Prepare](#2-prepare).** Size the round, then get the story and the numbers right before an investor reads them.
 - **[3. Raise](#3-raise).** Plan from your own list, draft the intros, rehearse, and learn from each pass. It drafts;
   you send.
-- **[4. Negotiate](#4-negotiate).** Read a term sheet in plain words, set offers side by side, size the pool and work
-  the counter you choose.<br>
-  _Coming:_<br>
-  `vc-term-sheet-review` gets a protective-provisions map.
-- **[5. Govern](#5-govern).** Keep your current investors informed, each update tied out to the last.<br>
-  _Coming:_<br>
-  `vc-board-after-round`<br>
-  `vc-director-protection-check`
+- **[4. Negotiate](#4-negotiate).** Read a term sheet in plain words, map its protective provisions, set offers side by
+  side, size the pool and work the counter you choose.
+- **[5. Govern](#5-govern).** Keep your investors informed, each update tied out to the last. Read your board after a
+  round seat by seat and set your director protections side by side, never ruling on either.
 - **[6. Sell](#6-sell).** Read an acquisition offer term by term, with what each holder takes home.
 - **[Every stage](#the-calculator-every-stage-calls).** The exact math every stage calls. It runs on your machine, makes
   no network calls, and each result comes with the command that prints it again.
@@ -415,18 +411,20 @@ Grouped by stage, as under [What it covers](#what-it-covers). Each links to its 
 
 ### 4. Negotiate
 
-| Skill                                                                    | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Status     |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| [`vc-term-sheet-review`](skills/vc-term-sheet-review/SKILL.md)           | For founders: reads a term sheet you were offered in plain words, marks each term against YC's standard and clean Series A term sheet, runs the round and an exit waterfall at low and high exits on the calculator, and ends with questions for your lawyer. Never says whether to sign.                                                                                                                                                                      | 🧪 Preview |
-| [`vc-term-sheet-compare`](skills/vc-term-sheet-compare/SKILL.md)         | For founders: sets two to four priced term sheets side by side on your own cap table: the price per share, the effective pre-money, who owns what after each round and who gets what at each exit you name, every figure on the calculator, in your order; flags sheets that raise different amounts, quotes the control terms side by side and ends with questions for your lawyer. Never ranks the sheets or says which to sign.                             | 🧪 Preview |
-| [`vc-term-sheet-negotiation`](skills/vc-term-sheet-negotiation/SKILL.md) | For founders: works the counter you choose to a term sheet you were offered: every term and figure is yours, each version runs on the calculator beside the sheet as offered (price, ownership, who gets what at each exit), control terms are quoted side by side, and a partner's read tests whether your numbers and reasons hold before it drafts your email or call script in your words. Never proposes a term, figure or trade, or says what to accept. | 🧪 Preview |
-| [`vc-option-pool-plan`](skills/vc-option-pool-plan/SKILL.md)             | For founders: sizes the option pool your own hiring plan needs until the next round and sets it beside the pool a term sheet asks for: the price per share, the effective pre-money, your ownership and the pool left at the next round, both ways on the calculator, with one evidence line for the pool conversation. Never says which pool to accept.                                                                                                       | 🧪 Preview |
+| Skill                                                                    | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Status     |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| [`vc-term-sheet-review`](skills/vc-term-sheet-review/SKILL.md)           | For founders: reads a term sheet you were offered in plain words, marks each term against YC's standard and clean Series A term sheet, runs the round and an exit waterfall at low and high exits on the calculator, and ends with questions for your lawyer. Its protective-provisions map, a mode of its own with no calculator call, lists each protective provision in the text's own words with the approval it names and sets your planned actions beside the provisions that name them; whether a plan needs consent is a question for your lawyer. Never says whether to sign. | 🧪 Preview |
+| [`vc-term-sheet-compare`](skills/vc-term-sheet-compare/SKILL.md)         | For founders: sets two to four priced term sheets side by side on your own cap table: the price per share, the effective pre-money, who owns what after each round and who gets what at each exit you name, every figure on the calculator, in your order; flags sheets that raise different amounts, quotes the control terms side by side and ends with questions for your lawyer. Never ranks the sheets or says which to sign.                                                                                                                                                     | 🧪 Preview |
+| [`vc-term-sheet-negotiation`](skills/vc-term-sheet-negotiation/SKILL.md) | For founders: works the counter you choose to a term sheet you were offered: every term and figure is yours, each version runs on the calculator beside the sheet as offered (price, ownership, who gets what at each exit), control terms are quoted side by side, and a partner's read tests whether your numbers and reasons hold before it drafts your email or call script in your words. Never proposes a term, figure or trade, or says what to accept.                                                                                                                         | 🧪 Preview |
+| [`vc-option-pool-plan`](skills/vc-option-pool-plan/SKILL.md)             | For founders: sizes the option pool your own hiring plan needs until the next round and sets it beside the pool a term sheet asks for: the price per share, the effective pre-money, your ownership and the pool left at the next round, both ways on the calculator, with one evidence line for the pool conversation. Never says which pool to accept.                                                                                                                                                                                                                               | 🧪 Preview |
 
 ### 5. Govern
 
-| Skill                                                                      | What it does                                                                                                                                                                                                                                                                                                                                         | Status     |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| [`vc-current-investor-update`](skills/vc-current-investor-update/SKILL.md) | For founders: writes or reviews your monthly or quarterly update to your current investors so it builds trust before the next raise: the same metrics and definitions every time, lowlights told straight, every figure and promise tied out to the last update, runway from the calculator, and a reader pass that flags spin and missing bad news. | 🧪 Preview |
+| Skill                                                                          | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Status     |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| [`vc-current-investor-update`](skills/vc-current-investor-update/SKILL.md)     | For founders: writes or reviews your monthly or quarterly update to your current investors so it builds trust before the next raise: the same metrics and definitions every time, lowlights told straight, every figure and promise tied out to the last update, runway from the calculator, and a reader pass that flags spin and missing bad news.                                                                                                                                                                                                                   | 🧪 Preview |
+| [`vc-board-after-round`](skills/vc-board-after-round/SKILL.md)                 | For founders: reads your board after a priced round from your own voting agreement, charter and cap table: each seat, who designates it and its ownership threshold set against the holdings after the round on the calculator, with the quorum, the votes a majority needs and the consents for action without a meeting under Delaware law, and the records to keep. Every judgment is a question for your lawyer. Never says a seat, vote or consent is valid, never advises how to vote, never drafts minutes or consents.                                         | 🧪 Preview |
+| [`vc-director-protection-check`](skills/vc-director-protection-check/SKILL.md) | For founders seating an investor or independent director: sets the company's four layers of director protection side by side from your own documents, the charter's exculpation, the bylaws' indemnification and advancement, the indemnification agreement and the D&O binder, each beside the Delaware statute and short lines of the NVCA model, and turns each place they do not line up into a question for your counsel or insurance broker. Never says a provision is valid or enough, drafts no clause, and recommends no coverage, limit, premium or insurer. | 🧪 Preview |
 
 ### 6. Sell
 
@@ -436,11 +434,11 @@ Grouped by stage, as under [What it covers](#what-it-covers). Each links to its 
 
 ### The calculator every stage calls
 
-| Skill                                                    | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Status       |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| [`equity-calculator`](skills/equity-calculator/SKILL.md) | Twenty equity scenarios worked exactly: the investor test, a hire's grant, the option-pool shuffle, SAFEs and notes in a priced round, dilution, vesting, exit waterfalls, a check of a raise's numbers, how long a raise lasts on a plan, a check of traction metrics, a market size built bottom-up, a priced round now set beside a convertible note now, the pool a hiring plan needs beside a term sheet's ask, what is left of a round with the term sheets a funnel is expected to give, a cap table tied out against itself, up to four funding paths side by side to each exit, one to four priced term sheets set side by side, the founders' own split of founder stock, what each holder takes home from an acquisition LOI, and each option or restricted stock grant set beside the valuation in effect at its grant date. | ✅ Available |
+| Skill                                                    | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Status       |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| [`equity-calculator`](skills/equity-calculator/SKILL.md) | Twenty-one equity scenarios worked exactly: the investor test, a hire's grant, the option-pool shuffle, SAFEs and notes in a priced round, dilution, vesting, exit waterfalls, a check of a raise's numbers, how long a raise lasts on a plan, a check of traction metrics, a market size built bottom-up, a priced round now set beside a convertible note now, the pool a hiring plan needs beside a term sheet's ask, what is left of a round with the term sheets a funnel is expected to give, a cap table tied out against itself, up to four funding paths side by side to each exit, one to four priced term sheets set side by side, the founders' own split of founder stock, what each holder takes home from an acquisition LOI, each option or restricted stock grant set beside the valuation in effect at its grant date, and each board seat's threshold set against the holdings after a round with the board's quorum, votes and consents. | ✅ Available |
 
-The `equity-calculator` skill covers twenty scenarios:
+The `equity-calculator` skill covers twenty-one scenarios:
 
 | Scenario               | The question it answers                                                                                                                                                                                                    |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -464,14 +462,16 @@ The `equity-calculator` skill covers twenty scenarios:
 | `founder_split`        | How many shares does each founder get from our split, what does each own with the pool, what has vested, what returns if one leaves?                                                                                       |
 | `acquisition_proceeds` | An acquisition LOI states a headline price. What does each holder group take home at close, with the escrow released and with the earn-out earned?                                                                         |
 | `option_grant_check`   | Each option or restricted stock grant beside the valuation in effect at its grant date: how old is the valuation, has a priced round closed since, and is the price below the value per share? Flags only, never a ruling. |
+| `board_check`          | After a round, does each board seat's designating group still hold its threshold, and what are the board's quorum, its floor, the votes a majority needs and the consents for action without a meeting? Never a ruling.    |
 
 ### Preview and the live runs
 
 `vc-claims-check`, `vc-term-sheet-review`, `vc-current-investor-update`, `vc-metrics-readiness`,
 `vc-prospective-investor-update`, `vc-competitive-landscape`, `vc-raise-plan`, `vc-intro-email`, `vc-pass-debrief`,
 `vc-option-pool-plan`, `vc-cap-table-check`, `vc-dilution-scenarios`, `vc-term-sheet-compare`,
-`vc-term-sheet-negotiation`, `vc-founder-split`, `vc-acquisition-loi-review`, `vc-option-grant-hygiene` and
-`vc-safe-stack-check` are in preview until they have been checked on real decks and meetings. The calculator's
+`vc-term-sheet-negotiation`, `vc-founder-split`, `vc-acquisition-loi-review`, `vc-option-grant-hygiene`,
+`vc-safe-stack-check`, `vc-director-protection-check` and `vc-board-after-round` are in preview until they have been
+checked on real decks and meetings. The calculator's
 arithmetic is tested; the reviews' wording may change. The `vc-positioning` and `vc-claims-check` evals, all but the
 newer Company BK one, were run in live Claude Code sessions on 2026-11-22, and each of those files holds an excerpt of
 its recorded answer with a verdict against its pass sentence: two passed and five passed in part. Pass means every
@@ -512,8 +512,12 @@ cell of its table gives a figure where the calculator gives none. Both runs are 
 plugin 0.6.0, the first eval of `vc-acquisition-loi-review` (Company XD) was run live and recorded: it passed (read
 strictly, a Partial, as its file says), with shortfalls against its expected answer noted: it gave no flags section,
 quoted no assumption's source, asked for three things its one call did not need and said what an escrow usually secures;
-the skill now covers each. An eval file whose first paragraph says a live run is recorded holds an excerpt of it with
-its verdict; every other eval states the expected behaviour only.
+the skill now covers each. On 2026-12-08, on plugin 0.7.0, one eval each of `vc-option-grant-hygiene` (Company OB) and
+`vc-safe-stack-check` (Company SA) was run live and recorded: both passed, each with shortfalls against its expected
+answer noted: the first gave its assumptions in its own words, with no key or source quoted, and the second asked the
+founder for the room SAFE 1's pro rata right takes in the A instead of handing it to `vc-raise-plan`; each skill already
+asks for these, so neither was changed. An eval file whose first paragraph says a live run is recorded holds an excerpt
+of it with its verdict; every other eval states the expected behaviour only.
 
 ## What you can ask
 
@@ -584,9 +588,18 @@ Once the plugin is installed, ask in plain words.
 
 > The term sheet asks for a 15% pool. Here is our hiring plan until the Series A: how big a pool do we need?
 
+> The board meets next week. Here is our charter's protective-provisions section and our plans: which plans do its
+> words name, and whose approval does each provision ask for?
+
 **Govern**
 
 > Write our October investor update: here is last month's update, this month's numbers and our cash and burn.
+
+> We closed our Series A. Here is our voting agreement and the cap table after the round: who designates each board
+> seat now, and what does a quorum take?
+
+> The lead's partner joins our board at closing. Here are our charter, bylaws, her indemnification agreement and our D&O
+> binder: set the protections side by side.
 
 **Sell**
 
@@ -683,7 +696,7 @@ The formulas, their sources, every flag and a worked example per scenario are in
 
 ## Roadmap
 
-- [x] `equity-calculator`: twenty scenarios, command, workbook, MCP server, Python package
+- [x] `equity-calculator`: twenty-one scenarios, command, workbook, MCP server, Python package
 - [x] Claude Code plugin and marketplace
 - [x] `vc-deal-math`: founders check their own deck's numbers with the calculator
 - [x] `vc-positioning`: founders tighten their raise's messaging, stress-tested by an adversarial review, and prep it
@@ -739,6 +752,10 @@ The formulas, their sources, every flag and a worked example per scenario are in
       the valuation in effect at its grant date on the calculator, with questions for counsel, never a ruling (preview)
 - [ ] `vc-safe-stack-check`: founders list their SAFEs and notes before a priced round from their own list, every
       judgment a question for their lawyer and what the stack converts into on the calculator (preview)
+- [ ] `vc-director-protection-check`: founders set the company's four layers of director protection side by side
+      before a new director joins the board, every judgment a question for counsel or the insurance broker (preview)
+- [ ] `vc-board-after-round`: founders read their board after a round, each seat's threshold set against the holdings
+      and the quorum, votes and consents on the calculator, with questions for their lawyer, never a ruling (preview)
 - [ ] `vc-retention-cohorts`: founders work retention by customer cohort and where the curve flattens, with the deck's
       retention claims checked (planned)
 - [ ] `vc-investor-fit-check`: founders weigh whether a fund has the time and reserves to follow on and what conflicts
@@ -818,6 +835,32 @@ MIT, see [LICENSE](LICENSE). The calculator implements:
   market built from customers and what they pay, its method for a new product or space, in `market_sizing`; its own
   bottom-up (comparable products' sales) is what it prefers to top-down, and calling customers times price bottom-up
   is common usage, unverified; the seed guide's glossary gives TAM as revenue.
+
+The `vc-board-after-round` skill adapts the plain-language explanations of Steven Obiajulu, J.D.,
+["Reviewing the NVCA Voting Agreement"](https://openagreements.org/practice-guides/startup-financing/nvca-voting-agreement)
+and ["NVCA Voting Agreement Reviewer Checklist"](https://openagreements.org/checklists/venture-financing/nvca-voting-agreement),
+OpenAgreements (last updated 2026-09-16), licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): shortened and reworded as questions for the founder's lawyer;
+the NVCA excerpts those pages quote are not reused. Its NVCA phrases are short quotes from NVCA's model voting agreement,
+attributed, with a link to [NVCA's model legal documents](https://nvca.org/model-legal-documents/).
+
+The `vc-director-protection-check` skill adapts explanations from two OpenAgreements pages by Steven Obiajulu, J.D.:
+["Reviewing the NVCA Indemnification Agreement"](https://openagreements.org/practice-guides/startup-financing/nvca-indemnification-agreement)
+(last updated November 28, 2026) and
+["NVCA Indemnification Agreement Reviewer Checklist"](https://openagreements.org/checklists/venture-financing/nvca-indemnification-agreement)
+(last updated September 16, 2026), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes:
+shortened, reworded in plain words and turned into questions for counsel or the insurance broker; the NVCA text the
+pages quote is not reused. The NVCA's model documents, which carry no open licence, are quoted in short attributed
+lines only, with a link to the NVCA's [model legal documents](https://nvca.org/model-legal-documents/) page.
+
+The protective-provisions map in `vc-term-sheet-review` adapts plain-language points from Steven Obiajulu, J.D.,
+["NVCA Certificate of Incorporation in Delaware"](https://openagreements.org/practice-guides/startup-financing/nvca-certificate-of-incorporation)
+and
+["NVCA Certificate of Incorporation Reviewer Checklist"](https://openagreements.org/checklists/venture-financing/nvca-certificate-of-incorporation),
+OpenAgreements (both last updated November 28, 2026), licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: shortened and reworded as the skill's steps and
+questions; the NVCA excerpts those works quote are not reused. The NVCA's model documents are quoted only in short,
+attributed lines with a link to [nvca.org](https://nvca.org/model-legal-documents/).
 
 Everything else (option pools, notes, preferred stock, the finer vesting terms) is standard arithmetic, marked
 `unverified` in each result's assumptions. This is a calculator, not investment, legal or tax advice.

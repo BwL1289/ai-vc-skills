@@ -10,10 +10,11 @@ round, checking each option or restricted stock grant against the valuation in e
 funding paths side by side to each exit), prepare (sizing the round, checking the deck's ask, and skeptical reviews of
 the deck, messaging, claims, metrics, market size, competition and product decisions), raise (planning the raise from
 the founder's own investor list, intro emails, updates to prospective investors, rehearsing the partner meeting and
-diligence, the champion's memo and reading passes), negotiate (a term sheet in plain words, term sheets side by side,
-the option pool a hiring plan needs and the founder's own counter), govern (updates to current investors) and sell (an
-acquisition LOI read term by term, with what each holder takes home), every computed figure from the exact equity
-calculator, shipped as one Claude Code plugin.
+diligence, the champion's memo and reading passes), negotiate (a term sheet in plain words, with a map of its protective
+provisions, term sheets side by side, the option pool a hiring plan needs and the founder's own counter), govern
+(updates to current investors, the board after a round read seat by seat, and the company's director protections set
+side by side before a new director joins the board) and sell (an acquisition LOI read term by term, with what each
+holder takes home), every computed figure from the exact equity calculator, shipped as one Claude Code plugin.
 Skills live in `skills/<name>/SKILL.md`; the exact math lives in the `equity_calculator` Python package, which the
 skills call through its MCP server first, with its command as the fallback.
 

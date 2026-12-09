@@ -68,8 +68,7 @@ _HANDOFF_SKILLS = (
     "vc-market-sizing",
     "vc-investor-memo",
 )
-# Built in a parallel lane and merged before this skill: named in "When to use it" now; its folder check joins
-# _HANDOFF_SKILLS once the branch is rebased on a main that has the folder.
+# A hand-off named in "When to use it" before its own folder is in the tree; none now, so every folder is checked.
 _PARALLEL_HANDOFFS: tuple[str, ...] = ()
 _README_BOTH_FOLDERS = "`vc-diligence-questions` reads `vc-partner-meeting`'s question bank, so load both folders."
 _DESCRIPTION_LIMIT = 1024

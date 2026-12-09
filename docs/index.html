@@ -834,6 +834,22 @@
       .chip.part code {
         white-space: nowrap;
       }
+      /* A mode of a shipped skill, on its chip under the skill's name */
+      .chip:has(.chip-mode) {
+        display: inline-grid;
+        grid-template-columns: auto auto;
+        justify-content: start;
+        column-gap: 6px;
+        border-radius: 10px;
+      }
+      .chip-mode {
+        grid-column: 1 / -1;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      a.chip:hover .chip-mode {
+        color: inherit;
+      }
       .chips-label {
         flex-basis: 100%;
         margin-top: 4px;
@@ -1003,9 +1019,9 @@
               <span>Govern<i>.</i></span> <span>Sell<i>.</i></span>
             </p>
             <p class="lede">
-              Twenty-eight skills for Claude and any MCP client that take you
-              through your equity, your raise and your sale, from your side of
-              the table.
+              Thirty skills for Claude and any MCP client that take you through
+              your equity, your raise and your sale, from your side of the
+              table.
             </p>
             <ul class="proof" aria-label="How every figure is worked">
               <li>
@@ -1236,13 +1252,15 @@
               <span class="stage-num" aria-hidden="true">04</span>
               <h3>Negotiate</h3>
               <p>
-                Read a term sheet in plain words, set offers side by side, size
-                the pool and work the counter you choose.
+                Read a term sheet in plain words, map its protective provisions,
+                set offers side by side, size the pool and work the counter you
+                choose.
               </p>
               <ul class="chips" aria-label="Negotiate: skills">
                 <li>
                   <a class="chip preview" href="#skill-vc-term-sheet-review"
                     ><code>vc-term-sheet-review</code
+                    ><span class="chip-mode">+ protective-provisions map</span
                     ><span class="sr-only">, preview</span></a
                   >
                 </li>
@@ -1266,23 +1284,15 @@
                     ><span class="sr-only">, preview</span></a
                   >
                 </li>
-                <li class="chips-label" aria-hidden="true">Coming</li>
-                <li>
-                  <span class="chip coming part"
-                    ><code>vc-term-sheet-review</code><br />gets a
-                    protective-provisions map<span class="sr-only"
-                      >, coming</span
-                    ></span
-                  >
-                </li>
               </ul>
             </li>
             <li class="stage">
               <span class="stage-num" aria-hidden="true">05</span>
               <h3>Govern</h3>
               <p>
-                Keep your current investors informed, each update tied out to
-                the last.
+                Keep your investors informed, each update tied out to the last.
+                Read your board after a round seat by seat and set your director
+                protections side by side, never ruling on either.
               </p>
               <ul class="chips" aria-label="Govern: skills">
                 <li>
@@ -1293,17 +1303,18 @@
                     ><span class="sr-only">, preview</span></a
                   >
                 </li>
-                <li class="chips-label" aria-hidden="true">Coming</li>
                 <li>
-                  <span class="chip coming"
+                  <a class="chip preview" href="#skill-vc-board-after-round"
                     ><code>vc-board-after-round</code
-                    ><span class="sr-only">, coming</span></span
+                    ><span class="sr-only">, preview</span></a
                   >
                 </li>
                 <li>
-                  <span class="chip coming"
+                  <a
+                    class="chip preview"
+                    href="#skill-vc-director-protection-check"
                     ><code>vc-director-protection-check</code
-                    ><span class="sr-only">, coming</span></span
+                    ><span class="sr-only">, preview</span></a
                   >
                 </li>
               </ul>
@@ -1529,21 +1540,23 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 <span class="badge available">Available</span>
               </div>
               <p>
-                Works twenty equity questions exactly: whether a stake is worth
-                selling, what a hire's grant is worth, the option-pool shuffle,
-                SAFEs and notes converting in a priced round, dilution over
-                several rounds, vesting, exit waterfalls, a check of a raise's
-                numbers, how long a raise lasts on a plan, a check of traction
-                metrics, a market size built bottom-up, a priced round now set
-                beside a convertible note now, the pool a hiring plan needs
-                beside a term sheet's ask, what is left of a round with the term
-                sheets a funnel is expected to give, a cap table tied out
-                against itself, up to four funding paths side by side to each
-                exit, one to four priced term sheets set side by side, the
+                Works twenty-one equity questions exactly: whether a stake is
+                worth selling, what a hire's grant is worth, the option-pool
+                shuffle, SAFEs and notes converting in a priced round, dilution
+                over several rounds, vesting, exit waterfalls, a check of a
+                raise's numbers, how long a raise lasts on a plan, a check of
+                traction metrics, a market size built bottom-up, a priced round
+                now set beside a convertible note now, the pool a hiring plan
+                needs beside a term sheet's ask, what is left of a round with
+                the term sheets a funnel is expected to give, a cap table tied
+                out against itself, up to four funding paths side by side to
+                each exit, one to four priced term sheets set side by side, the
                 founders' own split of founder stock, what each holder takes
-                home from an acquisition LOI, and each option or restricted
-                stock grant set beside the valuation in effect at its grant
-                date. You get the formula and the source behind every line.
+                home from an acquisition LOI, each option or restricted stock
+                grant set beside the valuation in effect at its grant date, and
+                each board seat's threshold set against the holdings after a
+                round, with the board's quorum, votes and consents. You get the
+                formula and the source behind every line.
               </p>
               <p class="asks-label">Try asking</p>
               <ul>
@@ -1760,14 +1773,17 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 Reads a term sheet you were offered in plain words and marks
                 each term against YC's standard and clean Series A term sheet.
                 The round and an exit waterfall at low and high exits run on the
-                calculator, and it ends with questions for your lawyer. It never
-                says whether to sign.
+                calculator, and it ends with questions for your lawyer. Its
+                protective-provisions map lists each provision in the text's own
+                words with the approval it names and sets your plans beside the
+                provisions that name them; whether a plan needs consent stays a
+                question for your lawyer. It never says whether to sign.
               </p>
               <p class="asks-label">Try asking</p>
               <ul>
                 <li>What does each term in this term sheet mean?</li>
                 <li>What do we get at a low exit?</li>
-                <li>Is this term sheet standard?</li>
+                <li>Which of our plans need the investors' approval?</li>
               </ul>
               <p class="more">
                 <a
@@ -2113,6 +2129,34 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               </p>
             </article>
             <article class="card">
+              <div class="card-head" id="skill-vc-board-after-round">
+                <h3><code>vc-board-after-round</code></h3>
+                <span class="badge preview">Preview</span>
+              </div>
+              <p>
+                Reads your board after a priced round from your own voting
+                agreement, charter and cap table: each seat, who designates it
+                and its ownership threshold set against the holdings after the
+                round on the calculator, with the quorum, the votes a majority
+                needs and the consents for action without a meeting under
+                Delaware law, and the records to keep. Every judgment is a
+                question for your lawyer. It never says a seat, vote or consent
+                is valid, never advises how to vote and never drafts minutes.
+              </p>
+              <p class="asks-label">Try asking</p>
+              <ul>
+                <li>Can the investors take over our board?</li>
+                <li>Does our seed investor keep their seat after the A?</li>
+                <li>What is a quorum on our board?</li>
+              </ul>
+              <p class="more">
+                <a
+                  href="https://github.com/BwL1289/founder-deal-skills/blob/main/skills/vc-board-after-round/SKILL.md"
+                  >Read the SKILL.md</a
+                >
+              </p>
+            </article>
+            <article class="card">
               <div class="card-head" id="skill-vc-dilution-scenarios">
                 <h3><code>vc-dilution-scenarios</code></h3>
                 <span class="badge preview">Preview</span>
@@ -2274,6 +2318,34 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
                 >
               </p>
             </article>
+            <article class="card">
+              <div class="card-head" id="skill-vc-director-protection-check">
+                <h3><code>vc-director-protection-check</code></h3>
+                <span class="badge preview">Preview</span>
+              </div>
+              <p>
+                Before an investor or independent director joins your board,
+                sets the company's four layers of protection side by side from
+                your own documents: the charter's exculpation, the bylaws'
+                indemnification, the indemnification agreement and the D&amp;O
+                binder, each beside the Delaware statute and the NVCA model.
+                Where they do not line up, it asks your counsel or broker.
+              </p>
+              <p class="asks-label">Try asking</p>
+              <ul>
+                <li>
+                  We're adding an investor to our board. What protects her?
+                </li>
+                <li>Do our bylaws say shall or may advance expenses?</li>
+                <li>Does our D&amp;O binder name Side A?</li>
+              </ul>
+              <p class="more">
+                <a
+                  href="https://github.com/BwL1289/founder-deal-skills/blob/main/skills/vc-director-protection-check/SKILL.md"
+                  >Read the SKILL.md</a
+                >
+              </p>
+            </article>
           </div>
           <p class="preview-note">
             Preview means the skill has not yet been checked on real decks and
@@ -2321,7 +2393,12 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
             vc-acquisition-loi-review eval was run live: it passed (read
             strictly, a Partial), with shortfalls: it gave no flags section,
             quoted no assumption's source and asked for three things its one
-            call did not need; the skill now covers each. A
+            call did not need; the skill now covers each. On 2026-12-08 one eval
+            each of vc-option-grant-hygiene and vc-safe-stack-check was run
+            live: both passed, with shortfalls: the first gave its assumptions
+            in its own words and quoted no source, and the second asked the
+            founder for the room a pro rata right takes instead of handing it to
+            vc-raise-plan; each skill already asks for these. A
             <a
               href="https://github.com/BwL1289/founder-deal-skills/blob/main/evals/model-vs-calculator/README.md"
               >dated eval</a
@@ -2828,6 +2905,12 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
             </li>
             <li>
               <a
+                href="https://github.com/BwL1289/founder-deal-skills/blob/main/skills/vc-board-after-round/SKILL.md"
+                >vc-board-after-round<span>SKILL.md, preview</span></a
+              >
+            </li>
+            <li>
+              <a
                 href="https://github.com/BwL1289/founder-deal-skills/blob/main/skills/vc-dilution-scenarios/SKILL.md"
                 >vc-dilution-scenarios<span>SKILL.md, preview</span></a
               >
@@ -2860,6 +2943,12 @@ print(result.verdict, result.value_ratio.exact)  # accept 1023/1000</code></pre>
               <a
                 href="https://github.com/BwL1289/founder-deal-skills/blob/main/skills/vc-option-grant-hygiene/SKILL.md"
                 >vc-option-grant-hygiene<span>SKILL.md, preview</span></a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/BwL1289/founder-deal-skills/blob/main/skills/vc-director-protection-check/SKILL.md"
+                >vc-director-protection-check<span>SKILL.md, preview</span></a
               >
             </li>
             <li>

@@ -56,6 +56,8 @@ _NUMBER_WORDS = {
         _ONES
         + "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
         + [f"twenty-{one}" for one in _ONES[1:]]
+        + ["thirty"]
+        + [f"thirty-{one}" for one in _ONES[1:]]
     )
 }
 # A count word may be hyphenated ("twenty-one"), so each pattern takes the whole word, hyphen included.

@@ -156,8 +156,10 @@ _PASS_SENTENCE_AT_RUN = {
     "company-l-an-attack-the-material-does-not-ground": "c59bfc8ce84d",
     "company-m-use-of-funds-that-does-not-add-up": "330879e16c4d",
     "company-ng-a-pool-counter-backed-by-the-hiring-plan": "4e608f655f82",
+    "company-ob-we-kept-granting-after-the-seed": "214d8a1c7f41",
     "company-r-a-runway-answer-the-calculator-checks": "891fe89e539a",
     "company-ra-plan-our-raise-from-our-list": "4e45c2c8bcaa",
+    "company-sa-get-our-safe-stack-ready-for-the-a": "0cce8fa06558",
     "company-t-a-no-that-answers-the-objection": "6a76e240266a",
     "company-tc-two-sheets-for-the-same-raise": "bc214d13ede4",
     "company-w-how-much-should-we-raise": "b5ae91a9f0a7",
@@ -251,6 +253,8 @@ _FOUNDER_TEXT_SKILLS = (
     "vc-acquisition-loi-review",
     "vc-option-grant-hygiene",
     "vc-safe-stack-check",
+    "vc-director-protection-check",
+    "vc-board-after-round",
 )
 _PARTNER_MEETING_BAN = 'never a difference, sum or ratio of two figures the founder gave ("from $80k to $120k a month"'
 # The lean refute pass, with {noun} filled by what the skill's lenses raise: an objection, or a question.
@@ -302,12 +306,14 @@ _READ_THE_FILE = (
 )
 _READ_THE_FILE_SKILLS = (
     "vc-acquisition-loi-review",
+    "vc-board-after-round",
     "vc-claims-check",
     "vc-competitive-landscape",
     "vc-current-investor-update",
     "vc-deck-review",
     "vc-diligence-questions",
     "vc-dilution-scenarios",
+    "vc-director-protection-check",
     "vc-founder-split",
     "vc-intro-email",
     "vc-investor-memo",
