@@ -183,6 +183,7 @@ _REMOTE_IMAGES = frozenset(
         "https://m8ven.ai/badge/mcp/bwl1289/founder-deal-skills?variant=verified",
         "https://serverdex.io/brand/badge.svg",
         "https://mcprush.com/badge/equity-calculator-mcp/card.svg",
+        "https://www.claudepluginhub.com/badge/bwl1289-ai-vc-skills",
     }
 )
 

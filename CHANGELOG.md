@@ -6,6 +6,9 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- The README and the site show the plugin's ClaudePluginHub listing badge beside the other listings, the README's
+  "What each claims" line says what it claims, and the site's image check names it.
+
 - Plugin version 0.8.2. The five versions move to 0.8.2 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
   an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.2`. The calculator's results do
