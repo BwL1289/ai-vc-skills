@@ -14,14 +14,13 @@ All notable changes to this repository. Dates are UTC.
   tasks, each linked to a playground tab and an existing eval or example), "Why exact" (five checkable
   points and how the pack differs from asking a model, a spreadsheet and a cap-table platform, with the dated eval's tie
   stated) and "Getting help" (questions to GitHub Discussions, bugs to issues, security problems as SECURITY.md says).
-  Its install section
-  lists the requirements the pack documents: Python 3.12 or later, uv for the plugin's server, an MCP client, Node.js
-  22.20 or later for the skills installer, and no operating system named. `CODE_OF_CONDUCT.md` is the Contributor
-  Covenant 2.1, its contact the private reporting route SECURITY.md names, linked from CONTRIBUTING.md and the README.
-  The README and the site show the calculator's MCPRush listing card, the README says in one line what each listing
-  badge (Glama, M8ven, Serverdex, MCPRush) claims, and the site's image check names the card beside the M8ven and
-  Serverdex badges. Tests pin the title and the sentence, its skill count tied to the lede's, and the quick start's
-  command and lines against the trap's.
+  Its install section lists the requirements the pack documents: Python 3.12 or later, uv for the plugin's server, an
+  MCP client, Node.js 22.20 or later for the skills installer, and no operating system named. `CODE_OF_CONDUCT.md` is
+  the Contributor Covenant 2.1, its contact the private reporting route SECURITY.md names or, where GitHub does not
+  offer that form, the issue tracker, linked from CONTRIBUTING.md and the README. The README and the site show the
+  calculator's MCPRush listing card, the README says in one line what each listing badge (Glama, M8ven, Serverdex,
+  MCPRush) claims, and the site's image check names the card beside the M8ven and Serverdex badges. Tests pin the title
+  and the sentence, its skill count tied to the lede's, and the quick start's command and lines against the trap's.
 - Plugin version 0.8.1. The five versions move to 0.8.1 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
   an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.1`. The calculator's results do
