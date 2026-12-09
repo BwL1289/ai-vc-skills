@@ -6,6 +6,9 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- The README and the site link the calculator's Serverdex listing with its badge (the link is what makes that listing
+  live); the site's image check now names that badge beside the M8ven one.
+
 - Plugin version 0.7.0. The five versions move to 0.7.0 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so an
   installed copy starts the calculator's server from PyPI as `equity_calculator==0.7.0`. It adds two skills,

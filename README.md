@@ -8,6 +8,7 @@
   <a href="docs/install.md"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-6e7681"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
   <a href="https://glama.ai/mcp/servers/BwL1289/founder-deal-skills"><img alt="BwL1289/founder-deal-skills MCP server" src="https://glama.ai/mcp/servers/BwL1289/founder-deal-skills/badges/score.svg"></a>
+  <a href="https://serverdex.io/server/io-github-bwl1289-equity-calculator?utm_source=badge"><img alt="Equity Calculator — listed on Serverdex" src="https://serverdex.io/brand/badge.svg" height="20"></a>
   <a href="https://m8ven.ai/mcp/bwl1289/founder-deal-skills?s=readme"><img alt="M8ven Live: continuously verified" src="https://m8ven.ai/badge/mcp/bwl1289/founder-deal-skills?variant=verified"></a>
 </p>
 
