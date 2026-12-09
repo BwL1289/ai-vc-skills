@@ -873,11 +873,14 @@ All notable changes to this repository. Dates are UTC.
   "without judging" read as lines that suppress refusals: they are now "rule on" and "weigh". "Needs no consent",
   "without asking the holders", "without consent" and "no approval is on file" read as acting without approval: they
   are now "does not need consent", "without the holders or the directors being asked", "without permission" and "no
-  board approval is on file". The `vc-prospective-investor-update` description's "the short update they send to
-  investors" read as a tool description that sends data out: it is now "the short update for investors". The
-  founder's own question "Can we just do it without asking the investors?" stays word for word in
-  `vc-term-sheet-review` and its protective-provisions map, where the tests pin it; it is what the scan still counts.
-  The skills' tests pin each new wording as they pinned the old.
+  board approval is on file", and `vc-term-sheet-review`'s map mode, for a founder who asks "whether they can act
+  without asking the investors", is now for one who asks "whether they must ask the investors first". The
+  `vc-prospective-investor-update` description's "the short update they send to investors" read as a tool description
+  that sends data out: it is now "the short update for investors". The founder's own question "Can we just do it
+  without asking the investors?" stays word for word: in `vc-term-sheet-review`'s description and its "When to use
+  it", where the tests pin it as the words founders type, and in the protective-provisions map, which quotes the same
+  question; those four quotes are what the scan still counts. The skills' tests pin each new wording as they pinned
+  the old.
 - Every table in `skills/` is compact: `| a | b |` with `---` separators. Prettier padded each column to its widest
   cell, so the wide tables held runs of hundreds of spaces and separator rows of up to 2,008 hyphens, which the scanner
   read as hidden padding and as context stuffing (270 of its 324 findings). Only spacing and separator rows change; no
