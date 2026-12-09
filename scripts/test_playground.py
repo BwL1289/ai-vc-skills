@@ -132,7 +132,7 @@ _CARD_LINE = "Exact arithmetic on your inputs, not advice."
 _CARD_SOURCE = "founder-deal-skills"
 # What the card may never say: an address, a link, a call to action or a score.
 _PROMOTION = re.compile(r"https?:|www\.|\.io\b|github|powered by|\bstars?\b|\bfollow\b|\bscore\b", re.IGNORECASE)
-_PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
+_PLUGIN = ROOT / "skills" / ".claude-plugin" / "plugin.json"
 # The formatter puts each attribute on its own line once the tag is longer than its line.
 _CANONICAL = re.compile(r'<link\s+rel="canonical"\s+href="https://([^"]+?)/?"\s*/>')
 _NOTHING_LEAVES = "Nothing you type leaves this page"

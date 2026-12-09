@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Founder Deal Skills: agent skills for founders, from first split to final sale, with exact equity math.",
-    "version": "0.8.0"
+    "version": "0.8.1"
   },
   "plugins": [
     {
       "name": "founder-deal-skills",
       "description": "Agent skills that take a founder from first split to final sale, worked from the founder's side, with an MCP server for exact startup equity math. Own: split founder stock with vesting and a departure, tie out the cap table, list the SAFEs and notes before a priced round, check each option or restricted stock grant against the valuation in effect at its grant date, and set up to four funding paths side by side with the founders' ownership after each round and take-home at each exit. Prepare: size the round on a phased plan, check the deck's ask before a VC sees it, and review the deck, messaging, claims, traction metrics, a market size built bottom-up, the competition map and product decisions, each with an adversarial review. Raise: plan the raise from the founder's own investor list, draft intro emails and updates to prospective investors, rehearse the partner meeting and diligence, draft the champion's memo and debrief VC passes. Negotiate: read a term sheet in plain words, map its protective provisions with the approval each names, set one to four priced term sheets side by side on one cap table, never ranked, size the option pool a hiring plan needs beside a term sheet's ask, and work the founder's own counter. Govern: write updates to current investors that tie out to the last, read the board after a round seat by seat, each seat's threshold set against the holdings with the quorum, votes and consents, and set the company's director protections side by side before a new director joins the board, never ruling on a seat, a vote or a protection. Sell: read an acquisition LOI term by term with what each holder takes home. Every computed figure comes from the calculator (Paul Graham's equity equation, option pools, SAFEs and notes in a priced round, dilution, vesting, exit waterfalls and more), with its formula, its source and the command that prints it again.",
-      "source": "./",
+      "source": "./skills",
       "category": "finance"
     }
   ]

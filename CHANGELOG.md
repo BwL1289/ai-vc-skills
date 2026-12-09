@@ -6,6 +6,30 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- Plugin version 0.8.1. The five versions move to 0.8.1 together (the plugin's, the marketplace's, the
+  `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so
+  an installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.1`. The calculator's results do
+  not change. The release makes the `skills` folder the plugin (under Changed), so plugin directories and installers
+  read only the skills, and the new version lets existing installs pick up the marketplace's new source. It tightens
+  `vc-director-protection-check` after its first live run and records the first live runs of it and
+  `vc-board-after-round`, both Pass with shortfalls noted (below), and fixes three wording points left by the
+  repositioning review. Still 30 skills and 21 calculator tools. Because an installed copy starts
+  `equity_calculator==0.8.1` from PyPI, this release needs its PyPI upload before it is merged.
+- `skills/README.md`, the plugin folder's README and so the text a plugin directory lists: what the pack does in six
+  stages and the one-line install, with no images and with links to the full README, the site and the install guide.
+- A live run each of the `vc-board-after-round` eval Company KB and the `vc-director-protection-check` eval Company DB
+  (Claude Code 2.1.339, `claude-fable-5-2`, 2026-12-09, plugin 0.8.0, $0.75 and $0.58), recorded whole in their evals:
+  both Pass, each with shortfalls against its expected answer noted. Each session loaded its skill with its first tool
+  call. The board check made the one `equity_board_check` call, its input the expected call's in every figure with the
+  founder's own labels, quoted the seed seat's 1,000,001-share threshold and its difference of -1 as printed, said the
+  10.0000% shows only because of rounding, and put the seat to the lawyer without saying it is kept or lost; short of
+  the expected answer, it did not set the seed seat's two percents side by side as printed and gave its assumptions in
+  its own words, with no source quoted, both of which the skill already asks for. The director protection check made no
+  calculator call, quoted each layer as stated, set the agreement's silence on her fund beside NVCA § 8(c) and Goodwin's
+  reading of Levy, asked counsel which pays first and wrote no clause; short of the expected answer, its list of what it
+  needs from the founder left out the D&O policy's extended reporting period, which the binder does not state, and it
+  said, with no source, that the fund's counsel would raise the clause. Both pass sentences are pinned as they stood at
+  the run. Both skills stay in preview.
 - The README and the site link the calculator's Serverdex listing with its badge (the link is what makes that listing
   live); the site's image check now names that badge beside the M8ven one.
 - Plugin version 0.8.0. The five versions move to 0.8.0 together (the plugin's, the marketplace's, the
@@ -832,6 +856,29 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The plugin is now the `skills` folder. People who install a plugin get only its folder, and plugin directories read
+  and scan only that folder; until now it was the whole repository, with its 496 files, the playground's zip and the
+  package README over 256 KiB. The manifest and the icon move to `skills/.claude-plugin/`, with `"skills": "."`, and the
+  marketplace stays at the root and takes the plugin from `./skills`. The plugin folder holds the 30 skill folders, the
+  manifest, the icon, its README and a copy of the repository's `LICENSE`, since an installed copy holds only that
+  folder and the MIT license asks that its text go with every copy. `scripts/validate_skills.py` skips the hidden
+  `.claude-plugin` folder and checks the manifest's new place, the marketplace's source, that no manifest is left at the
+  root and that `skills/LICENSE` matches `LICENSE` byte for byte. The playground and site tests, CI's PyPI check,
+  CONTRIBUTING (the release's version list, and `claude plugin validate --strict skills` among the checks), AGENTS, the
+  README's layout table, the install guide and the model-vs-calculator eval's command read the manifest at its new
+  place.
+- Three wording points from the repositioning review. The `vc-term-sheet-review` card on the site asks "Which provisions
+  name our plans, and whose approval does each ask for?" instead of "Which of our plans need the investors'
+  approval?", a question the skill leaves to the lawyer. AGENTS.md names the Serverdex listing badge beside M8ven's as
+  the only images the site loads from elsewhere. AGENTS.md and CONTRIBUTING.md say a new skill gets a row in its stage's
+  table in the README, a chip and a card on the site, and a changelog line. The install section's opening is left as
+  it is.
+- `vc-director-protection-check`, after its first live run: a binder or declarations that state no extended reporting
+  period now leave a gap, never an answer: the tail is "not stated" in its row, the broker is asked, and
+  `[the D&O policy's extended reporting period, as the binder states it]` goes under "Needs from the founder" too. The
+  skill now never predicts what anyone will do, raise or ask (counsel on either side, the fund, the new director, the
+  broker or a court); a point that turns on it becomes a question for counsel or the broker. Its tests check both, and a
+  guard over the skill and its evals catches a prediction like the run's.
 - The calculator's MCP SDK pin moves from `mcp==1.28.1` to `mcp==1.30.0` (released 2026-09-07). The tests'
   table of the SDK's settings adds the four `FASTMCP_*` settings 1.30.0 reads (`MAX_REQUEST_BODY_SIZE`,
   `SESSION_IDLE_TIMEOUT`, `MAX_SESSIONS` and `AUTH__VALIDATE_TOKEN_RESOURCE`), so each is checked to change nothing;

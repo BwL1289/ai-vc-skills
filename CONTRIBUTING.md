@@ -21,11 +21,13 @@ bug here.
    as a skill. The validator fails on any `SKILL.md` outside `skills/<folder>/`.
 2. Write the `SKILL.md`. [Writing the SKILL.md](#writing-the-skillmd), below, has the rules: the frontmatter, a
    description that says when to use the skill, steps that get every number from a tool, and the limits.
-3. Add a row to the skills table in the [README](README.md#skills) and a line under "Unreleased" in
-   [CHANGELOG.md](CHANGELOG.md).
+3. Add a row to its stage's table under [Skills](README.md#skills) in the README, a chip in its stage's card and a
+   skill card on the [site](docs/index.html), and a line under "Unreleased" in [CHANGELOG.md](CHANGELOG.md).
 4. Run the checks below, then open a pull request.
 
-The plugin picks up every folder in `skills/` by itself; there is nothing to register.
+The plugin picks up every folder in `skills/` by itself; there is nothing to register. The plugin is the `skills`
+folder itself: its manifest is `skills/.claude-plugin/plugin.json`, and the marketplace at the root takes the plugin
+from `./skills`, so keep everything a skill needs inside `skills/`.
 
 ### Writing the SKILL.md
 
@@ -122,7 +124,12 @@ python scripts/validate_skills.py
 pre-commit run --all-files
 pytest
 claude plugin validate .
+claude plugin validate --strict skills
 ```
+
+The first `claude plugin validate` checks the marketplace at the root; the second checks the plugin, which is the
+`skills` folder (its manifest is `skills/.claude-plugin/plugin.json`), so that plugin directories and installers read
+the skills only.
 
 CI runs the validator, the pre-commit hooks and pytest on every pull request. A second check, **The plugin's server is
 on PyPI**, fails while the version the plugin starts is not on PyPI: on a release's pull request it fails until the
@@ -132,7 +139,7 @@ upload (below), and on any other it should pass.
 
 Every release moves five versions together, to the same number; a test fails when they differ:
 
-1. The plugin's: `version` in [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json).
+1. The plugin's: `version` in [`skills/.claude-plugin/plugin.json`](skills/.claude-plugin/plugin.json).
 2. The marketplace's: `metadata.version` in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
 3. The package's: `version` in [`equity_calculator/pyproject.toml`](equity_calculator/pyproject.toml) and `__version__`
    in [`equity_calculator/src/equity_calculator/__init__.py`](equity_calculator/src/equity_calculator/__init__.py),
@@ -140,7 +147,7 @@ Every release moves five versions together, to the same number; a test fails whe
    change, rebuild the playground's copy (`python scripts/build_playground_bundle.py`).
 4. The MCP Registry entry's: both `version` fields in [`server.json`](server.json), the server's and its package's.
 5. The version the plugin starts: `equity_calculator==<version>` under `mcpServers` in
-   [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json).
+   [`skills/.claude-plugin/plugin.json`](skills/.claude-plugin/plugin.json).
 
 **PyPI comes first: a release is on PyPI before the pull request that names its version is merged.** The plugin
 downloads its server from PyPI at exactly the version it names, and the marketplace serves what is on `main`. Merged
