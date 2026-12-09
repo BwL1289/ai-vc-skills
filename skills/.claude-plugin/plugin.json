@@ -20,7 +20,7 @@
     "vesting",
     "runway"
   ],
-  "skills": "./skills",
+  "skills": ".",
   "mcpServers": {
     "equity_calculator": {
       "command": "uvx",

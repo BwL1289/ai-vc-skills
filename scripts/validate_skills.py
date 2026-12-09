@@ -7,7 +7,10 @@ many skills it checked. The rules:
 - ``name`` equals the folder, is at most 64 characters, and uses only lowercase letters, digits and single hyphens;
 - ``description`` is at most 1,024 characters, and neither field contains ``<`` or ``>``;
 - the root README links every skill folder, so the skills table never falls behind;
-- ``.claude-plugin/plugin.json`` points its ``skills`` field at the skills folder;
+- the plugin is the ``skills`` folder: its manifest, ``skills/.claude-plugin/plugin.json``, points its ``skills`` field at
+  that folder itself (``"."``), the marketplace at the root (``.claude-plugin/marketplace.json``) takes the plugin from
+  ``./skills``, and no ``plugin.json`` sits at the root, so plugin directories and installers read the skills only;
+- every folder in ``skills/`` but the hidden ``.claude-plugin`` is a skill;
 - no file named ``SKILL.md`` sits anywhere but ``skills/<folder>/SKILL.md``: ``npx skills add`` listed the template as a
   skill when it was ``template/SKILL.md``, and other installers and skill directories may search the same way, so the
   template is ``template/SKILL.md.template``. Folders that never reach the published repository are skipped, among
@@ -28,6 +31,12 @@ NAME_MAX = 64
 DESCRIPTION_MAX = 1024
 FENCE = "---"
 SKILL_FILE = "SKILL.md"
+# The plugin is the skills folder: its manifest sits in it, and the marketplace at the root takes the plugin from it.
+PLUGIN_MANIFEST = Path("skills") / ".claude-plugin" / "plugin.json"
+MARKETPLACE = Path(".claude-plugin") / "marketplace.json"
+ROOT_MANIFEST = Path(".claude-plugin") / "plugin.json"
+PLUGIN_SKILLS = (".", "./")
+PLUGIN_SOURCE = ("./skills", "./skills/")
 # Folders a clone may hold that never reach the published repository: git's own, virtual environments, caches, builds,
 # and `.agents`, where `npx skills add` installs the skills when it runs inside a checkout. Git never tracks `.git`,
 # and .gitignore lists every other one.
@@ -104,10 +113,41 @@ def stray_skill_files(root: Path) -> list[str]:
     return strays
 
 
+def check_plugin(root: Path) -> list[str]:
+    """Every problem with the plugin's layout: its manifest in the skills folder, the marketplace's source, no root
+    manifest."""
+    problems = []
+    manifest = root / PLUGIN_MANIFEST
+    if manifest.is_file():
+        skills_field = json.loads(manifest.read_text(encoding="utf-8")).get("skills")
+        if skills_field not in PLUGIN_SKILLS:
+            problems.append(f"{PLUGIN_MANIFEST.as_posix()}: skills is {skills_field!r}, not '.'")
+    else:
+        problems.append(f"{PLUGIN_MANIFEST.as_posix()}: missing; the plugin is the skills folder")
+    if (root / ROOT_MANIFEST).exists():
+        problems.append(
+            f"{ROOT_MANIFEST.as_posix()}: the plugin's manifest belongs in skills/.claude-plugin/, so that installers "
+            "and plugin directories read the skills folder only"
+        )
+    marketplace = root / MARKETPLACE
+    if marketplace.is_file():
+        for plugin in json.loads(marketplace.read_text(encoding="utf-8")).get("plugins", []):
+            if plugin.get("source") not in PLUGIN_SOURCE:
+                problems.append(
+                    f"{MARKETPLACE.as_posix()}: {plugin.get('name')!r} has source {plugin.get('source')!r}, not './skills'"
+                )
+    return problems
+
+
 def check_repository(root: Path) -> tuple[int, list[str]]:
-    """How many skills there are and every problem across the skills, the README and the plugin manifest."""
+    """How many skills there are and every problem across the skills, the README and the plugin's layout."""
     skills_dir = root / "skills"
-    folders = sorted(path for path in skills_dir.iterdir() if path.is_dir()) if skills_dir.is_dir() else []
+    # A hidden folder, the plugin's .claude-plugin among them, is not a skill.
+    folders = (
+        sorted(path for path in skills_dir.iterdir() if path.is_dir() and not path.name.startswith("."))
+        if skills_dir.is_dir()
+        else []
+    )
     problems = [] if folders else ["skills/: no skill folders"]
     readme = (root / "README.md").read_text(encoding="utf-8") if (root / "README.md").is_file() else ""
     for folder in folders:
@@ -115,11 +155,7 @@ def check_repository(root: Path) -> tuple[int, list[str]]:
         if f"(skills/{folder.name}" not in readme:
             problems.append(f"README.md: no link to skills/{folder.name}/ in the skills table")
 
-    manifest = root / ".claude-plugin" / "plugin.json"
-    if manifest.is_file():
-        skills_field = json.loads(manifest.read_text(encoding="utf-8")).get("skills")
-        if skills_field not in ("./skills", "./skills/"):
-            problems.append(f".claude-plugin/plugin.json: skills is {skills_field!r}, not './skills'")
+    problems += check_plugin(root)
     for path in stray_skill_files(root):
         problems.append(f"{path}: {STRAY_SKILL_FILE}")
     return len(folders), problems

@@ -17,8 +17,11 @@ def _repo(tmp_path: Path, skills: dict[str, str], readme_links: list[str] | None
         (tmp_path / "skills" / folder / "SKILL.md").write_text(text, encoding="utf-8")
     links = skills if readme_links is None else readme_links
     (tmp_path / "README.md").write_text("".join(f"[x](skills/{name}/SKILL.md)\n" for name in links), encoding="utf-8")
+    (tmp_path / "skills" / ".claude-plugin").mkdir(parents=True)
+    (tmp_path / "skills" / ".claude-plugin" / "plugin.json").write_text(json.dumps({"skills": "."}), encoding="utf-8")
     (tmp_path / ".claude-plugin").mkdir()
-    (tmp_path / ".claude-plugin" / "plugin.json").write_text(json.dumps({"skills": "./skills"}), encoding="utf-8")
+    marketplace = {"plugins": [{"name": "founder-deal-skills", "source": "./skills"}]}
+    (tmp_path / ".claude-plugin" / "marketplace.json").write_text(json.dumps(marketplace), encoding="utf-8")
     return tmp_path
 
 
@@ -58,19 +61,51 @@ def test_a_skill_missing_from_the_readme_is_named(tmp_path: Path) -> None:
     assert problems == ["README.md: no link to skills/deal-math/ in the skills table"]
 
 
+def test_the_plugin_folder_is_the_skills_folder_and_its_hidden_folder_is_no_skill(tmp_path: Path) -> None:
+    """Plugin directories and installers read only the plugin's folder, so the plugin is skills/ itself."""
+    root = _repo(tmp_path, {"deal-math": _GOOD.format(name="deal-math")})
+
+    assert check_repository(root) == (1, [])
+    assert json.loads((ROOT / "skills" / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["skills"] == "."
+    marketplace = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+    assert [plugin["source"] for plugin in marketplace["plugins"]] == ["./skills"]
+    assert not (ROOT / ".claude-plugin" / "plugin.json").exists()
+
+
 def test_a_manifest_pointing_elsewhere_is_named(tmp_path: Path) -> None:
     root = _repo(tmp_path, {"deal-math": _GOOD.format(name="deal-math")})
-    (root / ".claude-plugin" / "plugin.json").write_text(json.dumps({"skills": "./other"}), encoding="utf-8")
+    (root / "skills" / ".claude-plugin" / "plugin.json").write_text(
+        json.dumps({"skills": "./skills"}), encoding="utf-8"
+    )
 
     _, problems = check_repository(root)
 
-    assert problems == [".claude-plugin/plugin.json: skills is './other', not './skills'"]
+    assert problems == ["skills/.claude-plugin/plugin.json: skills is './skills', not '.'"]
+
+
+def test_a_missing_manifest_a_root_manifest_and_a_marketplace_source_elsewhere_are_named(tmp_path: Path) -> None:
+    root = _repo(tmp_path, {"deal-math": _GOOD.format(name="deal-math")})
+    (root / "skills" / ".claude-plugin" / "plugin.json").rename(root / ".claude-plugin" / "plugin.json")
+    marketplace = {"plugins": [{"name": "founder-deal-skills", "source": "./"}]}
+    (root / ".claude-plugin" / "marketplace.json").write_text(json.dumps(marketplace), encoding="utf-8")
+
+    _, problems = check_repository(root)
+
+    assert problems == [
+        "skills/.claude-plugin/plugin.json: missing; the plugin is the skills folder",
+        ".claude-plugin/plugin.json: the plugin's manifest belongs in skills/.claude-plugin/, so that installers and"
+        " plugin directories read the skills folder only",
+        ".claude-plugin/marketplace.json: 'founder-deal-skills' has source './', not './skills'",
+    ]
 
 
 def test_no_skills_at_all_is_named(tmp_path: Path) -> None:
     (tmp_path / "README.md").write_text("", encoding="utf-8")
 
-    assert check_repository(tmp_path) == (0, ["skills/: no skill folders"])
+    assert check_repository(tmp_path) == (
+        0,
+        ["skills/: no skill folders", "skills/.claude-plugin/plugin.json: missing; the plugin is the skills folder"],
+    )
 
 
 @pytest.mark.parametrize(

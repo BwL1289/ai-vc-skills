@@ -40,7 +40,9 @@ _README = _ROOT / "README.md"
 _PACKAGE = _ROOT / "equity_calculator" / "pyproject.toml"
 _PACKAGE_README = _ROOT / "equity_calculator" / "README.md"
 _REGISTRY_NAME = "io.github.BwL1289/equity-calculator"
-_PLUGIN = _ROOT / ".claude-plugin" / "plugin.json"
+# The plugin is the skills folder, so its manifest sits there; the marketplace stays at the root.
+_PLUGIN = _ROOT / "skills" / ".claude-plugin" / "plugin.json"
+_MARKETPLACE = _ROOT / ".claude-plugin" / "marketplace.json"
 _GLAMA = _ROOT / "glama.json"
 _GLAMA_SCHEMA = "https://glama.ai/mcp/schemas/server.json"
 _CONTRIBUTING = _ROOT / "CONTRIBUTING.md"
@@ -164,8 +166,8 @@ def test_the_install_guide_loads_every_folder_and_both_pairs() -> None:
 
 
 def test_the_plugin_descriptions_promise_nothing_still_to_come() -> None:
-    plugin = json.loads((_ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-    marketplace = json.loads((_ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+    plugin = json.loads(_PLUGIN.read_text(encoding="utf-8"))
+    marketplace = json.loads(_MARKETPLACE.read_text(encoding="utf-8"))
     descriptions = [plugin["description"], marketplace["metadata"]["description"]]
     descriptions += [entry["description"] for entry in marketplace["plugins"]]
 
@@ -205,7 +207,7 @@ def _project() -> dict[str, Any]:
 
 
 def test_the_five_versions_a_release_moves_are_the_same() -> None:
-    plugin = _json(".claude-plugin", "plugin.json")
+    plugin = _json("skills", ".claude-plugin", "plugin.json")
     registry = _json("server.json")
     started = plugin["mcpServers"]["equity_calculator"]["args"][3]
 
@@ -223,7 +225,7 @@ def test_the_five_versions_a_release_moves_are_the_same() -> None:
 
 
 def test_the_plugin_starts_its_own_version_of_the_server_from_pypi() -> None:
-    plugin = _json(".claude-plugin", "plugin.json")
+    plugin = _json("skills", ".claude-plugin", "plugin.json")
     server = plugin["mcpServers"]["equity_calculator"]
     project = _project()
 

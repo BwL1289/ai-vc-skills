@@ -56,16 +56,16 @@ ENABLE_CLAUDEAI_MCP_SERVERS=false claude -p "$(cat prompt.txt)" --model claude-f
     --output-format stream-json --verbose --max-budget-usd 3 > transcript.jsonl < /dev/null
 ```
 
-With the pack: the plugin loads from this repository, with its skills and the calculator's MCP server. Of Claude Code's
-built-in tools the session is offered only Agent (Task is its older name), Read, Skill and ToolSearch (`--tools`), and
-those and the calculator's tools are allowed, as the command shows; `--tools` leaves the calculator's MCP tools as they
-are. A subagent's own tool calls are not in Claude Code's transcript of the session; Claude Code keeps each subagent's
+With the pack: the plugin loads from this repository's `skills` folder, with its skills and the calculator's MCP
+server. Of Claude Code's built-in tools the session is offered only Agent (Task is its older name), Read, Skill and
+ToolSearch (`--tools`), and those and the calculator's tools are allowed, as the command shows; `--tools` leaves the
+calculator's MCP tools as they are. A subagent's own tool calls are not in Claude Code's transcript of the session; Claude Code keeps each subagent's
 transcript in its configuration folder (`projects/<folder>/<session>/subagents/`), and the runner copies them into the
 run's folder after the run.
 
 ```
 UV_NO_CACHE=1 ENABLE_CLAUDEAI_MCP_SERVERS=false claude -p "$(cat prompt.txt)" --model claude-fable-5-2 \
-    --plugin-dir <this repository> --setting-sources '' --tools 'Agent,Task,Read,Skill,ToolSearch' \
+    --plugin-dir <this repository>/skills --setting-sources '' --tools 'Agent,Task,Read,Skill,ToolSearch' \
     --permission-mode acceptEdits \
     --allowedTools 'Agent,Task,Read,Skill,ToolSearch,mcp__plugin_ai-vc-skills_equity_calculator__*' \
     --output-format stream-json --verbose --max-budget-usd 3 > transcript.jsonl < /dev/null
@@ -75,7 +75,8 @@ The runs were made when the pack was called `ai-vc-skills`, the name in the comm
 grader looks for. The pack is now Founder Deal Skills, and a run of it allows
 `mcp__plugin_founder-deal-skills_equity_calculator__*` instead. The grader's three names change to the new ones only
 together with new runs that replace these: changed alone, every recorded run with the pack would read as having
-made no calculator call.
+made no calculator call. The runs also loaded the plugin from the repository's root (`--plugin-dir <this
+repository>`), where its manifest was then; since 0.8.1 the plugin is the `skills` folder, as the command gives it.
 
 Before the ten runs, two checks, each capped at $0.30, confirm that the plugin loads, that its calculator server is
 starting or up and that a ToolSearch in the session finds the calculator's tools (`check-plugin/`; a plugin's server is

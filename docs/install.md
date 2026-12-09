@@ -128,4 +128,7 @@ pip install -e "./equity_calculator[dev]"
 
 To try the plugin from the clone in Claude Code: `/plugin marketplace add ./`, then
 `/plugin install founder-deal-skills@founder-deal-skills`. Its skills are the clone's, but its server is the published one, from PyPI;
-to run the clone's own server, see [Changing the calculator](../CONTRIBUTING.md#changing-the-calculator).
+to run the clone's own server, see [Changing the calculator](../CONTRIBUTING.md#changing-the-calculator). The plugin is
+the clone's `skills` folder, which holds its manifest (`skills/.claude-plugin/plugin.json`); the marketplace at the
+root (`.claude-plugin/marketplace.json`) takes it from there, so `claude --plugin-dir skills` loads it for one session
+without installing it.
