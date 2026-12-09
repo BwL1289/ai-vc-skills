@@ -6,6 +6,8 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- The README and the site link the calculator's Serverdex listing with its badge (the link is what makes that listing
+  live); the site's image check now names that badge beside the M8ven one.
 - Plugin version 0.8.0. The five versions move to 0.8.0 together (the plugin's, the marketplace's, the
   `equity_calculator` package's `pyproject.toml` and `__version__`, `server.json`'s and the one the plugin starts), so an
   installed copy starts the calculator's server from PyPI as `equity_calculator==0.8.0`. It adds two skills,
@@ -830,6 +832,21 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- The README, the website, both banners, the site's share titles, `AGENTS.md` and the plugin's and the marketplace's
+  descriptions present the pack as the founder's whole deal, from first split to final sale, in six stages: own,
+  prepare, raise, negotiate, govern and sell. Before, they led with term sheets. The site's long opening sentence
+  becomes a short hero (the six stages, the skill count, a strip of what makes each figure checkable and the trap the
+  calculator catches) and a new "What it covers" section of six stage cards, linked from the top of the page, each skill
+  a chip that opens its card, preview marked: 0.8.0's two skills, `vc-board-after-round` and
+  `vc-director-protection-check`, sit under Govern, and its protective-provisions map is noted on
+  `vc-term-sheet-review`'s chip under Negotiate as a mode of that skill, not a skill of its own. The README heads its
+  text with the six stages and leaves the tagline to the banner and its description. Its "What it covers" is a short
+  list, one line per stage, each linking to that stage's skills table, so it reads on a phone; its install section moves
+  up beside it and follows the site's, and its skills tables and example questions are grouped by stage. The share image says the same: the tagline, the six
+  stages and who the skills are for. The tests that pinned the term-sheet lead now pin the new copy the same way, and
+  two new ones check that the README's stages, its skills tables and the site's cards group every skill the same way,
+  each of the 30 exactly once, and that each chip opens its skill's card. Nothing in the skills or the calculator
+  changes.
 - The four gaps the 0.7.0 review left open. `vc-option-grant-hygiene`'s guard against a ruling passed any sentence
   that named compliance and held "never", "no flag" or "not" anywhere ("a grant with no flag is compliant" got
   through); a ruling word must now sit inside a frame that denies saying it or asks it, in its own clause, across the
