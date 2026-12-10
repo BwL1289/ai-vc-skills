@@ -6,6 +6,11 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- The README's top link row gains "Ask a question", a direct link to the repository's GitHub Discussions, and its
+  "Getting help" section names Discussions as the place to ask or talk about the pack. Security problems now go through
+  GitHub's private vulnerability reporting, in the README and SECURITY.md, in place of a public issue asking for a
+  private channel; conduct reports are unchanged.
+
 - The plugin folder's README, the text a plugin directory shows as the listing, gains a "Usage" section: three prompts
   from the README's "What you can ask" (a founder split, two term sheets side by side, an acquisition LOI), each with
   the skill it is for, and links to the README's full list of prompts and its worked examples.
