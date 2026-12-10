@@ -6,6 +6,10 @@ All notable changes to this repository. Dates are UTC.
 
 ### Added
 
+- The plugin folder's README, the text a plugin directory shows as the listing, gains a "Usage" section: three prompts
+  from the README's "What you can ask" (a founder split, two term sheets side by side, an acquisition LOI), each with
+  the skill it is for, and links to the README's full list of prompts and its worked examples.
+
 - The README and the site show the plugin's ClaudePluginHub listing badge beside the other listings, the README's
   "What each claims" line says what it claims, and the site's image check names it.
 
