@@ -40,6 +40,32 @@ Every computed figure comes from the calculator, worked in exact fractions, with
 command line that prints the same result again. The skills never pick a term sheet, a funding path or a split for you,
 and never speak as a named investor or firm. Not legal, tax or investment advice.
 
+## Usage
+
+Once the plugin is installed, start a new session and ask in plain words, with your own cap table, deck, term sheet or
+offer; a skill asks for what is missing. Three examples, from first split to final sale:
+
+**Own: split founder stock** (`vc-founder-split`)
+
+> We're three co-founders and agreed 50/30/20: how many shares does each of us get with a 10% pool, what has each of
+> us vested at month 18, and what happens if one of us leaves?
+
+**Negotiate: set term sheets side by side** (`vc-term-sheet-compare`)
+
+> We have two term sheets: sheet 1 is $3M at $12M pre with a 15% pool in the pre-money, sheet 2 is $3M at $16M post,
+> 1x participating. Set them side by side on our cap table at a $15M and a $60M sale.
+
+**Sell: read an acquisition LOI** (`vc-acquisition-loi-review`)
+
+> We got an LOI: $18M with $1.8M in escrow and an earn-out of up to $4M on top. Here is our cap table: what do we each
+> actually take home?
+
+The skills ask every answer that uses the calculator's figures to end with a **Check it yourself** part: the command
+line that prints the same figures again. More prompts for every stage, and worked examples with their expected answers:
+
+- What you can ask: https://github.com/BwL1289/founder-deal-skills#what-you-can-ask
+- Examples: https://github.com/BwL1289/founder-deal-skills#examples
+
 ## More
 
 - The full README, with every skill and demos: https://github.com/BwL1289/founder-deal-skills
