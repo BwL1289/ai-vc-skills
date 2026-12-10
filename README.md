@@ -38,6 +38,7 @@ calculator comes with a command you can run yourself to print it again.
   <a href="#how-it-works">How it works</a> ·
   <a href="#roadmap">Roadmap</a> ·
   <a href="#getting-help">Getting help</a> ·
+  <a href="https://github.com/BwL1289/founder-deal-skills/discussions">Ask a question</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
@@ -900,13 +901,14 @@ Want a skill that is not here? [Request it](https://github.com/BwL1289/founder-d
 
 ## Getting help
 
-- **A question:** ask in [GitHub Discussions](https://github.com/BwL1289/founder-deal-skills/discussions).
+- **A question, or to talk about the pack:** ask in
+  [GitHub Discussions](https://github.com/BwL1289/founder-deal-skills/discussions).
 - **A bug or a wrong number:** open a
   [bug report](https://github.com/BwL1289/founder-deal-skills/issues/new?template=bug_report.yml) with the exact command
   or prompt, what it printed, and the number you expected with its source.
-- **A security problem:** open a new [issue](https://github.com/BwL1289/founder-deal-skills/issues/new) with
-  "security" in its title that only asks the maintainer for a private channel, with no details of the problem, and send
-  your report to the channel the maintainer gives in reply ([SECURITY.md](SECURITY.md#reporting-a-vulnerability)).
+- **A security problem:** report it privately through GitHub's
+  [private vulnerability reporting](https://github.com/BwL1289/founder-deal-skills/security/advisories/new), never in a
+  public issue or discussion ([SECURITY.md](SECURITY.md#reporting-a-vulnerability)).
 - **Conduct:** everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). To report a problem, open a new
   [issue](https://github.com/BwL1289/founder-deal-skills/issues/new) with "conduct" in its title that only asks the
   maintainer for a private channel, with no details and no names, and send your report to the channel the maintainer
