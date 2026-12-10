@@ -17,6 +17,7 @@ calculator comes with a command you can run yourself to print it again.
   <a href="https://www.claudepluginhub.com/plugins/bwl1289-ai-vc-skills?ref=badge"><img alt="Listed on ClaudePluginHub" src="https://www.claudepluginhub.com/badge/bwl1289-ai-vc-skills" height="20"></a>
   <a href="https://serverdex.io/server/io-github-bwl1289-equity-calculator?utm_source=badge"><img alt="Equity Calculator — listed on Serverdex" src="https://serverdex.io/brand/badge.svg" height="20"></a>
   <a href="https://m8ven.ai/mcp/bwl1289/founder-deal-skills?s=readme"><img alt="M8ven Live: continuously verified" src="https://m8ven.ai/badge/mcp/bwl1289/founder-deal-skills?variant=verified"></a>
+  <a href="https://aiagentslisting.com/mcp/founder-deal-skills"><img alt="Founder Deal Skills on AI Agents Listing" src="https://aiagentslisting.com/founder-deal-skills/badge.svg?claim=e74f809c3b8489484e14bb1e1501daaa" height="20"></a>
 </p>
 
 <h3 align="center">Own. Prepare. Raise. Negotiate. Govern. Sell.</h3>
