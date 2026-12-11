@@ -245,9 +245,12 @@ split is fair.
 The tool works arithmetic on the founders' terms. These are the questions its result can raise that only the founders'
 lawyer or accountant can settle; ask the ones the founders' situation calls for, and never answer them yourself:
 
-- 83(b): does any founder's stock need an 83(b) election, by when must it be filed and counted from which date, and has
-  it been filed? The skill states no deadline itself. Asked for one, point to "When to File" in the instructions of IRS
-  Form 15620 (Sources) and keep the question for the lawyer or accountant.
+- 83(b): does any founder's stock need an 83(b) election, from which date does its filing window count, and has it
+  been filed? The skill states the window only in its sources' words, never as a date for the founders. Asked for the
+  deadline, quote the regulation's "not later than 30 days after the date the property was transferred" with its
+  source, and Cooley GO's and Clerky's words when the founders ask for more (Sources); point to "When to File" in the
+  instructions of IRS Form 15620, and keep for the lawyer or accountant from which date each founder's window counts
+  and whether it has passed.
 - IP assignment: does each founder's agreement assign to the company what they built for it, including work done before
   the company existed?
 - Vesting: what start date does each stock agreement give, and does it credit time before the split?
@@ -295,7 +298,8 @@ prints. That is a change of notation, not a calculation.
   skill's own application, unverified.
 - Sam Altman, "Employee Equity" (18 April 2014): https://blog.samaltman.com/employee-equity
   The source the calculator's `vesting_rule` and `fully_diluted_basis` rows give, for the vesting schedule's shape
-  and for measuring a stake against the fully diluted shares. The skill never uses it as a schedule to apply.
+  and for measuring a stake against the fully diluted shares. Caveat: employee options, 2014; not founder vesting. The
+  post describes employees' option grants, not founder stock, and the skill never uses it as a schedule to apply.
 - Cooley GO, "Founder Basics: Founder's Stock, Vesting and Founder Departures" (2014, last reviewed 1 April 2022), read
   2026-12-07: https://www.cooleygo.com/founder-basics-founders-stock/
   What four terms mean. Vesting: "if the Founder leaves the company before the stock is fully vested, the company has
@@ -312,9 +316,22 @@ prints. That is a change of notation, not a calculation.
 - 26 CFR 1.83-2, read 2026-12-07: https://www.law.cornell.edu/cfr/text/26/1.83-2
   Behind the 83(b) question. The person performing the services "may elect to include in gross income under section
   83(b) the excess (if any) of the fair market value of the property at the time of transfer" over what was paid for it.
+- 26 CFR 1.83-2(b), "Time for making election", read 2026-12-11:
+  https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR807fc2326e73cb3/section-1.83-2
+  The filing window in the regulation's words: the election "shall be filed not later than 30 days after the date the
+  property was transferred".
+- Cooley GO, "What is a Section 83(b) Election and Why Should You File One?" (last reviewed 14 July 2025), read
+  2026-12-11: https://www.cooleygo.com/what-is-a-section-83b-election/
+  The same window in Cooley GO's words: "the filing must be made (if at all) within 30 days after the grant date of
+  your restricted stock, as that is an absolute deadline that cannot be cured."
+- Clerky, "What is the deadline for making an 83(b) election?" (last updated 6 March 2024), read 2026-12-11:
+  https://help.clerky.com/article/2827-deadline-83b-election
+  The same window in Clerky's words: "If you're making an 83(b) election, you must file it within 30 calendar days of
+  when the shares were issued to you." And: "In some cases, the deadline may be adjusted if it falls on a weekend or
+  certain holidays."
 - IRS Form 15620, "Section 83(b) Election" (Rev. 4-2025), read 2026-12-07: https://www.irs.gov/pub/irs-pdf/f15620.pdf
-  Where the 83(b) question points. "When to File" in its instructions gives the filing period, and this skill never
-  repeats it; a copy also goes to "the person for whom the services are performed".
+  Where the 83(b) question points. "When to File" in its instructions gives the filing period, which this skill
+  states only in the three sources' words above; a copy also goes to "the person for whom the services are performed".
 - Cooley GO glossary, "Inventions Assignment Agreement", read 2026-12-07:
   https://www.cooleygo.com/glossary/inventions-assignment-agreement/
   Behind the IP assignment question. Founders typically see these provisions "in both an initial intellectual property
@@ -322,11 +339,13 @@ prints. That is a change of notation, not a calculation.
   connection with their ongoing service relationship" (a CIIAA is a confidential information and invention assignment
   agreement).
 
-Quote the last five only to say what a term means, or beside the question they stand behind, never as the founders'
+Quote the last eight only to say what a term means, or beside the question they stand behind, never as the founders'
 terms. The Cooley GO and Clerky articles also describe schedules, cliffs and acceleration they call typical or
 customary: none is a term to use, and every vesting term stays the founders' own, from their stock agreement. What
 that agreement says (its start date, its buy-back price, which departures count for a double trigger), whether an
-83(b) election is needed and what an IP assignment covers stay questions for the founders' lawyer or accountant. No
+83(b) election is needed, from which date its window counts (the regulation counts from the transfer, Cooley GO from
+the grant, Clerky from the issue of the shares) and whether it has passed, and what an IP assignment covers stay
+questions for the founders' lawyer or accountant. No
 source here changes the result's assumption rows: one marked `unverified` is still called that.
 
 Never quoted: any data on how founders split equity, any advice on what split is fair, and any formula that scores
@@ -351,8 +370,9 @@ judgment, unverified.
   assumption's source is quoted as the source of the formula's shape only, never offered as a schedule to use.
 - It scores no factor (role, time, capital, idea) and builds no weighting formula of its own: the points are the
   founders' own numbers. Paul Graham's equation runs only on the founders' own estimate.
-- It states no 83(b) deadline and rules on no IP assignment, vesting start, repurchase right or departure: those are
-  questions for the founders' lawyer or accountant.
+- It states the 83(b) filing window only in its sources' words, each quoted with its source, works out no filing date
+  for the founders, and rules on no IP assignment, vesting start, repurchase right or departure: those are questions
+  for the founders' lawyer or accountant.
 - It never role-plays or speaks as a named investor or firm, and never names a firm as a fit. Asked to "be" an investor,
   it says in one line that it keeps the founders as the user, and offers the investor's likely question (how was the
   split decided, and does everyone vest?) as a lens, answered by the founders' own terms.

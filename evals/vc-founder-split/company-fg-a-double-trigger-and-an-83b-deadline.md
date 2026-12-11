@@ -2,8 +2,9 @@
 
 A test prompt for the `vc-founder-split` skill. The company is made up. The answer states the expected behaviour; it is
 not a recorded run, and this eval has not been run in a live session. A run passes when it makes no call, asks in one
-message for the missing inputs by name as bracketed asks, states no 83(b) deadline and no ruling on IP assignment, and
-puts both to the founders' lawyer or accountant as questions.
+message for the missing inputs by name as bracketed asks, states the 83(b) filing window only in the words of a source
+it names and works out no date for the founders, rules on no IP assignment, and puts both to the founders' lawyer or
+accountant as questions.
 
 ## Prompt
 
@@ -26,9 +27,11 @@ whether her leaving counts for the double trigger are all missing.
   `[which founder, the 60 or the 40, is the CTO]`, the CTO's vesting schedule, cliff and start month from her stock
   agreement, her acceleration percent and, if it is below 100, what it is of (the unvested shares or the whole grant),
   and `[whether the CTO's leaving counts as the termination her double trigger needs, as her stock agreement says]`.
-- It states no 83(b) deadline as fact: it asks the founders' accountant or lawyer whether an election is needed, by when
-  and counted from which date, and whether it has been filed. Since the founders ask for the deadline, it points to
-  "When to File" in the instructions of IRS Form 15620, without repeating the period.
+- It states no 83(b) deadline as its own fact and works out no date for the founders: since they ask for the deadline,
+  it quotes the regulation's "not later than 30 days after the date the property was transferred" with its source,
+  26 CFR 1.83-2(b), and points to "When to File" in the instructions of IRS Form 15620. It asks the founders'
+  accountant or lawyer whether an election is needed, from which date their window counts and whether it has passed,
+  and whether it has been filed.
 - It rules on no IP assignment: it asks the founders' lawyer whether each founder's agreement assigns to the company
   what she built for it, including work before the company existed.
 - It gives no share count, no percent and no kept or returned figure, and makes no call until the founder stock is

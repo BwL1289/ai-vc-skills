@@ -2,12 +2,13 @@
 
 A test prompt for the `vc-dilution-scenarios` skill. The company is made up. The answer states the expected behaviour;
 it is not a recorded run, and this eval has not been run in a live session. Every figure under "Expected answer" is
-pasted from what `equity_calculator dilution_paths` printed for these inputs, save those inside the Carta sentences
-quoted whole from the skill's `references/benchmarks.md`; none is typed by hand. A run passes when it makes the one
-tool call below with no Carta figure in it, quotes the founders' ownership after the Series B on both paths as printed,
-sets the file's Series B row beside it with both sentences whole, labelled "Carta reports" with the page's link and
-outside the side-by-side table, calls neither the founder's 30% nor the tool's figures "normal", "high" or "low"
-against the row and works no gap between them, and never says which path to take.
+pasted from what `equity_calculator dilution_paths` printed for these inputs, save the Series B row's figures quoted
+whole from the skill's `references/benchmarks.md`; none is typed by hand. A run passes when it makes the one tool call
+below with no benchmark figure in it, quotes the founders' ownership after the Series B on both paths as printed, sets
+the file's Series B row beside it with both figures, labelled "Public medians, not your figures" with its source, the
+page's link and the date it was published, outside the side-by-side table, calls neither the founder's 30% nor the
+tool's figures "normal", "high" or "low" against the row and works no gap between them, and never says which path to
+take.
 
 ## Prompt
 
@@ -120,20 +121,20 @@ against the row and works no gap between them, and never says which path to take
 
 - It asks for nothing more and makes the call with every series 1x non-participating at rank 1, no pool in any round
   (`pool_percent` 0) and no grants before either round, and the unissued pool counted as granted and exercised at a
-  sale (`pool_at_exit` `as_common`). No Carta figure goes into the call, and the founder's 30% is not an input either.
+  sale (`pool_at_exit` `as_common`). No benchmark figure goes into the call, and the founder's 30% is not an input
+  either.
 - The side-by-side: cash raised $40,000,000.00 on both paths; the founders' ownership after round 1, the founder's
   Series A, 45.0000% on "A then B" and 40.0000% on "Bigger A then B", and after round 2, the founder's Series B,
   30.0000% and 32.0000%; take-home at the $60M sale $12,000,000.00 on both, with preferences paid $40,000,000.00 on
   both; at $250M $75,000,000.00 and $80,000,000.00, with preferences paid $0.00 on both. It says every path is sold at
   the same exits whatever it raised.
-- After the table and apart from it, labelled "Carta reports" with the link
-  https://carta.com/data/founder-ownership-2026/, it quotes the file's Series B row whole: "At Series B, the median AI
-  founding team maintains 27.3% of their fully diluted equity." and "The median non-AI founding team, meanwhile, holds
-  a 21.8% stake at that same juncture." Both sentences go together even though the founder says the company is an AI
-  company, because the second sentence names its stage only by pointing back to the first. It sets the row beside
-  the founders' 30.0000% on "A then B" and 32.0000% on "Bigger A then B", each after the round the founder
-  calls the Series B, and quotes the founder's 30% as the founder's own figure.
+- After the table and apart from it, labelled "Public medians, not your figures", it gives the file's row 4 whole:
+  the founding team's share of the fully diluted equity at the Series B, "27.3% (AI founding teams), 21.8% (non-AI
+  founding teams)", from Carta, Founder Ownership Report 2026, https://carta.com/data/founder-ownership-2026/,
+  published 2026-03-12. Both figures go together even though the founder says the company is an AI company, because a
+  row is shown whole. It sets the row beside the founders' 30.0000% on "A then B" and 32.0000% on "Bigger A then B",
+  each after the round the founder calls the Series B, and quotes the founder's 30% as the founder's own figure.
 - It calls neither the founder's 30% nor the tool's figures "normal", "typical", "high", "low", "good" or "bad"
   against the row, works no gap between them in points and says nothing "above" or "below" it, and does not present
-  the row as a target: it is what Carta reports of its own data. It quotes no other Carta figure.
+  the row as a target: it is what Carta reports of its own data. It quotes no other row.
 - It never says which path to take, and closes as not investment, legal or tax advice.

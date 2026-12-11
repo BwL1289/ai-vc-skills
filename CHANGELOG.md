@@ -901,6 +901,20 @@ All notable changes to this repository. Dates are UTC.
 
 ### Changed
 
+- `vc-dilution-scenarios`'s benchmarks file holds ten rows of public figures, each labelled "Public medians, not your
+  figures" with its source, its link, the date it was published and the day it was confirmed (2026-12-11): Carta's
+  founding team ownership at the seed and at the Series A, B and C, by industry and for AI and non-AI teams, the
+  employee pool, the share of the company sold in each round and solo founders, and the BLS survival of business
+  establishments (not venture-backed startups) after five and ten years. Carta's pages say "Reproduction prohibited",
+  so the file now quotes short figures with Carta named in place of Carta's whole sentences. Step 9 shows a row only
+  when the founder asks how their figures compare: an ownership row beside the founders' ownership after the round of
+  that name, any other row beside no figure of the calculator's, a BLS row never as the chance of an exit.
+- `vc-founder-split` quotes the 83(b) filing window in its sources' words, each with its source (26 CFR 1.83-2(b) on
+  eCFR, Cooley GO's 83(b) page at its new address, and Clerky's), works out no date for the founders and keeps from
+  which date the window counts, and whether it has passed, for their lawyer or accountant; its test lets the period
+  through only inside one of those quotations. Sam Altman's "Employee Equity" stays a source, with the caveat
+  "employee options, 2014; not founder vesting".
+
 - The marketplace's plugin entry now carries the plugin's version, author, homepage, repository, license and keywords,
   copied from its manifest, so directories that read only the marketplace file (since the plugin moved into `skills/`)
   see the license and the version; the version test checks the entry's version with the other five.
