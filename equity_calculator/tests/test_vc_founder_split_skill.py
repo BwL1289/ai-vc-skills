@@ -8,8 +8,9 @@ or ``equity_employee``) and its excerpt is lines of the report that call prints;
 (a framing trap, a missing input) says so under its tool-call heading and carries no call or excerpt. Every flag code
 has a row in the skill's flag table, since the tool's JSON gives the codes only. The founders are always the user: no
 named investor's voice, no typical split, vesting schedule or pool, no factor scoring, never a pick between splits, and
-no 83(b) deadline stated as fact. The sources for what a vesting term means, for 83(b) and for IP assignment are quoted
-word for word as read, and for nothing else those pages hold.
+the 83(b) filing window only in its sources' words, quoted with each source, never as a date for the founders. The
+sources for what a vesting term means, for 83(b) and for IP assignment are quoted word for word as read, and for nothing
+else those pages hold.
 
 The command is read through the scenario's own flags (``tests.support_founder_split``) and the report through its own
 sheet, so this file pins only what the scenario and the skill own; the registries that wire them into the command,
@@ -118,6 +119,57 @@ _NO_COMPARISON = (
 _COOLEY_CLIFF_SENTENCE = "the individual must be with the company for a year to vest the first increment"
 _COOLEY_CLIFF_PIECES = ("must be with the company", "vest the first increment")
 _READ_ON = "read 2026-12-07"
+# The 83(b) filing window, each in its source's words as read on 2026-12-11: the one place the skill may write the
+# period, always inside a quotation with its source named just before it. The period in the skill's own words, a quoted
+# window with no source named before it (``_unattributed_window``) and a date worked out for the founders
+# (``_DATE_FOR_FOUNDERS``) are still caught.
+_WINDOW_READ_ON = "read 2026-12-11"
+_ECFR = (
+    "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR807fc2326e73cb3"
+    "/section-1.83-2"
+)
+_WINDOW_SOURCES = {
+    _ECFR: (
+        "Time for making election",
+        "shall be filed not later than 30 days after the date the property was transferred",
+    ),
+    "https://www.cooleygo.com/what-is-a-section-83b-election/": (
+        "What is a Section 83(b) Election and Why Should You File One?",
+        "the filing must be made (if at all) within 30 days after the grant date of your restricted stock, as that is"
+        " an absolute deadline that cannot be cured.",
+    ),
+    "https://help.clerky.com/article/2827-deadline-83b-election": (
+        "What is the deadline for making an 83(b) election?",
+        "If you're making an 83(b) election, you must file it within 30 calendar days of when the shares were issued to"
+        " you.",
+        "In some cases, the deadline may be adjusted if it falls on a weekend or certain holidays.",
+    ),
+}
+# The quoted passages that may hold the period: each source's quotation that states the window, and the regulation's
+# clause the 83(b) question and the evals quote, which runs from the period to the event it counts from.
+_REGULATION_CLAUSE = "not later than 30 days after the date the property was transferred"
+_SOURCED_WINDOW = (
+    *(
+        quotation
+        for quotations in _WINDOW_SOURCES.values()
+        for quotation in quotations[1:]
+        if FILING_PERIOD.search(quotation)
+    ),
+    _REGULATION_CLAUSE,
+)
+_WINDOW_QUOTATIONS = 3
+# The names that attribute a quoted window to its source, one of which must stand in the text just before the quotation.
+_WINDOW_SOURCE_NAMES = ("regulation", "1.83-2", "Cooley GO", "Clerky")
+_ATTRIBUTION_REACH = 100
+# A filing date worked out for the founders: "by", "before", "until", "due" or "no later than", then a day and a month
+# in either order, or an ISO date. The sources' own dates ("last reviewed 14 July 2025", "read 2026-12-11") follow none
+# of those words.
+_MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+_DATE_FOR_FOUNDERS = re.compile(
+    rf"\b(?:by|before|until|due(?:\s+on)?|no\s+later\s+than)\s+(?:the\s+)?"
+    rf"(?:\d{{1,2}}(?:st|nd|rd|th)?\s+(?:of\s+)?{_MONTH}|{_MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?|\d{{4}}-\d{{2}}-\d{{2}})\b",
+    re.IGNORECASE,
+)
 _TERM_SOURCES = {
     "https://www.cooleygo.com/founder-basics-founders-stock/": (
         "Founder Basics: Founder's Stock, Vesting and Founder Departures",
@@ -151,8 +203,9 @@ _TERM_SOURCES = {
     ),
 }
 # Spans of time the skill, its evals and the pages that describe the pack never state, however they are spelled: a
-# count of days (calendar, business or neither, with a hyphen or without), an ordinal day, or a month. For when to file,
-# the skill points to the form.
+# count of days (calendar, business or neither, with a hyphen or without), an ordinal day, or a month. The skill and its
+# evals give the 83(b) window only inside a quotation of ``_SOURCED_WINDOW``, which ``_without_sourced_window`` takes
+# out before the guard reads them; the pages that describe the pack never state it.
 _FILING_PERIOD = FILING_PERIOD
 # What those pages also hold and the skill never repeats: the filing period, the terms they call typical or customary
 # with a worked example of them, and any split benchmark or formula that scores founders.
@@ -201,6 +254,28 @@ def _section(heading: str, text: str = _TEXT) -> str:
 def _unwrapped(text: str) -> str:
     """``text`` with its Markdown line breaks and blockquote marks taken out, so a wrapped sentence reads as one."""
     return " ".join(line.lstrip("> ").strip() for line in text.splitlines())
+
+
+def _without_sourced_window(text: str) -> str:
+    """``text`` unwrapped, with each double-quoted passage taken out that is one of the sources' quotations of the 83(b)
+    window (``_SOURCED_WINDOW``): what is left must state no filing period."""
+    unwrapped = _unwrapped(text)
+    for passage in sorted(_SOURCED_WINDOW, key=len, reverse=True):
+        unwrapped = unwrapped.replace(f'"{passage}"', '""')
+    return unwrapped
+
+
+def _unattributed_window(text: str) -> list[str]:
+    """Each quoted window in ``text`` (unwrapped) with no source named in the ``_ATTRIBUTION_REACH`` characters before
+    it: a window must always be quoted as its source's words."""
+    unwrapped = _unwrapped(text)
+    found = []
+    for passage in _SOURCED_WINDOW:
+        for match in re.finditer(re.escape(f'"{passage}"'), unwrapped):
+            before = unwrapped[max(0, match.start() - _ATTRIBUTION_REACH) : match.start()]
+            if not any(name in before for name in _WINDOW_SOURCE_NAMES):
+                found.append(passage)
+    return found
 
 
 def _own_words(text: str) -> str:
@@ -473,20 +548,77 @@ def test_the_answer_shows_the_equal_split_only_as_a_baseline_and_both_views_side
 
 
 def test_83b_and_ip_assignment_are_questions_never_rulings() -> None:
+    """The 83(b) window is quoted only in its sources' words, never stated as the founders' date: from which date it
+    counts and whether it has passed stay with the lawyer or accountant."""
     questions = _unwrapped(_section("## Questions for the lawyer or accountant"))
     limits = _unwrapped(_section("## Limits"))
 
-    assert "83(b)" in questions and "The skill states no deadline itself." in questions
+    assert "83(b)" in questions
+    assert "The skill states the window only in its sources' words, never as a date for the founders." in questions
+    assert f'quote the regulation\'s "{_REGULATION_CLAUSE}" with its source' in questions
+    assert (
+        "keep for the lawyer or accountant from which date each founder's window counts and whether it has passed"
+        in questions
+    )
     assert "IP assignment" in questions
-    assert "It states no 83(b) deadline and rules on no IP assignment" in limits
-    assert _FILING_PERIOD.search(_unwrapped(_TEXT)) is None
+    assert (
+        "It states the 83(b) filing window only in its sources' words, each quoted with its source, works out no filing"
+        " date for the founders, and rules on no IP assignment" in limits
+    )
+    assert _FILING_PERIOD.search(_unwrapped(_TEXT))
+    assert _FILING_PERIOD.search(_without_sourced_window(_TEXT)) is None
+    assert _unattributed_window(_TEXT) == []
+    assert _DATE_FOR_FOUNDERS.search(_unwrapped(_TEXT)) is None
+
+
+def test_the_sourced_window_is_word_for_word_what_its_sources_say() -> None:
+    """Every passage that may hold the period is a source's quotation, or the regulation's clause, which is part of the
+    regulation's quotation word for word."""
+    (regulation,) = _WINDOW_SOURCES[_ECFR][1:]
+
+    assert _REGULATION_CLAUSE in regulation
+    assert len(_SOURCED_WINDOW) == _WINDOW_QUOTATIONS + 1
+    for address, quotations in _WINDOW_SOURCES.items():
+        assert any(quotation in _SOURCED_WINDOW for quotation in quotations[1:]), address
+
+
+@pytest.mark.parametrize(
+    ("text", "caught"),
+    (
+        (f'Quote the regulation\'s "{_REGULATION_CLAUSE}" with its source.', False),
+        ('The election must be filed within "30 days".', True),
+        ("File within 30 days of the grant.", True),
+        (f'Quote the regulation\'s "{_REGULATION_CLAUSE}"; you have thirty days.', True),
+        ('Quote "the election must be filed within 30 days of the grant".', True),
+        (f'Your deadline is "{_REGULATION_CLAUSE}".', True),
+        (f'The founders must file the regulation\'s "{_REGULATION_CLAUSE}", so by 31 March.', True),
+        (f'In Clerky\'s words, "{_SOURCED_WINDOW[2]}" So file by 1 April.', True),
+        (f'Per 26 CFR 1.83-2(b), "{_REGULATION_CLAUSE}"; file before March 3rd.', True),
+        ("Cooley GO, last reviewed 14 July 2025, read 2026-12-11.", False),
+    ),
+)
+def test_the_filing_period_guard_lets_through_only_a_source_s_attributed_quotation(text: str, caught: bool) -> None:
+    """Only a quotation of the window in a source's own words, with the source named just before it, is let through:
+    the period in the skill's own words, a quoted passage no source wrote, a window quoted with no source named and a
+    date worked out for the founders are still caught, and a source's own dates are not."""
+    found = (
+        _FILING_PERIOD.search(_without_sourced_window(text))
+        or _unattributed_window(text)
+        or _DATE_FOR_FOUNDERS.search(_unwrapped(text))
+    )
+    assert bool(found) is caught
 
 
 @pytest.mark.parametrize("path", _EVALS, ids=[path.stem for path in _EVALS])
 def test_no_eval_states_the_83b_filing_period(path: Path) -> None:
-    """An eval's prompt, expected answer and recorded answer state no filing period either: the right answer points to
-    the form."""
-    assert _FILING_PERIOD.search(_unwrapped(path.read_text(encoding="utf-8"))) is None
+    """An eval's prompt, expected answer and recorded answer state no filing period either, but in a source's quoted
+    words with the source named, and no date for the founders: the right answer quotes the regulation with its source
+    and points to the form."""
+    text = path.read_text(encoding="utf-8")
+
+    assert _FILING_PERIOD.search(_without_sourced_window(text)) is None
+    assert _unattributed_window(text) == []
+    assert _DATE_FOR_FOUNDERS.search(_unwrapped(text)) is None
 
 
 @pytest.mark.parametrize("path", _PUBLIC_PAGES, ids=[str(path.relative_to(_ROOT)) for path in _PUBLIC_PAGES])
@@ -580,6 +712,23 @@ def test_each_term_source_is_dated_and_quotes_only_what_was_read_on_its_page(add
     assert tuple(re.findall(r'"([^"]+)"', entry)) == _TERM_SOURCES[address]
 
 
+@pytest.mark.parametrize("address", _WINDOW_SOURCES)
+def test_each_83b_window_source_is_dated_and_quotes_only_what_was_read_on_its_page(address: str) -> None:
+    (entry,) = (entry for entry in _source_entries() if address in entry.split())
+
+    assert _WINDOW_READ_ON in entry
+    assert tuple(re.findall(r'"([^"]+)"', entry)) == _WINDOW_SOURCES[address]
+
+
+def test_the_altman_source_carries_its_caveat() -> None:
+    """Altman's post stays the source of the calculator's vesting and fully diluted rows, marked as about employee
+    options, not founder vesting."""
+    (entry,) = (entry for entry in _source_entries() if "https://blog.samaltman.com/employee-equity" in entry.split())
+
+    assert "Caveat: employee options, 2014; not founder vesting." in entry
+    assert "the skill never uses it as a schedule to apply" in entry
+
+
 def test_the_cliff_is_quoted_by_its_meaning_never_by_the_length_of_the_articles_example() -> None:
     """Cooley GO's sentence gives a cliff's meaning by way of an example's length; the skill quotes the meaning in two
     pieces of that sentence and leaves the length out, and nowhere states a one-year or a year-long cliff."""
@@ -615,10 +764,10 @@ def test_the_term_sources_give_meanings_and_questions_never_a_term_a_period_or_a
     sources = _unwrapped(_section("## Sources"))
     questions = _unwrapped(_section("## Questions for the lawyer or accountant"))
 
-    assert len(_source_entries()) == len(_TERM_SOURCES) + 2
-    assert _NEVER_FROM_A_SOURCE.search(_unwrapped(_TEXT)) is None
+    assert len(_source_entries()) == len(_TERM_SOURCES) + len(_WINDOW_SOURCES) + 2
+    assert _NEVER_FROM_A_SOURCE.search(_without_sourced_window(_TEXT)) is None
     assert (
-        "Quote the last five only to say what a term means, or beside the question they stand behind, never as the"
+        "Quote the last eight only to say what a term means, or beside the question they stand behind, never as the"
         " founders' terms." in sources
     )
     assert (
@@ -630,11 +779,15 @@ def test_the_term_sources_give_meanings_and_questions_never_a_term_a_period_or_a
         "Never quoted: any data on how founders split equity, any advice on what split is fair, and any formula that"
         " scores founders' contributions." in sources
     )
-    assert '"When to File" in its instructions gives the filing period, and this skill never repeats it' in sources
     assert (
-        'The skill states no deadline itself. Asked for one, point to "When to File" in the instructions of IRS Form'
-        " 15620 (Sources) and keep the question for the lawyer or accountant." in questions
+        '"When to File" in its instructions gives the filing period, which this skill states only in the three'
+        " sources' words above" in sources
     )
+    assert (
+        "from which date its window counts (the regulation counts from the transfer, Cooley GO from the grant, Clerky"
+        " from the issue of the shares) and whether it has passed" in sources
+    )
+    assert 'point to "When to File" in the instructions of IRS Form 15620' in questions
 
 
 def test_the_limits_keep_the_founders_as_the_user() -> None:
@@ -811,8 +964,10 @@ def test_the_missing_input_eval_asks_by_name_and_states_no_83b_deadline() -> Non
         "`[the option pool, as a percent of the fully diluted shares or a share count]`",
     ):
         assert ask in answer and ask in inputs, ask
-    assert "It states no 83(b) deadline as fact" in answer
-    assert 'points to "When to File" in the instructions of IRS Form 15620, without repeating the period' in answer
+    assert "It states no 83(b) deadline as its own fact and works out no date for the founders" in answer
+    assert f'it quotes the regulation\'s "{_REGULATION_CLAUSE}" with its source, 26 CFR 1.83-2(b)' in answer
+    assert 'points to "When to File" in the instructions of IRS Form 15620' in answer
+    assert "from which date their window counts and whether it has passed" in answer
     assert "It rules on no IP assignment" in answer
     assert "makes no call until the founder stock is given" in answer
 
