@@ -1018,8 +1018,8 @@ def test_the_skill_shows_a_benchmark_only_beside_the_result_when_asked_and_never
         " name as the tool printed it" in steps
     )
     assert (
-        "goes beside no figure of the tool's, even a pool or a round's investors the tool prints, and a BLS row is never"
-        " the chance of reaching an exit" in steps
+        "goes beside no figure of the tool's, even a pool or a round's investors the tool prints, and a BLS row is"
+        " never the chance of reaching an exit" in steps
     )
     assert "Never say when in the round a figure is measured beyond what its row says" in steps
     assert "and a stage with no founders' ownership computed for it, gets no benchmark" in steps
