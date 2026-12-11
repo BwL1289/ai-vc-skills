@@ -296,10 +296,10 @@ prints. That is a change of notation, not a calculation.
   outcome enough that the (100 - n)% you have left is worth more than the whole company was before", as the
   calculator quotes it. The essay works it for an investor and for a hire; using it for a co-founder's stake is this
   skill's own application, unverified.
-- Sam Altman, "Employee Equity" (18 April 2014): https://blog.samaltman.com/employee-equity
+- Sam Altman, "Employee Equity" (18 April 2014), read 2026-12-11: https://blog.samaltman.com/employee-equity
   The source the calculator's `vesting_rule` and `fully_diluted_basis` rows give, for the vesting schedule's shape
   and for measuring a stake against the fully diluted shares. Caveat: employee options, 2014; not founder vesting. The
-  post describes employees' option grants, not founder stock, and the skill never uses it as a schedule to apply.
+  post is about employees' option grants, not founder stock, and the skill never uses it as a schedule to apply.
 - Cooley GO, "Founder Basics: Founder's Stock, Vesting and Founder Departures" (2014, last reviewed 1 April 2022), read
   2026-12-07: https://www.cooleygo.com/founder-basics-founders-stock/
   What four terms mean. Vesting: "if the Founder leaves the company before the stock is fully vested, the company has

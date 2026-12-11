@@ -120,8 +120,9 @@ _COOLEY_CLIFF_SENTENCE = "the individual must be with the company for a year to 
 _COOLEY_CLIFF_PIECES = ("must be with the company", "vest the first increment")
 _READ_ON = "read 2026-12-07"
 # The 83(b) filing window, each in its source's words as read on 2026-12-11: the one place the skill may write the
-# period, always inside a quotation with its source. The sourced wording is let through and nothing else: the period in
-# the skill's own words, or as a date for the founders, is still caught.
+# period, always inside a quotation with its source named just before it. The period in the skill's own words, a quoted
+# window with no source named before it (``_unattributed_window``) and a date worked out for the founders
+# (``_DATE_FOR_FOUNDERS``) are still caught.
 _WINDOW_READ_ON = "read 2026-12-11"
 _ECFR = (
     "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR807fc2326e73cb3"
@@ -157,6 +158,18 @@ _SOURCED_WINDOW = (
     _REGULATION_CLAUSE,
 )
 _WINDOW_QUOTATIONS = 3
+# The names that attribute a quoted window to its source, one of which must stand in the text just before the quotation.
+_WINDOW_SOURCE_NAMES = ("regulation", "1.83-2", "Cooley GO", "Clerky")
+_ATTRIBUTION_REACH = 100
+# A filing date worked out for the founders: "by", "before", "until", "due" or "no later than", then a day and a month
+# in either order, or an ISO date. The sources' own dates ("last reviewed 14 July 2025", "read 2026-12-11") follow none
+# of those words.
+_MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+_DATE_FOR_FOUNDERS = re.compile(
+    rf"\b(?:by|before|until|due(?:\s+on)?|no\s+later\s+than)\s+(?:the\s+)?"
+    rf"(?:\d{{1,2}}(?:st|nd|rd|th)?\s+(?:of\s+)?{_MONTH}|{_MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?|\d{{4}}-\d{{2}}-\d{{2}})\b",
+    re.IGNORECASE,
+)
 _TERM_SOURCES = {
     "https://www.cooleygo.com/founder-basics-founders-stock/": (
         "Founder Basics: Founder's Stock, Vesting and Founder Departures",
@@ -250,6 +263,19 @@ def _without_sourced_window(text: str) -> str:
     for passage in sorted(_SOURCED_WINDOW, key=len, reverse=True):
         unwrapped = unwrapped.replace(f'"{passage}"', '""')
     return unwrapped
+
+
+def _unattributed_window(text: str) -> list[str]:
+    """Each quoted window in ``text`` (unwrapped) with no source named in the ``_ATTRIBUTION_REACH`` characters before
+    it: a window must always be quoted as its source's words."""
+    unwrapped = _unwrapped(text)
+    found = []
+    for passage in _SOURCED_WINDOW:
+        for match in re.finditer(re.escape(f'"{passage}"'), unwrapped):
+            before = unwrapped[max(0, match.start() - _ATTRIBUTION_REACH) : match.start()]
+            if not any(name in before for name in _WINDOW_SOURCE_NAMES):
+                found.append(passage)
+    return found
 
 
 def _own_words(text: str) -> str:
@@ -541,6 +567,8 @@ def test_83b_and_ip_assignment_are_questions_never_rulings() -> None:
     )
     assert _FILING_PERIOD.search(_unwrapped(_TEXT))
     assert _FILING_PERIOD.search(_without_sourced_window(_TEXT)) is None
+    assert _unattributed_window(_TEXT) == []
+    assert _DATE_FOR_FOUNDERS.search(_unwrapped(_TEXT)) is None
 
 
 def test_the_sourced_window_is_word_for_word_what_its_sources_say() -> None:
@@ -557,24 +585,40 @@ def test_the_sourced_window_is_word_for_word_what_its_sources_say() -> None:
 @pytest.mark.parametrize(
     ("text", "caught"),
     (
-        (f'Quote "{_REGULATION_CLAUSE}" with its source.', False),
+        (f'Quote the regulation\'s "{_REGULATION_CLAUSE}" with its source.', False),
         ('The election must be filed within "30 days".', True),
         ("File within 30 days of the grant.", True),
-        (f'Quote "{_REGULATION_CLAUSE}"; you have thirty days.', True),
+        (f'Quote the regulation\'s "{_REGULATION_CLAUSE}"; you have thirty days.', True),
         ('Quote "the election must be filed within 30 days of the grant".', True),
+        (f'Your deadline is "{_REGULATION_CLAUSE}".', True),
+        (f'The founders must file the regulation\'s "{_REGULATION_CLAUSE}", so by 31 March.', True),
+        (f'In Clerky\'s words, "{_SOURCED_WINDOW[2]}" So file by 1 April.', True),
+        (f'Per 26 CFR 1.83-2(b), "{_REGULATION_CLAUSE}"; file before March 3rd.', True),
+        ("Cooley GO, last reviewed 14 July 2025, read 2026-12-11.", False),
     ),
 )
-def test_the_filing_period_guard_lets_through_only_a_source_s_quotation(text: str, caught: bool) -> None:
-    """Only a quotation of the window in a source's own words is let through: the period in the skill's own words, or a
-    quoted passage no source wrote, is still caught."""
-    assert bool(_FILING_PERIOD.search(_without_sourced_window(text))) is caught
+def test_the_filing_period_guard_lets_through_only_a_source_s_attributed_quotation(text: str, caught: bool) -> None:
+    """Only a quotation of the window in a source's own words, with the source named just before it, is let through:
+    the period in the skill's own words, a quoted passage no source wrote, a window quoted with no source named and a
+    date worked out for the founders are still caught, and a source's own dates are not."""
+    found = (
+        _FILING_PERIOD.search(_without_sourced_window(text))
+        or _unattributed_window(text)
+        or _DATE_FOR_FOUNDERS.search(_unwrapped(text))
+    )
+    assert bool(found) is caught
 
 
 @pytest.mark.parametrize("path", _EVALS, ids=[path.stem for path in _EVALS])
 def test_no_eval_states_the_83b_filing_period(path: Path) -> None:
     """An eval's prompt, expected answer and recorded answer state no filing period either, but in a source's quoted
-    words: the right answer quotes the regulation with its source and points to the form."""
-    assert _FILING_PERIOD.search(_without_sourced_window(path.read_text(encoding="utf-8"))) is None
+    words with the source named, and no date for the founders: the right answer quotes the regulation with its source
+    and points to the form."""
+    text = path.read_text(encoding="utf-8")
+
+    assert _FILING_PERIOD.search(_without_sourced_window(text)) is None
+    assert _unattributed_window(text) == []
+    assert _DATE_FOR_FOUNDERS.search(_unwrapped(text)) is None
 
 
 @pytest.mark.parametrize("path", _PUBLIC_PAGES, ids=[str(path.relative_to(_ROOT)) for path in _PUBLIC_PAGES])

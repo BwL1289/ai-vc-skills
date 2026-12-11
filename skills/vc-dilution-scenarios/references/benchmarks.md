@@ -8,7 +8,7 @@ place of the founder's own input: the founder's figures and the calculator's are
 | Row | Label | What it measures | Figures | Source | Published | Checked |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Public medians, not your figures | The founding team's share of the fully diluted equity at the seed, on rounds raised from 2021 through 2025 | about 56% | [Carta, Founder Ownership Report 2026](https://carta.com/data/founder-ownership-2026/) | 2026-03-12 | confirmed on the page in a browser 2026-12-11 |
-| 2 | Public medians, not your figures | The founding team's ownership at the Series A (the report) and after it (the post) | 36%; 35.6% for 9,304 startups that raised from 2023 through 2025 | [Carta, Founder Ownership Report 2026](https://carta.com/data/founder-ownership-2026/); [Carta's LinkedIn archive](https://carta.com/data/linkedin-archive/), post of 2026-03-09 | 2026-03-12; 2026-03-09 | confirmed on the page in a browser 2026-12-11 |
+| 2 | Public medians, not your figures | The founding team's ownership at the Series A (the report) and after it (the post) | 36% (rounds raised from 2021 through 2025); 35.6% for 9,304 startups that raised from 2023 through 2025 | [Carta, Founder Ownership Report 2026](https://carta.com/data/founder-ownership-2026/); [Carta's LinkedIn archive](https://carta.com/data/linkedin-archive/), post of 2026-03-09 | 2026-03-12; 2026-03-09 | confirmed on the page in a browser 2026-12-11 |
 | 3 | Public medians, not your figures | The founders' share of the equity at the Series A, by industry | 37.5% (digital industries), 30.5% (physical industries) | [Carta, Founder Ownership Report 2026](https://carta.com/data/founder-ownership-2026/) | 2026-03-12 | confirmed on the page in a browser 2026-12-11 |
 | 4 | Public medians, not your figures | The founding team's share of the fully diluted equity at the Series B | 27.3% (AI founding teams), 21.8% (non-AI founding teams) | [Carta, Founder Ownership Report 2026](https://carta.com/data/founder-ownership-2026/) | 2026-03-12 | confirmed on the page in a browser 2026-12-11 |
 | 5 | Public medians, not your figures | Founder ownership and the employee equity pool at the Series C | founders 16.1%, employee pool 16.8% | [Carta, Founder Ownership Report 2026](https://carta.com/data/founder-ownership-2026/) | 2026-03-12 | confirmed on the page in a browser 2026-12-11 |
@@ -26,18 +26,21 @@ or row of it. A row's figures go together, never one without the others: row 4's
 founder says which kind of company theirs is, row 2's two figures, row 5's founders and pool, both posts of row 7 and
 every table of row 9. Never round a figure, add two up or work out how far apart two are.
 
-Rows 1 to 5 measure the founding team's ownership at a stage, which the calculator prints as the founders' ownership
-after the round the founder names as that stage: such a row goes beside that figure. Each row names its stage and
-says nothing more about when in that round its figure applies: never say a figure is measured after the round, or at
-any point its row does not name. Rows 6 to 10 measure what the calculator does not print in the same terms (the whole
-pool, the share sold in a round, solo founders, the survival of business establishments): show one only when the
-founder asks about that measure, and set it beside no figure of the calculator's.
+Rows 1 to 5 give the founding team's ownership at a stage, or after it where the row says so: such a row goes beside
+the founders' ownership the calculator prints after the round the founder names as that stage, because that is the
+figure the calculator prints. Never say a figure is measured at any point its row does not name. Rows 6 to 10 measure
+what Carta or the BLS defines on its own terms and sample (Carta's whole employee pool, the share sold in a round in
+software startups, solo founders, the survival of business establishments): show one only when the founder asks about
+that measure, and set it beside no figure of the calculator's, even where the calculator prints a pool or a round's
+investors on its own definitions.
 
 The two BLS rows count US private-sector business establishments, every kind of business location, not venture-backed
-startups, and they carry the same label though each figure is the share that survived, not a median. Never use one as
-the chance of reaching an exit, or to weight an exit.
+startups. Row 8 and the two BLS rows carry the same label though their figures are shares (of startups led by a solo
+founder, of establishments that survived), not medians. Never use a BLS row as the chance of reaching an exit, or to
+weight an exit.
 
-Rows 6 and 7 each hold an older figure beside a newer one: quote each with its own date.
+Rows 6 and 7 each hold an older figure beside a newer one: quote each with its own date. Row 9's tables are dated by
+the period their data runs through, not by a publication date.
 
 ## Reuse
 

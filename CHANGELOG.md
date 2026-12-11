@@ -902,7 +902,7 @@ All notable changes to this repository. Dates are UTC.
 ### Changed
 
 - `vc-dilution-scenarios`'s benchmarks file holds ten rows of public figures, each labelled "Public medians, not your
-  figures" with its source, its link, the date it was published and the day it was confirmed (2026-12-11): Carta's
+  figures" with its source, its link, its date and the day it was confirmed (2026-12-11): Carta's
   founding team ownership at the seed and at the Series A, B and C, by industry and for AI and non-AI teams, the
   employee pool, the share of the company sold in each round and solo founders, and the BLS survival of business
   establishments (not venture-backed startups) after five and ten years. Carta's pages say "Reproduction prohibited",

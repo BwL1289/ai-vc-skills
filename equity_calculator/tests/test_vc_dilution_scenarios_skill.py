@@ -147,7 +147,7 @@ _ROWS: dict[str, tuple[str, str, str, str, str]] = {
     ),
     "2": (
         "The founding team's ownership at the Series A (the report) and after it (the post)",
-        "36%; 35.6% for 9,304 startups that raised from 2023 through 2025",
+        "36% (rounds raised from 2021 through 2025); 35.6% for 9,304 startups that raised from 2023 through 2025",
         f"{_CARTA_REPORT}; {_CARTA_POSTS}, post of 2026-03-09",
         "2026-03-12; 2026-03-09",
         _IN_A_BROWSER,
@@ -225,21 +225,20 @@ _PERCENT = re.compile(r"\d+(?:\.\d+)?%")
 _ROW_FIGURES = tuple(cells[1] for cells in _ROWS.values())
 # Every percent the rows hold.
 _BENCHMARK_FIGURES = frozenset(figure for figures in _ROW_FIGURES for figure in _PERCENT.findall(figures))
-# A whole number of percent under 20 (row 7's 8%, 10%, 12%, 14% and 18%) is also a round term a founder gives as their
-# own (a 10% pool), so the guards that read the skill's own text and its calls for a benchmark figure leave those five
-# alone: a coincidence of round numbers there is not a quote. Every other figure of the rows, the 36% of the earlier
-# file's Series A row included, stays banned there.
-_ROUND_TERM_LIMIT = 20
-_DISTINCT_FIGURES = frozenset(
-    figure for figure in _BENCHMARK_FIGURES if "." in figure or Decimal(figure.removesuffix("%")) >= _ROUND_TERM_LIMIT
-)
-# The whole sentences the earlier file quoted from Carta's page, confirmed again on 2026-12-11: under Carta's
-# "Reproduction prohibited" the file now quotes none of Carta's text, only short figures with Carta named.
+# Row 7's 10% and 12% are also founders' own round terms in the skill and its evals (the skill's example and Company
+# DT's 10% pool, Company DR's 12 in its call), so the guards that read the skill's own text, its evals' answers and its
+# calls for a benchmark figure leave those two alone: a coincidence of round numbers there is not a quote. Every other
+# figure of the rows, row 7's 8%, 14% and 18% and the 36% of the earlier file's Series A row included, stays banned.
+_ROUND_TERMS = frozenset({"10%", "12%"})
+_DISTINCT_FIGURES = _BENCHMARK_FIGURES - _ROUND_TERMS
+# A few words of each sentence the earlier file quoted whole from Carta's page: under Carta's "Reproduction prohibited"
+# neither the file nor its evals quote Carta's text, only short figures with Carta named, and no sentence is repeated
+# here either.
 _CARTA_SENTENCES = (
-    "By the time it raises a Series A, median founder ownership declines to 36%.",
-    "At Series B, the median AI founding team maintains 27.3% of their fully diluted equity.",
-    "The median non-AI founding team, meanwhile, holds a 21.8% stake at that same juncture.",
-    "At Series C, the median employee equity pool (16.8%) outstrips median founder ownership (16.1%).",
+    "median founder ownership declines to",
+    "the median AI founding team maintains",
+    "holds a 21.8% stake at that same juncture",
+    "outstrips median founder ownership",
 )
 _CARTA_NOTICE = "© 2026 Carta. All rights reserved. Reproduction prohibited."
 _BENCHMARK_EVAL = "company-dw-"
@@ -261,7 +260,9 @@ _IS_JUDGED = re.compile(
 )
 # What a figure can be judged against: Carta, its row, a median or benchmark, or a cohort of founders or companies.
 _BENCHMARK_NOUN = (
-    r"(?:carta|medians?|benchmarks?|rows?|(?:non-)?ai\s+(?:founding\s+)?teams?|founding\s+teams?"
+    r"(?:carta|medians?|benchmarks?|rows?|(?:seed|employee)\s+pools?|survival|establishments"
+    r"|(?:non-)?ai\s+(?:founding\s+)?teams?"
+    r"|founding\s+teams?"
     r"|(?:most|other|typical|average)\s+(?:founders?|founding\s+teams?|compan(?:y|ies))|peers|norms?)\b"
 )
 _COMPARISON = (
@@ -274,7 +275,9 @@ _COMPARISON = (
 )
 # Only an article, a count, a possessive or a stage may stand between the comparison and what it is set against ("above
 # both of Carta's medians", "above the Series B row"), so "the call below with no Carta figure in it" is not one.
-_DETERMINER = r"(?:the|a|an|both|each|either|all|two|of|that|this|these|those|its|their|carta's|series\s+[abc])"
+_DETERMINER = (
+    r"(?:the|a|an|both|each|either|all|two|of|that|this|these|those|its|their|carta's|bls|public|series\s+[abcd])"
+)
 _SET_AGAINST = re.compile(rf"\b{_COMPARISON}\s+(?:{_DETERMINER}\s+){{0,3}}{_BENCHMARK_NOUN}", re.IGNORECASE)
 _RATED_BESIDE = re.compile(
     rf"\b{_JUDGEMENT}\s+(?:[\w'-]+\s+){{0,4}}?(?:next\s+to|against|compared\s+(?:with|to)|beside|relative\s+to"
@@ -442,8 +445,8 @@ def test_the_site_card_asks_only_the_skill_s_own_questions_and_no_one_scenario_o
 
 def test_the_site_card_and_the_readme_row_say_the_skill_can_show_public_medians() -> None:
     """The skill's figures are the calculator's, the founder's or a cited public source's, so the card and the
-    README's row say the skill can show the benchmarks file's public medians, from Carta and the BLS, labelled as not
-    the founder's figures."""
+    README's row say the skill can show the benchmarks file's figures, Carta's medians and the BLS's survival shares,
+    labelled as not the founder's figures."""
     card = _SITE_CARD.search(_SITE.read_text(encoding="utf-8"))
     assert card is not None
     card_text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", card.group(0))).split())
@@ -453,8 +456,8 @@ def test_the_site_card_and_the_readme_row_say_the_skill_can_show_public_medians(
         if line.startswith(f"| [`{_NAME}`]")
     )
     said = (
-        "shows public medians from Carta and the BLS beside the result, each labelled as not your figures with its"
-        " source and date, never as a target"
+        "shows Carta's public medians and the BLS's survival shares beside the result, each labelled as not your"
+        " figures with its source and date, never as a target"
     )
 
     assert "Ask how your figures compare and it " + said in card_text
@@ -928,8 +931,8 @@ def test_the_benchmark_file_quotes_no_carta_sentence_only_short_figures_with_car
     text = _BENCHMARKS.read_text(encoding="utf-8")
     quoted = [first or second for first, second in _QUOTED.findall(_unwrapped(text))]
 
-    for sentence in _CARTA_SENTENCES:
-        assert sentence not in text, sentence
+    for words in _CARTA_SENTENCES:
+        assert words not in text, words
     assert quoted
     for passage in quoted:
         assert passage in (_BENCHMARK_LABEL, _CARTA_NOTICE), passage
@@ -952,7 +955,7 @@ def test_the_benchmark_file_holds_no_figure_but_the_rows_and_links_only_their_pa
     """Outside the table the file holds no percent and no figure but the Carta notice's year; every link is a row's."""
     text = _BENCHMARKS.read_text(encoding="utf-8")
     prose = _prose(text).replace(_CARTA_NOTICE, "").replace("(its step 9)", "")
-    prose = re.sub(r"\b(?:rows?|Rows) \d+(?:\s+(?:to|and)\s+\d+)?\b", "", prose)
+    prose = re.sub(r"\b[Rr]ows? \d+(?:\s+(?:to|and)\s+\d+)?\b", "", prose)
     prose = prose.replace("Q3 2026", "").replace("Report 2026", "")
 
     assert "%" not in prose
@@ -973,14 +976,18 @@ def test_the_benchmark_file_says_how_a_row_is_shown_and_what_it_leaves_out() -> 
     assert "A row's figures go together, never one without the others" in text
     assert "row 4's AI and non-AI teams even when the founder says which kind of company theirs is" in text
     assert "Never round a figure, add two up or work out how far apart two are." in text
-    assert "Rows 1 to 5 measure the founding team's ownership at a stage" in text
-    assert "never say a figure is measured after the round, or at any point its row does not name" in text
+    assert "Rows 1 to 5 give the founding team's ownership at a stage, or after it where the row says so" in text
+    assert "because that is the figure the calculator prints" in text
+    assert "Never say a figure is measured at any point its row does not name." in text
+    assert "even where the calculator prints a pool or a round's investors on its own definitions" in text
     assert (
         "show one only when the founder asks about that measure, and set it beside no figure of the calculator's"
         in (text)
     )
-    assert "not venture-backed startups" in text and "not a median" in text
-    assert "Never use one as the chance of reaching an exit, or to weight an exit." in text
+    assert "not venture-backed startups" in text
+    assert "Row 8 and the two BLS rows carry the same label though their figures are shares" in text
+    assert "Row 9's tables are dated by the period their data runs through, not by a publication date." in text
+    assert "Never use a BLS row as the chance of reaching an exit, or to weight an exit." in text
     assert "quote each with its own date" in text
     assert "the full reports Carta shows only after a sign-up form" in text
     assert "were not read, so none is included" in text
@@ -997,7 +1004,8 @@ def test_the_skill_shows_a_benchmark_only_beside_the_result_when_asked_and_never
     assert "Read [`references/benchmarks.md`](references/benchmarks.md) and use its rows only" in steps
     assert (
         'labelled "Public medians, not your figures", the whole row with its figures exactly as written, its source'
-        " with the link and the date it was published" in steps
+        " with the link and its date (when it was published, or for the BLS tables the period their data runs"
+        " through)" in steps
     )
     assert "never as a column, cell or row of it" in steps
     assert "A row's figures go together, never one without the others" in steps
@@ -1009,7 +1017,10 @@ def test_the_skill_shows_a_benchmark_only_beside_the_result_when_asked_and_never
         "A row on the founding team's ownership at a stage goes beside the founders' ownership after the round of that"
         " name as the tool printed it" in steps
     )
-    assert "goes beside no figure of the tool's, and a BLS row is never the chance of reaching an exit" in steps
+    assert (
+        "goes beside no figure of the tool's, even a pool or a round's investors the tool prints, and a BLS row is never"
+        " the chance of reaching an exit" in steps
+    )
     assert "Never say when in the round a figure is measured beyond what its row says" in steps
     assert "and a stage with no founders' ownership computed for it, gets no benchmark" in steps
     assert "never put a nearby row in its place" in steps
@@ -1029,8 +1040,8 @@ def test_the_skill_shows_a_benchmark_only_beside_the_result_when_asked_and_never
 
 def test_no_tool_call_in_the_skill_or_its_evals_carries_a_benchmark_figure() -> None:
     """A benchmark figure is shown beside the result, never sent to the calculator: no value of any JSON call, and no
-    figure of the command, reads as one, as a percent or as a fraction (but a round term under 20%, as
-    ``_ROUND_TERM_LIMIT`` says)."""
+    figure of the command, reads as one, as a percent or as a fraction (but the two round terms ``_ROUND_TERMS``
+    names)."""
     figures = {Decimal(figure.removesuffix("%")) for figure in _DISTINCT_FIGURES}
     banned = figures | {figure / 100 for figure in figures}
     texts = {_SKILL.parent.name: _TEXT, **{path.stem: path.read_text(encoding="utf-8") for path in _EVALS}}
@@ -1091,6 +1102,11 @@ def test_no_figure_is_judged_against_a_benchmark(path: Path) -> None:
         ("Your 30% beats the benchmarks.", True),
         ("Your 30% outdoes the median.", True),
         ("You are doing better than the typical founder.", True),
+        ("The founders' 30.0000% is above the public medians.", True),
+        ("Your 30% sits above both public medians.", True),
+        ("Your path's dilution beats the public medians.", True),
+        ("Your 10% pool trails the seed pool of 12.1%.", True),
+        ("Your stake is above the BLS survival share.", True),
         ("> Is my 30% after Series B normal?", False),
         ('The founder asks "is my 30% after Series B normal?"', False),
         ('It never calls the founder\'s figure "normal" against the row.', False),
@@ -1142,8 +1158,8 @@ def test_the_benchmark_eval_sets_the_whole_series_b_row_beside_both_paths_and_ju
     for number, cells in _ROWS.items():
         if number != "4":
             assert cells[1] not in text, number
-    for sentence in _CARTA_SENTENCES:
-        assert sentence not in text, sentence
+    for words in _CARTA_SENTENCES:
+        assert words not in text, words
 
 
 def test_no_figure_the_calculator_prints_for_the_benchmark_eval_reads_as_a_benchmark_figure() -> None:

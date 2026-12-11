@@ -220,14 +220,15 @@ The paths hold exactly the founder's rounds: no round, valuation, pool or exit i
 9. **A benchmark beside the result, only when the founder asks how their figures compare** ("is my 30% after Series
    B normal?", "how does our dilution compare?"). Read [`references/benchmarks.md`](references/benchmarks.md) and use
    its rows only, never a figure from memory or from a page. Show a row as that file says: labelled "Public medians, not
-   your figures", the whole row with its figures exactly as written, its source with the link and the date it was
-   published, on lines of its own after the side-by-side table, never as a column, cell or row of it. A row's figures go
-   together, never one without the others. The stage is the founder's own name for a round (their seed, Series A, B or
-   C), never read from its number or its size. A row on the founding team's ownership at a stage goes beside the
-   founders' ownership after the round of that name as the tool printed it, on each path that has the round; a row on a
-   measure the tool does not print in the same terms (the whole pool, the share sold in a round, solo founders, the
-   survival of business establishments) goes beside no figure of the tool's, and a BLS row is never the chance of
-   reaching an exit. Never say when in the round a figure is measured beyond what its row says. A stage, cohort or
+   your figures", the whole row with its figures exactly as written, its source with the link and its date (when it
+   was published, or for the BLS tables the period their data runs through), on lines of its own after the
+   side-by-side table, never as a column, cell or row of it. A row's figures go together, never one without the others.
+   The stage is the founder's own name for a round (their seed, Series A, B or C), never read from its number or its
+   size. A row on the founding team's ownership at a stage goes beside the founders' ownership after the round of that
+   name as the tool printed it, on each path that has the round; a row on a measure its source defines on its own terms
+   and sample (Carta's whole employee pool, the share sold in a round in software startups, solo founders, the survival
+   of business establishments) goes beside no figure of the tool's, even a pool or a round's investors the tool prints,
+   and a BLS row is never the chance of reaching an exit. Never say when in the round a figure is measured beyond what its row says. A stage, cohort or
    measure the file has no row for (a Series D or later founding team, a sector or region no row names), and a stage
    with no founders' ownership computed for it, gets no benchmark: say the file has none for it, and never put a nearby
    row in its place. Never pass a benchmark figure into a tool call or use one in place of the founder's input. Never
