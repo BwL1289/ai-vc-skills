@@ -131,6 +131,8 @@ _BLS_TED = (
 )
 _BLS_ADDRESSES = {f"https://www.bls.gov/bdm/us_age_naics_{code}_table7.txt" for code in _BLS_TABLES.values()}
 _IN_A_BROWSER = "confirmed on the page in a browser 2026-12-11"
+# The two BLS rows; every other row is Carta's.
+_BLS_ROWS = ("9", "10")
 # Each row of references/benchmarks.md, typed here cell for cell (what it measures, its figures, its source, when it was
 # published, when it was checked) as filed from the check of 2026-12-11, which read each source page and gave these ten
 # rows and only these. Every figure was confirmed there on its page; a row or a figure that is not here was not
@@ -932,8 +934,13 @@ def test_the_benchmark_file_quotes_no_carta_sentence_only_short_figures_with_car
     for passage in quoted:
         assert passage in (_BENCHMARK_LABEL, _CARTA_NOTICE), passage
     for number, (_, _, source, _, _) in _ROWS.items():
-        if "carta.com" in source:
+        links = set(re.findall(r"\]\(([^)]+)\)", source))
+        if number in _BLS_ROWS:
+            assert source.startswith(("BLS, ", "[BLS, ")), number
+            assert links <= {_BLS_TED, *_BLS_ADDRESSES}, number
+        else:
             assert source.startswith("[Carta"), number
+            assert links <= {_CARTA_PAGE, _CARTA_ARCHIVE}, number
     reuse = _unwrapped(_section("## Reuse", text))
     assert f'Every Carta page read ends with "{_CARTA_NOTICE}"' in reuse
     assert "This file therefore holds no Carta sentence, table or chart, only short figures" in reuse
